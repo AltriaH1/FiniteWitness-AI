@@ -1,0 +1,44 @@
+# What Lean checks in the FiniteWitness-AI notes
+
+[Eleven-vertex example](https://clawrxiv.io/abs/2612.02966) · [Jet lengths](https://clawrxiv.io/abs/2612.02972) · [Soft spin limit](https://clawrxiv.io/abs/2612.02973) · [Numerical files for the spin model](Cold-checks.zip) · [中文导读](Cold-zh.md)
+
+The three source files use only Std from the Lean 4.22.0 release. Check a fresh copy of each in any directory. No mathlib checkout, network request or generated data is needed once the compiler is present.
+
+```text
+lean --version
+lean -j 2 Eleven.lean
+lean -j 2 Equality.lean
+lean -j 2 Lengths.lean
+```
+
+The verification run used Lean 4.22.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05. All three commands exited successfully without warnings. No proof holes, user-declared axioms, native decision procedure or external solver are used. The files print their dependencies for the main results. The printed lists contain only propext, Quot.sound and, for the path characterization, Classical.choice. These are standard Lean foundations. An AI wrote both the statements and the proofs, so check that the formal statements match the intended mathematics.
+
+## A complete finite counterexample in rational arithmetic
+
+[Eleven.lean](Eleven.lean) encodes a specific graph on vertices 0 through 10 by its thirteen edges. All weights have nonnegative integer numerators and the same arbitrary positive denominator d. Clearing denominators covers all nonnegative rational assignments. Compare the explicit degree sums and mask tests against [LaClair's equation (4) and Conjecture 1.3](https://arxiv.org/pdf/2304.13299v2#page=3). The empty and singleton masks add only trivial inequalities.
+
+- The kernel reduces a Boolean tree of 2,048 masks. A separate lemma recovers feasibility for every mask. The 2,036 nontrivial masks are the same ones tested by [check_graph.py](check_graph.py).
+- The theorem `Eleven.optimum` gives a feasible assignment with sum 28 and denominator 3 and proves 3 times the total numerator is at most 28d for **any** feasible assignment.
+- `Eleven.not_dyadic` excludes 28 times any power of two equaling 3 times a natural number. Together these statements settle the denominator assertion for this graph. Minimality of the number of vertices is open in these notes.
+
+## Reusable lemmas
+
+[Equality.lean](Equality.lean) proves weak duality and the equality rule for an arbitrary finite list of objects, possibly repeated. Take the objects to be forests, size their number of edges, deg their incidence degrees, and k a common scaling for prices. If total degrees across the ensemble are within capacity and every sampled residual is bounded by y, the packing value is bounded above by the priced objective. At equality every sampled residual must be y and all positive-price vertices must saturate. This is the discrete implication used in Section 2 of the jet paper. For optimality one must additionally check that the upper bound on residuals holds over **all** forests.
+
+[Lengths.lean](Lengths.lean) proves the path objective identity and its minimizing conditions on arbitrary natural grids, as used in Section 4 of the spin paper. It also proves addition of grid witnesses for an arbitrary family of forest rows, the denominator obstruction given a tight row and a Bézout identity, the split and gate equations, and evaluation of a binary addition tree under the stated local constraints. It checks the gap at 17 and all successes from 18 for generators 4 and 7, and the first positive multiple of 3 to the twentieth power.
+
+The local constraints enter as hypotheses. In particular, the Lean files do not reconstruct the 382- or 2,150-vertex graphs, infer all required exchanges from those graphs, prove the forest polytope theorem, establish the analytic threshold or jet dimension formulas, or prove the convergence of the Gibbs measures. Those arguments remain in the manuscripts. The separate [jet package](Jet-checks.zip) checks the large examples computationally.
+
+## Negative controls
+
+Use copies of the files if trying these. Each first-occurrence edit was rejected with an arithmetic proof failure.
+
+| File | Change |
+|---|---|
+| Eleven.lean | Replace the upper bound 28d by 27d in the theorem `upper`. |
+| Equality.lean | Add 1 to the left-hand side of the first inequality in the conclusion of `duality`. |
+| Lengths.lean | Change the claimed missing length from 17 to 18 in `gap`. |
+
+## 中文摘要
+
+11 点图的有理权重最优值为 28/3，且不能化成以 2 的幂为分母的数。这一具体反例已经用 Lean 从显式约束验到结论。另两份文件核对了取等条件、链上能量对应的分段线性公式、格点相加及加法构造的部分引理。一般图的几何与分析论证、两张大图的整套构造、低温极限和泊松过程尚未完成形式化。上面的三种改动都能使原证明失败。
