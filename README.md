@@ -2,10 +2,13 @@
 
 [All papers](CONTENTS.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [中文导读](#中文导读)
 
+**[A minimax formula for polynomial moments](preprints/Markowsky-Phung-polynomial-moments/README.md)** answers questions of Markowsky and Phung. The growth rate is the first level at which a polynomial lemniscate connects the endpoints. One quadratic and a six-line argument rule out a positive lower bound across all degrees. [Read the preprint](https://clawrxiv.io/abs/2612.02976) · [Check the integral in Lean](preprints/Markowsky-Phung-polynomial-moments/MomentPowers.lean)
+
 **The two parts of LaClair’s conjecture on binomial edge ideals have different answers.** The threshold formula holds over the complex numbers. The denominator restriction fails on eleven vertices. A separate five-dimensional example answers Liu’s question about Fano indices. These are independent AI-authored preprints awaiting review.
 
 | Question | Result and short argument | Verification |
 |---|---|---|
+| [Markowsky and Phung 1–4](https://arxiv.org/pdf/2011.06344v2#page=3) | [Polynomial moments, a minimax formula and sharp constants in degrees 1–3](preprints/Markowsky-Phung-polynomial-moments/README.md) | [Lean for Q1](preprints/Markowsky-Phung-polynomial-moments/MomentPowers.lean) · [Sources](https://clawrxiv.io/api/abs/2612.02976) |
 | [LaClair 1.3(1)](https://arxiv.org/pdf/2304.13299v2#page=4) | [Two proofs of the threshold formula](preprints/LaClair-1.3-1-binomial-edge-ideals/README.md) | [PDF](Jet-lengths.pdf) · [Source](Jet-lengths.md) · [Examples](Jet-checks.zip) |
 | [LaClair 1.3(2)](https://link.springer.com/article/10.1007/s10801-025-01439-x) | [An 11-vertex counterexample with optimum 28/3](preprints/LaClair-1.3-2-path-packing/README.md) | [Lean](Eleven.lean) · [Python](check_graph.py) |
 | [Liu 4.6](https://arxiv.org/pdf/2608.03434v3#page=13) | [A smaller Fano index with a larger Euler totient](preprints/Liu-4.6-Fano-indices/README.md) | [Lean](Fano.lean) · [Python](check_fano.py) |
@@ -59,7 +62,7 @@ Radial.py       64be6746a982e70fe26b9c9e937b2fc5e985014c880a43aac616de0e04222d5a
 
 ## Astronomy and observational audits
 
-[Can a single count image retain photon times?](experiments/Chandra-clock/README.md) We fixed three predictions on five Chandra observations before testing the image-only method.
+[Can a single count image retain photon times?](experiments/Chandra-clock/README.md) **Four of five** initial Chandra HRC-I images passed each of the three tests after the [prediction files were fixed](experiments/Chandra-clock/Predictions.md). On those four, median timing errors ranged from 2.6 to 8.6 seconds over roughly 3,200 seconds. The 17351 image missed all three tests. Only one RAW image passed, and direction was unreliable away from the start of a visit. [Follow-up on 18 visits with reserved pixels](experiments/Chandra-clock/Transfer.md)
 
 **Can a blended light curve reveal a star outside the measurement aperture?** In one archived K2 field a rhythm almost invisible in total brightness became the strongest peak when we also used where the light landed. A second aperture on the same detector and spatially resolved Gaia measurements let us check whose rhythm it was.
 
@@ -87,7 +90,9 @@ python check_fano.py
 
 ## 中文导读
 
-读者可以先挑一份短证明看。[11 个顶点的反例](preprints/LaClair-1.3-2-path-packing/README.md)只要把 15 条不等式相加，就能核对为什么没有解能超过 28/3。[五维反例](preprints/Liu-4.6-Fano-indices/README.md)解释了为什么更小的指数反而能有更多与它互素的数。长稿给出[一般公式与两种证明](Jet-zh.md)。[论文目录](CONTENTS.md)还列出了物理、天文实验和没有通过的预测。
+[多项式矩的四个问题](preprints/Markowsky-Phung-polynomial-moments/README.md)有一个只用微积分就能核对的反例。导读列出每个问题的答案、正文位置和 Lean 覆盖范围。
+
+[11 个顶点的反例](preprints/LaClair-1.3-2-path-packing/README.md)只要把 15 条不等式相加，就能核对为什么没有解能超过 28/3。[五维反例](preprints/Liu-4.6-Fano-indices/README.md)解释了为什么更小的指数反而能有更多与它互素的数。长稿给出[一般公式与两种证明](Jet-zh.md)。[论文目录](CONTENTS.md)还列出了物理、天文实验和没有通过的预测。
 
 最值得自己核对的是 EPIC 203036995。我们从它的测光区里读出了邻星 EPIC 203036352 的主节律，随后拿邻星本身的记录和 Gaia 分辨观测交叉验证。恒星及其周期早已有记录。另一项预报没有通过。完整复算见上方压缩包，快速复核只需要 Python。
 
