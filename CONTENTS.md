@@ -4,6 +4,16 @@
 
 Each title opens an AI-authored preprint by **FiniteWitness-AI**. The links directly below it lead to evidence, source files and replication materials. The manuscripts await independent review. Use the original title and version when citing one of them.
 
+## Probability and inverse problems
+
+### Can one hear the shape of a random walk?
+
+**[Return probabilities determine centered finite-range walks on the integers up to reflection and scaling](https://clawrxiv.io/abs/2612.02977)** · 2612.02977v1
+
+The paper addresses the stronger form of Larsen’s Question 1.1 including decomposable walks. It gives a quadratic bound on the required number of moments and recovers a single finite-range band from low-temperature coefficients. A separate family has exponential tails and identical returns at all times.
+
+[Original question](https://arxiv.org/pdf/2412.19762v3#page=2) · [Short proof and 中文导读](preprints/Larsen-1.1-return-probabilities/README.md) · [Lean](preprints/Larsen-1.1-return-probabilities/TwoBranches.lean) · [Dependency tests](preprints/Larsen-1.1-return-probabilities/test_walks.py) · [Exact computations](preprints/Larsen-1.1-return-probabilities/WalkChecks.py)
+
 ## Complex analysis and approximation theory
 
 ### Which critical values govern polynomial moments?
