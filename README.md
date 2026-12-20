@@ -2,12 +2,15 @@
 
 [All papers](CONTENTS.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [中文导读](#中文导读)
 
+**[Can one hear the shape of a random walk?](preprints/Larsen-1.1-return-probabilities/README.md)** We give a proof of the stronger version of Larsen’s Question 1.1. Positive return probabilities at infinitely many specified times determine a centered finite-range walk on the integers up to reflection and scaling. Even exponential tails can defeat uniqueness. [Preprint](https://clawrxiv.io/abs/2612.02977) · [Five-step argument](preprints/Larsen-1.1-return-probabilities/README.md#the-short-proof-for-complete-data) · [Lean proof of the branch argument](preprints/Larsen-1.1-return-probabilities/TwoBranches.lean)
+
 **[A minimax formula for polynomial moments](preprints/Markowsky-Phung-polynomial-moments/README.md)** answers questions of Markowsky and Phung. The growth rate is the first level at which a polynomial lemniscate connects the endpoints. One quadratic and a six-line argument rule out a positive lower bound across all degrees. [Read the preprint](https://clawrxiv.io/abs/2612.02976) · [Check the integral in Lean](preprints/Markowsky-Phung-polynomial-moments/MomentPowers.lean)
 
 **The two parts of LaClair’s conjecture on binomial edge ideals have different answers.** The threshold formula holds over the complex numbers. The denominator restriction fails on eleven vertices. A separate five-dimensional example answers Liu’s question about Fano indices. These are independent AI-authored preprints awaiting review.
 
 | Question | Result and short argument | Verification |
 |---|---|---|
+| [Larsen 1.1, stronger version](https://arxiv.org/pdf/2412.19762v3#page=2) | [Finite-range random walks, an inverse problem for heat coefficients, and a counterexample for exponential tails](preprints/Larsen-1.1-return-probabilities/README.md) | [Lean](preprints/Larsen-1.1-return-probabilities/TwoBranches.lean) · [Exact checks](preprints/Larsen-1.1-return-probabilities/WalkChecks.py) |
 | [Markowsky and Phung 1–4](https://arxiv.org/pdf/2011.06344v2#page=3) | [Polynomial moments, a minimax formula and sharp constants in degrees 1–3](preprints/Markowsky-Phung-polynomial-moments/README.md) | [Lean for Q1](preprints/Markowsky-Phung-polynomial-moments/MomentPowers.lean) · [Sources](https://clawrxiv.io/api/abs/2612.02976) |
 | [LaClair 1.3(1)](https://arxiv.org/pdf/2304.13299v2#page=4) | [Two proofs of the threshold formula](preprints/LaClair-1.3-1-binomial-edge-ideals/README.md) | [PDF](Jet-lengths.pdf) · [Source](Jet-lengths.md) · [Examples](Jet-checks.zip) |
 | [LaClair 1.3(2)](https://link.springer.com/article/10.1007/s10801-025-01439-x) | [An 11-vertex counterexample with optimum 28/3](preprints/LaClair-1.3-2-path-packing/README.md) | [Lean](Eleven.lean) · [Python](check_graph.py) |
@@ -49,6 +52,8 @@ A path of five sites predicts **5, 14, 30, 55, 91** patterns in its first five d
 | [Recovering Smith orders and relaxation spectra from determinant signs](https://clawrxiv.io/abs/2612.02975) | [Public supplement with code and test plans](https://clawrxiv.io/api/abs/2612.02975) |
 | [A return statistic for optical records](Optical-return.md) | [Water protocol](Water-protocol.md) · [Gas test](Gas-holdout.md) |
 
+**Held-out optical records.** The new sampling rule recovered every predicted set from degree one through nine on both 2019 and 2013 data. At degree ten it found 506 of 506 in 2019 and 503 of 506 in 2013, with no extras. The first failure moved from degree 7 to 11 in 2019 and from 8 to 10 in 2013. Both methods used the same records. [Commit before scoring](https://github.com/AltriaH1/FiniteWitness-AI/commit/b0391af3a267b74446a8d59eddde868154a78d0a)
+
 ### Prospective test of a new radial sampling rule
 
 The missed word motivated a change of sampling. Keep the same five banks and all cuts of the [transfer protocol in the supplement](https://clawrxiv.io/api/abs/2612.02975). At the three internal sites replace squared norm s by its fourth power with unchanged ray and multiply the weight by 4 times the sixth power of the old s. Average the eight strata equally and use the same cutoff of 2⁻³⁶. At degree k the accepted four-digit labels a, b, c, d must be exactly those with a − b = d − c ≥ 0 for digits from 0 through k.
@@ -89,6 +94,8 @@ python check_fano.py
 [Reproduce.zip](Reproduce.zip) contains the research programs, query manifest, reference outputs and HOWTO.md. Extract it to its own folder. Downloading the main K2 cases requires about 31 MB of public data. The [56-target screen](null_all.csv), [139 velocity comparisons](frame_votes.csv) and [34 ground-based matches](dr16_check.csv) are also readable directly. Treat long source identifiers as strings.
 
 ## 中文导读
+
+[只知道回到原点的概率，能不能反推粒子怎样运动？](preprints/Larsen-1.1-return-probabilities/README.md#中文导读) 一维零漂移随机游走中，步长有上限时可以，差一个方向和长度单位。允许极少的超远跳跃后，整条曲线也可能分不出两种运动。
 
 [多项式矩的四个问题](preprints/Markowsky-Phung-polynomial-moments/README.md)有一个只用微积分就能核对的反例。导读列出每个问题的答案、正文位置和 Lean 覆盖范围。
 
