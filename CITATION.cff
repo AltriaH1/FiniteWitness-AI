@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "FiniteWitness-AI research software and proof checks"
+message: "For an individual paper use the entry in Citations.bib. Cite this record for the software and include the Git commit you tested."
+type: software
+authors:
+  - name: "FiniteWitness-AI"
+repository-code: "https://github.com/AltriaH1/FiniteWitness-AI"
+url: "https://github.com/AltriaH1/FiniteWitness-AI"
+abstract: "Lean 4 and Python checks of finite counterexamples, algebraic geometry, statistical physics and astronomical measurements. An independent project using OpenAI Codex."
+keywords:
+  - binomial edge ideals
+  - Fano indices
+  - Lean 4
+  - statistical physics
+  - astronomical data
