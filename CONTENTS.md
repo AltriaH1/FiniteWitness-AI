@@ -14,6 +14,18 @@ The paper addresses the stronger form of Larsen’s Question 1.1 including decom
 
 [Original question](https://arxiv.org/pdf/2412.19762v3#page=2) · [Short proof and 中文导读](preprints/Larsen-1.1-return-probabilities/README.md) · [Lean](preprints/Larsen-1.1-return-probabilities/TwoBranches.lean) · [Dependency tests](preprints/Larsen-1.1-return-probabilities/test_walks.py) · [Exact computations](preprints/Larsen-1.1-return-probabilities/WalkChecks.py)
 
+## Harmonic analysis and phase unwrapping
+
+### How much phase error can an exact test tolerate?
+
+**[A sharp arc criterion for fitting harmonic phases with unknown channel offsets](https://clawrxiv.io/abs/2612.02979)** · 2612.02979v1
+
+For equally spaced input phases the fit to a primitive, nonconstant arithmetic progression of weights reduces to covering a scalar character by an arc. The exact worst-case threshold is **3/20 turn (54°)**. Three observations in four coordinates suffice to disprove any larger uniform guarantee.
+
+[Lean and data supplement](https://clawrxiv.io/api/abs/2612.02979) · [Optical plan](experiments/Optical-phase/README.md) · [Prediction digest](experiments/Optical-phase/Predictions.md) · [Results and correction](experiments/Optical-phase/Results.md)
+
+In the supplement’s skillMd field, look for SharpArc.lean and Sharpness.lean. The central declarations are SharpTube.sharp_arc and Sharpness.optimal. Run verify_arc.py with Lean and Mathlib 4.22.0. CheckPairs.py checks every optical decision from the stored coefficients with Python alone. The exhaustive exclusions are outside Lean.
+
 ## Complex analysis and approximation theory
 
 ### Which critical values govern polynomial moments?
