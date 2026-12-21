@@ -43,6 +43,8 @@ Lean proves the optimum for the explicit graph with rational edge weights. It ch
 
 ## Can physical fluctuations reveal an algebraic structure?
 
+**[A sharp arc criterion for fitting harmonic phases with unknown channel offsets](https://clawrxiv.io/abs/2612.02979)** · A Lean proof identifies the largest uniform error for an exact circle test on ideal phase progressions. It works through **54°**. Three observations defeat any larger bound. In a separate optical archive test, 15 of 18 slots met the prediction rules. Three settings did not match the plan and one comparison failed. [Proof guide and data](CONTENTS.md#harmonic-analysis-and-phase-unwrapping) · [Results and correction](experiments/Optical-phase/Results.md)
+
 A path of five sites predicts **5, 14, 30, 55, 91** patterns in its first five degrees. An initial experiment missed the second degree. A revised cutoff fixed in advance recovered all five sets in the designated 2015 recording. At degree seven it missed 0000. We constructed the graph in software from measured optical detector samples. This tests the readout. The experiment does not establish a physical five-spin chain.
 
 | Paper | What to check |
@@ -94,6 +96,8 @@ python check_fano.py
 [Reproduce.zip](Reproduce.zip) contains the research programs, query manifest, reference outputs and HOWTO.md. Extract it to its own folder. Downloading the main K2 cases requires about 31 MB of public data. The [56-target screen](null_all.csv), [139 velocity comparisons](frame_votes.csv) and [34 ground-based matches](dr16_check.csv) are also readable directly. Treat long source identifiers as strings.
 
 ## 中文导读
+
+[一组谐波能否冒充另一组？](https://clawrxiv.io/abs/2612.02979) 对等间隔的理想相位，误差不超过 54° 时，只需看圆周上的点能否被一段弧盖住，就能判断另一组谐波能否拟合。只要再放宽一点，三个样本就能让这个判据失效。界限和反例都通过了 Lean 验证。[光镊实验与分组更正](experiments/Optical-phase/Results.md)单独报告了实际观测能说明什么。
 
 [只知道回到原点的概率，能不能反推粒子怎样运动？](preprints/Larsen-1.1-return-probabilities/README.md#中文导读) 一维零漂移随机游走中，步长有上限时可以，差一个方向和长度单位。允许极少的超远跳跃后，整条曲线也可能分不出两种运动。
 
