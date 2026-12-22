@@ -1,0 +1,1781 @@
+{
+  "synthetic": false,
+  "scores": {
+    "primary_diagonal": true,
+    "energy_joint": true,
+    "n_in_range": 10,
+    "balanced": true,
+    "n_nominal": 5,
+    "all_rows_nominal": true,
+    "auxiliary": true,
+    "controls": true
+  },
+  "cat": {
+    "0": {
+      "W": 0,
+      "times": [
+        10,
+        20,
+        30
+      ],
+      "primary": {
+        "valid": true,
+        "amplitudes": [
+          0.9544913307973356,
+          0.855077368300404,
+          0.6985788879752981
+        ],
+        "ratio": 1.096537223715038,
+        "pass_nominal": false,
+        "pass_wide": false,
+        "worst_case_ratio": 1.0122314356327708,
+        "margin_log_error": -0.1796932450400506,
+        "projective_floor": 1.0,
+        "additive_center_fraction": 0.0
+      },
+      "by_row": [
+        {
+          "valid": true,
+          "amplitudes": [
+            0.951945340919524,
+            0.8508161721536667,
+            0.6922518413942147
+          ],
+          "ratio": 1.0984880589207353,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.0140322835002566,
+          "margin_log_error": -0.17924886844567303,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9535496500547986,
+            0.8543473300764642,
+            0.696674898097433
+          ],
+          "ratio": 1.0987413252321239,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.0142660777722885,
+          "margin_log_error": -0.17919123533864814,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9527227772487356,
+            0.8511702657879572,
+            0.704027359818246
+          ],
+          "ratio": 1.0801319249682673,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 0.9970874361922707,
+          "margin_log_error": -0.1834617574479611,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9614987788815017,
+            0.8619852824536786,
+            0.7038957398166602
+          ],
+          "ratio": 1.097849043235259,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.013442397675396,
+          "margin_log_error": -0.17939434149324843,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9527401068821179,
+            0.8570677910302535,
+            0.6960446007499369
+          ],
+          "ratio": 1.1076915228791377,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.0225281515236382,
+          "margin_log_error": -0.17716301890201275,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        }
+      ],
+      "leave_one": [
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9551278282667884,
+            0.8561426673370883,
+            0.700160649620569
+          ],
+          "ratio": 1.0960568615169937,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.01178800543557,
+          "margin_log_error": -0.17980278702252817,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9547267509829698,
+            0.855259877856389,
+            0.6990548854447645
+          ],
+          "ratio": 1.0959880803895206,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.0117245124524767,
+          "margin_log_error": -0.17981847582666274,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9549334691844855,
+            0.8560541439285158,
+            0.6972167700145612
+          ],
+          "ratio": 1.1006811481744372,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.0160567600394337,
+          "margin_log_error": -0.17875025060998764,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.952739468776294,
+            0.8533503897620854,
+            0.6972496750149576
+          ],
+          "ratio": 1.0962063283624692,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.0119259807238714,
+          "margin_log_error": -0.1797686974008082,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.95492913677614,
+            0.8545797626179417,
+            0.6992124597816384
+          ],
+          "ratio": 1.0937672228387263,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.0096744025443423,
+          "margin_log_error": -0.18032557776380276,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        }
+      ],
+      "root_mean_probability": {
+        "valid": true,
+        "amplitudes": [
+          0.9544978963370144,
+          0.8550873833891796,
+          0.6985943526382936
+        ],
+        "ratio": 1.0965310932421137,
+        "pass_nominal": false,
+        "pass_wide": false,
+        "worst_case_ratio": 1.0122257764930034,
+        "margin_log_error": -0.1796946427331541,
+        "projective_floor": 1.0,
+        "additive_center_fraction": 0.0
+      },
+      "aux_probability": {
+        "valid": true,
+        "amplitudes": [
+          0.9501050351485268,
+          0.8496143565282277,
+          0.6910979087824883
+        ],
+        "ratio": 1.0993411542681129,
+        "pass_nominal": false,
+        "pass_wide": false,
+        "worst_case_ratio": 1.0148197897604472,
+        "margin_log_error": -0.1790547916299902,
+        "projective_floor": 1.0,
+        "additive_center_fraction": 0.0
+      },
+      "aux_amplitude": {
+        "valid": true,
+        "amplitudes": [
+          0.9026995778145834,
+          0.7218445548188744,
+          0.47761631952352857
+        ],
+        "ratio": 1.2085509734675466,
+        "pass_nominal": false,
+        "pass_wide": false,
+        "worst_case_ratio": 1.1156331590493735,
+        "margin_log_error": -0.1553770292058982,
+        "projective_floor": 1.0,
+        "additive_center_fraction": 0.0
+      }
+    },
+    "1.8": {
+      "W": 1.8,
+      "times": [
+        10,
+        20,
+        30
+      ],
+      "primary": {
+        "valid": true,
+        "amplitudes": [
+          0.9112560138055213,
+          0.7083088721727424,
+          0.42984759448036713
+        ],
+        "ratio": 1.280826945045843,
+        "pass_nominal": false,
+        "pass_wide": false,
+        "worst_case_ratio": 1.1823522898642749,
+        "margin_log_error": -0.14085607401718186,
+        "projective_floor": 1.0,
+        "additive_center_fraction": 0.0
+      },
+      "by_row": [
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9206384026716548,
+            0.6994589920334743,
+            0.41651120464553637
+          ],
+          "ratio": 1.2758767979223151,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.1777827281375275,
+          "margin_log_error": -0.1418241473269308,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9071460766193429,
+            0.7184856177332688,
+            0.4310656554361178
+          ],
+          "ratio": 1.320126378544623,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.2186302393307331,
+          "margin_log_error": -0.1333006857198183,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9068393763900712,
+            0.7069480594146208,
+            0.44270742266692203
+          ],
+          "ratio": 1.2448810043233212,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.1491700043970698,
+          "margin_log_error": -0.14797256743109446,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9082900467162324,
+            0.7103880551152326,
+            0.42588797815252427
+          ],
+          "ratio": 1.3045819472898184,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.2042809207441398,
+          "margin_log_error": -0.13626189341701406,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9133661666303061,
+            0.7062636365671148,
+            0.4330657115007355
+          ],
+          "ratio": 1.2610577429020007,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.1641030162102723,
+          "margin_log_error": -0.14474484223107134,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        }
+      ],
+      "leave_one": [
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9089104165889881,
+            0.7105213422075592,
+            0.4331816919390749
+          ],
+          "ratio": 1.2822215778327768,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.1836396981871002,
+          "margin_log_error": -0.1405840087573702,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.912283498102066,
+            0.7057646857826106,
+            0.42954307924142954
+          ],
+          "ratio": 1.27111048887949,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.1733828703481652,
+          "margin_log_error": -0.142759824279725,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.912360173159384,
+            0.7086490753622726,
+            0.4266326374337285
+          ],
+          "ratio": 1.2901554897213985,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.1909636219422781,
+          "margin_log_error": -0.13904186760967915,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9119975055778438,
+            0.7077890764371197,
+            0.43083749856232795
+          ],
+          "ratio": 1.2749717593985572,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.176947272282137,
+          "margin_log_error": -0.14200154683564267,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.9107284755993252,
+            0.7088201810741492,
+            0.42904306522527513
+          ],
+          "ratio": 1.2858264214753574,
+          "pass_nominal": false,
+          "pass_wide": false,
+          "worst_case_ratio": 1.1869673882797342,
+          "margin_log_error": -0.1398821437588806,
+          "projective_floor": 1.0,
+          "additive_center_fraction": 0.0
+        }
+      ],
+      "root_mean_probability": {
+        "valid": true,
+        "amplitudes": [
+          0.9112711221892124,
+          0.7083360129660989,
+          0.429933838023647
+        ],
+        "ratio": 1.2806469208738578,
+        "pass_nominal": false,
+        "pass_wide": false,
+        "worst_case_ratio": 1.1821861066083705,
+        "margin_log_error": -0.14089121475679217,
+        "projective_floor": 1.0,
+        "additive_center_fraction": 0.0
+      },
+      "aux_probability": {
+        "valid": true,
+        "amplitudes": [
+          0.9101677753208404,
+          0.7033046417279272,
+          0.43489239968777516
+        ],
+        "ratio": 1.2496364787059073,
+        "pass_nominal": false,
+        "pass_wide": false,
+        "worst_case_ratio": 1.1535598605344581,
+        "margin_log_error": -0.14701938105821688,
+        "projective_floor": 1.0,
+        "additive_center_fraction": 0.0
+      },
+      "aux_amplitude": {
+        "valid": true,
+        "amplitudes": [
+          0.8284053792324878,
+          0.494637419076048,
+          0.18913139930619158
+        ],
+        "ratio": 1.5615913289124992,
+        "pass_nominal": false,
+        "pass_wide": false,
+        "worst_case_ratio": 1.4415304820947574,
+        "margin_log_error": -0.09130620806235161,
+        "projective_floor": 1.0,
+        "additive_center_fraction": 0.0
+      }
+    },
+    "8": {
+      "W": 8,
+      "times": [
+        12,
+        20,
+        28
+      ],
+      "primary": {
+        "valid": true,
+        "amplitudes": [
+          0.5251884922263157,
+          0.8876623568703772,
+          0.4921609923243525
+        ],
+        "ratio": 3.0484088615869886,
+        "pass_nominal": true,
+        "pass_wide": true,
+        "worst_case_ratio": 2.8140360506008246,
+        "margin_log_error": 0.07592238838814819,
+        "projective_floor": 1.250682689155922,
+        "additive_center_fraction": 0.10581695529663993
+      },
+      "by_row": [
+        {
+          "valid": true,
+          "amplitudes": [
+            0.5443780297634109,
+            0.8843139101637704,
+            0.4771524436179776
+          ],
+          "ratio": 3.0106146539884477,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.7791475997678816,
+          "margin_log_error": 0.07280351142013329,
+          "projective_floor": 1.2351767110079475,
+          "additive_center_fraction": 0.10022182912183708
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.5230276011647224,
+            0.8961078459770923,
+            0.4937930486720521
+          ],
+          "ratio": 3.1092166148396774,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.870168681615427,
+          "margin_log_error": 0.08086014647752562,
+          "projective_floor": 1.2756305251624118,
+          "additive_center_fraction": 0.11460401463440173
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.5160564871353764,
+            0.886561947036802,
+            0.4913877316914076
+          ],
+          "ratio": 3.0995355514349985,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.8612319337361622,
+          "margin_log_error": 0.0800805154831437,
+          "projective_floor": 1.271658637216072,
+          "additive_center_fraction": 0.11322237343904973
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.5210512055239868,
+            0.8826199211792419,
+            0.4960461390919982
+          ],
+          "ratio": 3.0140119660542615,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.7822837140696106,
+          "margin_log_error": 0.0730854635343617,
+          "projective_floor": 1.2365705395864937,
+          "additive_center_fraction": 0.10072907480463411
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.521429137544082,
+            0.8887081599949798,
+            0.5024255985483272
+          ],
+          "ratio": 3.014749842304203,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.7829648596975423,
+          "margin_log_error": 0.07314665986928763,
+          "projective_floor": 1.2368732709766854,
+          "additive_center_fraction": 0.10083913223884
+        }
+      ],
+      "leave_one": [
+        {
+          "valid": true,
+          "amplitudes": [
+            0.5203911078420418,
+            0.888499468547029,
+            0.4959131295009463
+          ],
+          "ratio": 3.058995733140292,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.8238089647887747,
+          "margin_log_error": 0.07678911352425817,
+          "projective_floor": 1.2550262065727888,
+          "additive_center_fraction": 0.10736563447193082
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.525728714991714,
+            0.8855509845936985,
+            0.49175297823742764
+          ],
+          "ratio": 3.033321498064525,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.800108658709361,
+          "margin_log_error": 0.0746820017234461,
+          "projective_floor": 1.2444927372041605,
+          "additive_center_fraction": 0.10359593606415274
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.5274714934990505,
+            0.8879374593287711,
+            0.4923543074825888
+          ],
+          "ratio": 3.035903901541449,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.802492517571875,
+          "margin_log_error": 0.07489474745809398,
+          "projective_floor": 1.2455522300319446,
+          "additive_center_fraction": 0.10397726721407075
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.5262228139018978,
+            0.8889229657931611,
+            0.49118970563244113
+          ],
+          "ratio": 3.0570977419990193,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.8220568981409686,
+          "margin_log_error": 0.07663394983930838,
+          "projective_floor": 1.254247510284875,
+          "additive_center_fraction": 0.1070885826108301
+        },
+        {
+          "valid": true,
+          "amplitudes": [
+            0.526128330896874,
+            0.8874009060892266,
+            0.48959484076835885
+          ],
+          "ratio": 3.0571110491779945,
+          "pass_nominal": true,
+          "pass_wide": true,
+          "worst_case_ratio": 2.822069182215405,
+          "margin_log_error": 0.07663503805688723,
+          "projective_floor": 1.2542529698735132,
+          "additive_center_fraction": 0.10709052597251689
+        }
+      ],
+      "root_mean_probability": {
+        "valid": true,
+        "amplitudes": [
+          0.525281317589287,
+          0.8876747792033567,
+          0.492231893807989
+        ],
+        "ratio": 3.0475164374642576,
+        "pass_nominal": true,
+        "pass_wide": true,
+        "worst_case_ratio": 2.813212239305222,
+        "margin_log_error": 0.07584918997401688,
+        "projective_floor": 1.2503165508023208,
+        "additive_center_fraction": 0.10568604015246208
+      },
+      "aux_probability": {
+        "valid": true,
+        "amplitudes": [
+          0.5215406482250012,
+          0.8860850779714039,
+          0.4814426552078774
+        ],
+        "ratio": 3.1269297023311573,
+        "pass_nominal": true,
+        "pass_wide": true,
+        "worst_case_ratio": 2.8865199222237883,
+        "margin_log_error": 0.08228034528510045,
+        "projective_floor": 1.2828977432105726,
+        "additive_center_fraction": 0.11711532303409589
+      },
+      "aux_amplitude": {
+        "valid": true,
+        "amplitudes": [
+          0.2720046477509545,
+          0.785146765403589,
+          0.2317870302536111
+        ],
+        "ratio": 9.777689363320818,
+        "pass_nominal": true,
+        "pass_wide": true,
+        "worst_case_ratio": 9.025944881172183,
+        "margin_log_error": 0.36729324462428303,
+        "projective_floor": 4.011531058298748,
+        "additive_center_fraction": 0.5007191366903194
+      }
+    }
+  },
+  "energy": {
+    "1/-2.5": {
+      "valid": true,
+      "times": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0
+      ],
+      "amplitudes": [
+        0.9983341580463101,
+        0.979577773515984,
+        0.9214741293957976,
+        0.8364538426393546,
+        0.7191052803304986,
+        0.5936533642390179,
+        0.47195328169862644
+      ],
+      "n": 7,
+      "ref_MHz": 6.25,
+      "window_end_scaled": 1.1780972450961724,
+      "limits": {
+        "0.0": {
+          "ratio": 1.0211454437072816,
+          "MHz": 6.3821590231705105,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            5.0,
+            10.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.8708909700367333,
+          "MHz": 5.443068562729583,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            25.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.8141657653453434,
+          "MHz": 5.088536033408396,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.7743318382960148,
+          "MHz": 4.839573989350092,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.6768749173425495,
+          "MHz": 4.230468233390934,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.00045259302898848484,
+      "spread": [
+        0.0003749465918920319,
+        0.0017158629273543763,
+        0.0014537007322245178,
+        0.004265288397707256,
+        0.004648916160659762,
+        0.0004190585205036705,
+        0.0076434245775333235
+      ],
+      "spread_ratio": {
+        "1": 0.9556976449215897,
+        "2": 0.9251554283279584
+      },
+      "curved_gain_ratio": 0.720794658115941,
+      "tilt_difference": -3.3306690738754696e-16
+    },
+    "1/0": {
+      "valid": true,
+      "times": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0
+      ],
+      "amplitudes": [
+        0.9994540443159282,
+        0.9792315314875399,
+        0.9223178998642044,
+        0.8298675559199464,
+        0.7052392790966029,
+        0.561834049807852,
+        0.3838679377428867
+      ],
+      "n": 7,
+      "ref_MHz": 6.250000000000001,
+      "window_end_scaled": 1.1780972450961726,
+      "limits": {
+        "0.0": {
+          "ratio": 1.0288747993356289,
+          "MHz": 6.430467495847682,
+          "subcritical": true,
+          "triplet_ns": [
+            20.0,
+            25.0,
+            30.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.9870563774041671,
+          "MHz": 6.169102358776045,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            25.0,
+            30.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.9617447571274945,
+          "MHz": 6.010904732046843,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            25.0,
+            30.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.9329494976470237,
+          "MHz": 5.8309343602939,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            20.0,
+            30.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.8797289010569639,
+          "MHz": 5.4983056316060255,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            20.0,
+            30.0
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.005494258852394823,
+      "spread": [
+        0.0005241050269314523,
+        0.00047443963566688843,
+        0.0013367652997621335,
+        0.006628392396205033,
+        0.002562653788120973,
+        0.006340918243769327,
+        0.007371494578859822
+      ],
+      "spread_ratio": {
+        "1": 0.9864959134480126,
+        "2": 0.9766136530246761
+      },
+      "curved_gain_ratio": 0.9264113248792814,
+      "tilt_difference": 0.0
+    },
+    "1/2.5": {
+      "valid": true,
+      "times": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0
+      ],
+      "amplitudes": [
+        0.9991783137539267,
+        0.9795133905967159,
+        0.9224747821946686,
+        0.8308290485884868,
+        0.7136764338503008,
+        0.5745822048611489,
+        0.4523009870436582
+      ],
+      "n": 7,
+      "ref_MHz": 6.250000000000002,
+      "window_end_scaled": 1.1780972450961726,
+      "limits": {
+        "0.0": {
+          "ratio": 0.9970186024166948,
+          "MHz": 6.231366265104343,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            5.0,
+            10.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.9095133862872657,
+          "MHz": 5.684458664295413,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            10.0,
+            25.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.8485779413973573,
+          "MHz": 5.303612133733484,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            25.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.8029054098582045,
+          "MHz": 5.018158811613779,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.7144566562056854,
+          "MHz": 4.465354101285535,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.0,
+      "spread": [
+        0.0009749419890300196,
+        0.0008305129528296585,
+        0.0019463745252385847,
+        0.003346763301702928,
+        0.002981085118000755,
+        0.0025712389820190867,
+        0.007917524519505953
+      ],
+      "spread_ratio": {
+        "1": 0.9631705665246894,
+        "2": 0.9484022718648893
+      },
+      "curved_gain_ratio": 0.7540872909736007,
+      "tilt_difference": -6.661338147750939e-16
+    },
+    "2/-15": {
+      "valid": true,
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "amplitudes": [
+        0.9965548154063557,
+        0.9500383922252482,
+        0.8088369719812114,
+        0.5874906143350136,
+        0.30065336940585335
+      ],
+      "n": 5,
+      "ref_MHz": 101.61268184867008,
+      "window_end_scaled": 1.2769026192293553,
+      "limits": {
+        "0.0": {
+          "ratio": 0.9985303929137496,
+          "MHz": 101.46335113137236,
+          "subcritical": true,
+          "triplet_ns": [
+            1.0,
+            1.5,
+            2.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.9847050847060314,
+          "MHz": 100.05852448700168,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.5,
+            2.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.9719882008123145,
+          "MHz": 98.76632780980297,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.5,
+            2.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.9582180951875975,
+          "MHz": 97.36711044793601,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.5,
+            2.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.9269303144194654,
+          "MHz": 94.18787513499285,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.5,
+            2.0
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.0,
+      "spread": [
+        0.0014256134591904578,
+        0.0012373991074128936,
+        0.0024990628441158244,
+        0.005473161995060468,
+        0.008663488317759203
+      ],
+      "spread_ratio": {
+        "1": 0.9828728595948192,
+        "2": 0.9719762283500345
+      },
+      "curved_gain_ratio": 0.9446432906725528,
+      "tilt_difference": 2.220446049250313e-16
+    },
+    "2/-5": {
+      "valid": true,
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "amplitudes": [
+        0.9981190545296516,
+        0.9467279783959672,
+        0.7955134341129231,
+        0.5625080327475179,
+        0.26411711187322107
+      ],
+      "n": 5,
+      "ref_MHz": 104.16660329812073,
+      "window_end_scaled": 1.3089961426831136,
+      "limits": {
+        "0.0": {
+          "ratio": 1.000748968647104,
+          "MHz": 104.24462081806635,
+          "subcritical": true,
+          "triplet_ns": [
+            1.0,
+            1.5,
+            2.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.9894391079549989,
+          "MHz": 103.06651104599482,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.5,
+            2.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.9792560043392075,
+          "MHz": 102.005771731305,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.5,
+            2.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.9683157751988456,
+          "MHz": 100.8661652224504,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.5,
+            2.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.9437961011667799,
+          "MHz": 98.31203406455299,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.5,
+            2.0
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.0004599382761647369,
+      "spread": [
+        0.0013526299137763013,
+        0.002607677276132691,
+        0.00712385875405668,
+        0.001941146326888845,
+        0.010824252844060874
+      ],
+      "spread_ratio": {
+        "1": 0.9833289822880011,
+        "2": 0.9695980017294882
+      },
+      "curved_gain_ratio": 0.9566496055257253,
+      "tilt_difference": 3.3306690738754696e-16
+    },
+    "2/8.5": {
+      "valid": true,
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "amplitudes": [
+        0.9967848088941296,
+        0.9370134361205466,
+        0.770916112305711,
+        0.5240693232569248
+      ],
+      "n": 4,
+      "ref_MHz": 107.62143521819074,
+      "window_end_scaled": 1.0143081307507738,
+      "limits": {
+        "0.0": {
+          "ratio": 1.0043133265347632,
+          "MHz": 108.08564161042668,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.9497668050564427,
+          "MHz": 102.21526668276995,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.0,
+            1.5
+          ]
+        },
+        "0.02": {
+          "ratio": 0.9039888302898471,
+          "MHz": 97.28857533700682,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.0,
+            1.5
+          ]
+        },
+        "0.03": {
+          "ratio": 0.8512807432376805,
+          "MHz": 91.61605536084733,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.0,
+            1.5
+          ]
+        },
+        "0.05": {
+          "ratio": 0.7155387201184443,
+          "MHz": 77.00730401333428,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            1.0,
+            1.5
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.0003298653568280141,
+      "spread": [
+        0.0022734524194333522,
+        0.0037364303218393657,
+        0.0028411470754734075,
+        0.007952244835056643
+      ],
+      "spread_ratio": {
+        "1": 0.969281488818629,
+        "2": 0.9416767380771272
+      },
+      "curved_gain_ratio": 0.8260646913844492,
+      "tilt_difference": -7.771561172376096e-16
+    },
+    "3/0": {
+      "valid": true,
+      "times": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0
+      ],
+      "amplitudes": [
+        0.9857924405924285,
+        0.9787677357683682,
+        0.9544913307973356,
+        0.912684583192626,
+        0.855077368300404,
+        0.7855874876258158,
+        0.6985788879752981,
+        0.608150638903873,
+        0.5088829156479973,
+        0.4182836014413602
+      ],
+      "n": 10,
+      "ref_MHz": 4.4721359549995805,
+      "window_end_scaled": 1.264466651587331,
+      "limits": {
+        "0.0": {
+          "ratio": 0.985020467715935,
+          "MHz": 4.405145450082936,
+          "subcritical": true,
+          "triplet_ns": [
+            20.0,
+            25.0,
+            30.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.874009565415875,
+          "MHz": 3.9086896025098925,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            25.0,
+            40.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.8358872718136139,
+          "MHz": 3.7382015226041703,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            25.0,
+            40.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.805963309356807,
+          "MHz": 3.6043774941850266,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            25.0,
+            45.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.741551791169347,
+          "MHz": 3.3163204277827774,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            25.0,
+            45.0
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.0,
+      "spread": [
+        0.0012751931697786497,
+        0.003244013141736973,
+        0.003958147375558537,
+        0.0024690635447019984,
+        0.004627020073564169,
+        0.0033332260983732548,
+        0.005196971872187523,
+        0.005084967253280503,
+        0.007048327917545199,
+        0.007255170651009312
+      ],
+      "spread_ratio": {
+        "1": 0.9066411504572149,
+        "2": 0.8818718613342978
+      },
+      "curved_gain_ratio": 0.7601711314113656,
+      "tilt_difference": -1.1102230246251565e-16
+    },
+    "3/1.8": {
+      "valid": true,
+      "times": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0
+      ],
+      "amplitudes": [
+        0.9835336966746816,
+        0.9655390876867548,
+        0.9112560138055213,
+        0.8211876760399706,
+        0.7083088721727424,
+        0.5740428576238102,
+        0.42984759448036713
+      ],
+      "n": 7,
+      "ref_MHz": 6.470703117999291,
+      "window_end_scaled": 1.2196988027440283,
+      "limits": {
+        "0.0": {
+          "ratio": 0.971217000007347,
+          "MHz": 6.284456870201457,
+          "subcritical": true,
+          "triplet_ns": [
+            5.0,
+            10.0,
+            15.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.8772837103943601,
+          "MHz": 5.676642440218774,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            10.0,
+            30.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.8450905345038415,
+          "MHz": 5.468329956605695,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.8136995580313169,
+          "MHz": 5.265208267267887,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.7391569849903399,
+          "MHz": 4.782865407467947,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.0,
+      "spread": [
+        0.005023421147163972,
+        0.0036771429360551336,
+        0.0058667963209899235,
+        0.008991140445543805,
+        0.006932610086335483,
+        0.004901104633989069,
+        0.009627473525368918
+      ],
+      "spread_ratio": {
+        "1": 0.8915634347533802,
+        "2": 0.8545299570035522
+      },
+      "curved_gain_ratio": 0.772507947002445,
+      "tilt_difference": -4.440892098500626e-16
+    },
+    "3/8": {
+      "valid": true,
+      "times": [
+        0.0,
+        2.0,
+        4.0,
+        6.0,
+        8.0
+      ],
+      "amplitudes": [
+        0.9832044843766754,
+        0.9408222059201723,
+        0.8420595911299434,
+        0.7007155609469434,
+        0.5633297373806619
+      ],
+      "n": 5,
+      "ref_MHz": 21.260291625469304,
+      "window_end_scaled": 1.0686588157400154,
+      "limits": {
+        "0.0": {
+          "ratio": 0.9320009951235665,
+          "MHz": 19.814612951554615,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            2.0,
+            4.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.7860539331228477,
+          "MHz": 16.711735851538887,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            2.0,
+            6.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.6994929782855416,
+          "MHz": 14.871424708318681,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            4.0,
+            8.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.6223649798082431,
+          "MHz": 13.231660968202561,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            4.0,
+            8.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.3951150319450706,
+          "MHz": 8.400260804758819,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            4.0,
+            8.0
+          ]
+        }
+      },
+      "in_range": false,
+      "ref_error_log": 0.0,
+      "spread": [
+        0.0023719523621613526,
+        0.005319991321390004,
+        0.006102038582596816,
+        0.002834040610489275,
+        0.007300686596150621
+      ],
+      "spread_ratio": {
+        "1": 0.8629366686567798,
+        "2": 0.8055198851457328
+      },
+      "curved_gain_ratio": 0.5489147011225228,
+      "tilt_difference": -7.771561172376096e-16
+    },
+    "4/0": {
+      "valid": true,
+      "times": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0
+      ],
+      "amplitudes": [
+        0.9954393406884281,
+        0.9810639141776903,
+        0.9294435639297811,
+        0.839553884183832,
+        0.718938995870247,
+        0.5790901001689954,
+        0.43838154008579355
+      ],
+      "n": 7,
+      "ref_MHz": 6.928203230275509,
+      "window_end_scaled": 1.3059355422486367,
+      "limits": {
+        "0.0": {
+          "ratio": 0.9190607190444302,
+          "MHz": 6.367439442502953,
+          "subcritical": true,
+          "triplet_ns": [
+            5.0,
+            10.0,
+            15.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.8376694277902481,
+          "MHz": 5.803544035519434,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            10.0,
+            25.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.797868031845535,
+          "MHz": 5.527791875565798,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.7695027906393602,
+          "MHz": 5.331271719813633,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.7024162585166245,
+          "MHz": 4.866482591252915,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.0,
+      "spread": [
+        0.0009365720652461797,
+        0.0027957570783800918,
+        0.0018677268585474817,
+        0.002253316407965039,
+        0.0013576845844357162,
+        0.002165281150642677,
+        0.0017867218310689136
+      ],
+      "spread_ratio": {
+        "1": 0.8884549153387917,
+        "2": 0.8744209916601345
+      },
+      "curved_gain_ratio": 0.7147963441657864,
+      "tilt_difference": -3.3306690738754696e-16
+    },
+    "4/3.4": {
+      "valid": true,
+      "times": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0
+      ],
+      "amplitudes": [
+        0.995934507758987,
+        0.9815592864426866,
+        0.9312451326528208,
+        0.8446928018697978,
+        0.7280236902435526,
+        0.5980578873792919,
+        0.46831688276037137
+      ],
+      "n": 7,
+      "ref_MHz": 6.928203230275503,
+      "window_end_scaled": 1.3059355422486356,
+      "limits": {
+        "0.0": {
+          "ratio": 0.8963173945888362,
+          "MHz": 6.209869068542498,
+          "subcritical": true,
+          "triplet_ns": [
+            5.0,
+            10.0,
+            15.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.8081096433496755,
+          "MHz": 5.598747841472006,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            10.0,
+            25.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.7585712575348672,
+          "MHz": 5.255535836847217,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.7256647339193368,
+          "MHz": 5.027552753636963,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.6462825935630657,
+          "MHz": 4.4775771523944625,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        }
+      },
+      "in_range": true,
+      "ref_error_log": 0.0,
+      "spread": [
+        0.0011249463285300594,
+        0.0018952456481854789,
+        0.0013353272800044568,
+        0.0025298756929984867,
+        0.0022845356915275235,
+        0.0020653199044473602,
+        0.0046554894438107725
+      ],
+      "spread_ratio": {
+        "1": 0.8689678289483527,
+        "2": 0.8537533918063572
+      },
+      "curved_gain_ratio": 0.6611171829129205,
+      "tilt_difference": -1.1102230246251565e-16
+    },
+    "4/6.5": {
+      "valid": true,
+      "times": [
+        0.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0
+      ],
+      "amplitudes": [
+        0.9969637065451643,
+        0.9820210628852675,
+        0.9327162743995501,
+        0.8567273459765812,
+        0.7618235198970944,
+        0.6703909444327449,
+        0.5963059525497842
+      ],
+      "n": 7,
+      "ref_MHz": 6.928203230275544,
+      "window_end_scaled": 1.3059355422486434,
+      "limits": {
+        "0.0": {
+          "ratio": 0.8586212032527576,
+          "MHz": 5.948702193958829,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            5.0,
+            10.0
+          ]
+        },
+        "0.01": {
+          "ratio": 0.6741858561181551,
+          "MHz": 4.670896626163884,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            10.0,
+            20.0
+          ]
+        },
+        "0.02": {
+          "ratio": 0.5737880161631059,
+          "MHz": 3.9753199870746263,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            10.0,
+            25.0
+          ]
+        },
+        "0.03": {
+          "ratio": 0.46348711315441754,
+          "MHz": 3.2111329145475223,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            10.0,
+            30.0
+          ]
+        },
+        "0.05": {
+          "ratio": 0.1579530262092238,
+          "MHz": 1.094330666414542,
+          "subcritical": true,
+          "triplet_ns": [
+            0.0,
+            15.0,
+            30.0
+          ]
+        }
+      },
+      "in_range": false,
+      "ref_error_log": 0.0,
+      "spread": [
+        0.001674451437015196,
+        0.002535993895613812,
+        0.0017912613598294873,
+        0.0018375192166453886,
+        0.004683412123424678,
+        0.003191013395187565,
+        0.004229491649344372
+      ],
+      "spread_ratio": {
+        "1": 0.7829492084897403,
+        "2": 0.7283163746473356
+      },
+      "curved_gain_ratio": 0.3357334320051565,
+      "tilt_difference": -3.3306690738754696e-16
+    }
+  }
+}

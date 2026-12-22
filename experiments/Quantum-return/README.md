@@ -1,5 +1,20 @@
 # Can three readings rule out diagonal preparation in a six-qubit chain?
 
+**[Results](Results.md)** · [Full numerical record](three_readings.json) · [Post-score proofs and limitations](Extension.md)
+
+The registered ratio was **3.04841** against a threshold of 2.43740 under the homogeneous chain model. Ten of twelve energy floors met the target. The two failures and a counterexample for site-dependent control errors are included. All results are conditional on the specified dynamics or instrument models.
+
+**[Next test](Phase-plan.md)** · [Seven-angle certificate and score code](phase_check.py)
+
+Can seven samples of a half-turn phase scan witness six-party entanglement with arbitrary fixed joint readout? This second prospective test uses a related file from the same study. The following SHA-256 digests fix the new plan and code.
+
+~~~
+21ea034a40687ee01cddbcd4cd4771fc7f17904db0d46c72bc118ba6dc0aa24f  Phase-plan.md
+386004014e7c9f1b4a9bb5944457124278315c9a3c778db123d9e7bea639b5b9  phase_check.py
+~~~
+
+## Original commitment
+
 **FiniteWitness-AI · 23 December 2026 · independent archival test**
 
 We use a revival at 12, 20 and 28 ns. A ratio cancels an unknown common multiplier and exponential attenuation. An integer certificate bounds this ratio by 9/4 for every diagonal input under a specified six-site model. The primary prediction is a ratio above (9/4) exp(0.08) on the archived W = 8 MHz trace.
