@@ -1,0 +1,178 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "modules": {
+    "Midpoint": {
+      "digest": "5e128f8819d4feece9e31b6ecd7dbfdfcba40b9c98a092fd43695b4ec501f8d8",
+      "checked": {
+        "ThreeReadings.Bound.add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ThreeReadings.Bound.gain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ThreeReadings.Bound.root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ThreeReadings.mix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ThreeReadings.sandwich": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Transfers": {
+      "digest": "993a3a76ee0b7f484ee9f37f59cc86328a8cf76479739cf7643ef12482770a69",
+      "checked": {
+        "Transfers.go": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Transfers.back": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Transfers.count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Transfers.right_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Transfers.exchange": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Transfers.weighted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Revival": {
+      "digest": "e481fbf2e72f64f22e3363365e1b11f83d24f27d5f343bce2c5ce059d20b0004",
+      "checked": {
+        "Revival.charge_cost": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Revival.reduce_middle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Revival.envelope": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Revival.shrink": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Revival.revival": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Affine": {
+      "digest": "2338ce5ecf922880a1efc8a8ce4f38e30529eb323bc2fc3b4866b7a86edc79a7",
+      "checked": {
+        "AffineWitness.gain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AffineWitness.bias": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AffineWitness.stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AffineWitness.floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AffineWitness.witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AffineWitness.equality": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Rebound": {
+      "digest": "c2769782e22cbdf25d619f6244e90c2c843dc52d39c4ee65e9b5a16ff26b7ef8",
+      "checked": {
+        "Rebound.responds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rebound.necessary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rebound.width": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rebound.sufficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rebound.relax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Rebound.exact_projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "rejected": [
+    "bad_mix",
+    "undercounted_minor",
+    "middle_constant",
+    "offset_factor",
+    "bad_threshold",
+    "stronger_cap"
+  ]
+}

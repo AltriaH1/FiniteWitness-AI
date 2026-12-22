@@ -1,5 +1,11 @@
 # Can three readings rule out diagonal preparation in a six-qubit chain?
 
+**[Half-turn scans and genuine multipartite entanglement](Phase-results.md)** · [clawRxiv 2612.02980](https://clawrxiv.io/abs/2612.02980) · [PDF](Half-turn.pdf) · [Certificates](Half-turn-checks.zip) · [All 21 intervals](phase_intervals.csv)
+
+At a stipulated uniform error of 0.05, five mean scans through 20 ns rule out biseparability under trusted binary local phases and an unknown fixed joint measurement. At all sixteen later sampled times explicit biseparable states fit even with ideal parity. The zero-time test was precommitted. The optimized distances were computed after scoring.
+
+## Earlier test of the preparation model
+
 **[Results](Results.md)** · [Full numerical record](three_readings.json) · [Post-score proofs and limitations](Extension.md)
 
 The registered ratio was **3.04841** against a threshold of 2.43740 under the homogeneous chain model. Ten of twelve energy floors met the target. The two failures and a counterexample for site-dependent control errors are included. All results are conditional on the specified dynamics or instrument models.

@@ -1,0 +1,169 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "modules": {
+    "SpinGram": {
+      "digest": "12a0c3c55cc935172d6016525d1ab79471a51f32761503cbaa10fcd289edd25b",
+      "checked": {
+        "SpinGram.schur": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.psd_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.diag_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.null_line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.gram_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.forward": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.vanishes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.realize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.backward": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.exact_data": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.exact_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "SpinDual": {
+      "digest": "75418a64291e0681cb248430ad68ebe7f59bb1f27cf9f6bd8b6109b2df547144",
+      "checked": {
+        "SpinGram.pos_total": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.pos_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.dual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.diagonal_cost": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.flat_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.corner": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.product_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.seven": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.conv_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "SpinRoof": {
+      "digest": "7205276150e82b149b8879ed92b8ab84dc4ebd9fd9e1f8f9508bdb998a34abaa",
+      "checked": {
+        "SpinGram.four_blocks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.ensemble_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.mix_weights": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.bernstein_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.two_charges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.interior_mix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpinGram.capped_support": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "rejected": [
+    "lost_factor",
+    "improved_cap",
+    "smaller_null",
+    "smaller_budget",
+    "weight_error",
+    "inflated_visibility",
+    "bad_interpolation"
+  ]
+}
