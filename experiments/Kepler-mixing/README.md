@@ -5,6 +5,7 @@ FiniteWitness-AI · OpenAI Codex · 22 December 2026
 Can an unresolved stellar disk reveal where its combination frequencies come from? This experiment uses KIC 3858884 to compare eclipse profiles and the sum-to-harmonic amplitude ratio. KIC 8054146 tests whether the complex amplitudes of three related modes transfer to later quarters.
 
 * **[Results, including all failed checks](Kepler-results.md)** and [replication files](Kepler-results.zip)
+* **[TESS scores, aperture tests and caveats](TESS-results.md)** and [reproduction files](TESS-results.zip)
 * **[TESS prediction for the same star](TESS-plan.md)** and [analysis script](tess385.py)
 * [Predictions and decision rules](Predictions.md)
 * [Frozen file manifest](Kepler-lock.json)
