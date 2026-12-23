@@ -1,0 +1,266 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "modules": {
+    "ClockDigits": {
+      "digest": "cba1a988f313041be20e045606d5a482ca91707ba8882bfe865c7d5cce0ab13d",
+      "checked": {
+        "ClockDigits.bit_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockDigits.integral_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockDigits.mirror_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockDigits.rigidity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockDigits.endpoints": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockDigits.count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockDigits.no_split": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockDigits.seven_prime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ClockOrbit": {
+      "digest": "a49cd2c1efde45748b5c1df9456461289f2580dfa57d09cf28486098cd848dec",
+      "checked": {
+        "ClockOrbit.column_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockOrbit.fourier_inversion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockOrbit.forced_population": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockOrbit.orthogonality": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockOrbit.two_parts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockOrbit.linear_error": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockOrbit.robust": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockOrbit.near_uniform": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ClockCut": {
+      "digest": "16dee2e8c1b1007c77bd1281c7e9cd896625aed9dac9aeed16f72619430af0f3",
+      "checked": {
+        "ClockCut.reflect_block": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.conv_comm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.restricted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.reverse_law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.last_coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.head_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.exclusion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.peel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.two_weights": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.unit_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.scaled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.vanish_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockCut.forty_one_prime": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ClockMoments": {
+      "digest": "b2960dfbf619c493cffefb204a13ef8d7e32fe30b39b210f1d5f68ee3dd0b79e",
+      "checked": {
+        "ClockMoments.mass": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockMoments.weight_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockMoments.kernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockMoments.ordered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockMoments.geometric": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockMoments.moment": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockMoments.even_floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ClockSeries": {
+      "digest": "aad2646a67c71e24282c0fd7ec622b3b4580f8918b4dc74613f4f45672c3b211",
+      "checked": {
+        "ClockSeries.scalar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockSeries.coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockSeries.boundary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockSeries.deficit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockSeries.young": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockSeries.cauchy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockSeries.rational_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClockSeries.optimal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "rejected": [
+    "weak_disjointness",
+    "trivial_factor",
+    "double_mass",
+    "excess_tolerance",
+    "reverse_shift",
+    "composite",
+    "one_fewer_power",
+    "raised_floor",
+    "excess_deficit",
+    "better_limit"
+  ]
+}
