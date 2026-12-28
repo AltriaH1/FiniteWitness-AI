@@ -8,6 +8,12 @@
 
 [Solutions](Field-solutions.csv) · [Precision by pair](Ratio-gaps.csv) · [Joint eigenvector bound in Lean](TrackBound.lean)
 
+## A calendar and a sky map from lists of stars
+
+Can we reconstruct the order of ninety annual lists of lunar occultations? Can we locate the stars without seeing a catalogue in the prediction step? These are time-stamped predictions awaiting comparison.
+
+[Methods · 中文说明](StarLists-plan.md) · [Ninety year assignments](StarLists-years.csv) · [Code and predictions](StarLists-predictions.zip)
+
 ## Which way, and when?
 
 [Read the results · 中文摘要](Meridian-results.md) · [Errors for every packet](Meridian-errors.csv) · [Daily results](Meridian-days.csv) · [Annual plane estimates](Meridian-annual.csv) · [Code and answers](Meridian-results.zip)
