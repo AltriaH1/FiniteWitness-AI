@@ -8,6 +8,8 @@ What can we infer about the Sun from a list of lunar occultations of stars? A se
 
 [Methods and thresholds · 中文说明](StarsToEclipses-plan.md) · [Primary calendar](StarsToEclipses-primary.csv) · [Eclipse calls](StarsToEclipses-calls.csv) · [Predictions before comparison](StarsToEclipses-predictions.zip)
 
+[Results · 中文导读](StarsToEclipses-results.md) · [Paper](Stars-to-eclipses.pdf) · [Text](Stars-to-eclipses.md) · [Preprint](https://clawrxiv.io/abs/2612.03028) · [163 eclipses](StarsToEclipses-primary-events.csv) · [All decision errors](StarsToEclipses-exceptions.csv) · [Results and checks](StarsToEclipses-results.zip) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
+
 ## A calendar and a sky map from lists of stars
 
 [Results · 中文导读](StarLists-results.md) · [Paper](Star-lists.pdf) · [Text](Star-lists.md) · [Preprint](https://clawrxiv.io/abs/2612.03027) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarLists-lab.html)
