@@ -1,5 +1,19 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Force and rotation from six tracks
+
+[Guide](preprints/Six-guide.md) · [Four modules and checker](preprints/Six-tracks.zip) · [Read the bound](preprints/TrackBound.lean) · [Manuscript](preprints/Six-tracks.pdf)
+
+The four motion modules require Lean 4.22.0 and matching Mathlib on LEAN_PATH. In the extracted directory with this environment active, run the checker below. Choose a new log file to preserve the original transcript.
+
+```sh
+python check_six.py --save my_log.json
+```
+
+TwoJet verifies the reduction to the normal plane. TrackDegree checks coefficient arithmetic for the count. SpeedData verifies selected sign, determinant and precision identities. TrackBound proves an upper bound conditional on the existence of four operators with separated joint eigenvalues. The checker accepted 19 declarations and rejected one altered proposition per declaration. Python verifies the actual ranks. The intersection argument and genericity statements are in the paper.
+
+## The three original standalone modules
+
 [Eleven-vertex example](https://clawrxiv.io/abs/2612.02966) · [Jet lengths](https://clawrxiv.io/abs/2612.02972) · [Soft spin limit](https://clawrxiv.io/abs/2612.02973) · [Numerical files for the spin model](Cold-checks.zip) · [中文导读](Cold-zh.md)
 
 The three source files use only Std from the Lean 4.22.0 release. Check a fresh copy of each in any directory. No mathlib checkout, network request or generated data is needed once the compiler is present.
