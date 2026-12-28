@@ -10,6 +10,10 @@
 
 ## Which way, and when?
 
+[Read the results · 中文摘要](Meridian-results.md) · [Errors for every packet](Meridian-errors.csv) · [Daily results](Meridian-days.csv) · [Annual plane estimates](Meridian-annual.csv) · [Code and answers](Meridian-results.zip)
+
+[Chart](Meridian-sky.svg) · [All large date errors](Meridian-aliases.csv) · [Method comparisons](Meridian-methods.csv) · [Omit one date](Meridian-omit.csv)
+
 [Forecasts before scoring · 中文摘要](Meridian-calls.md) · [All first choices](Meridian-forecasts.csv) · [Primary prediction archive](Meridian-calls.zip) · [Separate transfer archive](Meridian-transfer.zip)
 
 [Meridian protocol](Meridian-plan.md) · [Sample schedule](Meridian-dates.csv) · [Code and timestamp receipts](Meridian-plan.zip)

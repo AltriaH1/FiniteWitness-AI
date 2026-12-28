@@ -1,0 +1,419 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-labelledby="title desc">
+<title id="title">Timing errors over 159 days and drift of the recovered lunar pole</title>
+<desc id="desc">Both products have eight packets per available date. Every maximum falls below 226 seconds. Seven days have no ESOC product. Two nine-year series yield a declining pole azimuth at about 19.5 degrees per year.</desc>
+<rect width="1120" height="840" rx="18" fill="#f6f9fb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="46.0" y="46.0" font-size="31" font-weight="700" fill="#152d45" text-anchor="start">Can satellite tracks recover a missing date?</text>
+<text x="46.0" y="78.0" font-size="20" font-weight="400" fill="#50667c" text-anchor="start">First choices from a search spanning 1973 to 2026. Each group is dated on its own.</text>
+<text x="46.0" y="126.0" font-size="23" font-weight="700" fill="#152d45" text-anchor="start">Largest error among eight groups each day</text>
+<circle cx="643.00" cy="119.00" r="5" fill="#006891" stroke="#006891" stroke-width="1.8"><title></title></circle>
+<text x="658.0" y="126.0" font-size="17" font-weight="400" fill="#152d45" text-anchor="start">CODE</text>
+<circle cx="754.00" cy="119.00" r="5" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title></title></circle>
+<text x="770.0" y="126.0" font-size="17" font-weight="400" fill="#152d45" text-anchor="start">GFZ or ESOC</text>
+<path d="M917.00 115.00L927.00 125.00" fill="none" stroke="#bb4f16" stroke-width="2.5"/>
+<path d="M917.00 125.00L927.00 115.00" fill="none" stroke="#bb4f16" stroke-width="2.5"/>
+<text x="940.0" y="126.0" font-size="17" font-weight="400" fill="#152d45" text-anchor="start">Unavailable</text>
+<rect x="113.00" y="164.40" width="951.00" height="225.60" fill="#ffffff"/>
+<path d="M113.00 390.00L1064.00 390.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="100.0" y="396.0" font-size="17" font-weight="400" fill="#50667c" text-anchor="end">0 s</text>
+<path d="M113.00 333.60L1064.00 333.60" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="100.0" y="339.6" font-size="17" font-weight="400" fill="#50667c" text-anchor="end">60 s</text>
+<path d="M113.00 277.20L1064.00 277.20" fill="none" stroke="#007a68" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="100.0" y="283.2" font-size="17" font-weight="400" fill="#50667c" text-anchor="end">120 s</text>
+<path d="M113.00 220.80L1064.00 220.80" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="100.0" y="226.8" font-size="17" font-weight="400" fill="#50667c" text-anchor="end">180 s</text>
+<path d="M113.00 164.40L1064.00 164.40" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="100.0" y="170.4" font-size="17" font-weight="400" fill="#50667c" text-anchor="end">240 s</text>
+<text x="168.6" y="429.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2018</text>
+<path d="M222.20 164.40L222.20 390.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="275.8" y="429.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2019</text>
+<path d="M329.41 164.40L329.41 390.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="383.0" y="429.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2020</text>
+<path d="M436.61 164.40L436.61 390.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="490.2" y="429.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2021</text>
+<path d="M543.81 164.40L543.81 390.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="597.4" y="429.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2022</text>
+<path d="M651.01 164.40L651.01 390.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="704.6" y="429.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2023</text>
+<path d="M758.22 164.40L758.22 390.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="811.8" y="429.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2024</text>
+<path d="M865.42 164.40L865.42 390.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="919.0" y="429.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2025</text>
+<path d="M972.62 164.40L972.62 390.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="1017.3" y="429.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2026</text>
+<circle cx="116.95" cy="322.55" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-01-19 CODE / 71.76 s</title></circle>
+<circle cx="119.05" cy="314.87" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-01-19 GFZ / 79.93 s</title></circle>
+<circle cx="122.91" cy="317.00" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-02-07 CODE / 77.66 s</title></circle>
+<circle cx="125.01" cy="331.92" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-02-07 GFZ / 61.79 s</title></circle>
+<circle cx="128.86" cy="298.07" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-02-16 CODE / 97.79 s</title></circle>
+<circle cx="130.96" cy="295.88" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-02-16 GFZ / 100.13 s</title></circle>
+<circle cx="134.82" cy="350.30" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-03-16 CODE / 42.24 s</title></circle>
+<circle cx="136.92" cy="342.52" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-03-16 GFZ / 50.52 s</title></circle>
+<circle cx="140.77" cy="349.57" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-04-02 CODE / 43.01 s</title></circle>
+<circle cx="142.87" cy="343.74" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-04-02 GFZ / 49.21 s</title></circle>
+<circle cx="146.73" cy="308.42" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-04-22 CODE / 86.78 s</title></circle>
+<circle cx="148.83" cy="278.73" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-04-22 GFZ / 118.37 s</title></circle>
+<circle cx="152.68" cy="322.44" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-05-07 CODE / 71.87 s</title></circle>
+<circle cx="154.78" cy="322.05" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-05-07 GFZ / 72.29 s</title></circle>
+<circle cx="158.64" cy="340.62" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-05-24 CODE / 52.53 s</title></circle>
+<circle cx="160.74" cy="322.96" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-05-24 GFZ / 71.32 s</title></circle>
+<circle cx="164.60" cy="337.00" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-06-16 CODE / 56.38 s</title></circle>
+<circle cx="166.70" cy="309.97" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-06-16 GFZ / 85.14 s</title></circle>
+<circle cx="170.55" cy="324.82" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-07-16 CODE / 69.34 s</title></circle>
+<circle cx="172.65" cy="336.41" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-07-16 GFZ / 57.01 s</title></circle>
+<circle cx="176.51" cy="323.88" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-07-27 CODE / 70.34 s</title></circle>
+<circle cx="178.61" cy="323.47" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-07-27 GFZ / 70.77 s</title></circle>
+<circle cx="182.46" cy="286.84" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-08-09 CODE / 109.74 s</title></circle>
+<circle cx="184.56" cy="313.66" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-08-09 GFZ / 81.22 s</title></circle>
+<circle cx="188.42" cy="314.35" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-09-13 CODE / 80.48 s</title></circle>
+<circle cx="190.52" cy="303.98" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-09-13 GFZ / 91.51 s</title></circle>
+<circle cx="194.37" cy="310.24" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-09-20 CODE / 84.86 s</title></circle>
+<circle cx="196.47" cy="340.10" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-09-20 GFZ / 53.08 s</title></circle>
+<circle cx="200.33" cy="312.85" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-10-23 CODE / 82.07 s</title></circle>
+<circle cx="202.43" cy="331.29" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-10-23 GFZ / 62.46 s</title></circle>
+<circle cx="206.29" cy="310.46" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-11-05 CODE / 84.62 s</title></circle>
+<circle cx="208.39" cy="307.94" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-11-05 GFZ / 87.30 s</title></circle>
+<circle cx="212.24" cy="326.31" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-11-30 CODE / 67.75 s</title></circle>
+<circle cx="214.34" cy="287.56" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-11-30 GFZ / 108.98 s</title></circle>
+<circle cx="218.20" cy="340.82" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2018-12-11 CODE / 52.32 s</title></circle>
+<circle cx="220.30" cy="308.05" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2018-12-11 GFZ / 87.18 s</title></circle>
+<circle cx="224.15" cy="312.28" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-01-19 CODE / 82.68 s</title></circle>
+<circle cx="226.25" cy="270.05" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-01-19 GFZ / 127.61 s</title></circle>
+<circle cx="230.11" cy="324.16" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-01-31 CODE / 70.04 s</title></circle>
+<circle cx="232.21" cy="329.55" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-01-31 GFZ / 64.31 s</title></circle>
+<circle cx="236.06" cy="333.42" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-03-01 CODE / 60.19 s</title></circle>
+<circle cx="238.16" cy="343.68" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-03-01 GFZ / 49.28 s</title></circle>
+<circle cx="242.02" cy="317.52" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-03-10 CODE / 77.11 s</title></circle>
+<circle cx="244.12" cy="320.08" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-03-10 GFZ / 74.38 s</title></circle>
+<circle cx="247.98" cy="327.75" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-03-23 CODE / 66.23 s</title></circle>
+<circle cx="250.08" cy="326.67" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-03-23 GFZ / 67.38 s</title></circle>
+<circle cx="253.93" cy="333.53" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-04-12 CODE / 60.08 s</title></circle>
+<circle cx="256.03" cy="324.90" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-04-12 GFZ / 69.26 s</title></circle>
+<circle cx="259.89" cy="326.74" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-05-11 CODE / 67.30 s</title></circle>
+<circle cx="261.99" cy="345.31" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-05-11 GFZ / 47.54 s</title></circle>
+<circle cx="265.84" cy="313.65" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-05-23 CODE / 81.23 s</title></circle>
+<circle cx="267.94" cy="314.43" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-05-23 GFZ / 80.39 s</title></circle>
+<circle cx="271.80" cy="352.49" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-06-14 CODE / 39.91 s</title></circle>
+<circle cx="273.90" cy="354.20" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-06-14 GFZ / 38.09 s</title></circle>
+<circle cx="277.75" cy="299.56" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-07-05 CODE / 96.21 s</title></circle>
+<circle cx="279.85" cy="306.43" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-07-05 GFZ / 88.91 s</title></circle>
+<circle cx="283.71" cy="298.63" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-08-01 CODE / 97.20 s</title></circle>
+<circle cx="285.81" cy="314.42" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-08-01 GFZ / 80.40 s</title></circle>
+<circle cx="289.67" cy="317.17" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-08-25 CODE / 77.48 s</title></circle>
+<circle cx="291.77" cy="327.09" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-08-25 GFZ / 66.92 s</title></circle>
+<circle cx="295.62" cy="318.91" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-09-06 CODE / 75.62 s</title></circle>
+<circle cx="297.72" cy="330.45" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-09-06 GFZ / 63.36 s</title></circle>
+<circle cx="301.58" cy="319.50" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-09-19 CODE / 75.00 s</title></circle>
+<circle cx="303.68" cy="338.65" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-09-19 GFZ / 54.63 s</title></circle>
+<circle cx="307.53" cy="314.22" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-10-27 CODE / 80.62 s</title></circle>
+<circle cx="309.63" cy="313.38" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-10-27 GFZ / 81.51 s</title></circle>
+<circle cx="313.49" cy="359.76" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-11-04 CODE / 32.17 s</title></circle>
+<circle cx="315.59" cy="332.09" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-11-04 GFZ / 61.60 s</title></circle>
+<circle cx="319.44" cy="335.88" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-12-01 CODE / 57.57 s</title></circle>
+<circle cx="321.54" cy="322.78" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-12-01 GFZ / 71.51 s</title></circle>
+<circle cx="325.40" cy="309.11" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2019-12-23 CODE / 86.05 s</title></circle>
+<circle cx="327.50" cy="331.30" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2019-12-23 GFZ / 62.45 s</title></circle>
+<circle cx="331.36" cy="286.52" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-01-12 CODE / 110.08 s</title></circle>
+<circle cx="333.46" cy="287.22" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-01-12 GFZ / 109.35 s</title></circle>
+<circle cx="337.31" cy="341.58" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-01-30 CODE / 51.51 s</title></circle>
+<circle cx="339.41" cy="334.96" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-01-30 GFZ / 58.55 s</title></circle>
+<circle cx="343.27" cy="281.13" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-02-17 CODE / 115.82 s</title></circle>
+<circle cx="345.37" cy="310.04" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-02-17 GFZ / 85.07 s</title></circle>
+<circle cx="349.22" cy="329.18" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-03-02 CODE / 64.70 s</title></circle>
+<circle cx="351.32" cy="289.88" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-03-02 GFZ / 106.51 s</title></circle>
+<circle cx="355.18" cy="309.99" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-03-22 CODE / 85.12 s</title></circle>
+<circle cx="357.28" cy="313.78" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-03-22 GFZ / 81.09 s</title></circle>
+<circle cx="361.13" cy="330.15" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-04-21 CODE / 63.67 s</title></circle>
+<circle cx="363.23" cy="354.69" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-04-21 GFZ / 37.56 s</title></circle>
+<circle cx="367.09" cy="328.46" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-05-04 CODE / 65.47 s</title></circle>
+<circle cx="369.19" cy="308.50" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-05-04 GFZ / 86.71 s</title></circle>
+<circle cx="373.04" cy="311.67" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-05-21 CODE / 83.33 s</title></circle>
+<circle cx="375.14" cy="316.25" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-05-21 GFZ / 78.46 s</title></circle>
+<circle cx="379.00" cy="263.15" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-06-09 CODE / 134.95 s</title></circle>
+<circle cx="381.10" cy="319.83" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-06-09 GFZ / 74.65 s</title></circle>
+<circle cx="384.96" cy="240.88" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-07-05 CODE / 158.64 s</title></circle>
+<circle cx="387.06" cy="277.33" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-07-05 GFZ / 119.86 s</title></circle>
+<circle cx="390.91" cy="297.43" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-07-30 CODE / 98.48 s</title></circle>
+<circle cx="393.01" cy="320.27" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-07-30 GFZ / 74.18 s</title></circle>
+<circle cx="396.87" cy="356.75" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-08-09 CODE / 35.37 s</title></circle>
+<circle cx="398.97" cy="325.14" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-08-09 GFZ / 69.00 s</title></circle>
+<circle cx="402.82" cy="311.53" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-09-06 CODE / 83.48 s</title></circle>
+<circle cx="404.92" cy="302.24" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-09-06 GFZ / 93.37 s</title></circle>
+<circle cx="408.78" cy="327.19" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-09-30 CODE / 66.82 s</title></circle>
+<circle cx="410.88" cy="338.52" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-09-30 GFZ / 54.77 s</title></circle>
+<circle cx="414.73" cy="331.07" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-10-18 CODE / 62.69 s</title></circle>
+<circle cx="416.83" cy="321.00" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-10-18 GFZ / 73.40 s</title></circle>
+<circle cx="420.69" cy="352.00" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-11-07 CODE / 40.43 s</title></circle>
+<circle cx="422.79" cy="302.98" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-11-07 GFZ / 92.57 s</title></circle>
+<circle cx="426.65" cy="326.88" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-11-30 CODE / 67.15 s</title></circle>
+<circle cx="428.75" cy="316.66" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-11-30 GFZ / 78.02 s</title></circle>
+<circle cx="432.60" cy="319.30" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2020-12-08 CODE / 75.21 s</title></circle>
+<circle cx="434.70" cy="350.99" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2020-12-08 GFZ / 41.50 s</title></circle>
+<circle cx="438.56" cy="289.58" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-01-19 CODE / 106.83 s</title></circle>
+<circle cx="440.66" cy="298.54" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-01-19 GFZ / 97.29 s</title></circle>
+<circle cx="444.51" cy="281.68" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-01-24 CODE / 115.23 s</title></circle>
+<circle cx="446.61" cy="288.91" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-01-24 GFZ / 107.54 s</title></circle>
+<circle cx="450.47" cy="322.52" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-02-26 CODE / 71.78 s</title></circle>
+<circle cx="452.57" cy="291.68" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-02-26 GFZ / 104.60 s</title></circle>
+<circle cx="456.42" cy="268.83" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-03-09 CODE / 128.90 s</title></circle>
+<circle cx="458.52" cy="254.67" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-03-09 GFZ / 143.96 s</title></circle>
+<circle cx="462.38" cy="312.45" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-04-10 CODE / 82.50 s</title></circle>
+<circle cx="464.48" cy="340.46" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-04-10 GFZ / 52.70 s</title></circle>
+<circle cx="468.34" cy="329.18" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-04-23 CODE / 64.70 s</title></circle>
+<circle cx="470.44" cy="305.65" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-04-23 GFZ / 89.73 s</title></circle>
+<circle cx="474.29" cy="318.81" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-05-17 CODE / 75.73 s</title></circle>
+<circle cx="476.39" cy="281.60" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-05-17 GFZ / 115.32 s</title></circle>
+<circle cx="480.25" cy="270.98" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-05-30 CODE / 126.62 s</title></circle>
+<circle cx="482.35" cy="257.62" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-05-30 GFZ / 140.83 s</title></circle>
+<circle cx="486.20" cy="283.29" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-06-29 CODE / 113.52 s</title></circle>
+<circle cx="488.30" cy="312.60" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-06-29 GFZ / 82.35 s</title></circle>
+<circle cx="492.16" cy="274.06" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-07-12 CODE / 123.34 s</title></circle>
+<circle cx="494.26" cy="308.06" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-07-12 GFZ / 87.17 s</title></circle>
+<circle cx="498.11" cy="322.92" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-07-30 CODE / 71.36 s</title></circle>
+<circle cx="500.21" cy="321.30" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-07-30 GFZ / 73.08 s</title></circle>
+<circle cx="504.07" cy="288.21" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-08-24 CODE / 108.29 s</title></circle>
+<circle cx="506.17" cy="304.44" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-08-24 GFZ / 91.02 s</title></circle>
+<circle cx="510.03" cy="291.56" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-09-10 CODE / 104.72 s</title></circle>
+<circle cx="512.13" cy="308.28" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-09-10 GFZ / 86.93 s</title></circle>
+<circle cx="515.98" cy="318.96" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-09-27 CODE / 75.58 s</title></circle>
+<circle cx="518.08" cy="274.72" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-09-27 GFZ / 122.63 s</title></circle>
+<circle cx="521.94" cy="334.93" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-10-15 CODE / 58.59 s</title></circle>
+<circle cx="524.04" cy="303.05" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-10-15 GFZ / 92.50 s</title></circle>
+<circle cx="527.89" cy="316.78" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-11-11 CODE / 77.89 s</title></circle>
+<circle cx="529.99" cy="316.11" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-11-11 GFZ / 78.61 s</title></circle>
+<circle cx="533.85" cy="335.31" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-11-29 CODE / 58.18 s</title></circle>
+<circle cx="535.95" cy="334.12" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-11-29 GFZ / 59.44 s</title></circle>
+<circle cx="539.80" cy="290.23" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2021-12-15 CODE / 106.14 s</title></circle>
+<circle cx="541.90" cy="286.05" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2021-12-15 GFZ / 110.59 s</title></circle>
+<circle cx="545.76" cy="303.56" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-01-13 CODE / 91.96 s</title></circle>
+<circle cx="547.86" cy="312.97" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-01-13 GFZ / 81.95 s</title></circle>
+<circle cx="551.72" cy="245.48" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-01-31 CODE / 153.75 s</title></circle>
+<circle cx="553.82" cy="262.44" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-01-31 GFZ / 135.70 s</title></circle>
+<circle cx="557.67" cy="317.22" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-02-22 CODE / 77.42 s</title></circle>
+<circle cx="559.77" cy="308.19" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-02-22 GFZ / 87.03 s</title></circle>
+<circle cx="563.63" cy="297.26" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-03-17 CODE / 98.66 s</title></circle>
+<circle cx="565.73" cy="317.63" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-03-17 GFZ / 76.98 s</title></circle>
+<circle cx="569.58" cy="332.49" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-04-09 CODE / 61.18 s</title></circle>
+<circle cx="571.68" cy="276.61" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-04-09 GFZ / 120.63 s</title></circle>
+<circle cx="575.54" cy="339.08" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-04-28 CODE / 54.17 s</title></circle>
+<circle cx="577.64" cy="301.48" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-04-28 GFZ / 94.17 s</title></circle>
+<circle cx="581.49" cy="324.80" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-05-13 CODE / 69.36 s</title></circle>
+<circle cx="583.59" cy="328.80" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-05-13 GFZ / 65.10 s</title></circle>
+<circle cx="587.45" cy="329.31" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-05-25 CODE / 64.56 s</title></circle>
+<circle cx="589.55" cy="342.18" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-05-25 GFZ / 50.87 s</title></circle>
+<circle cx="593.41" cy="307.66" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-06-15 CODE / 87.60 s</title></circle>
+<circle cx="595.51" cy="296.63" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-06-15 GFZ / 99.33 s</title></circle>
+<circle cx="599.36" cy="293.41" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-07-09 CODE / 102.76 s</title></circle>
+<circle cx="601.46" cy="279.29" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-07-09 GFZ / 117.78 s</title></circle>
+<circle cx="605.32" cy="280.62" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-08-06 CODE / 116.36 s</title></circle>
+<circle cx="607.42" cy="243.33" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-08-06 GFZ / 156.04 s</title></circle>
+<circle cx="611.27" cy="330.34" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-08-11 CODE / 63.47 s</title></circle>
+<circle cx="613.37" cy="311.68" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-08-11 GFZ / 83.32 s</title></circle>
+<circle cx="617.23" cy="345.42" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-08-30 CODE / 47.42 s</title></circle>
+<circle cx="619.33" cy="341.84" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-08-30 GFZ / 51.24 s</title></circle>
+<circle cx="623.18" cy="316.87" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-09-22 CODE / 77.80 s</title></circle>
+<circle cx="625.28" cy="310.33" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-09-22 GFZ / 84.76 s</title></circle>
+<circle cx="629.14" cy="333.53" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-10-25 CODE / 60.07 s</title></circle>
+<circle cx="631.24" cy="334.53" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-10-25 GFZ / 59.01 s</title></circle>
+<circle cx="635.10" cy="321.25" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-10-29 CODE / 73.14 s</title></circle>
+<circle cx="637.20" cy="315.51" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-10-29 GFZ / 79.25 s</title></circle>
+<circle cx="641.05" cy="252.09" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-11-29 CODE / 146.71 s</title></circle>
+<circle cx="643.15" cy="275.91" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-11-29 GFZ / 121.37 s</title></circle>
+<circle cx="647.01" cy="266.63" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2022-12-20 CODE / 131.24 s</title></circle>
+<circle cx="649.11" cy="224.80" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2022-12-20 GFZ / 175.74 s</title></circle>
+<circle cx="652.96" cy="279.91" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-01-18 CODE / 117.12 s</title></circle>
+<circle cx="655.06" cy="310.68" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-01-18 ESOC / 84.38 s</title></circle>
+<circle cx="658.92" cy="315.04" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-01-31 CODE / 79.74 s</title></circle>
+<circle cx="661.02" cy="323.83" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-01-31 ESOC / 70.39 s</title></circle>
+<circle cx="664.87" cy="300.13" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-02-23 CODE / 95.60 s</title></circle>
+<circle cx="666.97" cy="337.42" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-02-23 ESOC / 55.93 s</title></circle>
+<circle cx="670.83" cy="333.18" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-03-18 CODE / 60.44 s</title></circle>
+<circle cx="672.93" cy="329.82" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-03-18 ESOC / 64.02 s</title></circle>
+<circle cx="676.79" cy="328.71" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-04-10 CODE / 65.20 s</title></circle>
+<circle cx="678.89" cy="312.05" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-04-10 ESOC / 82.93 s</title></circle>
+<circle cx="682.74" cy="345.31" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-04-16 CODE / 47.54 s</title></circle>
+<circle cx="684.84" cy="308.06" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-04-16 ESOC / 87.17 s</title></circle>
+<circle cx="688.70" cy="303.63" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-05-06 CODE / 91.88 s</title></circle>
+<circle cx="690.80" cy="291.29" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-05-06 ESOC / 105.01 s</title></circle>
+<circle cx="694.65" cy="284.96" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-06-05 CODE / 111.75 s</title></circle>
+<circle cx="696.75" cy="296.02" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-06-05 ESOC / 99.98 s</title></circle>
+<circle cx="700.61" cy="313.99" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-06-25 CODE / 80.86 s</title></circle>
+<circle cx="702.71" cy="311.72" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-06-25 ESOC / 83.28 s</title></circle>
+<circle cx="706.56" cy="335.19" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-07-19 CODE / 58.31 s</title></circle>
+<circle cx="708.66" cy="333.56" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-07-19 ESOC / 60.05 s</title></circle>
+<circle cx="712.52" cy="296.61" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-07-28 CODE / 99.35 s</title></circle>
+<circle cx="714.62" cy="286.68" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-07-28 ESOC / 109.91 s</title></circle>
+<circle cx="718.48" cy="342.15" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-08-14 CODE / 50.91 s</title></circle>
+<circle cx="720.58" cy="353.89" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-08-14 ESOC / 38.41 s</title></circle>
+<circle cx="724.43" cy="340.71" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-09-17 CODE / 52.43 s</title></circle>
+<circle cx="726.53" cy="343.65" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-09-17 ESOC / 49.31 s</title></circle>
+<circle cx="730.39" cy="290.37" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-09-20 CODE / 105.99 s</title></circle>
+<circle cx="732.49" cy="314.03" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-09-20 ESOC / 80.82 s</title></circle>
+<circle cx="736.34" cy="303.22" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-10-24 CODE / 92.32 s</title></circle>
+<circle cx="738.44" cy="303.76" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-10-24 ESOC / 91.74 s</title></circle>
+<circle cx="742.30" cy="331.44" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-11-11 CODE / 62.30 s</title></circle>
+<circle cx="744.40" cy="323.79" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-11-11 ESOC / 70.44 s</title></circle>
+<circle cx="748.25" cy="317.00" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-11-30 CODE / 77.66 s</title></circle>
+<circle cx="750.35" cy="299.25" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-11-30 ESOC / 96.54 s</title></circle>
+<circle cx="754.21" cy="357.21" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2023-12-20 CODE / 34.88 s</title></circle>
+<circle cx="756.31" cy="350.40" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2023-12-20 ESOC / 42.13 s</title></circle>
+<circle cx="760.17" cy="257.21" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-01-17 CODE / 141.27 s</title></circle>
+<circle cx="762.27" cy="316.41" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-01-17 ESOC / 78.29 s</title></circle>
+<circle cx="766.12" cy="345.64" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-02-01 CODE / 47.20 s</title></circle>
+<circle cx="768.22" cy="332.85" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-02-01 ESOC / 60.80 s</title></circle>
+<circle cx="772.08" cy="283.85" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-02-23 CODE / 112.93 s</title></circle>
+<circle cx="774.18" cy="298.95" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-02-23 ESOC / 96.86 s</title></circle>
+<circle cx="778.03" cy="324.84" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-03-03 CODE / 69.32 s</title></circle>
+<circle cx="780.13" cy="291.58" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-03-03 ESOC / 104.70 s</title></circle>
+<circle cx="783.99" cy="279.89" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-04-01 CODE / 117.13 s</title></circle>
+<circle cx="786.09" cy="310.24" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-04-01 ESOC / 84.85 s</title></circle>
+<circle cx="789.94" cy="328.61" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-04-14 CODE / 65.31 s</title></circle>
+<circle cx="792.04" cy="343.17" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-04-14 ESOC / 49.82 s</title></circle>
+<circle cx="795.90" cy="300.26" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-05-11 CODE / 95.46 s</title></circle>
+<circle cx="798.00" cy="310.91" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-05-11 ESOC / 84.14 s</title></circle>
+<circle cx="801.86" cy="302.90" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-05-25 CODE / 92.66 s</title></circle>
+<circle cx="803.96" cy="294.90" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-05-25 ESOC / 101.17 s</title></circle>
+<circle cx="807.81" cy="322.43" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-06-22 CODE / 71.88 s</title></circle>
+<circle cx="809.91" cy="308.08" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-06-22 ESOC / 87.14 s</title></circle>
+<circle cx="813.77" cy="274.89" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-07-03 CODE / 122.46 s</title></circle>
+<circle cx="815.87" cy="274.22" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-07-03 ESOC / 123.17 s</title></circle>
+<circle cx="819.72" cy="342.66" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-08-03 CODE / 50.36 s</title></circle>
+<circle cx="821.82" cy="320.10" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-08-03 ESOC / 74.36 s</title></circle>
+<circle cx="825.68" cy="300.87" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-08-14 CODE / 94.82 s</title></circle>
+<circle cx="827.78" cy="328.59" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-08-14 ESOC / 65.32 s</title></circle>
+<circle cx="831.63" cy="311.75" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-09-15 CODE / 83.25 s</title></circle>
+<circle cx="833.73" cy="305.39" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-09-15 ESOC / 90.01 s</title></circle>
+<circle cx="837.59" cy="333.54" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-09-26 CODE / 60.07 s</title></circle>
+<circle cx="839.69" cy="336.77" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-09-26 ESOC / 56.63 s</title></circle>
+<circle cx="843.54" cy="315.01" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-10-07 CODE / 79.77 s</title></circle>
+<circle cx="845.64" cy="324.49" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-10-07 ESOC / 69.69 s</title></circle>
+<circle cx="849.50" cy="336.19" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-10-31 CODE / 57.25 s</title></circle>
+<circle cx="851.60" cy="343.94" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-10-31 ESOC / 49.00 s</title></circle>
+<circle cx="855.46" cy="351.48" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-11-27 CODE / 40.98 s</title></circle>
+<circle cx="857.56" cy="327.97" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-11-27 ESOC / 65.99 s</title></circle>
+<circle cx="861.41" cy="202.80" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2024-12-15 CODE / 199.15 s</title></circle>
+<circle cx="863.51" cy="245.98" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2024-12-15 ESOC / 153.22 s</title></circle>
+<circle cx="867.37" cy="283.69" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-01-10 CODE / 113.09 s</title></circle>
+<circle cx="869.47" cy="265.70" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-01-10 ESOC / 132.23 s</title></circle>
+<circle cx="873.32" cy="317.99" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-02-08 CODE / 76.61 s</title></circle>
+<circle cx="875.42" cy="296.05" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-02-08 ESOC / 99.95 s</title></circle>
+<circle cx="879.28" cy="283.83" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-02-22 CODE / 112.94 s</title></circle>
+<circle cx="881.38" cy="295.52" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-02-22 ESOC / 100.51 s</title></circle>
+<circle cx="885.23" cy="296.12" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-03-07 CODE / 99.87 s</title></circle>
+<circle cx="887.33" cy="328.63" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-03-07 ESOC / 65.29 s</title></circle>
+<circle cx="891.19" cy="303.86" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-04-09 CODE / 91.63 s</title></circle>
+<circle cx="893.29" cy="317.10" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-04-09 ESOC / 77.55 s</title></circle>
+<circle cx="897.15" cy="312.99" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-04-25 CODE / 81.92 s</title></circle>
+<circle cx="899.25" cy="321.06" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-04-25 ESOC / 73.34 s</title></circle>
+<circle cx="903.10" cy="295.76" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-05-18 CODE / 100.26 s</title></circle>
+<circle cx="905.20" cy="296.80" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-05-18 ESOC / 99.15 s</title></circle>
+<circle cx="909.06" cy="342.28" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-05-22 CODE / 50.77 s</title></circle>
+<circle cx="911.16" cy="338.78" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-05-22 ESOC / 54.49 s</title></circle>
+<circle cx="915.01" cy="266.42" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-06-27 CODE / 131.46 s</title></circle>
+<circle cx="917.11" cy="311.21" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-06-27 ESOC / 83.82 s</title></circle>
+<circle cx="920.97" cy="335.19" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-07-01 CODE / 58.30 s</title></circle>
+<circle cx="923.07" cy="307.96" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-07-01 ESOC / 87.28 s</title></circle>
+<circle cx="926.92" cy="270.36" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-08-07 CODE / 127.27 s</title></circle>
+<circle cx="929.02" cy="286.71" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-08-07 ESOC / 109.88 s</title></circle>
+<circle cx="932.88" cy="307.38" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-08-25 CODE / 87.89 s</title></circle>
+<circle cx="934.98" cy="291.70" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-08-25 ESOC / 104.57 s</title></circle>
+<circle cx="938.84" cy="347.53" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-09-04 CODE / 45.18 s</title></circle>
+<circle cx="940.94" cy="328.77" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-09-04 ESOC / 65.14 s</title></circle>
+<circle cx="944.79" cy="323.42" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-10-01 CODE / 70.83 s</title></circle>
+<circle cx="946.89" cy="330.20" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-10-01 ESOC / 63.62 s</title></circle>
+<circle cx="950.75" cy="258.00" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-10-22 CODE / 140.43 s</title></circle>
+<circle cx="952.85" cy="302.95" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-10-22 ESOC / 92.60 s</title></circle>
+<circle cx="956.70" cy="347.93" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-11-13 CODE / 44.76 s</title></circle>
+<circle cx="958.80" cy="346.89" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-11-13 ESOC / 45.87 s</title></circle>
+<circle cx="962.66" cy="223.85" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-11-30 CODE / 176.76 s</title></circle>
+<circle cx="964.76" cy="177.89" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-11-30 ESOC / 225.65 s</title></circle>
+<circle cx="968.61" cy="303.08" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2025-12-15 CODE / 92.47 s</title></circle>
+<circle cx="970.71" cy="262.92" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2025-12-15 ESOC / 135.20 s</title></circle>
+<circle cx="974.57" cy="226.11" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-01-05 CODE / 174.35 s</title></circle>
+<circle cx="976.67" cy="197.56" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2026-01-05 ESOC / 204.72 s</title></circle>
+<circle cx="980.53" cy="303.66" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-02-08 CODE / 91.85 s</title></circle>
+<circle cx="982.63" cy="287.03" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2026-02-08 ESOC / 109.55 s</title></circle>
+<circle cx="986.48" cy="313.66" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-02-24 CODE / 81.22 s</title></circle>
+<circle cx="988.58" cy="292.01" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2026-02-24 ESOC / 104.24 s</title></circle>
+<circle cx="992.44" cy="245.58" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-03-21 CODE / 153.63 s</title></circle>
+<circle cx="994.54" cy="266.19" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2026-03-21 ESOC / 131.71 s</title></circle>
+<circle cx="998.39" cy="295.93" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-04-04 CODE / 100.07 s</title></circle>
+<circle cx="1000.49" cy="295.06" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2026-04-04 ESOC / 101.00 s</title></circle>
+<circle cx="1004.35" cy="314.25" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-04-17 CODE / 80.58 s</title></circle>
+<circle cx="1006.45" cy="335.94" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2026-04-17 ESOC / 57.51 s</title></circle>
+<circle cx="1010.30" cy="286.33" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-05-06 CODE / 110.29 s</title></circle>
+<circle cx="1012.40" cy="308.82" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2026-05-06 ESOC / 86.37 s</title></circle>
+<circle cx="1016.26" cy="269.67" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-06-03 CODE / 128.02 s</title></circle>
+<circle cx="1018.36" cy="279.26" r="2.4" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title>2026-06-03 ESOC / 117.81 s</title></circle>
+<circle cx="1022.22" cy="287.83" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-06-27 CODE / 108.69 s</title></circle>
+<path d="M1021.32 397.00L1027.32 405.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<path d="M1021.32 405.00L1027.32 397.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<circle cx="1028.17" cy="335.15" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-07-16 CODE / 58.35 s</title></circle>
+<path d="M1027.27 397.00L1033.27 405.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<path d="M1027.27 405.00L1033.27 397.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<circle cx="1034.13" cy="310.20" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-08-01 CODE / 84.89 s</title></circle>
+<path d="M1033.23 397.00L1039.23 405.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<path d="M1033.23 405.00L1039.23 397.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<circle cx="1040.08" cy="243.89" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-08-12 CODE / 155.43 s</title></circle>
+<path d="M1039.18 397.00L1045.18 405.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<path d="M1039.18 405.00L1045.18 397.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<circle cx="1046.04" cy="317.87" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-09-07 CODE / 76.74 s</title></circle>
+<path d="M1045.14 397.00L1051.14 405.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<path d="M1045.14 405.00L1051.14 397.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<circle cx="1051.99" cy="279.48" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-10-04 CODE / 117.58 s</title></circle>
+<path d="M1051.09 397.00L1057.09 405.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<path d="M1051.09 405.00L1057.09 397.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<circle cx="1057.95" cy="276.57" r="2.4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>2026-10-27 CODE / 120.67 s</title></circle>
+<path d="M1057.05 397.00L1063.05 405.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<path d="M1057.05 405.00L1063.05 397.00" fill="none" stroke="#bb4f16" stroke-width="2.3"/>
+<text x="46.0" y="467.0" font-size="19" font-weight="400" fill="#152d45" text-anchor="start">2,488 of 2,544 groups returned a date. Seven absent files prevent an overall ten-minute pass.</text>
+<path d="M46.00 490.00L1074.00 490.00" fill="none" stroke="#bbcfdc" stroke-width="1.4"/>
+<text x="46.0" y="528.0" font-size="23" font-weight="700" fill="#152d45" text-anchor="start">Lunar pole around the solar pole</text>
+<text x="46.0" y="556.0" font-size="18" font-weight="400" fill="#50667c" text-anchor="start">Annual axis pairs enter without dates. Years are opened for the slope.</text>
+<rect x="113.00" y="584.00" width="570.00" height="199.50" fill="#ffffff"/>
+<path d="M113.00 594.50L683.00 594.50" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="100.0" y="600.5" font-size="17" font-weight="400" fill="#50667c" text-anchor="end">−50°</text>
+<path d="M113.00 647.00L683.00 647.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="100.0" y="653.0" font-size="17" font-weight="400" fill="#50667c" text-anchor="end">−100°</text>
+<path d="M113.00 699.50L683.00 699.50" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="100.0" y="705.5" font-size="17" font-weight="400" fill="#50667c" text-anchor="end">−150°</text>
+<path d="M113.00 752.00L683.00 752.00" fill="none" stroke="#d9e3ea" stroke-width="1"/>
+<text x="100.0" y="758.0" font-size="17" font-weight="400" fill="#50667c" text-anchor="end">−200°</text>
+<text x="125.0" y="811.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2018</text>
+<text x="192.0" y="811.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2019</text>
+<text x="259.0" y="811.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2020</text>
+<text x="326.0" y="811.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2021</text>
+<text x="393.0" y="811.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2022</text>
+<text x="460.0" y="811.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2023</text>
+<text x="527.0" y="811.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2024</text>
+<text x="594.0" y="811.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2025</text>
+<text x="661.0" y="811.0" font-size="16" font-weight="400" fill="#50667c" text-anchor="middle">2026</text>
+<path d="M125.00 596.24L661.00 760.25" fill="none" stroke="#006891" stroke-width="2"/>
+<circle cx="125.00" cy="598.06" r="4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>CODE 2018 / -53.386 deg</title></circle>
+<circle cx="192.00" cy="617.69" r="4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>CODE 2019 / -72.089 deg</title></circle>
+<circle cx="259.00" cy="630.85" r="4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>CODE 2020 / -84.624 deg</title></circle>
+<circle cx="326.00" cy="662.68" r="4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>CODE 2021 / -114.935 deg</title></circle>
+<circle cx="393.00" cy="677.01" r="4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>CODE 2022 / -128.585 deg</title></circle>
+<circle cx="460.00" cy="696.90" r="4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>CODE 2023 / -147.525 deg</title></circle>
+<circle cx="527.00" cy="720.44" r="4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>CODE 2024 / -169.946 deg</title></circle>
+<circle cx="594.00" cy="740.25" r="4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>CODE 2025 / -188.807 deg</title></circle>
+<circle cx="661.00" cy="760.32" r="4" fill="#006891" stroke="#006891" stroke-width="1.8"><title>CODE 2026 / -207.920 deg</title></circle>
+<circle cx="729.00" cy="599.00" r="5" fill="#006891" stroke="#006891" stroke-width="1.8"><title></title></circle>
+<text x="746.0" y="605.0" font-size="19" font-weight="700" fill="#006891" text-anchor="start">CODE</text>
+<text x="746.0" y="641.0" font-size="28" font-weight="700" fill="#152d45" text-anchor="start">−19.525° per year</text>
+<path d="M125.00 595.91L661.00 758.66" fill="none" stroke="#bb4f16" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="125.00" cy="596.29" r="6" fill="none" stroke="#bb4f16" stroke-width="1.8"><title>other 2018 / -51.702 deg</title></circle>
+<circle cx="192.00" cy="618.00" r="6" fill="none" stroke="#bb4f16" stroke-width="1.8"><title>other 2019 / -72.383 deg</title></circle>
+<circle cx="259.00" cy="628.64" r="6" fill="none" stroke="#bb4f16" stroke-width="1.8"><title>other 2020 / -82.518 deg</title></circle>
+<circle cx="326.00" cy="662.89" r="6" fill="none" stroke="#bb4f16" stroke-width="1.8"><title>other 2021 / -115.135 deg</title></circle>
+<circle cx="393.00" cy="677.03" r="6" fill="none" stroke="#bb4f16" stroke-width="1.8"><title>other 2022 / -128.597 deg</title></circle>
+<circle cx="460.00" cy="696.83" r="6" fill="none" stroke="#bb4f16" stroke-width="1.8"><title>other 2023 / -147.454 deg</title></circle>
+<circle cx="527.00" cy="720.10" r="6" fill="none" stroke="#bb4f16" stroke-width="1.8"><title>other 2024 / -169.617 deg</title></circle>
+<circle cx="594.00" cy="740.37" r="6" fill="none" stroke="#bb4f16" stroke-width="1.8"><title>other 2025 / -188.927 deg</title></circle>
+<circle cx="661.00" cy="755.45" r="6" fill="none" stroke="#bb4f16" stroke-width="1.8"><title>other 2026 / -203.287 deg</title></circle>
+<circle cx="729.00" cy="684.00" r="5" fill="#ffffff" stroke="#bb4f16" stroke-width="1.8"><title></title></circle>
+<text x="746.0" y="690.0" font-size="19" font-weight="700" fill="#bb4f16" text-anchor="start">GFZ, then ESOC</text>
+<text x="746.0" y="726.0" font-size="28" font-weight="700" fill="#152d45" text-anchor="start">−19.375° per year</text>
+<text x="718.0" y="774.0" font-size="18" font-weight="400" fill="#50667c" text-anchor="start">Both series use fitted satellite orbits.</text>
+<text x="718.0" y="802.0" font-size="18" font-weight="400" fill="#50667c" text-anchor="start">Their observation dates overlap.</text>
+</g></svg>
