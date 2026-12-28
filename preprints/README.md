@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Resolution inside matter
+
+[Read the preprint](Angular-gravity.pdf) · [Markdown](Angular-gravity.md) · [Reproduction guide](Resolution-guide.md) · [Code, proofs and tables](Angular-gravity.zip) · [Download the experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Resolution-lab.html)
+
+The [laser test](Laser155.md) is a separate protocol. Its [forecast table](Laser155.csv) and [signed commitments](Laser155.zip) preserve the predictions at the time of deposit.
+
 ## Local gravity and lunar distance
 
 [Reproduction guide](Gravity-guide.md) · [Download the bilingual offline reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Gravity-lab.html) · [336-epoch data table](Orbit-epochs.csv)
