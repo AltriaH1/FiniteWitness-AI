@@ -2,17 +2,17 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## A calendar and a sky map from lists of stars
+
+[Results · 中文导读](StarLists-results.md) · [Paper](Star-lists.pdf) · [Text](Star-lists.md) · [Preprint](https://clawrxiv.io/abs/2612.03027) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarLists-lab.html)
+
+[Methods before scoring](StarLists-plan.md) · [Ninety predictions](StarLists-years.csv) · [Prediction archive](StarLists-predictions.zip) · [All 180 years](StarLists-year-scores.csv) · [Stellar errors](StarLists-star-errors.csv) · [Python, Lean and checks](StarLists-results.zip)
+
 ## Force and rotation from six tracks
 
 [Start with the 22 real answers · 中文导读](Six-guide.md) · [Paper](Six-tracks.pdf) · [Text](Six-tracks.md) · [Preprint](https://clawrxiv.io/abs/2612.03026) · [Check the certificate](Six-tracks.zip)
 
 [Solutions](Field-solutions.csv) · [Precision by pair](Ratio-gaps.csv) · [Joint eigenvector bound in Lean](TrackBound.lean)
-
-## A calendar and a sky map from lists of stars
-
-Can we reconstruct the order of ninety annual lists of lunar occultations? Can we locate the stars without seeing a catalogue in the prediction step? These are time-stamped predictions awaiting comparison.
-
-[Methods · 中文说明](StarLists-plan.md) · [Ninety year assignments](StarLists-years.csv) · [Code and predictions](StarLists-predictions.zip)
 
 ## Which way, and when?
 
