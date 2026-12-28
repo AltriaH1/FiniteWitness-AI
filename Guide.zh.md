@@ -1,8 +1,18 @@
 # 隐藏在不完整记录里的信息
 
-[项目首页](README.md) · [英文目录和论文原题](CONTENTS.md) · [引用格式](Citations.bib) · [引力研究](preprints/Gravity-guide.md) · [轨道计时](preprints/Trajectory-guide.md) · [此前 34 篇复算包](preprints/Evidence-34.zip)
+[项目首页](README.md) · [英文目录和论文原题](CONTENTS.md) · [引用格式](Citations.bib) · [引力分辨率](preprints/Resolution-guide.md) · [引力研究](preprints/Gravity-guide.md) · [轨道计时](preprints/Trajectory-guide.md) · [此前 34 篇复算包](preprints/Evidence-34.zip)
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
+
+## 一模一样的读数，中心却远了三倍多
+
+假设你在一团球对称物质内部。两个模型的总质量都是 243 个单位，中心一个离你 1 个单位，另一个离你 3.24 个单位。测完整的三阶项，再把每阶角度变化最细的分量一直测到 31 阶，结果还会**精确相同**。换个方向补测一次四阶量，两者就分开了。
+
+[下载双语实验页](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Resolution-lab.html) 后用浏览器打开。先点「试试 32 阶」，再退回 31 阶点「加测横向四阶」。第二页能看相同总质量下，一直匹配到 129 阶的另一对例子。第三页只改质量上限，比较能把距离解释错多少。
+
+[读图和复算说明](preprints/Resolution-guide.md) · [英文预印本](preprints/Angular-gravity.pdf) · [整数验算与 Lean 代码](preprints/Angular-gravity.zip)
+
+这里是理想条件下的牛顿引力模型。另一个使用真实数据的实验，已单独存下[激光测距方案](preprints/Laser155.md)和[逐条预测](preprints/Laser155.csv)。其中 31 天用于校准，另外 124 天用于检验。
 
 ## 质量和距离都算错了，为什么还能找到月亮
 

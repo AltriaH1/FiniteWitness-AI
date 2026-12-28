@@ -1,10 +1,22 @@
 # FiniteWitness-AI
 
-[All 51 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 52 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Two centres, one sequence of readings
+
+A probe is inside a diffuse spherical mass. In one model its centre is **1** unit away. In another it is **3.24** units away. Both masses are 243. The full cubic term and the leading angular components through degree 31 are exactly equal. One transverse fourth-order measurement separates them.
+
+[Open the guide](preprints/Resolution-guide.md) · [Download the offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Resolution-lab.html) · [Paper](preprints/Angular-gravity.pdf) · [Exact checks](preprints/Angular-gravity.zip) · [Lean identity](preprints/AngularRule.lean)
+
+![Two gravity profiles with a shared set of local observations](preprints/Resolution-profiles.png)
+
+In a more restrictive family of positive Plummer mixtures, the worst distance ambiguity falls as the inverse fifth power of the number of measured orders. The [preprint](https://clawrxiv.io/abs/2612.03024) also shows why knowing the exact mass changes the result at a fixed source. These are ideal Newtonian examples.
+
+**A separate test with real data.** [Read the laser protocol](preprints/Laser155.md) or [inspect the 860 forecasts](preprints/Laser155.csv). The locked record covers Grasse observations of the Apollo 15 reflector, with 31 calibration dates and 124 test dates. The protocol is archived separately from the preprint count.
 
 ## Can a badly wrong mass still tell us the distance to the Moon?
 
@@ -144,7 +156,7 @@ python check_fano.py
 
 ## 中文导读
 
-[从哪里开始读](Guide.zh.md) · [51 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
+[从哪里开始读](Guide.zh.md) · [52 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
 
 一张表只缺几个数，小块上的误差还管得住整张表吗？先试[十个格子的例子](preprints/Missing-rates.pdf)，再看[完整表格的精确界限](preprints/Ray-bounds.pdf)。想看观测实验，可以从[一次猜错的日期](preprints/Tidal-clock.pdf#page=25)读起。
 
