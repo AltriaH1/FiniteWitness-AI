@@ -2,7 +2,13 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Decades of motion in a few hours of ranging
+
+[116 predictions and decision rules](Earlier-plan.md) · [Calls in degrees](Earlier-calls.csv) · [Reproduce the forecasts](Earlier-trial.zip)
+
 ## Five lunar reflectors
+
+[Results and 中文摘要](Reflector-results.md) · [All distance errors](Reflector-lengths.csv) · [Complete code and independent checker](Reflector-results.zip)
 
 [Prespecified predictions](Reflector-plan.md) · [Ten distances](Reflector-chords.csv) · [Missing laser echoes](Reflector-echoes.csv) · [Phase transfer](Reflector-phases.csv) · [Code](Reflector-trial.zip)
 
