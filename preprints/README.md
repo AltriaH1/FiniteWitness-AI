@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## A Kepler ellipse from two readings
+
+[Five typical views or nine arbitrary views · 中文说明](Nine-readings.md) · [Nine in Lean](Nine.lean) · [Eight in Lean](Eight.lean) · [Code and exact checks](Two-readings.zip)
+
+[Trial with every arrow hidden](Snapshot-plan.md) · [Frozen estimator and time stamps](Two-readings.zip)
+
 ## A year from shuffled satellite tracks
 
 [Study plan and 中文说明](Calendar-plan.md) · [Forecast code and time stamps](Calendar-trial.zip)
