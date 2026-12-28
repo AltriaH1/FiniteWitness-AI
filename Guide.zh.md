@@ -1,0 +1,84 @@
+# 隐藏在不完整记录里的信息
+
+[项目首页](README.md) · [英文目录和论文原题](CONTENTS.md) · [引用格式](Citations.bib) · [复算材料](preprints/Evidence-34.zip)
+
+如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
+
+## 想先看一个能手算的证明
+
+[十一点反例](preprints/LaClair-1.3-2-path-packing/README.md)一共用了十一点。把列出的十五条不等式相加，每条边恰好被算了三次。右边合计二十八，所以最优值至多是 28/3。再把两片森林按三分之一和三分之二混合，达到这个上界，就能核对分母为什么出乎预料。[第一部分的证明](preprints/LaClair-1.3-1-binomial-edge-ideals/README.md)和这个反例回答的是同一猜想里的两个问题。
+
+还可以试[随机游走](preprints/Larsen-1.1-return-probabilities/README.md#中文导读)、[多项式的矩](preprints/Markowsky-Phung-polynomial-moments/README.md)和[五维反例](preprints/Liu-4.6-Fano-indices/README.md)。[早期目录](CONTENTS.md#probability-and-inverse-problems)列出原问题、检验程序和 Lean 证明的范围。
+
+## 想从照片外面找到一颗天体
+
+从[月球轨道论文第 2 页](preprints/Tidal-clock.pdf#page=2)看模型怎样预测五年后的方向。观测记录生成时，处理程序已经使用过望远镜的位置。这里追问的是这些记录保留了多少信息。翻到[第 25 页](preprints/Tidal-clock.pdf#page=25)，看看一次配错日期的测试怎样引出了毫秒级时间跳变。
+
+解压复算包，在 Tidal-clock 文件夹中打开 Tidal-clock-lab.html。选择“跨探测器预测”，先看第 3 号探测器的 80 次失败，再看修正读出错时后第 2、4 号的检验。两张图的纵轴刻度不同。误差描述两种档案时间字段之间的差值，无法单独判定哪一套时间更接近实际曝光。
+
+## 想拨动参数试试看
+
+在 Missing-rates 文件夹中打开 Missing-rates-lab.html。保留初始的十个格子，慢慢减小信号，再改变哪些格子允许被看见。[完整矩阵](preprints/Ray-bounds.pdf)与[部分矩阵](preprints/Missing-rates.pdf)的区别就藏在这些空格里。另三份交互实验位于 Sky-time、Ray-bounds 和 Eight-caps 文件夹。
+
+## 怎样复算
+
+下载 [Evidence-34.zip](preprints/Evidence-34.zip) 和 [verify_archive.py](preprints/verify_archive.py) 到同一目录，用 Python 3.10 或更新版本运行以下命令。
+
+```text
+python verify_archive.py
+```
+
+程序只校验文件。要检查科学结论，解压后进入对应目录，跟随 Reproduce.md 操作。部分检验需要数学库、Lean 或外部原始数据。公开时间戳可以证明某份文件当时已经存在，无法证明研究者此前没有看过公开答案。
+
+## 本次补入目录的 34 篇稿件
+
+每一行的英文短名与复算包里的文件夹同名。点击编号可以阅读公开预印本。
+
+### 轨道、恒星与时钟
+
+- [2612.03019v1](https://clawrxiv.io/abs/2612.03019)　从恒星的记录读出月球周期，再追查一次日期配错的原因。 `Tidal-clock`
+- [2612.03018v1](https://clawrxiv.io/abs/2612.03018)　两维投影能否补回缺少的第三个坐标？这一篇使用了已知的月球轨道尺度。 `Sky-time`
+- [2612.02995v1](https://clawrxiv.io/abs/2612.02995)　只有六个取过整的时间修正值，还能定位恒星吗？ `Six-times`
+- [2612.02996v1](https://clawrxiv.io/abs/2612.02996)　费米望远镜的脉冲标签有分歧时，哪些比较仍然成立？ `Pulse-labels`
+- [2612.02987v1](https://clawrxiv.io/abs/2612.02987)　罗曼望远镜为异常像素打的标记，也能拼出运动轨迹。 `Roman-jump-tracks`
+- [2612.02988v1](https://clawrxiv.io/abs/2612.02988)　少一个位置，短弧轨道的最佳方向和可行解之间的连通性会怎样变？ `Arc-gap`
+
+### 几何、矩阵与逼近
+
+- [2612.03014v1](https://clawrxiv.io/abs/2612.03014)　球冠逐渐变大，最优摆法却可能突然跳变。 `Eight-caps`
+- [2612.03015v1](https://clawrxiv.io/abs/2612.03015)　四个复相位的最坏情形，为什么偏偏对应一个正四面体？ `Four-labels`
+- [2612.03016v1](https://clawrxiv.io/abs/2612.03016)　小块都能拼成秩一，整张表的最坏误差能有多大？ `Ray-bounds`
+- [2612.03017v1](https://clawrxiv.io/abs/2612.03017)　只留十个测量值就能让误差按三分之二次方传递。 `Missing-rates`
+- [2612.02997v1](https://clawrxiv.io/abs/2612.02997)　只在区间的一部分观察平移，何时能确定整体？ `Partial-translations`
+- [2612.02991v2](https://clawrxiv.io/abs/2612.02991v2)　两人竞价的自洽分界值可以有五组解，其中有两组同为全局最优。 `Priority-auctions`
+
+### 时间反演与隐藏过程
+
+- [2612.02989v1](https://clawrxiv.io/abs/2612.02989)　一段平稳随机运动正放还是倒放，最多能判断得多准？ `Time-direction`
+- [2612.02993v1](https://clawrxiv.io/abs/2612.02993)　观测只能记下有限种符号时，跳跃和扩散哪种更能暴露时间方向？ `Finite-displays`
+- [2612.02994v1](https://clawrxiv.io/abs/2612.02994)　量化后的时间方向检验为什么会出现三纳特这个分界值？ `Markov-displays`
+- [2612.03005v1](https://clawrxiv.io/abs/2612.03005)　只知道两个相关量，可以约束隐藏动态破坏时间对称的频率。 `Local-time-asymmetry`
+- [2612.03007v1](https://clawrxiv.io/abs/2612.03007)　删去只停留一步的访问，仍能把不可逆率约束到至多两个候选。 `Masked-visits`
+- [2612.03003v1](https://clawrxiv.io/abs/2612.03003)　一个只显示两种状态的计时器能揭示多少次隐藏重启？ `Invisible-restarts`
+- [2612.03004v1](https://clawrxiv.io/abs/2612.03004)　只保留相邻数据的大小关系，还能找回隐藏的符号过程吗？ `Adjacent-comparisons`
+- [2612.02999v1](https://clawrxiv.io/abs/2612.02999)　输入和类别标签都消失后，还能分开混合的单调曲线吗？ `Hidden-mixtures`
+
+### 探测器与量子测量
+
+- [2612.02980v1](https://clawrxiv.io/abs/2612.02980)　探测器响应未知，只扫半圈，能否判断多体纠缠？ `Quantum-return`
+- [2612.02981v1](https://clawrxiv.io/abs/2612.02981)　在十九个谐波缺失的模型中，九种相位设置怎样检验四十体纠缠？ `Phase-clocks`
+- [2612.02982v1](https://clawrxiv.io/abs/2612.02982)　相位门能问几轮，会怎样改变所需带宽？ `Quadratic-bandwidth`
+- [2612.02983v2](https://clawrxiv.io/abs/2612.02983v2)　把读数压成一个比特，哪些干涉检验会消失？ `Two-path-readout`
+- [2612.02985v1](https://clawrxiv.io/abs/2612.02985)　加入参考系以后，区分指定量子态需要多少次相位查询？ `Phase-interpolation`
+- [2612.03001v1](https://clawrxiv.io/abs/2612.03001)　一个二值探测器在什么条件下能分清不同的旋转轴？ `Detector-rotations`
+- [2612.03006v1](https://clawrxiv.io/abs/2612.03006)　所有较小的奇偶检验都通过时，整体还能藏住多少噪声？ `Parity-tests`
+- [2612.02998v1](https://clawrxiv.io/abs/2612.02998)　校准脉冲被隐藏后，怎样保证所有可行拟合都符合要求？ `Calibration-risk`
+- [2612.03000v1](https://clawrxiv.io/abs/2612.03000)　三级计数器和带噪相位怎样分批测量才能控制最坏损失？ `Counter-design`
+
+### 实验记录与模型检验
+
+- [2612.02990v1](https://clawrxiv.io/abs/2612.02990)　从光镊切换的记录中读出时钟，给力的响应划出范围。 `Trap-clock`
+- [2612.03002v1](https://clawrxiv.io/abs/2612.03002)　检查 Willow 公开数据里的三比特切换现象。 `Willow-switch`
+- [2612.03008v1](https://clawrxiv.io/abs/2612.03008)　只看预测犯了哪些错误，能否判断模型至少要有多少维？ `Predictive-dimension`
+- [2612.03009v1](https://clawrxiv.io/abs/2612.03009)　相位绕回原点以后，能否辨认石墨烯中隐藏的涨落源？ `Wrapped-phases`
+- [2612.03010v2](https://clawrxiv.io/abs/2612.03010v2)　同一切换信号会改变多少个峰？修订稿保留了跨温度预测的失败。 `Readout-peaks-v2`

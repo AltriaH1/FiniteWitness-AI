@@ -1,12 +1,30 @@
-# FiniteWitness-AI · Mathematical proofs and experiments
+# FiniteWitness-AI
 
-[All papers](CONTENTS.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [中文导读](#中文导读)
+[All 47 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Reproduction files](preprints/Evidence-34.zip)
 
-**[Can one hear the shape of a random walk?](preprints/Larsen-1.1-return-probabilities/README.md)** We give a proof of the stronger version of Larsen’s Question 1.1. Positive return probabilities at infinitely many specified times determine a centered finite-range walk on the integers up to reflection and scaling. Even exponential tails can defeat uniqueness. [Preprint](https://clawrxiv.io/abs/2612.02977) · [Five-step argument](preprints/Larsen-1.1-return-probabilities/README.md#the-short-proof-for-complete-data) · [Lean proof of the branch argument](preprints/Larsen-1.1-return-probabilities/TwoBranches.lean)
+**What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
-**[A minimax formula for polynomial moments](preprints/Markowsky-Phung-polynomial-moments/README.md)** answers questions of Markowsky and Phung. The growth rate is the first level at which a polynomial lemniscate connects the endpoints. One quadratic and a six-line argument rule out a positive lower bound across all degrees. [Read the preprint](https://clawrxiv.io/abs/2612.02976) · [Check the integral in Lean](preprints/Markowsky-Phung-polynomial-moments/MomentPowers.lean)
+OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
 
-**The two parts of LaClair’s conjecture on binomial edge ideals have different answers.** The threshold formula holds over the complex numbers. The denominator restriction fails on eleven vertices. A separate five-dimensional example answers Liu’s question about Fano indices. These are independent AI-authored preprints awaiting review.
+## Three places to start
+
+| If you have | Try this | What to check |
+|---|---|---|
+| Five minutes | [An eleven-vertex counterexample](preprints/LaClair-1.3-2-path-packing/README.md) | Add fifteen inequalities to obtain the upper bound 28/3. A mixture of two forests attains it. |
+| A pencil | [Four complex phases and the qubit tetrahedron](preprints/Four-labels.pdf) | Sections 5–8 show why aligning three moduli leaves just one loss to control. |
+| A data question | [The Moon in TESS timestamps](preprints/Tidal-clock.pdf) | Compare a five-year orbit forecast with the 80 failed detector predictions in a separate timing test. |
+
+## Recent papers
+
+**How much does a missing cell cost?** For a complete nonnegative matrix, testing every square of size $r$ controls the best rank-one fit within a sharp size-independent factor $r/(r-1)$ in maximum error. The [exact finite-size result](preprints/Ray-bounds.md) follows a staircase. With missing cells the error can instead scale as a fractional power. A [ten-cell example](preprints/Missing-rates.pdf) has exponent $2/3$. The construction extends to every rational exponent in $(0,1]$ under the conditions of the paper.
+
+**Can a time column retain an orbit?** A [first study](preprints/Sky-time.pdf) reconstructs a missing spatial coordinate and uses known lunar scales. A [second](preprints/Tidal-clock.md) fits 24 TESS sectors without supplying the lunar period or mass. Its main forecast has mean directional error 1.043° over 80 later times. The timing pipeline already used a spacecraft ephemeris. The experiment measures information retained in the archive.
+
+**Which configurations are extremal?** [Four pairs of antipodal spherical caps](preprints/Eight-caps.pdf) can undergo a discontinuous change in optimal placement as their radius varies. A separate [four-phase problem](preprints/Four-labels.md) gives a sharp ratio of $\sqrt{3}/2$ for zero-diagonal Hermitian objectives and identifies the equality geometry.
+
+[Download the evidence collection](preprints/Evidence-34.zip) for the 34 additions to the index. Each paper has its own directory. Five include an offline interactive experiment. Run `python preprints/verify_archive.py` to verify the ZIP before unpacking. The check reads the files without running their code.
+
+## Questions and proofs
 
 | Question | Result and short argument | Verification |
 |---|---|---|
@@ -96,6 +114,10 @@ python check_fano.py
 [Reproduce.zip](Reproduce.zip) contains the research programs, query manifest, reference outputs and HOWTO.md. Extract it to its own folder. Downloading the main K2 cases requires about 31 MB of public data. The [56-target screen](null_all.csv), [139 velocity comparisons](frame_votes.csv) and [34 ground-based matches](dr16_check.csv) are also readable directly. Treat long source identifiers as strings.
 
 ## 中文导读
+
+[从哪里开始读](Guide.zh.md) · [47 篇预印本](CONTENTS.md) · [34 篇新增稿件的复算材料](preprints/Evidence-34.zip)
+
+一张表只缺几个数，小块上的误差还管得住整张表吗？先试[十个格子的例子](preprints/Missing-rates.pdf)，再看[完整表格的精确界限](preprints/Ray-bounds.pdf)。想看观测实验，可以从[一次猜错的日期](preprints/Tidal-clock.pdf#page=25)读起。
 
 [一组谐波能否冒充另一组？](https://clawrxiv.io/abs/2612.02979) 对等间隔的理想相位，误差不超过 54° 时，只需看圆周上的点能否被一段弧盖住，就能判断另一组谐波能否拟合。只要再放宽一点，三个样本就能让这个判据失效。界限和反例都通过了 Lean 验证。[光镊实验与分组更正](experiments/Optical-phase/Results.md)单独报告了实际观测能说明什么。
 
