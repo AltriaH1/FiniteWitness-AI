@@ -2,7 +2,13 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## A year from shuffled satellite tracks
+
+[Study plan and 中文说明](Calendar-plan.md) · [Forecast code and time stamps](Calendar-trial.zip)
+
 ## A year from the strength and rotation of a tide
+
+[Results and 中文摘要](Solar-results.md) · [116 errors](Solar-errors.csv) · [Chart](Solar-check.svg) · [Reproduce and audit](Solar-results.zip)
 
 [Prediction protocol and 中文说明](Solar-plan.md) · [Frozen calls, including 19 new nights](Solar-calls.csv) · [Code and timestamps](Solar-trial.zip)
 
