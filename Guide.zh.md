@@ -4,6 +4,18 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 用月掩星记录找回日月食
+
+**太阳没有出现在输入表里，它的引力却写进了恒星一次次被月亮遮挡的时间间隔。** 用 1986 至 2021 年的记录拟合，把模型倒推至 1950 至 1985 年。程序报出 78 次日食和 78 次月食，NASA 食表中全都能找到。它漏了 7 次，恰好是 2 次日偏食和 5 次半影月食。
+
+1953 年 7 月 11 日，程序把影轴离地心的距离算得只差约 0.0003 个地球半径，却没有报出那次日偏食。打开[中英双语实验页](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)，下载后在本地查看。把预报门槛向右移一格，看能找回什么，也看看 1646 年的反例。
+
+[![四段回测的食甚时刻偏差和影轴距离偏差](preprints/StarsToEclipses-drift.png)](preprints/StarsToEclipses-results.md#中文导读)
+
+图上方是时间，下方是距离。越往古代回推，算出的食甚时刻越早。最早一段时间绝对误差的中位数已经超过 7 小时。研究利用既有月球理论与整理过的档案，未来部分只同预先计算的食表比较。请勿用这份预测安排观测。
+
+[中文说明和局限](preprints/StarsToEclipses-results.md#中文导读) · [9,919 次朔望的原始提交](https://github.com/AltriaH1/FiniteWitness-AI/commit/9cfb07888df9bb4dd23490dc07fc073d5e12a012) · [对照表](preprints/StarsToEclipses-primary-events.csv) · [论文](preprints/Stars-to-eclipses.pdf) · [复算包](preprints/StarsToEclipses-results.zip)
+
 ## 只剩每年被月球遮过的星名，还能找回年份吗？
 
 把星名换成彼此可区分的编号。一个编号一年最多出现一次。抛掉时间、地点、天球坐标后，还能认出两个相隔几十年的年份吗？
