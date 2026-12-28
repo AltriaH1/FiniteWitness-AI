@@ -2,7 +2,15 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
-## Six illustrated papers
+## Trajectory geometry
+The [study guide](Trajectory-guide.md) links the two papers, separate source ZIPs, the offline data reader and CSV tables. The guide also lists the archive digests and explains what the tests can establish.
+
+| Problem | Paper | Text | Source |
+|---|---|---|---|
+| Can geometry reveal an orbit and a seasonal time correction? | [TESS and Chandra](Wire-orbit.pdf) | [Markdown](Wire-orbit.md) | [Fit, records, proofs](Wire-orbit.zip) |
+| How many initial velocities force local agreement? | [Fourteen velocities](Fourteen-jets.pdf) | [Markdown](Fourteen-jets.md) | [Integer and Lean checks](Fourteen-jets.zip) |
+
+## Six earlier illustrated papers
 
 | Problem | Paper | Text |
 |---|---|---|
