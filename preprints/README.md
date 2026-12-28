@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Which way, and when?
+
+[Meridian protocol](Meridian-plan.md) · [Sample schedule](Meridian-dates.csv) · [Code and timestamp receipts](Meridian-plan.zip)
+
+Can a single group of unoriented tracks recover its date to within minutes over a 53-year search? A separate test uses unnamed annual bags to estimate the change of the lunar orbit plane.
+
 ## Relative directions and a calendar from anonymous satellite tracks
 
 [Results and 中文摘要](Sky-results.md) · [Daily errors](Sky-days.csv) · [Independent check from positions](Chord-check.csv) · [Verification package](Sky-results.zip)
