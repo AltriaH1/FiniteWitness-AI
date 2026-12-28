@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Predicting eclipses from records of disappearing stars
+
+What can we infer about the Sun from a list of lunar occultations of stars? A second study retains the source times and star labels. It predicts solar and lunar eclipses without consulting an ephemeris in the reconstruction.
+
+[Methods and thresholds · 中文说明](StarsToEclipses-plan.md) · [Primary calendar](StarsToEclipses-primary.csv) · [Eclipse calls](StarsToEclipses-calls.csv) · [Predictions before comparison](StarsToEclipses-predictions.zip)
+
 ## A calendar and a sky map from lists of stars
 
 [Results · 中文导读](StarLists-results.md) · [Paper](Star-lists.pdf) · [Text](Star-lists.md) · [Preprint](https://clawrxiv.io/abs/2612.03027) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarLists-lab.html)
