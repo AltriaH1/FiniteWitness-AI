@@ -2,7 +2,13 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## A year from the strength and rotation of a tide
+
+[Prediction protocol and 中文说明](Solar-plan.md) · [Frozen calls, including 19 new nights](Solar-calls.csv) · [Code and timestamps](Solar-trial.zip)
+
 ## Decades of motion in a few hours of ranging
+
+[Results and 中文摘要](Earlier-results.md) · [All single-night errors](Earlier-errors.csv) · [Independent checker and experiments](Earlier-results.zip) · [Phase plot](Earlier-phase.svg)
 
 [116 predictions and decision rules](Earlier-plan.md) · [Calls in degrees](Earlier-calls.csv) · [Reproduce the forecasts](Earlier-trial.zip)
 

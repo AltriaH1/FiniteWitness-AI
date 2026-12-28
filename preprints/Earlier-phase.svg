@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 762" width="1040" height="762" role="img" aria-labelledby="title desc">
+<title id="title">One night at a time through the lunar nodal cycle</title>
+<desc id="desc">Two panels show four-target and three-target reconstructed phases in the 1984 to 2005 archive. More nights agree with the fitted curve in the four-target sample. Some readings miss by over a quarter of a cycle.</desc>
+<rect width="1040" height="762" fill="#fbfcfa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="37.00" y="36.00" font-size="14" fill="#466071" font-weight="700" text-anchor="start">FINITEWITNESS-AI    /    LUNAR LASER RANGING                                            GRASSE    ·    1984–2005</text>
+<text x="36.00" y="82.00" font-size="36" fill="#162f41" font-weight="700" text-anchor="start">A slow lunar cycle, one night at a time</text>
+<path d="M40.00 117.00 L72.00 117.00" stroke="#365e99" stroke-width="3"/>
+<text x="82.00" y="122.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Model fitted on 2014–2024</text>
+<circle cx="340.00" cy="117.00" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>Direct discrepancy at most 20 degrees</title></circle>
+<text x="353.00" y="122.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Single night within 20° of DE421</text>
+<circle cx="650.00" cy="117.00" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>Direct discrepancy greater than 20 degrees</title></circle>
+<text x="664.00" y="122.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Single night farther than 20°</text>
+<text x="38.00" y="163.00" font-size="21" fill="#162f41" font-weight="700" text-anchor="start">Four targets</text>
+<text x="762.00" y="163.00" font-size="16" fill="#466071" font-weight="400" text-anchor="end">52 sessions</text>
+<path d="M96.00 370.00 L762.00 370.00" stroke="#d8e2e3" stroke-width="1.2"/>
+<text x="83.00" y="375.00" font-size="14" fill="#466071" font-weight="400" text-anchor="end">−180°</text>
+<path d="M96.00 323.25 L762.00 323.25" stroke="#d8e2e3" stroke-width="1.2"/>
+<text x="83.00" y="328.25" font-size="14" fill="#466071" font-weight="400" text-anchor="end">−90°</text>
+<path d="M96.00 276.50 L762.00 276.50" stroke="#b6c8cc" stroke-width="1.2"/>
+<text x="83.00" y="281.50" font-size="14" fill="#466071" font-weight="400" text-anchor="end">0°</text>
+<path d="M96.00 229.75 L762.00 229.75" stroke="#d8e2e3" stroke-width="1.2"/>
+<text x="83.00" y="234.75" font-size="14" fill="#466071" font-weight="400" text-anchor="end">90°</text>
+<path d="M96.00 183.00 L762.00 183.00" stroke="#d8e2e3" stroke-width="1.2"/>
+<text x="83.00" y="188.00" font-size="14" fill="#466071" font-weight="400" text-anchor="end">180°</text>
+<path d="M96.00 183.00 L96.00 370.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="96.00" y="392.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">1984</text>
+<path d="M217.08 183.00 L217.08 370.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="217.08" y="392.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">1988</text>
+<path d="M338.17 183.00 L338.17 370.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="338.17" y="392.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">1992</text>
+<path d="M459.25 183.00 L459.25 370.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="459.25" y="392.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">1996</text>
+<path d="M580.33 183.00 L580.33 370.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="580.33" y="392.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">2000</text>
+<path d="M701.42 183.00 L701.42 370.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="701.42" y="392.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">2004</text>
+<path d="M96.0 332.7 L98.5 333.5 L101.0 334.3 L103.5 335.1 L106.0 335.9 L108.5 336.7 L111.0 337.6 L113.5 338.4 L116.0 339.2 L118.5 340.0 L121.0 340.8 L123.5 341.6 L126.0 342.4 L128.5 343.2 L131.1 344.0 L133.6 344.8 L136.1 345.6 L138.6 346.4 L141.1 347.2 L143.6 348.0 L146.1 348.8 L148.6 349.5 L151.1 350.3 L153.6 351.1 L156.1 351.9 L158.6 352.7 L161.1 353.5 L163.6 354.3 L166.1 355.1 L168.6 355.9 L171.1 356.6 L173.6 357.4 L176.1 358.2 L178.6 359.0 L181.1 359.8 L183.6 360.6 L186.1 361.3 L188.6 362.1 L191.1 362.9 L193.6 363.7 L196.2 364.5 L198.7 365.2 L201.2 366.0 L203.7 366.8 L206.2 367.6 L208.7 368.4 L211.2 369.1 L213.7 369.9 M216.2 183.7 L218.7 184.5 L221.2 185.2 L223.7 186.0 L226.2 186.8 L228.7 187.6 L231.2 188.4 L233.7 189.1 L236.2 189.9 L238.7 190.7 L241.2 191.5 L243.7 192.3 L246.2 193.0 L248.7 193.8 L251.2 194.6 L253.7 195.4 L256.2 196.2 L258.7 197.0 L261.2 197.7 L263.8 198.5 L266.3 199.3 L268.8 200.1 L271.3 200.9 L273.8 201.7 L276.3 202.5 L278.8 203.3 L281.3 204.1 L283.8 204.9 L286.3 205.6 L288.8 206.4 L291.3 207.2 L293.8 208.0 L296.3 208.8 L298.8 209.6 L301.3 210.4 L303.8 211.2 L306.3 212.0 L308.8 212.8 L311.3 213.6 L313.8 214.4 L316.3 215.3 L318.8 216.1 L321.3 216.9 L323.8 217.7 L326.3 218.5 L328.8 219.3 L331.4 220.1 L333.9 220.9 L336.4 221.8 L338.9 222.6 L341.4 223.4 L343.9 224.2 L346.4 225.1 L348.9 225.9 L351.4 226.7 L353.9 227.5 L356.4 228.4 L358.9 229.2 L361.4 230.0 L363.9 230.9 L366.4 231.7 L368.9 232.5 L371.4 233.4 L373.9 234.2 L376.4 235.0 L378.9 235.9 L381.4 236.7 L383.9 237.6 L386.4 238.4 L388.9 239.3 L391.4 240.1 L393.9 241.0 L396.5 241.8 L399.0 242.7 L401.5 243.5 L404.0 244.4 L406.5 245.2 L409.0 246.1 L411.5 246.9 L414.0 247.8 L416.5 248.7 L419.0 249.5 L421.5 250.4 L424.0 251.3 L426.5 252.1 L429.0 253.0 L431.5 253.9 L434.0 254.7 L436.5 255.6 L439.0 256.5 L441.5 257.3 L444.0 258.2 L446.5 259.1 L449.0 259.9 L451.5 260.8 L454.0 261.7 L456.5 262.6 L459.0 263.4 L461.5 264.3 L464.1 265.2 L466.6 266.1 L469.1 266.9 L471.6 267.8 L474.1 268.7 L476.6 269.6 L479.1 270.4 L481.6 271.3 L484.1 272.2 L486.6 273.1 L489.1 274.0 L491.6 274.8 L494.1 275.7 L496.6 276.6 L499.1 277.5 L501.6 278.4 L504.1 279.2 L506.6 280.1 L509.1 281.0 L511.6 281.9 L514.1 282.7 L516.6 283.6 L519.1 284.5 L521.6 285.4 L524.1 286.3 L526.6 287.1 L529.2 288.0 L531.7 288.9 L534.2 289.8 L536.7 290.6 L539.2 291.5 L541.7 292.4 L544.2 293.2 L546.7 294.1 L549.2 295.0 L551.7 295.9 L554.2 296.7 L556.7 297.6 L559.2 298.5 L561.7 299.3 L564.2 300.2 L566.7 301.1 L569.2 301.9 L571.7 302.8 L574.2 303.7 L576.7 304.5 L579.2 305.4 L581.7 306.2 L584.2 307.1 L586.7 307.9 L589.2 308.8 L591.7 309.7 L594.2 310.5 L596.8 311.4 L599.3 312.2 L601.8 313.1 L604.3 313.9 L606.8 314.8 L609.3 315.6 L611.8 316.4 L614.3 317.3 L616.8 318.1 L619.3 319.0 L621.8 319.8 L624.3 320.6 L626.8 321.5 L629.3 322.3 L631.8 323.2 L634.3 324.0 L636.8 324.8 L639.3 325.6 L641.8 326.5 L644.3 327.3 L646.8 328.1 L649.3 328.9 L651.8 329.8 L654.3 330.6 L656.8 331.4 L659.3 332.2 L661.8 333.0 L664.4 333.9 L666.9 334.7 L669.4 335.5 L671.9 336.3 L674.4 337.1 L676.9 337.9 L679.4 338.7 L681.9 339.5 L684.4 340.3 L686.9 341.1 L689.4 341.9 L691.9 342.7 L694.4 343.5 L696.9 344.3 L699.4 345.1 L701.9 345.9 L704.4 346.7 L706.9 347.5 L709.4 348.3 L711.9 349.1 L714.4 349.9 L716.9 350.7 L719.4 351.5 L721.9 352.3 L724.4 353.1 L726.9 353.8 L729.5 354.6 L732.0 355.4 L734.5 356.2 L737.0 357.0 L739.5 357.8 L742.0 358.6 L744.5 359.3 L747.0 360.1 L749.5 360.9 L752.0 361.7 L754.5 362.5 L757.0 363.2 L759.5 364.0 L762.0 364.8" stroke="#365e99" fill="none" stroke-width="2.6"/>
+<circle cx="119.88" cy="339.07" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four001   1984-10-15   |error| 1.71°</title></circle>
+<circle cx="123.66" cy="350.14" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four002   1984-11-29   |error| 19.13°</title></circle>
+<circle cx="125.11" cy="310.47" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four003   1984-12-17   |error| 57.42°</title></circle>
+<circle cx="133.53" cy="344.18" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four004   1985-03-28   |error| 0.81°</title></circle>
+<circle cx="135.94" cy="353.16" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four005   1985-04-26   |error| 15.80°</title></circle>
+<circle cx="140.91" cy="346.02" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four006   1985-06-25   |error| 0.97°</title></circle>
+<circle cx="144.57" cy="347.11" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four007   1985-08-09   |error| 0.61°</title></circle>
+<circle cx="144.66" cy="348.09" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four008   1985-08-10   |error| 1.27°</title></circle>
+<circle cx="144.83" cy="342.88" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four009   1985-08-12   |error| 8.87°</title></circle>
+<circle cx="149.81" cy="350.03" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four010   1985-10-11   |error| 0.89°</title></circle>
+<circle cx="154.35" cy="329.83" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four011   1985-12-05   |error| 38.70°</title></circle>
+<circle cx="223.86" cy="208.44" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four012   1988-03-22   |error| 42.01°</title></circle>
+<circle cx="223.94" cy="191.15" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four013   1988-03-23   |error| 8.71°</title></circle>
+<circle cx="232.68" cy="190.07" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four014   1988-07-07   |error| 0.26°</title></circle>
+<circle cx="237.56" cy="252.03" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four015   1988-09-04   |error| 117.00°</title></circle>
+<circle cx="237.65" cy="191.10" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four016   1988-09-05   |error| 0.31°</title></circle>
+<circle cx="247.35" cy="194.67" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four017   1988-12-31   |error| 0.91°</title></circle>
+<circle cx="247.43" cy="197.69" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four018   1989-01-01   |error| 4.90°</title></circle>
+<circle cx="271.80" cy="202.20" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four019   1989-10-22   |error| 0.54°</title></circle>
+<circle cx="274.45" cy="202.59" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four020   1989-11-23   |error| 1.87°</title></circle>
+<circle cx="305.94" cy="222.08" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four021   1990-12-08   |error| 14.18°</title></circle>
+<circle cx="330.73" cy="233.04" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four022   1991-10-03   |error| 21.45°</title></circle>
+<circle cx="335.36" cy="245.81" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four023   1991-11-28   |error| 41.30°</title></circle>
+<circle cx="359.72" cy="231.91" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four024   1992-09-17   |error| 0.13°</title></circle>
+<circle cx="359.80" cy="361.14" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four025   1992-09-18   |error| 111.13°</title></circle>
+<circle cx="384.51" cy="239.65" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four026   1993-07-13   |error| 0.56°</title></circle>
+<circle cx="405.11" cy="245.64" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four027   1994-03-18   |error| 4.03°</title></circle>
+<circle cx="405.20" cy="247.24" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four028   1994-03-19   |error| 0.94°</title></circle>
+<circle cx="408.71" cy="249.58" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four029   1994-05-01   |error| 2.05°</title></circle>
+<circle cx="435.82" cy="262.86" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four030   1995-03-24   |error| 9.81°</title></circle>
+<circle cx="452.97" cy="262.68" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four031   1995-10-17   |error| 0.08°</title></circle>
+<circle cx="456.75" cy="263.17" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four032   1995-12-01   |error| 0.15°</title></circle>
+<circle cx="457.78" cy="264.18" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four033   1995-12-14   |error| 0.87°</title></circle>
+<circle cx="467.55" cy="267.95" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four034   1996-04-10   |error| 0.68°</title></circle>
+<circle cx="484.54" cy="272.25" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four035   1996-11-01   |error| 0.64°</title></circle>
+<circle cx="484.63" cy="272.61" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four036   1996-11-02   |error| 0.00°</title></circle>
+<circle cx="484.71" cy="272.70" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four037   1996-11-03   |error| 0.17°</title></circle>
+<circle cx="514.30" cy="222.68" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four038   1997-10-26   |error| 114.58°</title></circle>
+<circle cx="575.21" cy="303.19" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four039   1999-10-31   |error| 0.08°</title></circle>
+<circle cx="577.61" cy="304.48" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four040   1999-11-29   |error| 0.51°</title></circle>
+<circle cx="577.70" cy="304.42" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four041   1999-11-30   |error| 0.61°</title></circle>
+<circle cx="641.34" cy="313.66" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four042   2002-01-06   |error| 21.43°</title></circle>
+<circle cx="705.00" cy="346.56" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four043   2004-02-13   |error| 0.22°</title></circle>
+<circle cx="722.15" cy="353.77" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four044   2004-09-07   |error| 2.14°</title></circle>
+<circle cx="722.23" cy="349.18" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four045   2004-09-08   |error| 6.73°</title></circle>
+<circle cx="722.32" cy="352.75" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four046   2004-09-09   |error| 0.08°</title></circle>
+<circle cx="724.38" cy="352.64" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four047   2004-10-04   |error| 1.15°</title></circle>
+<circle cx="724.47" cy="352.67" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four048   2004-10-05   |error| 1.08°</title></circle>
+<circle cx="729.44" cy="354.13" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four049   2004-12-04   |error| 0.69°</title></circle>
+<circle cx="729.53" cy="354.08" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four050   2004-12-05   |error| 0.58°</title></circle>
+<circle cx="729.61" cy="354.11" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four051   2004-12-06   |error| 0.64°</title></circle>
+<circle cx="746.43" cy="360.52" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>four052   2005-06-27   |error| 1.23°</title></circle>
+<text x="805.00" y="192.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Median error</text>
+<text x="803.00" y="231.00" font-size="34" fill="#162f41" font-weight="700" text-anchor="start">1.02°</text>
+<path d="M805.00 250.00 L994.00 250.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="805.00" y="276.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Within 5°</text>
+<text x="993.00" y="276.00" font-size="16" fill="#08766e" font-weight="700" text-anchor="end">36 / 52</text>
+<text x="805.00" y="308.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Over 90°</text>
+<text x="993.00" y="308.00" font-size="16" fill="#bd5031" font-weight="700" text-anchor="end">3 / 52</text>
+<text x="805.00" y="340.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Largest</text>
+<text x="993.00" y="340.00" font-size="16" fill="#162f41" font-weight="700" text-anchor="end">117.0°</text>
+<text x="38.00" y="445.00" font-size="21" fill="#162f41" font-weight="700" text-anchor="start">Three targets</text>
+<text x="762.00" y="445.00" font-size="16" fill="#466071" font-weight="400" text-anchor="end">64 sessions</text>
+<path d="M96.00 652.00 L762.00 652.00" stroke="#d8e2e3" stroke-width="1.2"/>
+<text x="83.00" y="657.00" font-size="14" fill="#466071" font-weight="400" text-anchor="end">−180°</text>
+<path d="M96.00 605.25 L762.00 605.25" stroke="#d8e2e3" stroke-width="1.2"/>
+<text x="83.00" y="610.25" font-size="14" fill="#466071" font-weight="400" text-anchor="end">−90°</text>
+<path d="M96.00 558.50 L762.00 558.50" stroke="#b6c8cc" stroke-width="1.2"/>
+<text x="83.00" y="563.50" font-size="14" fill="#466071" font-weight="400" text-anchor="end">0°</text>
+<path d="M96.00 511.75 L762.00 511.75" stroke="#d8e2e3" stroke-width="1.2"/>
+<text x="83.00" y="516.75" font-size="14" fill="#466071" font-weight="400" text-anchor="end">90°</text>
+<path d="M96.00 465.00 L762.00 465.00" stroke="#d8e2e3" stroke-width="1.2"/>
+<text x="83.00" y="470.00" font-size="14" fill="#466071" font-weight="400" text-anchor="end">180°</text>
+<path d="M96.00 465.00 L96.00 652.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="96.00" y="674.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">1984</text>
+<path d="M217.08 465.00 L217.08 652.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="217.08" y="674.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">1988</text>
+<path d="M338.17 465.00 L338.17 652.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="338.17" y="674.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">1992</text>
+<path d="M459.25 465.00 L459.25 652.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="459.25" y="674.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">1996</text>
+<path d="M580.33 465.00 L580.33 652.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="580.33" y="674.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">2000</text>
+<path d="M701.42 465.00 L701.42 652.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="701.42" y="674.00" font-size="15" fill="#466071" font-weight="400" text-anchor="middle">2004</text>
+<path d="M96.0 614.7 L98.5 615.5 L101.0 616.3 L103.5 617.1 L106.0 617.9 L108.5 618.7 L111.0 619.6 L113.5 620.4 L116.0 621.2 L118.5 622.0 L121.0 622.8 L123.5 623.6 L126.0 624.4 L128.5 625.2 L131.1 626.0 L133.6 626.8 L136.1 627.6 L138.6 628.4 L141.1 629.2 L143.6 630.0 L146.1 630.8 L148.6 631.5 L151.1 632.3 L153.6 633.1 L156.1 633.9 L158.6 634.7 L161.1 635.5 L163.6 636.3 L166.1 637.1 L168.6 637.9 L171.1 638.6 L173.6 639.4 L176.1 640.2 L178.6 641.0 L181.1 641.8 L183.6 642.6 L186.1 643.3 L188.6 644.1 L191.1 644.9 L193.6 645.7 L196.2 646.5 L198.7 647.2 L201.2 648.0 L203.7 648.8 L206.2 649.6 L208.7 650.4 L211.2 651.1 L213.7 651.9 M216.2 465.7 L218.7 466.5 L221.2 467.2 L223.7 468.0 L226.2 468.8 L228.7 469.6 L231.2 470.4 L233.7 471.1 L236.2 471.9 L238.7 472.7 L241.2 473.5 L243.7 474.3 L246.2 475.0 L248.7 475.8 L251.2 476.6 L253.7 477.4 L256.2 478.2 L258.7 479.0 L261.2 479.7 L263.8 480.5 L266.3 481.3 L268.8 482.1 L271.3 482.9 L273.8 483.7 L276.3 484.5 L278.8 485.3 L281.3 486.1 L283.8 486.9 L286.3 487.6 L288.8 488.4 L291.3 489.2 L293.8 490.0 L296.3 490.8 L298.8 491.6 L301.3 492.4 L303.8 493.2 L306.3 494.0 L308.8 494.8 L311.3 495.6 L313.8 496.4 L316.3 497.3 L318.8 498.1 L321.3 498.9 L323.8 499.7 L326.3 500.5 L328.8 501.3 L331.4 502.1 L333.9 502.9 L336.4 503.8 L338.9 504.6 L341.4 505.4 L343.9 506.2 L346.4 507.1 L348.9 507.9 L351.4 508.7 L353.9 509.5 L356.4 510.4 L358.9 511.2 L361.4 512.0 L363.9 512.9 L366.4 513.7 L368.9 514.5 L371.4 515.4 L373.9 516.2 L376.4 517.0 L378.9 517.9 L381.4 518.7 L383.9 519.6 L386.4 520.4 L388.9 521.3 L391.4 522.1 L393.9 523.0 L396.5 523.8 L399.0 524.7 L401.5 525.5 L404.0 526.4 L406.5 527.2 L409.0 528.1 L411.5 528.9 L414.0 529.8 L416.5 530.7 L419.0 531.5 L421.5 532.4 L424.0 533.3 L426.5 534.1 L429.0 535.0 L431.5 535.9 L434.0 536.7 L436.5 537.6 L439.0 538.5 L441.5 539.3 L444.0 540.2 L446.5 541.1 L449.0 541.9 L451.5 542.8 L454.0 543.7 L456.5 544.6 L459.0 545.4 L461.5 546.3 L464.1 547.2 L466.6 548.1 L469.1 548.9 L471.6 549.8 L474.1 550.7 L476.6 551.6 L479.1 552.4 L481.6 553.3 L484.1 554.2 L486.6 555.1 L489.1 556.0 L491.6 556.8 L494.1 557.7 L496.6 558.6 L499.1 559.5 L501.6 560.4 L504.1 561.2 L506.6 562.1 L509.1 563.0 L511.6 563.9 L514.1 564.7 L516.6 565.6 L519.1 566.5 L521.6 567.4 L524.1 568.3 L526.6 569.1 L529.2 570.0 L531.7 570.9 L534.2 571.8 L536.7 572.6 L539.2 573.5 L541.7 574.4 L544.2 575.2 L546.7 576.1 L549.2 577.0 L551.7 577.9 L554.2 578.7 L556.7 579.6 L559.2 580.5 L561.7 581.3 L564.2 582.2 L566.7 583.1 L569.2 583.9 L571.7 584.8 L574.2 585.7 L576.7 586.5 L579.2 587.4 L581.7 588.2 L584.2 589.1 L586.7 589.9 L589.2 590.8 L591.7 591.7 L594.2 592.5 L596.8 593.4 L599.3 594.2 L601.8 595.1 L604.3 595.9 L606.8 596.8 L609.3 597.6 L611.8 598.4 L614.3 599.3 L616.8 600.1 L619.3 601.0 L621.8 601.8 L624.3 602.6 L626.8 603.5 L629.3 604.3 L631.8 605.2 L634.3 606.0 L636.8 606.8 L639.3 607.6 L641.8 608.5 L644.3 609.3 L646.8 610.1 L649.3 610.9 L651.8 611.8 L654.3 612.6 L656.8 613.4 L659.3 614.2 L661.8 615.0 L664.4 615.9 L666.9 616.7 L669.4 617.5 L671.9 618.3 L674.4 619.1 L676.9 619.9 L679.4 620.7 L681.9 621.5 L684.4 622.3 L686.9 623.1 L689.4 623.9 L691.9 624.7 L694.4 625.5 L696.9 626.3 L699.4 627.1 L701.9 627.9 L704.4 628.7 L706.9 629.5 L709.4 630.3 L711.9 631.1 L714.4 631.9 L716.9 632.7 L719.4 633.5 L721.9 634.3 L724.4 635.1 L726.9 635.8 L729.5 636.6 L732.0 637.4 L734.5 638.2 L737.0 639.0 L739.5 639.8 L742.0 640.6 L744.5 641.3 L747.0 642.1 L749.5 642.9 L752.0 643.7 L754.5 644.5 L757.0 645.2 L759.5 646.0 L762.0 646.8" stroke="#365e99" fill="none" stroke-width="2.6"/>
+<circle cx="158.23" cy="465.19" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three001   1986-01-20   |error| 35.67°</title></circle>
+<circle cx="224.20" cy="472.32" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three002   1988-03-26   |error| 7.13°</title></circle>
+<circle cx="224.28" cy="469.00" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three003   1988-03-27   |error| 0.76°</title></circle>
+<circle cx="246.50" cy="506.96" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three004   1988-12-20   |error| 58.31°</title></circle>
+<circle cx="277.98" cy="508.65" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three005   1990-01-04   |error| 40.95°</title></circle>
+<circle cx="278.06" cy="501.10" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three006   1990-01-05   |error| 26.40°</title></circle>
+<circle cx="278.92" cy="487.11" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three007   1990-01-16   |error| 0.83°</title></circle>
+<circle cx="280.56" cy="487.78" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three008   1990-02-04   |error| 0.35°</title></circle>
+<circle cx="280.64" cy="505.46" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three009   1990-02-05   |error| 34.39°</title></circle>
+<circle cx="283.05" cy="495.60" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three010   1990-03-06   |error| 15.18°</title></circle>
+<circle cx="283.13" cy="644.77" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three011   1990-03-07   |error| 57.64°</title></circle>
+<circle cx="309.81" cy="497.16" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three012   1991-01-23   |error| 0.08°</title></circle>
+<circle cx="310.07" cy="507.21" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three013   1991-01-27   |error| 19.30°</title></circle>
+<circle cx="335.11" cy="639.85" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three014   1991-11-25   |error| 103.08°</title></circle>
+<circle cx="346.69" cy="509.42" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three015   1992-04-12   |error| 0.99°</title></circle>
+<circle cx="371.06" cy="651.66" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three016   1993-01-31   |error| 100.59°</title></circle>
+<circle cx="371.14" cy="468.29" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three017   1993-02-01   |error| 93.58°</title></circle>
+<circle cx="371.91" cy="527.53" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three018   1993-02-11   |error| 19.62°</title></circle>
+<circle cx="389.06" cy="523.90" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three019   1993-09-06   |error| 0.06°</title></circle>
+<circle cx="398.08" cy="477.29" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three020   1993-12-23   |error| 93.55°</title></circle>
+<circle cx="402.72" cy="496.43" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three021   1994-02-17   |error| 61.28°</title></circle>
+<circle cx="405.28" cy="533.50" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three022   1994-03-20   |error| 7.26°</title></circle>
+<circle cx="413.59" cy="519.99" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three023   1994-06-29   |error| 21.30°</title></circle>
+<circle cx="429.65" cy="482.07" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three024   1995-01-08   |error| 104.69°</title></circle>
+<circle cx="434.62" cy="540.11" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three025   1995-03-09   |error| 1.37°</title></circle>
+<circle cx="434.79" cy="538.29" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three026   1995-03-11   |error| 2.23°</title></circle>
+<circle cx="445.51" cy="534.46" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three027   1995-07-19   |error| 14.66°</title></circle>
+<circle cx="454.35" cy="546.10" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three028   1995-11-02   |error| 2.63°</title></circle>
+<circle cx="461.72" cy="548.37" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three029   1996-01-30   |error| 0.66°</title></circle>
+<circle cx="464.13" cy="547.85" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three030   1996-02-28   |error| 2.60°</title></circle>
+<circle cx="481.45" cy="540.90" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three031   1996-09-24   |error| 25.88°</title></circle>
+<circle cx="481.64" cy="559.16" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three032   1996-09-27   |error| 9.26°</title></circle>
+<circle cx="481.88" cy="521.49" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three033   1996-09-30   |error| 63.26°</title></circle>
+<circle cx="492.00" cy="558.18" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three034   1997-01-30   |error| 0.78°</title></circle>
+<circle cx="523.48" cy="650.49" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three035   1998-02-14   |error| 157.59°</title></circle>
+<circle cx="543.21" cy="577.98" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three036   1998-10-10   |error| 7.92°</title></circle>
+<circle cx="543.64" cy="580.84" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three037   1998-10-15   |error| 13.38°</title></circle>
+<circle cx="545.62" cy="563.21" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three038   1998-11-08   |error| 23.01°</title></circle>
+<circle cx="557.29" cy="579.28" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three039   1999-03-28   |error| 1.39°</title></circle>
+<circle cx="559.77" cy="598.02" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three040   1999-04-27   |error| 35.03°</title></circle>
+<circle cx="561.92" cy="582.67" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three041   1999-05-23   |error| 2.76°</title></circle>
+<circle cx="562.01" cy="602.66" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three042   1999-05-24   |error| 41.18°</title></circle>
+<circle cx="575.04" cy="567.63" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three043   1999-10-29   |error| 33.84°</title></circle>
+<circle cx="577.36" cy="586.57" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three044   1999-11-26   |error| 0.31°</title></circle>
+<circle cx="577.44" cy="586.64" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three045   1999-11-27   |error| 0.20°</title></circle>
+<circle cx="577.52" cy="586.53" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three046   1999-11-28   |error| 0.42°</title></circle>
+<circle cx="586.46" cy="465.94" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three047   2000-03-14   |error| 124.25°</title></circle>
+<circle cx="586.54" cy="588.53" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three048   2000-03-15   |error| 0.27°</title></circle>
+<circle cx="586.71" cy="647.86" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three049   2000-03-17   |error| 114.42°</title></circle>
+<circle cx="587.30" cy="589.75" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three050   2000-03-25   |error| 1.53°</title></circle>
+<circle cx="588.86" cy="589.83" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three051   2000-04-12   |error| 0.23°</title></circle>
+<circle cx="588.95" cy="589.60" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three052   2000-04-13   |error| 0.22°</title></circle>
+<circle cx="589.11" cy="608.07" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three053   2000-04-15   |error| 35.15°</title></circle>
+<circle cx="589.88" cy="595.82" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three054   2000-04-25   |error| 10.15°</title></circle>
+<circle cx="594.51" cy="551.42" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three055   2000-06-20   |error| 78.95°</title></circle>
+<circle cx="594.68" cy="648.89" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three056   2000-06-22   |error| 108.74°</title></circle>
+<circle cx="596.15" cy="592.59" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three057   2000-07-09   |error| 0.28°</title></circle>
+<circle cx="604.46" cy="580.06" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three058   2000-10-18   |error| 29.13°</title></circle>
+<circle cx="631.73" cy="638.11" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three059   2001-09-12   |error| 66.37°</title></circle>
+<circle cx="731.93" cy="630.30" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three060   2005-01-03   |error| 12.95°</title></circle>
+<circle cx="732.01" cy="645.96" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three061   2005-01-04   |error| 17.19°</title></circle>
+<circle cx="732.10" cy="635.80" r="4.45" fill="#08766e" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three062   2005-01-05   |error| 2.37°</title></circle>
+<circle cx="733.14" cy="651.84" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three063   2005-01-17   |error| 27.26°</title></circle>
+<circle cx="734.33" cy="470.70" r="4.45" fill="#bd5031" fill-opacity=".88" stroke="white" stroke-width=".95"><title>three064   2005-02-01   |error| 36.62°</title></circle>
+<text x="805.00" y="474.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Median error</text>
+<text x="803.00" y="513.00" font-size="34" fill="#162f41" font-weight="700" text-anchor="start">16.19°</text>
+<path d="M805.00 532.00 L994.00 532.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="805.00" y="558.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Within 5°</text>
+<text x="993.00" y="558.00" font-size="16" fill="#08766e" font-weight="700" text-anchor="end">23 / 64</text>
+<text x="805.00" y="590.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Over 90°</text>
+<text x="993.00" y="590.00" font-size="16" fill="#bd5031" font-weight="700" text-anchor="end">9 / 64</text>
+<text x="805.00" y="622.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Largest</text>
+<text x="993.00" y="622.00" font-size="16" fill="#162f41" font-weight="700" text-anchor="end">157.6°</text>
+<path d="M38.00 697.00 L1000.00 697.00" stroke="#d8e2e3" stroke-width="1"/>
+<text x="38.00" y="721.00" font-size="16" fill="#466071" font-weight="400" text-anchor="start">Signed phase wraps at ±180°. Points use local ranging data and a fixed calibration. The curve uses the date.</text>
+<text x="38.00" y="745.00" font-size="15" fill="#466071" font-weight="400" text-anchor="start">Errors compare each local phase directly with DE421. This comparison was added after the original scores.</text>
+</g>
+</svg>
