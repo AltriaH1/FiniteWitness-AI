@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Five lunar reflectors
+
+[Prespecified predictions](Reflector-plan.md) · [Ten distances](Reflector-chords.csv) · [Missing laser echoes](Reflector-echoes.csv) · [Phase transfer](Reflector-phases.csv) · [Code](Reflector-trial.zip)
+
+A separate experiment tested 860 navigation-based predictions on the Apollo 15 reflector. [Results on all 124 test dates](Laser155-results.md) · [Daily table](Laser155-days.csv) · [Audit](Laser155-results.zip) · [Original plan](Laser155.md)
+
 ## Resolution inside matter
 
 [Read the preprint](Angular-gravity.pdf) · [Markdown](Angular-gravity.md) · [Reproduction guide](Resolution-guide.md) · [Code, proofs and tables](Angular-gravity.zip) · [Download the experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Resolution-lab.html)
