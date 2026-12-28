@@ -2,6 +2,17 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Local gravity and lunar distance
+
+[Reproduction guide](Gravity-guide.md) · [Download the bilingual offline reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Gravity-lab.html) · [336-epoch data table](Orbit-epochs.csv)
+
+| Question | Paper | Text | Sources |
+|---|---|---|---|
+| How much lunar information survives in untimed satellite curves? | [Orbit geometry](Orbit-compass.pdf) | [Markdown](Orbit-compass.md) | [Records, geometry and score](Orbit-compass.zip) |
+| How many local probes separate point sources? | [Measurement counts](Gravity-probes.pdf) | [Markdown](Gravity-probes.md) | [Exact certificates](Gravity-probes.zip) |
+
+Read Lean source directly for [the local probes](LocalGravity.lean), [the scaling identities](OrbitLaw.lean) or [the arc update](ArcRecover.lean). Only selected mathematical steps have been formalized.
+
 ## Trajectory geometry
 The [study guide](Trajectory-guide.md) links the two papers, separate source ZIPs, the offline data reader and CSV tables. The guide also lists the archive digests and explains what the tests can establish.
 
