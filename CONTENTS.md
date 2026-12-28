@@ -22,7 +22,8 @@ Separate archival records, excluded from the preprint count. Each results page l
 - [A reflector map and 147 hidden echoes](preprints/Reflector-results.md)
 - [Lunar phase from individual nights](preprints/Earlier-results.md)
 - [The solar tide and three failed transfers](preprints/Solar-results.md)
-- [A calendar from randomly reoriented curves, protocol](preprints/Calendar-plan.md)
+- [The shuffled calendar and relative directions of flight](preprints/Sky-results.md) · [Predictions](preprints/Sky-calls.md) · [Day protocol](preprints/Calendar-plan.md) · [Direction protocol](preprints/Snapshot-plan.md)
+- [Nine views of a folded Kepler ellipse](preprints/Nine-readings.md) · [Lean proof and checks](preprints/Two-readings.zip)
 
 ## Resolution inside matter
 

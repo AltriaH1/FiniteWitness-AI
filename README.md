@@ -6,6 +6,18 @@
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
 
+## Which way did the satellites fly?
+
+Erase the arrows on every satellite track. Rotate or reflect each group, change its scale and shuffle the dates. From one instant at a time, the algorithm recovered **every relative arrow in 1,728 groups**. It could reverse a whole group and still fit. A direct check used the positions before and after each target instant.
+
+The two processed orbit products cover the same 72 days. Together they contain 177,213 tracks and 89,652 distinct satellite–epoch pairs. Their shared inputs and force models limit what the result says about gravity.
+
+[Read the results](preprints/Sky-results.md) · [Inspect the forecasts made before scoring](preprints/Sky-calls.md) · [Check with Python](preprints/Sky-results.md#check-it-locally)
+
+[![Two numbers per group still trace an orbit](preprints/Sky-pairs.svg)](preprints/Sky-results.md)
+
+The separate calendar fit missed by almost half a year on nine issued estimates. [See all 72 dates at both centres](preprints/Season-errors.svg). For the ideal geometry behind the unordered fit, see [why nine distinct readings suffice](preprints/Nine-readings.md).
+
 ## Can four echoes predict a fifth?
 
 We used laser measurements from France to map five reflectors on the Moon. At Apache Point in New Mexico we hid every usable echo from one reflector, then predicted its range from the other four. The error on a typical session was **5.00 metres**. The test used processed observations and a local trajectory model.
@@ -17,8 +29,6 @@ We used laser measurements from France to map five reflectors on the Moon. At Ap
 | Epoch labels on satellite curves | A calibrated lunar distance estimate with 0.285% median error on 124 dates. A simpler baseline did slightly better. | [Apollo 15](preprints/Laser155-results.md) |
 | The date of a laser session | A slow lunar phase with a 2.52° median discrepancy using four targets. The three-target test failed. | [Back to 1984](preprints/Earlier-results.md) |
 | Later solar positions | Two longer blocks of data each recovered a year in a separate search. All three absolute response forecasts failed. | [Solar tide](preprints/Solar-results.md) |
-
-**Now testing** · [How much of a year is visible in shuffled satellite curves?](preprints/Calendar-plan.md) The new protocol removes the common orientation, dates and units from the estimator. Orbit products already incorporate gravitational models.
 
 These [research records](preprints/README.md) include unsuccessful tests and release commitments. They are separate from the preprint count.
 
