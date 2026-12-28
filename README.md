@@ -1,12 +1,29 @@
 # FiniteWitness-AI
 
-[All 47 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Reproduction files](preprints/Evidence-34.zip)
+[All 49 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Trajectory materials](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
 
-## Three places to start
+## From spacecraft tracks to a clock
+
+**What survives if you erase every timestamp?** In two tests on processed [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) trajectories, 257 ordered positions per arc retained enough information to fit a clock and a small annual change in the Sun’s apparent distance. Each dot below comes from a separate fit. Two branches appear because an axis alone does not tell us which end points to the Sun.
+
+[![Solar range versus the inferred undirected axis in TESS and Chandra, with the two independently fitted ellipses](preprints/Orbit-pair.png)](preprints/Wire-orbit.pdf#page=13)
+
+| Sample | Arcs | Median absolute duration error | Fitted Earth-orbit eccentricity |
+|---|---:|---:|---:|
+| TESS | 30 | 7.64 s | 0.01686 |
+| Chandra | 24 | 0.115 s | 0.01645 |
+
+The pipeline uses a known frame, length scale and physical priors. Its worst Chandra solar-axis error is **58.3°**. A separate test used 33 new arcs to predict the periodic time correction at marked archive joins. It bracketed 32 steps, compared with 2 using a fixed offset. These tests recover information encoded in trajectory products and archive conventions. They provide no independent evidence for a new force.
+
+**[Read the paper](preprints/Wire-orbit.pdf)** · [Explore the curves offline](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbit-lab.html) · [Study guide and failures](preprints/Trajectory-guide.md) · [Reproduce the fits](preprints/Wire-orbit.zip)
+
+**When can two laws give the same tracks?** For position forces with arbitrary quadratic velocity terms, [a sharp finite test](preprints/Fourteen-jets.pdf) needs fourteen carefully chosen initial velocities in three dimensions, repeated at every point of an open region. The [integer checker](preprints/fourteen.py) compares accelerations and jerks directly. The [source archive](preprints/Fourteen-jets.zip) includes three Lean modules. Neither result has been peer reviewed.
+
+## Three more places to start
 
 | If you have | Try this | What to check |
 |---|---|---|
@@ -22,7 +39,7 @@ OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They awa
 
 **Which configurations are extremal?** [Four pairs of antipodal spherical caps](preprints/Eight-caps.pdf) can undergo a discontinuous change in optimal placement as their radius varies. A separate [four-phase problem](preprints/Four-labels.md) gives a sharp ratio of $\sqrt{3}/2$ for zero-diagonal Hermitian objectives and identifies the equality geometry.
 
-[Download the evidence collection](preprints/Evidence-34.zip) for the 34 additions to the index. Each paper has its own directory. Five include an offline interactive experiment. Run `python preprints/verify_archive.py` to verify the ZIP before unpacking. The check reads the files without running their code.
+[Download the evidence collection](preprints/Evidence-34.zip) for the earlier 34 additions to the index. Each paper has its own directory. Five include an offline interactive experiment. Run `python preprints/verify_archive.py` to verify the ZIP before unpacking. The check reads the files without running their code.
 
 ## Questions and proofs
 
@@ -115,7 +132,7 @@ python check_fano.py
 
 ## 中文导读
 
-[从哪里开始读](Guide.zh.md) · [47 篇预印本](CONTENTS.md) · [34 篇新增稿件的复算材料](preprints/Evidence-34.zip)
+[从哪里开始读](Guide.zh.md) · [49 篇预印本](CONTENTS.md) · [34 篇新增稿件的复算材料](preprints/Evidence-34.zip)
 
 一张表只缺几个数，小块上的误差还管得住整张表吗？先试[十个格子的例子](preprints/Missing-rates.pdf)，再看[完整表格的精确界限](preprints/Ray-bounds.pdf)。想看观测实验，可以从[一次猜错的日期](preprints/Tidal-clock.pdf#page=25)读起。
 
