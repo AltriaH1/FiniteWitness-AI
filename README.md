@@ -1,10 +1,22 @@
 # FiniteWitness-AI
 
-[All 49 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Trajectory materials](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 51 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Can a badly wrong mass still tell us the distance to the Moon?
+
+In one satellite snapshot a joint fit put the Moon **627,028 km** away. The reference value was **406,515 km**. The inferred lunar mass was also far too large. Yet dividing the inferred mass by the fourth power of the inferred distance cancelled nearly all the error.
+
+[**Try the bilingual offline reader**](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Gravity-lab.html) · [Read the orbit paper](preprints/Orbit-compass.pdf) · [Check a row](preprints/Orbit-epochs.csv) · [Reproduce the results](preprints/Gravity-guide.md)
+
+[![Thirty-two ESA/ESOC regular-date medians of the fitted cubic signal plotted against inverse reference lunar distance, with three fixed log slopes](preprints/Orbit-power.png)](preprints/Orbit-compass.pdf#page=19)
+
+A second experiment fitted the cubic signal without imposing a lunar mass–distance relation. Its slope against inverse lunar distance in log space was **4.048** across 32 regular dates from ESA/ESOC. Removing two samples per satellite disrupted the inversion. Correcting the sampling geometry restored a slope of **4.015** on the same dates. These are fitted navigation orbit products, already informed by physical models. This is a test of the information retained in a representation.
+
+A related [mathematical paper](preprints/Gravity-probes.pdf) asks how many directional measurements are enough to separate two or three sources. The final reader tab lets you probe two different positive triples that agree to second and third order. [Lean source](preprints/LocalGravity.lean) · [Scope of formal verification](preprints/Gravity-guide.md#what-lean-checks)
 
 ## From spacecraft tracks to a clock
 
@@ -132,7 +144,7 @@ python check_fano.py
 
 ## 中文导读
 
-[从哪里开始读](Guide.zh.md) · [49 篇预印本](CONTENTS.md) · [34 篇新增稿件的复算材料](preprints/Evidence-34.zip)
+[从哪里开始读](Guide.zh.md) · [51 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
 
 一张表只缺几个数，小块上的误差还管得住整张表吗？先试[十个格子的例子](preprints/Missing-rates.pdf)，再看[完整表格的精确界限](preprints/Ray-bounds.pdf)。想看观测实验，可以从[一次猜错的日期](preprints/Tidal-clock.pdf#page=25)读起。
 
