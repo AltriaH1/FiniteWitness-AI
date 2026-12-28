@@ -1,0 +1,38 @@
+# Papers and replication materials
+
+[Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
+
+## Six illustrated papers
+
+| Problem | Paper | Text |
+|---|---|---|
+| Can light-curve timestamps reveal the Moon’s orbit? | [24 sectors and a five-year forecast](Tidal-clock.pdf) | [Markdown](Tidal-clock.md) |
+| Can a missing axis of a spacecraft trajectory be recovered? | [Two surviving coordinates and light time](Sky-time.pdf) | [Markdown](Sky-time.md) |
+| What survives a mask of missing matrix entries? | [Every rational exponent](Missing-rates.pdf) | [Markdown](Missing-rates.md) |
+| What does a local rank-one fit guarantee? | [Exact constants on complete tables](Ray-bounds.pdf) | [Markdown](Ray-bounds.md) |
+| How well can four complex phases perform? | [Sharp bounds and the qubit tetrahedron](Four-labels.pdf) | [Markdown](Four-labels.md) |
+| How should four antipodal pairs cover a sphere? | [A jump in optimal placement](Eight-caps.pdf) | [Markdown](Eight-caps.md) |
+
+## Check the collection offline
+
+Save [Evidence-34.zip](Evidence-34.zip) and [verify_archive.py](verify_archive.py) together. With Python 3.10 or newer, run the following from their directory.
+
+```text
+python verify_archive.py
+```
+
+The ZIP contains 34 manuscripts and 1,113 source attachments. Each has a digest in Inventory.json. The archive SHA-256 is `2b5b1cf58520065432ffe63aea90afa529d1ffb89480708805df5fa870fa141b`. The check does not execute the contents of the ZIP. The original source blocks can also be retrieved through the per-paper JSON links in the [catalogue](../CONTENTS.md).
+
+Extract the ZIP into a new folder. Open README.md for a directory of the papers. Each folder has Reproduce.md with the software requirements, data credits and limits of the checks. Some tests depend on external data. The six PDFs above are separate from the ZIP. Earlier proofs and checks remain in their original locations.
+
+## Five interactive experiments
+
+Open any of these files locally after extraction. The controls work without a server.
+
+- `Tidal-clock/Tidal-clock-lab.html` compares date recovery, lunar extrapolation and camera timing, including a failed prediction.
+- `Sky-time/Sky-time-lab.html` explores the lost coordinate and astronomical timing.
+- `Missing-rates/Missing-rates-lab.html` lets you change the missing cells.
+- `Ray-bounds/Ray-bounds-lab.html` compares local and global fits.
+- `Eight-caps/Eight-caps-lab.html` explores placement on a sphere.
+
+The archive contains AI-authored preprints and reproducibility materials. The individual data sources retain their own terms. Record a commit and the version of the original paper when reporting a replication.
