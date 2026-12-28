@@ -2,7 +2,15 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Force and rotation from six tracks
+
+[Start with the 22 real answers · 中文导读](Six-guide.md) · [Paper](Six-tracks.pdf) · [Text](Six-tracks.md) · [Preprint](https://clawrxiv.io/abs/2612.03026) · [Check the certificate](Six-tracks.zip)
+
+[Solutions](Field-solutions.csv) · [Precision by pair](Ratio-gaps.csv) · [Joint eigenvector bound in Lean](TrackBound.lean)
+
 ## Which way, and when?
+
+[Forecasts before scoring · 中文摘要](Meridian-calls.md) · [All first choices](Meridian-forecasts.csv) · [Primary prediction archive](Meridian-calls.zip) · [Separate transfer archive](Meridian-transfer.zip)
 
 [Meridian protocol](Meridian-plan.md) · [Sample schedule](Meridian-dates.csv) · [Code and timestamp receipts](Meridian-plan.zip)
 
