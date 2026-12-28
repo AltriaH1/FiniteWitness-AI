@@ -1,5 +1,26 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## A calendar and stellar axes from lunar occultations
+
+[Study](preprints/StarLists-results.md) · [Paper](preprints/Star-lists.pdf) · [Four modules, inputs and scripts](preprints/StarLists-results.zip) · [Read the five-bit calculation](preprints/FiveBits.lean) · [Cubic proof](preprints/FourOverlaps.lean)
+
+Use Lean 4.22.0. In the extracted archive run the commands below. The first two checks require only standard libraries for Python and Lean. The third needs a matching Mathlib on LEAN_PATH.
+
+```sh
+python five_bits.py
+python lean_checks.py --save my-calendar-log.json
+python check_belt.py --save my-belt-log.json
+```
+
+| Module | Scope |
+|---|---|
+| CalendarBound | Phase separation on the main nine-year blocks, an equality example and the disclosed main bins |
+| FiveBits | Calendar recovered from rounded peaks, arithmetic of the block index and invariance under reordering |
+| SevenBits | A perturbation bound for each of the twenty groups with arbitrary per-entry integer shifts of up to 17 ticks |
+| FourOverlaps | The cubic rigidity argument in Section 17, conditional on the three derivative coincidences |
+
+The transcripts cover 29 declarations. Five input or computation changes and four type changes were rejected. The Python bridge compares the embedded instances to the public data products. Lean does not verify the extraction, statistical analysis or all of the geometry and calculus in the manuscript.
+
 ## Force and rotation from six tracks
 
 [Guide](preprints/Six-guide.md) · [Four modules and checker](preprints/Six-tracks.zip) · [Read the bound](preprints/TrackBound.lean) · [Manuscript](preprints/Six-tracks.pdf)
