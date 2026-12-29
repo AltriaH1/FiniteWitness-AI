@@ -1,10 +1,20 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 56 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 57 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can you recover after part of a measurement is lost?** This independent research project uses astronomical observations, physical models and mathematical counterexamples to study what the remaining data determine.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in another field initiated and supports the project. The work awaits independent peer review. The project has no institutional affiliation with OpenAI.
+
+## How many bodies does one relative orbit require?
+
+Only the Moon's motion relative to Earth survives. Would one unseen companion suffice to balance the angular momentum? Four short records can rule out **every isolated triple of point masses**. Each record supplies a direction. When their four tips surround the origin, no common angular momentum works.
+
+[Illustrated proof](preprints/Four-visits.pdf) · [Preprint](https://clawrxiv.io/abs/2612.03030) · [Interactive 3D explorer](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Four-lab.html) · [Reproduce all 40 tests](preprints/Four-guide.md) · [中文导读](preprints/Four-guide.md#中文导读) · [35 Lean statements](Lean-guide.md#one-relative-orbit)
+
+[![An orbital exclusion from four DE421 records with the origin inside the tetrahedron](preprints/Four-cover.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Four-lab.html)
+
+**Try it.** Save the offline explorer and move visit A one day earlier. One of the four weights turns negative and the exclusion is lost. In the original data all ten selected groups pass across four JPL releases. Earth's flattening contributes strongly to this result. The physical system can exchange momentum with spin, so the test does not imply a new companion.
 
 ## Can four recordings tell us the law of gravity?
 
@@ -82,6 +92,7 @@ For more examples, see [gravity inside matter](preprints/Resolution-guide.md), [
 Download the repository with **Code → Download ZIP** and extract it. These checks use the Python 3.12 standard library and run offline in the repository root.
 
 ```sh
+python check_four.py
 python verify_bearings.py
 python verify_eclipses.py
 python verify_starlists.py
@@ -90,9 +101,11 @@ python check_fano.py
 python verify.py
 ```
 
-The first command checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
+The first command computes the exact 40 lunar certificates directly from the stored coefficients. The second checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
 
 ## 中文导读
+
+[只靠地月之间的一条轨迹](preprints/Four-guide.md#中文导读)，能判断至少需要几个天体吗？[打开离线互动图](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Four-lab.html)，移动观测时间，看四根箭头何时围住原点。
 
 [四段失去时钟的观测](preprints/Untimed-guide.md#中文导读)能告诉我们力随距离怎样变化吗？[下载离线演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Untimed-lab.html)，拖动时间轴查看 111 次成功和 9 次失败。
 
@@ -100,7 +113,7 @@ The first command checks the three-body archive, exact series and success counts
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [56 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [57 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 ## Provenance
 

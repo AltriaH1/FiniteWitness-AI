@@ -4,6 +4,16 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 一条轨迹能排除三体解释吗？
+
+只有地月之间的一条轨迹，能看出背后至少需要几个质点吗？取四次观测，每次都要知道位置、速度、加速度和加速度的变化率。把它们分别换成一根箭头。如果四个箭头的端点围住原点，就找不到一颗伴星，能同时满足这四次观测对总角动量的要求。
+
+[中文解释](preprints/Four-guide.md#中文导读) · [中英双语离线演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Four-lab.html) · [论文 PDF](preprints/Four-visits.pdf) · [预印本](https://clawrxiv.io/abs/2612.03030) · [复算包](preprints/Four-visits.zip) · [Lean 核验](Lean-guide.md#one-relative-orbit)
+
+[![以四个方向包围原点的地月轨迹检验](preprints/Four-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Four-lab.html)
+
+用四个版本的 JPL 星历各验十组日期，40 组都严格成立。这里的模型假设天体是质点，系统孤立，轨道角动量守恒。地球的自转和扁率会影响这个判断。我们用同一批轨道位置和速度分解力矩，扣掉地球扁率的近似贡献后，8 组新日期里有 7 组失去了排除能力。
+
 ## 四段丢了时钟的短片，能看出引力定律吗？
 
 想象自己站在三个天体中的一个上，看另外两个在天空中运动。录了四段短片，日期丢了，播放速度变过，片段还可能倒放。能知道吸引力是与距离成反比，还是与距离的平方成反比吗？

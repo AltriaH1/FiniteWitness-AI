@@ -1,5 +1,18 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## One relative orbit
+
+[Study and limitations](preprints/Four-guide.md) · [Paper](preprints/Four-visits.pdf) · [Download both modules and the formal logs](preprints/Four-visits.zip)
+
+Run `python check_lift.py` in the extracted directory with Lean 4.22.0 and the corresponding Mathlib on LEAN_PATH. This includes the base module and requires rejection of 35 modified types.
+
+| Module | Statements | Scope |
+| --- | ---: | --- |
+| [Torque](preprints/Torque.lean) | 25 | Differentiation of conserved orbital angular momentum, cofactor balance and one exact integer-scaled lunar exclusion |
+| [Gate](preprints/Gate.lean) | 10 | Local reconstruction from a differentiable normalizer, a positivity test and a loss identity |
+
+The formal proof takes the integer measurements as inputs. The [standalone verifier](check_four.py) works directly on the compressed coefficient records. The full verifier checks the bridge between those coefficients and the stored Lean data. The global geometric and analytic interpolation arguments are separate.
+
 ## Untimed bearings
 
 [Study](preprints/Untimed-guide.md) · [Paper](preprints/Untimed-bearings.pdf) · [Full archive with logs and tests](preprints/Untimed-bearings.zip)
