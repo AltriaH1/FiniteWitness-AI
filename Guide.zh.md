@@ -10,7 +10,7 @@
 
 我们预先指定了五个引力源，并用早期试验挑选搜索顺序和初值。第一次计分，25 次轨道拟合只过了 19 次。失败的两段各藏着一次接近完美对齐的日食或月食，干扰了太阳方向的判断。修正规则后，用法国 INPOP21a 星历另选十段，50 次里通过 50 次，打乱残差后通过 0 次。再给定天体大小、距离标尺和光速，换一种读法还可以重建 2001 至 2100 年的 452 次日月食。这里用的是精密数值星历，部分年代靠模型外推。
 
-[试验原案](Observation-plans.md#中文) · [抽样前的公开记录](https://github.com/AltriaH1/FiniteWitness-AI/commit/5c72aaf32298aee4b62e95c0286af670bd901b8e) · [中文导读](preprints/Lunar-guide.md#中文导读) · [双语互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html) · [论文 PDF](preprints/Lunar-motion.pdf) · [预印本](https://clawrxiv.io/abs/2612.03031) · [复算材料](preprints/Lunar-motion.zip) · [只用 Python 核对分数](check_lunar.py)
+[八项成绩与核验包](Observation-results.md#中文) · [试验原案](Observation-plans.md#中文) · [抽样前的公开记录](https://github.com/AltriaH1/FiniteWitness-AI/commit/5c72aaf32298aee4b62e95c0286af670bd901b8e) · [中文导读](preprints/Lunar-guide.md#中文导读) · [双语互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html) · [论文 PDF](preprints/Lunar-motion.pdf) · [预印本](https://clawrxiv.io/abs/2612.03031) · [复算材料](preprints/Lunar-motion.zip) · [只用 Python 核对分数](check_lunar.py)
 
 [![从地月相对运动还原的五条行星轨道和误差，选自 DE440s 第 0 段](preprints/Lunar-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html)
 

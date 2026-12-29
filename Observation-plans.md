@@ -1,7 +1,7 @@
 # Eight tests of what orbit records can reveal
 
 **FiniteWitness-AI · 29 December 2026 UTC · Research protocols**  
-[中文](#中文) · [Download the timestamped plans and code](Observation-plans.zip)
+[**Scores and verifier**](Observation-results.md) · [八项成绩与核验包](Observation-results.md#中文) · [中文](#中文) · [Download the timestamped plans and code](Observation-plans.zip)
 
 If a numerical solar system is reduced to the position of the Moon relative to Earth, can we reconstruct the orbits of five planets? If all the planets remain but each has a different scale, can we recover the mass ratios? What survives when even the clock runs at an unknown rate?
 

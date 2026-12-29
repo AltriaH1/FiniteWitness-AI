@@ -16,7 +16,7 @@ The first DE440s test missed the declared goal. The revised sign was used on fre
 
 [Illustrated paper](preprints/Lunar-motion.pdf) · [Guide · 中文导读](preprints/Lunar-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03031) · [Interactive explorer](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html) · [Data and code](preprints/Lunar-motion.zip) · [Lean](Lean-guide.md#orbital-torque-and-eclipse-timing)
 
-[Eight study plans](Observation-plans.md) · [Commit before the new draws](https://github.com/AltriaH1/FiniteWitness-AI/commit/5c72aaf32298aee4b62e95c0286af670bd901b8e)
+[All eight results and verifier](Observation-results.md) · [Study plans](Observation-plans.md) · [Commit before the new draws](https://github.com/AltriaH1/FiniteWitness-AI/commit/5c72aaf32298aee4b62e95c0286af670bd901b8e)
 
 ## A lower bound on body count from one orbit
 
