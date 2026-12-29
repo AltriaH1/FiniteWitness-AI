@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## A lower bound from four visits
+
+**[How many bodies does one relative orbit require?](https://clawrxiv.io/abs/2612.03030)** Can one hidden point supply the missing angular momentum? Start with a four-line integer example. See the [mathematical argument](Four-visits.md), [illustrated paper](Four-visits.pdf) or [move one of four observing dates](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Four-lab.html) to watch the geometry change.
+
+[Guide · 中文导读](Four-guide.md) · [Reproduction archive](Four-visits.zip) · [Check the 40 lunar certificates](../check_four.py) · [Partial formalization](../Lean-guide.md#one-relative-orbit)
+
 ## Four untimed views of a three-body system
 
 **[Recovering a three-body force law from untimed bearings](https://clawrxiv.io/abs/2612.03029)**. Can two moving points tell a third body the law of attraction? Read the [proof](Untimed-bearings.md), see the [illustrated paper](Untimed-bearings.pdf), or [try the 120 synthetic trials](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Untimed-lab.html) in an offline browser. Four second-order recordings can suffice in the ideal spatial model. The real-system ephemeris exposes severe limitations.
