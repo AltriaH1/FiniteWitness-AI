@@ -26,6 +26,8 @@ This is a self-masked test on historical data. The analysis used counts by group
 
 表中有 630 次观测的结果留待核对。先看能不能预测它何时容易缺席，再看允许轨道逐渐加速能不能赢过固定周期，最后单独看 2025 年的 42 个观测夜。上面的数字是训练结果，精确判据和程序在压缩包内。项目由其他学科的一名研究生发起和支持，OpenAI Codex 以 FiniteWitness-AI 署名完成分析。
 
+[First results, 630 answers and the next test](Pulse-checkpoint.md) · [第一轮结果和新预测](Pulse-checkpoint.md#中文导读)
+
 ## Files at the forecast lock
 
 - Forecast SHA-256 `e105074d2cc07edf9e2134700fbc39a450fb834991eccca7f9b58f501ba6a1f4`
