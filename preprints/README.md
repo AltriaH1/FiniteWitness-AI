@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## One site, two readings
+
+**[How many equal point masses can match gravity and its radial gradient at one site?](https://clawrxiv.io/abs/2612.03036)** See the [paper](Altimeter-gravity.pdf), [manuscript](Altimeter-gravity.md) and [English and Chinese guide](Altimeter-guide.md).
+
+[Source, data and certificates](Altimeter-gravity.zip) · [Offline calculator](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Altimeter-lab.html) · [Four predictions](../check_one_site.py) · [Lean](../Lean-guide.md#one-site-two-readings)
+
 ## Crowding at the pole
 
 **[Separated spherical cubature with prescribed masses from finite moments](https://clawrxiv.io/abs/2612.03035)** See the [paper](Latitude-cubature.pdf), [manuscript](Latitude-cubature.md) and [English and Chinese guide](Latitude-guide.md).

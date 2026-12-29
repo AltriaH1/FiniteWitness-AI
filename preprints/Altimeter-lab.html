@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One site, two readings · FiniteWitness-AI</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f35;--teal:#00695f;--rust:#a4401c;--mint:#dfeee9;--rose:#f9e8de;--muted:#49626c;--line:#cdd9d5;margin:0;background:#f5f5ee;color:var(--ink);font:17px/1.6 'Segoe UI',Arial,'Microsoft YaHei',sans-serif}
+main{width:min(1110px,92vw);margin:0 auto;padding:21px 0 52px}header,.row,nav,.legend,.dual{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+nav{gap:6px}.label,.chapter,h3{font-size:.77rem;font-weight:750;text-transform:uppercase;letter-spacing:.096em;color:var(--teal)}.chapter{display:block;margin:0 0 12px}
+button{font:inherit;font-size:15px;color:var(--teal);border:1px solid var(--line);border-radius:5px;padding:.32rem .8rem;background:white;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,input:focus-visible{outline:3px solid #c46e22;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Cambria,Georgia,'Songti SC',serif;line-height:1.12}h1{font-size:clamp(36px,5.6vw,68px);letter-spacing:-.033em;margin-bottom:16px}
+h2{font-size:clamp(24px,3.6vw,39px);max-width:32ch;margin-bottom:14px}
+p{max-width:74ch}p+p{margin-top:.8em}.intro{padding:44px 0 28px}.intro p{font-size:clamp(16px,2.3vw,20px);color:var(--muted);max-width:78ch}
+.grid{display:grid;grid-template-columns:1.03fr .97fr;gap:20px;align-items:start}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(15px,3vw,32px);min-width:0}
+section{padding:32px 0;border-top:1px solid var(--line)}section.first{border:none;padding-top:0}.sheet p{font-size:16px}.controls{margin-top:20px}
+label{display:block;margin-top:16px;font-weight:650;font-size:.95em}output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal)}input{display:block;width:100%;margin:12px 0;accent-color:var(--teal);cursor:pointer}
+small,.muted,figcaption{display:block;font-size:14px;color:var(--muted)}.end{font-size:12px;color:var(--muted);margin-top:-7px}
+figure{margin:0;min-width:0}canvas{display:block;width:100%;height:auto;max-width:100%}figcaption{margin-top:8px}
+.rule,.proof{margin-top:17px;border-left:4px solid var(--teal);background:var(--mint);padding:14px 16px}
+.proof{background:var(--rose);border-color:var(--rust)}.rule b{color:var(--teal)}.proof b{color:var(--rust)}
+.big{font-size:clamp(23px,3.2vw,36px);line-height:1.28;font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal)}.big.strong{color:var(--rust)}
+sup{font-size:.64em;line-height:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.pair>div{padding:13px;border-radius:6px;background:var(--mint)}.pair>div+div{background:var(--rose)}
+.selected{outline:2px solid var(--ink);outline-offset:2px}summary{color:var(--teal);cursor:pointer;font-weight:650}details{margin:18px 0 0}details>p,details>small{margin-top:11px}.formula{font:1.06em Cambria,Georgia,serif;background:#f4f7f6;padding:11px 14px;border-radius:6px;line-height:1.7}
+.note{font-size:15px;color:var(--muted);margin:18px 0 0}.both{margin-top:20px}.both .big{font-size:clamp(22px,2.65vw,30px)}.status{margin-top:18px;font-weight:650}
+#disk{max-width:465px;margin:auto}.legend{font-size:13px;align-items:center;gap:12px;flex-wrap:nowrap}.swatch{height:10px;background:linear-gradient(90deg,#176b72,#f7f1de,#ac3d20);flex:1}
+.wire{border-top:1px solid var(--line);margin:18px 0}.warning{font-size:16px;line-height:1.52}
+footer{margin-top:15px;font-size:14px;color:var(--muted)}
+a{color:var(--teal)}.cell{min-width:0}.digits{font-family:Consolas,monospace;overflow-wrap:anywhere;font-size:14px}.gap{gap:12px}html[lang=zh] h1,html[lang=zh] h2{font-family:'Microsoft YaHei',sans-serif;line-height:1.25;letter-spacing:0}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:15px}main{width:min(94vw,610px);padding-top:12px}.intro{padding:27px 4px 22px}header{gap:9px}.pair{gap:7px}.pair>div{padding:10px}.big{font-size:24px}body{font-size:16px}section{padding:23px 0}.chapter{font-size:12px}.sheet p{font-size:15px}}
+@media(max-width:410px){.label{font-size:11px}.row{gap:5px}.pair{grid-template-columns:1fr}.sheet{padding:15px}small,figcaption{font-size:13px}}
+
+h1{font-size:clamp(34px,5vw,60px)}.intro{padding:36px 0 29px}.grid{align-items:stretch}.sheet{padding:clamp(16px,2.4vw,26px)}
+
+.sheet h2{font-size:clamp(20px,3.1vw,29px);max-width:none}.pair{margin-top:16px}.pair>div{min-width:0}.pair span{font-size:.92rem;font-weight:600}
+.big{display:block;font-size:clamp(24px,3.2vw,37px)}#level{font-variant-numeric:tabular-nums}
+.pad{margin-top:20px}label:first-child{margin-top:0}.scale{display:flex;align-items:center;justify-content:space-between;margin:-6px 0 10px;color:var(--muted);font-size:13px}
+.small{font-size:14px;line-height:1.58;color:var(--muted)}.buttonset{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+canvas{border-radius:6px;background:#f6f9f8}.legend{display:flex;justify-content:flex-start;gap:18px;flex-wrap:wrap;margin:13px 0 12px;font-size:14px}
+.legend span:before{display:inline-block;width:20px;height:0;border-top:3px solid var(--teal);vertical-align:middle;margin-right:7px;content:""}
+.legend span+span:before{border-top:3px dashed var(--rust)}
+.rule,.proof{font-size:15px}.rule p,.proof p{font-size:inherit}.measure{font-size:clamp(24px,3.1vw,34px);font-weight:700;color:var(--teal);margin:9px 0 6px;font-variant-numeric:tabular-nums}
+.grid + .grid{margin-top:20px}.row output{margin-left:auto}select{font:inherit;font-size:15px;border:1px solid var(--line);background:white;padding:7px 9px;border-radius:5px;max-width:100%;color:var(--ink)}
+.select{display:flex;gap:15px;flex-wrap:wrap;margin-top:16px}.select label{display:flex;flex-direction:column;gap:5px;margin:0;font-weight:600;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:700;margin-bottom:6px}
+th,td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right}th{font-size:14px;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}td:last-child{color:var(--teal);font-weight:660}.justify{display:grid;gap:10px}
+@media(max-width:500px){.intro h1{line-height:1.16}.sheet{padding:16px}.big{font-size:23px}.pair{grid-template-columns:1fr 1fr}
+.pair span{font-size:12px}.pair>div{padding:9px}.sheet h2{font-size:23px}.legend{gap:9px}.scale{font-size:12px}td,th{padding:9px 2px;font-size:13px}}
+</style></head><body><main>
+<header><div class="label">FINITEWITNESS-AI &nbsp; / &nbsp; <span data-k="tag"></span></div>
+<nav><button id="en" lang="en">English</button><button id="zh" lang="zh">中文</button></nav></header>
+<div class="intro"><h1 data-k="title"></h1><p data-k="deck"></p></div>
+<section class="first"><div class="grid">
+<div class="sheet"><span class="chapter" data-k="assume"></span><h2 data-k="change"></h2>
+<div class="controls"><label for="h" class="row"><span data-k="height"></span><output id="hv"></output></label>
+<input type="range" id="h" min="1" max="350" value="1" step="1"><div class="scale"><span>1 km</span><span>350 km</span></div>
+<label for="d" class="row"><span data-k="depth"></span><output id="dv"></output></label>
+<input type="range" id="d" min="0" max="200" value="0" step="1"><div class="scale"><span>0 km</span><span>200 km</span></div>
+<label for="k" class="row"><span data-k="var"></span><output id="kv"></output></label>
+<input type="range" id="k" min="0" max="100" value="0" step="1"><div class="scale"><span data-k="equal"></span><span>100%</span></div>
+<div class="buttonset"><button id="reset" data-k="reset"></button><button id="ten" data-k="ten"></button><button id="fifty" data-k="fifty"></button><button id="free" data-k="free"></button></div>
+<p class="pad small" data-k="meaning"></p></div></div>
+<div class="sheet"><span class="chapter" data-k="minimum"></span><h2 id="level"></h2>
+<div class="pair" aria-live="polite"><div><span data-k="same"></span><output class="big" id="eq"></output></div><div><span data-k="allow"></span><output class="big strong" id="ok"></output></div></div>
+<figure><canvas id="plot" width="1320" height="680" role="img"></canvas>
+<div class="legend"><span data-k="same"></span><span data-k="allow"></span></div><figcaption data-k="axes"></figcaption></figure></div>
+</div></section>
+<section><div class="grid">
+<div class="sheet"><span class="chapter" data-k="how"></span><h2 data-k="why"></h2>
+<figure><canvas id="ray" width="1320" height="710" role="img"></canvas><figcaption id="shape"></figcaption></figure>
+<p class="rule" id="fraction"></p></div>
+<div class="sheet"><span class="chapter" data-k="geometry"></span><h2 data-k="two"></h2>
+<p data-k="intuit"></p><div class="measure" id="W"></div><p id="derived"></p>
+<div class="proof" data-k="proof"></div>
+<details><summary data-k="math"></summary><p class="formula" id="params"></p><p data-k="check"></p></details></div>
+</div></section>
+<section><div class="grid">
+<div class="sheet"><span class="chapter" data-k="archive"></span><h2 data-k="lunar"></h2><p data-k="lunartext"></p>
+<div class="select"><label><span data-k="model"></span><select id="model"><option>GRGM1200A</option><option>GL0900D</option></select></label>
+<label><span data-k="height"></span><select id="height"><option value="1751">1 km</option><option value="1760">10 km</option></select></label><label><span data-k="depth"></span><select id="layer"><option value="0">0 km</option><option value="10">10 km</option><option value="50">50 km</option></select></label></div>
+<table class="pad"><caption data-k="tab"></caption>
+<thead><tr><th data-k="pole"></th><th data-k="nominal"></th><th data-k="stress"></th></tr></thead><tbody>
+<tr><td data-k="north"></td><td id="NN"></td><td id="NS"></td></tr>
+<tr><td data-k="south"></td><td id="SN"></td><td id="SS"></td></tr></tbody>
+</table><p class="note" data-k="archiveinfo"></p></div>
+<div class="sheet"><span class="chapter" data-k="limits"></span><h2 data-k="read"></h2><p data-k="explain"></p><p data-k="errors"></p><p class="rule" data-k="caveat"></p>
+</div></div></section>
+<footer>FiniteWitness-AI &nbsp; · &nbsp; OpenAI Codex &nbsp; · &nbsp; 2026 &nbsp; / &nbsp; <span data-k="end"></span></footer>
+</main><script>
+"use strict";
+const data={"GRGM1200A-1751-N":{"layers":{"10":{"nominal":6571,"stress":6473,"edge":105},"50":{"nominal":317,"stress":310,"edge":22}},"nominal":788041,"stress":777548,"edge":1167,"pass":true,"simple_box":true,"rectangle_pass":true},"GRGM1200A-1751-S":{"layers":{"10":{"nominal":6567,"stress":6469,"edge":105},"50":{"nominal":317,"stress":310,"edge":22}},"nominal":787447,"stress":776969,"edge":1167,"pass":true,"simple_box":true,"rectangle_pass":true},"GRGM1200A-1760-N":{"layers":{"10":{"nominal":2027,"stress":1995,"edge":58},"50":{"nominal":234,"stress":229,"edge":19}},"nominal":8038,"stress":7921,"edge":116,"pass":true,"simple_box":true,"rectangle_pass":true},"GRGM1200A-1760-S":{"layers":{"10":{"nominal":2027,"stress":1994,"edge":58},"50":{"nominal":234,"stress":229,"edge":19}},"nominal":8034,"stress":7917,"edge":117,"pass":true,"simple_box":true,"rectangle_pass":true},"GL0900D-1751-N":{"layers":{"10":{"nominal":6571,"stress":6474,"edge":105},"50":{"nominal":317,"stress":311,"edge":22}},"nominal":788041,"stress":777552,"edge":900,"pass":true,"simple_box":true,"rectangle_pass":true},"GL0900D-1751-S":{"layers":{"10":{"nominal":6567,"stress":6470,"edge":105},"50":{"nominal":317,"stress":311,"edge":22}},"nominal":787447,"stress":776973,"edge":900,"pass":true,"simple_box":true,"rectangle_pass":true},"GL0900D-1760-N":{"layers":{"10":{"nominal":2027,"stress":1995,"edge":58},"50":{"nominal":234,"stress":229,"edge":19}},"nominal":8038,"stress":7921,"edge":116,"pass":true,"simple_box":true,"rectangle_pass":true},"GL0900D-1760-S":{"layers":{"10":{"nominal":2027,"stress":1994,"edge":58},"50":{"nominal":234,"stress":229,"edge":19}},"nominal":8034,"stress":7917,"edge":117,"pass":true,"simple_box":true,"rectangle_pass":true}};
+let lang=location.hash==='#en'?0:location.hash==='#zh'?1:+navigator.language.startsWith('zh');
+const get=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),put=(id,s)=>get(id).textContent=s;
+const str=(a,b)=>lang?b:a, text=(id,a,b)=>put(id,str(a,b));
+const dict={
+tag:["Inverse gravity","引力反问题"],
+title:["One site, two readings","只在一处，测两个数"],
+deck:["Suppose a sensor measures the gravity of a mass at the center of a sphere and how fast that gravity changes with radius. Can point masses near the surface give it the very same two readings?","假设所有质量都在球心。我们在球外测出引力，再测它随距离变化的快慢。如果把质量分成许多颗放到球面附近，能让这两个读数都完全不变吗？"],
+assume:["01   /   Ideal central field","01   /   理想中心场"],
+change:["Choose where the masses can go","改变质点可以摆放的范围"],
+height:["Height above the sphere","离球面的高度"],
+depth:["Allowed depth","允许向内移动的深度"],
+var:["Masses may differ from the mean by","每颗质量允许偏离平均值"],
+equal:["Equal masses","全部等重"],reset:["Reset","恢复初始值"],ten:["10 km deep","向内 10 千米"],fifty:["50 km deep","向内 50 千米"],free:["Allow 100%","允许偏差 100%"],
+meaning:["Outer radius 1,750 km. Positions may coincide. The total mass stays fixed and every point has positive mass. A 20% tolerance allows 80% to 120% of the mean mass.","球面半径为 1,750 千米，质点允许重合。每颗质量都大于零，总质量固定。例如容许偏差 20% 时，每颗的质量都在平均值的 80% 到 120% 之间。"],
+minimum:["02   /   Exact minimum","02   /   精确的最少颗数"],
+same:["Equal masses","全部等重"],allow:["Chosen tolerance","按所选偏差"],
+axes:["Horizontal axis gives depth in km. Vertical axis gives the least count on a log scale. The dots mark your selection. The curves coincide at zero tolerance.","横轴是允许深度，单位为千米。纵轴是最少颗数，采用对数刻度。圆点对应当前选择。零偏差时两条曲线重合。"],
+how:["03   /   Two locations","03   /   两处摆放"],
+why:["Where does the small mass go?","那颗小质量放在哪里？"],
+geometry:["04   /   Why this works","04   /   背后的原因"],
+two:["One nearby point changes both readings","一颗近处的质点改变两个读数"],
+intuit:["A point close enough to supply a large positive radial tide also pulls strongly. Its mass must be small enough to keep the total force from overshooting. Write 1/W for the largest possible lower limit on any one point’s mass fraction.","要提供足够大的正径向潮汐，至少有一颗必须靠得很近。它同时会产生很强的引力，所以它的质量必须足够小，否则引力就会超标。把所有摆法中最轻那颗所能达到的最大质量占比记作 1/W。"],
+proof:["The picture shows a two-location solution with fractions 1/W and 1 − 1/W. For equal masses the minimum is W rounded up. Usually one must then move the points to other locations. The drawing is for the two fractions only.","图示的两个位置分别放置总质量的 1/W 和 1 − 1/W。要求等重时，最少颗数是 W 向上取整，通常需要另选一组位置才能实现。图中只展示两份质量的解。"],
+math:["Inspect the calculation","查看计算方法"],
+check:["With fractional tolerance k, the minimum is the larger of 2 and ⌈(1 − k)W⌉. Here W and the diagram use a numerical root. Counts are decided by integer arithmetic at the two adjacent counts, using the polynomial sign in §22 of the paper.","若容许偏差比例为 k，最少颗数是 2 和 ⌈(1 − k)W⌉ 中较大的数。W 和示意图用数值求根。颗数用论文第 22 节的多项式做整数比较，避免浮点取整误差。"],
+archive:["05   /   Archived lunar models","05   /   月球重力场存档模型"],
+lunar:["Try a lunar gravity solution","换成月球重力场模型"],
+lunartext:["Here the two target readings come from published GRAIL gravity coefficients. This table is independent of your choices above. It always uses equal masses and fits each site separately.","这次的两个目标读数来自公开的 GRAIL 月球重力系数。下面的表格独立于上面的设置。质点等重，每个测点单独计算。"],
+model:["Solution","模型"],tab:["Least number of equal masses","等重时的最少颗数"],pole:["Pole","测点"],north:["North","北极"],south:["South","南极"],nominal:["Nominal","原模型"],stress:["With errors","放宽误差后"],
+archiveinfo:["The table contains precomputed integer minima. Source files and the two verification programs are in the paper’s archive.","表中是预先算好的精确最小值。论文复算包提供所用数据和两套核算程序。"],
+limits:["06   /   Scope","06   /   解释范围"],read:["What do these numbers tell us?","这些数字能说明什么？"],
+explain:["They test a restricted way of representing a field. They do not count real lunar rocks. All heights refer to the 1,750 km sphere. The readings are synthesized from finite models built from overlapping tracking data.","这个实验检验一种特定的引力场表示方法，无法用来数月球上有多少块岩石。所有高度都从 1,750 千米的参考球面算起。两个模型使用了部分相同的跟踪数据，测点的读数由有限阶模型合成。"],
+errors:["In the last column, each zonal coefficient may shift by three times its quoted uncertainty. Its shift affects both readings. The normalized force and radial tide can also vary independently by 0.01 and 0.05, respectively. A central mass gives one in each channel.","最后一列允许每个带谐系数在所列不确定度的三倍以内变化，同一系数同时影响两个读数。另允许归一化引力和径向潮汐分别独立变化 0.01 和 0.05。球心有一个质点时这两个量都是 1。"],
+caveat:["This gives a worst-case calculation for stated errors, with no probability assigned. It excludes unknown higher harmonics. Direct readings at these sites would be a different experiment.","这里允许误差朝最有利于拟合的方向变化，不指定概率，也未覆盖未知的更高阶成分。在现场直接测量会是另一项实验。"],
+end:["AI-authored research demonstration. Works offline.","由 AI 撰写的研究演示。可离线使用。"]
+};
+function test(h,depth,v,k){
+ if(k===100)return true;
+ let R=BigInt(1750+h),L=BigInt(1750-depth),d=R+1750n,J=R*R;
+ let n=100n*BigInt(v),m=BigInt(100-k),b=J-L*L;
+ let s=d**3n*m,p=d*(J*m+(d*d-J)*n),q=R**3n*m+(d**3n-R**3n)*n;
+ if(p*(R-L)**2n>=s*J)return true;
+ let D=2n*(J*p+b*q),a=J**3n*s*s+b*D*D-3n*b*b*J*p*p,e=2n*p*J**3n*s*s+3n*b*b*D*p*p;
+ return b*e**3n+J*s*s*a*a*(e-2n*p*a)>=0n
+}
+function count(h,d,k){
+ let a=1,b=2;
+ while(!test(h,d,b,k)){a=b;b*=2}
+ while(b-a>1){let m=Math.floor((a+b)/2);if(test(h,d,m,k))b=m;else a=m}
+ return b
+}
+function scene(h,d){
+ let R=1750+h,L=1750-d,r=L/R,b=R/(R+1750),c=(1-r)*(1+r),A=1-b*b,D=1-b**3;
+ let F=x=>x*(1+c*x*x)/2,G=x=>1.5*F(x)**2/x-.5*x**3;
+ let a=1/(1+r),z=1/(1-r);
+ for(let i=0;i<68;i++){let x=(a+z)/2;if(A*(G(x)-b**3)<D*(F(x)-b*b))a=x;else z=x}
+ let x=(a+z)/2,W=(F(x)-b*b)/A;
+ let angle=2*Math.asin(Math.sqrt(Math.max(0,(x**(-2)-(1-r)**2)/(4*r))));
+ return {R,L,W,x,angle,u:L*Math.sin(angle),v:R-L*Math.cos(angle)}
+}
+const ink='#12373b',teal='#00695f',copper='#a4401c',dim='#49626c',grid='#cadad8';
+function board(id,H){
+ let c=get(id),g=c.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,660,H);
+ const label=(s,x,y,p=ink,a='center',z=20,w=500)=>{
+   g.fillStyle=p;g.font=w+' '+z+'px "Segoe UI",Arial,"Microsoft YaHei",sans-serif';g.textAlign=a;g.textBaseline='middle';g.fillText(s,x,y)
+ };
+ const line=(points,p,w=2,dash=[])=>{
+   g.strokeStyle=p;g.lineWidth=w;g.setLineDash(dash);g.beginPath();
+   points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([])
+ };
+ const dot=(x,y,p,r)=>{g.fillStyle=p;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()};
+ return {g,label,line,dot}
+}
+let saved={};
+function graph(h,d,k){
+ let {g,label,line,dot}=board('plot',340);
+ if(saved.h!==h || saved.k!==k){
+    let same=[],vary=[];
+    for(let i=0;i<=200;i++){let a=count(h,i,0);same.push(a);vary.push(k?count(h,i,k):a)}
+    saved={h,k,same,vary}
+ }
+ let {same,vary}=saved;
+ let M=Math.ceil(Math.log10(same[0])),X=i=>101+2.61*i,Y=v=>276-234*Math.log10(v)/M;
+ line([[101,27],[101,276],[623,276]],dim,1.2);
+ for(let i=0;i<=M;i++){let v=10**i;line([[101,Y(v)],[623,Y(v)]],grid,1.25);label(fmt(v),90,Y(v),dim,'right',i===6?17:19)}
+ for(let i of [0,50,100,150,200])label(i+(i===200?' km':''),X(i),306,dim,'center',19);
+ let path=a=>a.map((y,x)=>[X(x),Y(y)]);
+ line(path(same),teal,5);line(path(vary),copper,3.4,[11,8]);
+ line([[X(d),20],[X(d),276]],dim,1.8,[3,5]);
+ dot(X(d),Y(same[d]),teal,10);dot(X(d),Y(vary[d]),'white',7);dot(X(d),Y(vary[d]),copper,5);
+ get('plot').setAttribute('aria-label',str('Minimum counts at depths 0 to 200 km. At ','允许深度从 0 到 200 千米。选择 ')+d+' km, '+fmt(same[d])+' / '+fmt(vary[d]));
+}
+function draw(S){
+ let {R,L,u,v}=S;
+ let {g,label,line,dot}=board('ray',355);
+ let scale=Math.min(200/v,330/u),sx=142,sy=48;
+ const X=x=>sx+x*scale,Y=y=>sy+y*scale;
+ function rim(l,fill){
+    let last=Math.min(654,Math.floor(sx+scale*l)-1),pts=[];
+    for(let x=4;x<=last;x+=2){
+      let u=(x-sx)/scale;
+      let y=Y(R-Math.sqrt(l*l-u*u));pts.push([x,y]);
+      if(y>365)break
+    }
+    g.fillStyle=fill;g.beginPath();g.moveTo(pts[0][0],375);
+    pts.forEach(([x,y])=>g.lineTo(x,y));g.lineTo(pts.at(-1)[0],375);g.closePath();g.fill();return pts
+ }
+ let outer=rim(1750,'#dceddf'),inner=rim(L,'#ebefed');
+ line(outer,teal,3);if(L!==1750)line(inner,'#418677',2.5,[8,5]);
+ line([[sx,sy],[sx,Y(R-L)]],dim,1.6,[5,4]);line([[sx,sy],[X(u),Y(v)]],copper,3.3);
+ dot(sx,sy,ink,8);dot(X(u),Y(v),copper,9);
+ label(str('Site','测点'),sx-15,sy-12,ink,'right',22,650);
+ label(str('Small mass','小质量'),X(u)+14,Y(v)-21,copper,'left',21,650);
+ let len=10**Math.floor(Math.log10(115/scale));if(5*len*scale<=118)len*=5;else if(2*len*scale<=118)len*=2;
+ line([[32,316],[32+len*scale,316]],dim,3);
+ for(let x of [32,32+len*scale])line([[x,310],[x,322]],dim,2);
+ label(len+' km',32+len*scale/2,296,dim,'center',18,600);
+ get('ray').setAttribute('aria-label',str('Cross section near the sensor. Separation ','传感器附近的剖面。距离 ')+Math.hypot(u,v).toFixed(3)+' km')
+}
+function showTable(){
+ let v=get('model').value+'-'+get('height').value+'-',d=get('layer').value;
+ for(let p of ['N','S']){
+    let z=data[v+p],r=d==='0'?z:z.layers[d];
+    put(p+'N',fmt(r.nominal));put(p+'S',fmt(r.stress))
+ }
+}
+function update(){
+ let h=+get('h').value,d=+get('d').value,k=+get('k').value;
+ put('hv',h+' km');put('dv',d+' km');put('kv',k+'%');
+ text('level','At a height of '+h+' km','离球面 '+h+' 千米');
+ let a=count(h,d,0),b=count(h,d,k);
+ put('eq',fmt(a));put('ok',fmt(b));graph(h,d,k);
+ let S=scene(h,d);draw(S);
+ let sep=Math.hypot(S.u,S.v).toFixed(3),angle=(S.angle*180/Math.PI).toFixed(4);
+ text('shape','Local cross section to scale. The point lies '+sep+' km from the site, at an angle of '+angle+'° from its radius as seen from the center.','等比例局部剖面。质点离测点 '+sep+' 千米，两者在球心处的夹角为 '+angle+'°。');
+ let frac=(100/S.W).toPrecision(6);
+ text('fraction','Put '+frac+'% of the total mass here, at radius '+fmt(S.L)+' km. Put all the rest on the far side of the outer sphere, directly opposite the sensor.','把总质量的 '+frac+'% 放在这里，距球心 '+fmt(S.L)+' 千米。其余质量全放在外球面上与测点正相对的位置。');
+ put('W','W ≈ '+S.W.toLocaleString('en-US',{maximumFractionDigits:6,minimumFractionDigits:6}));
+ text('derived','The exact minimum is '+fmt(a)+' for equal masses and '+fmt(b)+' with your chosen '+k+'% allowance.','等重时最少需要 '+fmt(a)+' 颗。允许每颗偏离平均质量 '+k+'% 后，最少需要 '+fmt(b)+' 颗。');
+ put('params','R = '+fmt(S.R)+' km · L = '+fmt(S.L)+' km · x ≈ '+S.x.toFixed(6));
+ showTable()
+}
+function language(s){
+ lang=s;document.documentElement.lang=s?'zh':'en';
+ document.querySelectorAll('[data-k]').forEach(x=>x.textContent=dict[x.dataset.k][lang]);
+ for(let a of ['en','zh'])get(a).setAttribute('aria-pressed',String(a===document.documentElement.lang));
+ document.title=dict.title[lang]+' · FiniteWitness-AI';update()
+}
+get('zh').onclick=()=>language(1);get('en').onclick=()=>language(0);
+for(let id of ['h','d','k'])get(id).oninput=update;
+for(let id of ['model','height','layer'])get(id).onchange=showTable;
+get('reset').onclick=()=>{get('h').value=1;get('d').value=0;get('k').value=0;update()};
+get('ten').onclick=()=>{get('d').value=10;update()};
+get('fifty').onclick=()=>{get('d').value=50;update()};
+get('free').onclick=()=>{get('k').value=100;update()};
+language(lang)
+</script></body></html>
