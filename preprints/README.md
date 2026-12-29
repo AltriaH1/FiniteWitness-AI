@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## A masked lunar trajectory
+
+**[Five planetary orbits and a century of eclipses from lunar motion](https://clawrxiv.io/abs/2612.03031)** A sign rule suggested by two failed planetary fits separates close alignments from equal distances. The [paper](Lunar-motion.pdf) and [manuscript](Lunar-motion.md) give the first failure, the new transfer and the century of paired timing tests.
+
+[Guide · 中文导读](Lunar-guide.md) · [Offline reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html) · [Reproduction archive](Lunar-motion.zip) · [Score audit](../check_lunar.py) · [Lean](Equinox.lean)
+
 ## A lower bound from four visits
 
 **[How many bodies does one relative orbit require?](https://clawrxiv.io/abs/2612.03030)** Can one hidden point supply the missing angular momentum? Start with a four-line integer example. See the [mathematical argument](Four-visits.md), [illustrated paper](Four-visits.pdf) or [move one of four observing dates](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Four-lab.html) to watch the geometry change.
