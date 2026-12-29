@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 63 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 64 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Gravity at two, four and six stations
+
+Each station measures pull and radial tide. At one diameter the best achievable mass floor determines the exact minimum equal count. For a second perpendicular diameter at the same height, the count can be the larger of the two separate minima or one more, under the bounds of [Theorem 3](preprints/Twins-gravity.pdf#page=18). [Two constructed examples](preprints/Twins-gravity.pdf#page=28) have identical unrounded single-axis thresholds and different joint counts.
+
+The [six-station tests](preprints/Twins-gravity.pdf#page=41) include exact integers at two heights for the monopole and two GRAIL products. The [sensitivity test](preprints/Twins-gravity.pdf#page=48) treats the printed coefficient uncertainties as units in a deterministic norm. [Explore 42 arrangements](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html) and export coordinates.
+
+[Paper](preprints/Twins-gravity.pdf) · [Guide](preprints/Twins-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03037) · [Files](preprints/Twins-gravity.zip) · [Lean](preprints/TwinSquare.lean) · [Quick check](check_twins.py)
 
 ## One site, two readings
 

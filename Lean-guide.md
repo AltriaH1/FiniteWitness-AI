@@ -1,5 +1,15 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Gravity at two, four and six stations
+
+[Verification guide](preprints/Twins-guide.md#formal-proofs-and-provenance) · [Archive](preprints/Twins-gravity.zip) · [Proof outline](preprints/Twins-gravity.pdf#page=29)
+
+* [TwinBound](preprints/TwinBound.lean) excludes 914,354 and all smaller positive equal counts from two opposite readings of the ideal central field at radius-to-height ratio 1,750.
+* [TwinFrame](preprints/TwinFrame.lean), [TwinSlope](preprints/TwinSlope.lean), [TwinSigns](preprints/TwinSigns.lean) and [TwinFit](preprints/TwinFit.lean) establish the intermediate value construction. [TwinSquare.exact_count](preprints/TwinSquare.lean) proves the matching four-site construction at 914,355, hence the common ideal minimum.
+* [TwinGap](preprints/TwinGap.lean) verifies the conditional support comparison for the four-site transition. [TwinDual](preprints/TwinDual.lean) verifies algebra used for the six-site lower bound and the perturbation radius. Geometry, analytic bounds, field synthesis and interval checks remain separate.
+
+Run `python kernel_twins.py --mathlib PATH --negative` and `python kernel_gap.py --mathlib PATH --negative` in the extracted folder with Lean 4.22.0 and corresponding Mathlib. Together the scripts check 18 dependency reports and reject 12 deliberately changed copies of arguments or statements.
+
 ## One site, two readings
 
 [Guide](preprints/Altimeter-guide.md) · [Archive](preprints/Altimeter-gravity.zip) · [Special case](preprints/Altimeter-gravity.pdf#page=13) · [Two bounds](preprints/Altimeter-gravity.pdf#page=25)
@@ -158,6 +168,8 @@ Use copies of the files if trying these. Each first-occurrence edit was rejected
 | Lengths.lean | Change the claimed missing length from 17 to 18 in `gap`. |
 
 ## 中文摘要
+
+[多站引力研究](preprints/Twins-guide.md#中文导读)的 8 个 Lean 文件覆盖一个完整的理想特例，以及两个一般论证中的部分步骤。第 29 页的 914,355 颗同时有下界和可行构造。六站与月球场的整数结论还依赖书面证明与区间程序。
 
 [引力和径向潮汐](preprints/Altimeter-guide.md#中文导读)的两个 Lean 模块覆盖特例中的最小误差，以及给定读数范围后的两条数量下界。它们不读取月球观测数据。
 

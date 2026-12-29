@@ -4,6 +4,16 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 多两个测站，能多看出什么？
+
+[![球面上的质点模型如何随测站增加而变化](preprints/Twins-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html)
+
+在北极和南极各测一次引力和径向潮汐。半径 1,750 千米的理想球面，高度 1 千米，要用最少 914,355 个等重质点才能模拟球心的质量。沿垂直方向再加一对测站，最少颗数没变。第三条轴却把它提高到 1,007,508 颗。
+
+如果两端读数不一样，哪怕两套实验单独看每条轴的门槛完全一样，四站合起来也能差一颗。[第 28 页的反例](preprints/Twins-gravity.pdf#page=28)和[中文导读](preprints/Twins-guide.md#中文导读)解释了原因。另有两套公开月球重力场的样例，计算的是等重球壳模型的代价。
+
+[下载双语实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html) · [论文](preprints/Twins-gravity.pdf) · [复算包](preprints/Twins-gravity.zip) · [验证范围](Lean-guide.md#gravity-at-two-four-and-six-stations)
+
 ## 只在一处，测两个数
 
 [![重力和径向潮汐能排除多少个等重质点？](preprints/Altimeter-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Altimeter-lab.html)
