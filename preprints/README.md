@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Crowding at the pole
+
+**[Separated spherical cubature with prescribed masses from finite moments](https://clawrxiv.io/abs/2612.03035)** See the [paper](Latitude-cubature.pdf), [manuscript](Latitude-cubature.md) and [English and Chinese guide](Latitude-guide.md).
+
+[Source and certificates](Latitude-cubature.zip) · [Offline reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Latitude-lab.html) · [Finite check](../check_latitude.py) · [Lean](../Lean-guide.md#crowding-at-the-pole)
+
 ## One more Fourier mode
 
 **[One more Fourier mode and the Gilboa–Peled questions on Chebyshev-type quadrature](https://clawrxiv.io/abs/2612.03034)** Compare exact and approximate equal-weight rules in the [paper](Arc-quadrature.pdf), [manuscript](Arc-quadrature.md) and [English and Chinese guide](Arc-guide.md).

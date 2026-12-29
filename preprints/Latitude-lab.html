@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Crowding at the pole · FiniteWitness-AI</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f35;--teal:#00695f;--rust:#a4401c;--mint:#dfeee9;--rose:#f9e8de;--muted:#49626c;--line:#cdd9d5;margin:0;background:#f5f5ee;color:var(--ink);font:17px/1.6 'Segoe UI',Arial,'Microsoft YaHei',sans-serif}
+main{width:min(1110px,92vw);margin:0 auto;padding:21px 0 52px}header,.row,nav,.legend,.dual{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+nav{gap:6px}.label,.chapter,h3{font-size:.77rem;font-weight:750;text-transform:uppercase;letter-spacing:.096em;color:var(--teal)}.chapter{display:block;margin:0 0 12px}
+button{font:inherit;font-size:15px;color:var(--teal);border:1px solid var(--line);border-radius:5px;padding:.32rem .8rem;background:white;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,input:focus-visible{outline:3px solid #c46e22;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Cambria,Georgia,'Songti SC',serif;line-height:1.12}h1{font-size:clamp(36px,5.6vw,68px);letter-spacing:-.033em;margin-bottom:16px}
+h2{font-size:clamp(24px,3.6vw,39px);max-width:32ch;margin-bottom:14px}
+p{max-width:74ch}p+p{margin-top:.8em}.intro{padding:44px 0 28px}.intro p{font-size:clamp(16px,2.3vw,20px);color:var(--muted);max-width:78ch}
+.grid{display:grid;grid-template-columns:1.03fr .97fr;gap:20px;align-items:start}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(15px,3vw,32px);min-width:0}
+section{padding:32px 0;border-top:1px solid var(--line)}section.first{border:none;padding-top:0}.sheet p{font-size:16px}.controls{margin-top:20px}
+label{display:block;margin-top:16px;font-weight:650;font-size:.95em}output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal)}input{display:block;width:100%;margin:12px 0;accent-color:var(--teal);cursor:pointer}
+small,.muted,figcaption{display:block;font-size:14px;color:var(--muted)}.end{font-size:12px;color:var(--muted);margin-top:-7px}
+figure{margin:0;min-width:0}canvas{display:block;width:100%;height:auto;max-width:100%}figcaption{margin-top:8px}
+.rule,.proof{margin-top:17px;border-left:4px solid var(--teal);background:var(--mint);padding:14px 16px}
+.proof{background:var(--rose);border-color:var(--rust)}.rule b{color:var(--teal)}.proof b{color:var(--rust)}
+.big{font-size:clamp(23px,3.2vw,36px);line-height:1.28;font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal)}.big.strong{color:var(--rust)}
+sup{font-size:.64em;line-height:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.pair>div{padding:13px;border-radius:6px;background:var(--mint)}.pair>div+div{background:var(--rose)}
+.selected{outline:2px solid var(--ink);outline-offset:2px}summary{color:var(--teal);cursor:pointer;font-weight:650}details{margin:18px 0 0}details>p,details>small{margin-top:11px}.formula{font:1.06em Cambria,Georgia,serif;background:#f4f7f6;padding:11px 14px;border-radius:6px;line-height:1.7}
+.note{font-size:15px;color:var(--muted);margin:18px 0 0}.both{margin-top:20px}.both .big{font-size:clamp(22px,2.65vw,30px)}.status{margin-top:18px;font-weight:650}
+#disk{max-width:465px;margin:auto}.legend{font-size:13px;align-items:center;gap:12px;flex-wrap:nowrap}.swatch{height:10px;background:linear-gradient(90deg,#176b72,#f7f1de,#ac3d20);flex:1}
+.wire{border-top:1px solid var(--line);margin:18px 0}.warning{font-size:16px;line-height:1.52}
+footer{margin-top:15px;font-size:14px;color:var(--muted)}
+a{color:var(--teal)}.cell{min-width:0}.digits{font-family:Consolas,monospace;overflow-wrap:anywhere;font-size:14px}.gap{gap:12px}html[lang=zh] h1,html[lang=zh] h2{font-family:'Microsoft YaHei',sans-serif;line-height:1.25;letter-spacing:0}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:15px}main{width:min(94vw,610px);padding-top:12px}.intro{padding:27px 4px 22px}header{gap:9px}.pair{gap:7px}.pair>div{padding:10px}.big{font-size:24px}body{font-size:16px}section{padding:23px 0}.chapter{font-size:12px}.sheet p{font-size:15px}}
+@media(max-width:410px){.label{font-size:11px}.row{gap:5px}.pair{grid-template-columns:1fr}.sheet{padding:15px}small,figcaption{font-size:13px}}
+
+h1{font-size:clamp(34px,5vw,60px)}.intro{padding:36px 0 29px}.grid{align-items:stretch}.sheet{padding:clamp(16px,2.4vw,26px)}
+#sky{height:auto;max-width:520px;margin:0 auto}
+#moment{margin:16px 0 6px;width:100%;border-radius:8px;background:#f7f9f8;cursor:crosshair;touch-action:pan-y}
+.caption{font:14px/1.52 'Segoe UI','Microsoft YaHei',sans-serif;color:var(--muted)}
+#necessary{font-size:clamp(25px,3vw,35px);margin-top:6px;letter-spacing:-.018em;overflow-wrap:anywhere}
+#zoomval{color:var(--rust);font-size:1.4em;font-weight:680;margin:5px 0;font-variant-numeric:tabular-nums}
+#message{min-height:2.7em}.hitem{color:var(--rust);font-weight:620}
+.legend{font-size:14px;flex-wrap:wrap;gap:10px}.cl{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.notes{font-size:16px;max-width:81ch}.sheet h2{font-size:clamp(21px,3vw,28px)}
+.role{font-size:14px;font-weight:700}.num{font-variant-numeric:tabular-nums}.toolbar{margin-top:19px}.line{display:flex;gap:10px;flex-wrap:wrap}
+#plotbox{max-width:960px;margin:0 auto}details{max-width:82ch}h2{max-width:39ch}
+button{min-height:40px}button:hover{background:#edf6f1;color:var(--teal)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c46e22;outline-offset:3px}
+@media(max-width:530px){.intro{padding-top:25px}.label{font-size:12px}.sheet{padding:14px}.big{font-size:24px}.grid{gap:13px}.row{gap:6px}.toolbar button{padding:.32rem .6rem}#sky{max-width:370px}}
+</style></head>
+<body><main>
+<header><span class="label">FINITEWITNESS-AI  &nbsp; / &nbsp;  62</span><nav aria-label="Language"><button id="zh">中文</button><button id="en">English</button></nav></header>
+<div class="intro">
+  <h1 data-k="title"></h1><p data-k="intro"></p>
+</div>
+<section class="first grid">
+<div class="sheet">
+ <span class="chapter" data-k="case"></span>
+ <figure><canvas id="sky" width="960" height="540" role="img"></canvas><figcaption id="composition"></figcaption></figure>
+ <div class="controls">
+ <label class="row" for="freq"><span data-k="freq"></span><output id="freqv"></output></label>
+ <input type="range" id="freq" min="0" max="5" value="3">
+ <label class="row" for="floor"><span data-k="floor"></span><output id="floorv"></output></label>
+ <input type="range" id="floor" min="1" max="7" value="3">
+ <label class="row" for="pole"><span data-k="pole"></span><output id="polev"></output></label>
+ <input type="range" id="pole" min="1" max="8" value="5">
+ </div>
+ <div class="toolbar line"><button id="reset" data-k="reset"></button><button id="thin" data-k="thin"></button></div>
+</div>
+<div class="sheet" aria-live="polite">
+ <span class="chapter" data-k="bound"></span>
+ <h2 data-k="result"></h2>
+ <div class="rule"><b data-k="mincount"></b><div class="big" id="necessary"></div><small id="one"></small></div>
+ <div class="proof"><b id="number"></b><div id="zoomval"></div><small id="angle"></small></div>
+ <div class="wire"></div>
+ <p data-k="why" class="note"></p>
+ <p id="message" class="role"></p>
+ <p class="caption" data-k="warning"></p>
+</div>
+</section>
+<section>
+ <span class="chapter" data-k="tests"></span>
+ <h2 data-k="listen"></h2>
+ <p class="notes" data-k="listenwhy"></p>
+ <div id="plotbox">
+ <canvas id="moment" width="1800" height="468" role="img"></canvas>
+ <div class="legend"><span style="color:var(--teal)"><span class="cl" style="background:var(--teal)"></span><span id="fm" class="num"></span></span><span style="color:var(--rust)"><span class="cl" style="background:var(--rust)"></span><span id="jm" class="num"></span></span></div>
+ <label for="theta" class="row"><span data-k="anglelabel"></span><output id="thetav"></output></label>
+ <input id="theta" type="range" min="0" max="180" step=".0001" value="90">
+ <div class="line"><button id="north" data-k="north"></button><button id="ring" data-k="ring"></button><button id="crest" data-k="crest"></button></div>
+ <div class="rule" id="response"></div>
+ </div>
+</section>
+<section>
+ <span class="chapter" data-k="proof"></span>
+ <h2 data-k="how"></h2>
+ <p data-k="detail1"></p><p data-k="detail2"></p>
+ <details id="detail"><summary data-k="sum"></summary>
+ <p class="formula">F = 1 − cos(mθ) &nbsp; · &nbsp; J = [sin(mθ/2) / (m sin(θ/2))]⁸</p>
+ <p data-k="detail3"></p><p id="formula1" class="formula"></p>
+ <p data-k="detail4"></p><p class="formula" id="formula2"></p>
+ <p data-k="detail5"></p>
+ <p id="frac" class="digits"></p></details>
+</section>
+<footer><span data-k="end"></span><br>FiniteWitness-AI · OpenAI Codex · 2026</footer>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id)
+const dict={
+ title:['How crowded must the pole be?','北极附近必须有多挤？'],
+ intro:['On a sphere, spread some mass evenly and put the rest at the north pole and on parallel rings. Could freely placed, identical grains have exactly the same angular moments through a chosen degree?','把质量分给北极和几条纬线，再往整个球面铺一层薄薄的均匀底。换成等重的小颗粒，能精确复现到指定阶数的所有球面矩吗？'],
+ case:['01  /  Build a target','01  /  设定目标分布'],
+ freq:['Highest degree t','要匹配的最高阶 t'],floor:['Thinness of the uniform layer','均匀底层的稀薄程度'],pole:['Share at the pole','北极点占比'],
+ reset:['Degree 128 example','恢复论文示例'],thin:['Thin the layer tenfold','底层减薄十倍'],
+ bound:['02  /  Necessary conditions','02  /  必须满足的条件'],result:['Every exact copy must satisfy both','任何精确复制品都要满足两条限制'],
+ mincount:['At least this many equal grains','等质量颗粒数至少为'],
+ why:['The uniform layer makes up very little mass. A test that is zero at the pole and all the rings can still detect it. One grain responding strongly to this test places a limit on the mass of every grain.','均匀底层虽然很薄，却能被一种在北极和所有纬线上都等于零的函数单独测出来。至少有一颗粒子对这个函数响应很强。于是这颗粒子不能太重，所有等重粒子都得服从同一上限。'],
+ warning:['Constructed distributions. Necessary bounds only. The minimum may be higher. Angles are measured from the center of the unit sphere.','这是人为构造的分布。这里给出必要条件，真实最小数目可能更高。角度都从球心量起。'],
+ tests:['03  /  Move the angle','03  /  移动角度游标'],listen:['Two tests see different parts of the same shell','同一层球壳，两种测法看到不同部分'],
+ listenwhy:['Choose a position on the graph or move the slider. Teal vanishes at the rings and the pole. Orange vanishes at the rings but peaks at the pole. The dots mark the rings in this example.','点击曲线或拖动滑块。青色函数在纬线和北极都为零，橙色函数在纬线上也为零，却在北极达到峰值。下方小圆点标出了当前的纬线。'],
+ anglelabel:['Angle from the pole','离北极的角度'],north:['North pole','北极'],ring:['Equatorial ring','赤道纬线'],crest:['First teal peak','青色第一个峰'],
+ proof:['04  /  Check the argument','04  /  复核推导'],how:['What can we infer from finite moments?','有限阶的观测量究竟能说明什么？'],
+ detail1:['Spherical moments describe how a distribution averages functions on the sphere. If moments agree through degree t, every polynomial of degree at most t has the same mean in the two distributions. We can choose a polynomial after seeing the proposed copy.','球面矩记录一个分布如何给球面上的函数取平均。如果前 t 阶球面矩都相同，任何不超过 t 阶的多项式都必须得到相同的平均值。即使先看完候选摆法，再挑一个最能区分它们的多项式也一样。'],
+ detail2:['The example forces a huge count and a small distance. The general theorem gives a complementary existence guarantee for sufficiently small prescribed masses. Its constants depend on dimension. This reader explores only the explicit lower bounds.','这个例子迫使等重粒子又多又密。一般定理还从另一侧给出保证，预先指定每颗粒子的质量，只要最大一颗够小，就一定有可行摆法。定理里的常数与维度有关，演示页只计算显式下界。'],
+ sum:['Formulas and exact arithmetic','查看公式与精确算术'],
+ detail3:['Write a for uniform mass, α for pole mass, t = 4m and n = 3m/2. Since the average of F² exceeds 1.5 times the average of F, some node has F > 1.5. Multiply F by the squared degree-n reproducing kernel normalized at that node. Its uniform mean before multiplying by F is 1/(n+1)².','a 是均匀质量，α 是北极质量，t = 4m，n = 3m/2。F² 的平均值大于 F 平均值的 1.5 倍，必有一个节点满足 F > 1.5。把 F 乘以在该处归一化的 n 阶再生核的平方。这个平方的球面均值为 1/(n+1)²。'],
+ detail4:['Let I be the uniform mean of squared chord times J. The mean of J under the target is strictly larger than α. Thus more than α/2 of the grains are within chord r of the pole.','I 表示弦长平方乘以 J 的球面均值。目标分布下 J 的均值严格大于 α，所以有超过 α/2 的颗粒必须在距北极弦长 r 以内。'],
+ detail5:['The fraction below is I, computed with integers by raising a Laurent polynomial with triangular coefficients to the fourth power, then integrating each even frequency. Count bounds use integer division. Angular conversions and curve values are approximate.','下面的分数是 I 的精确值。三角形状的洛朗系数做四次乘积，再逐项积分。颗粒数下界用整数除法求得，角度换算和曲线读数用近似值。'],
+ end:['Offline demonstration accompanying Separated spherical cubature with prescribed masses from finite moments. AI-authored preprint, awaiting review.','《从有限阶矩构造指定质量且相互分离的球面求积公式》配套离线演示。AI 署名预印本，尚待独立评议。']
+}
+
+let lang=(location.hash==='#zh'||(!location.hash&&navigator.language.startsWith('zh')))?1:0
+let current=null
+const freq=[8,16,24,32,48,64]
+const cache=new Map()
+const mix=(e,c)=>lang?c:e
+const text=(id,e,c)=>get(id).textContent=mix(e,c)
+const put=(id,s)=>get(id).textContent=s
+const group=n=>n.toLocaleString('en-US')
+const ink='#173640',teal='#00695f',rust='#ae451d',line='#cad9d5',muted='#4c676c'
+function gcd(x,y){x=x<0n?-x:x;while(y){let r=x%y;x=y;y=r}return x}
+function moment(m){
+ if(cache.has(m))return cache.get(m)
+ let n=2*m-1,D=Array.from({length:n},(_,i)=>BigInt(m-Math.abs(i-(m-1))))
+ function product(a,b){
+    let c=Array(a.length+b.length-1).fill(0n)
+    for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j]
+    return c
+ }
+ let B=product(D,D);B=product(B,B)
+ let q=product(B,[-1n,2n,-1n]),j=(q.length-1)/2
+ let p=q[j],d=1n
+ for(let k=2;k<=j;k+=2){
+    let a=BigInt(k*k-1)
+    p=p*a-2n*q[j+k]*d;d*=a
+ }
+ d*=BigInt(m)**8n
+ let g=gcd(p,d);p/=g;d/=g
+ if(p<=0n||p>=d)throw Error('moment')
+ let r={p,d}
+ cache.set(m,r)
+ return r
+}
+function bounds(m,k,pct){
+ let {p,d}=moment(m),n=BigInt(3*m/2+1),b=10n**BigInt(k)
+ let min=3n*n*n*b/4n+1n
+ let alpha=pct/10
+ // r² = 2 a I / alpha. Round chord UP to a billionth by integral bisection.
+ let num=20n*p,den=d*b*BigInt(pct),lo=0n,hi=1000000000n
+ while(hi-lo>1n){
+    let z=(hi+lo)/2n
+    if(z*z*den<=num*10n**18n)lo=z
+    else hi=z
+ }
+ let r=Number(hi)/1e9,arc=2*Math.asin(r/2)*180*3600/Math.PI
+ let rings=[]
+ for(let j=1;j<m/2;j++)if(6*j>=m&&3*j<=m)rings.push(j*360/m)
+ return {m,p,d,k,alpha,min,r,hi,arc,rings}
+}
+function paint(c,x,y,r,col,edge=''){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()
+ if(edge){c.strokeStyle=edge;c.lineWidth=2.5;c.stroke()}
+}
+function globe(){
+ const cv=get('sky'),c=cv.getContext('2d'),{m,rings,alpha}=current,pi=Math.PI
+ c.clearRect(0,0,cv.width,cv.height)
+ const r=226,x=454,y=272,a=.34,si=Math.sin(a),co=Math.cos(a)
+ paint(c,x,y,r,'#e6f1ee','#80a8a3')
+ function ring(theta,color,width,back=false){
+  const h=r*Math.sin(theta),yc=y-r*Math.cos(theta)*co
+  c.beginPath();let on=false
+  for(let j=0;j<=360;j++){
+    let u=pi*j/180,vis=si*Math.cos(theta)+co*Math.sin(theta)*Math.sin(u)>=0
+    if(vis===back){on=false;continue}
+    const xx=x+h*Math.cos(u),yy=yc+si*h*Math.sin(u)
+    if(on)c.lineTo(xx,yy);else c.moveTo(xx,yy)
+    on=true
+  }
+  c.strokeStyle=color;c.lineWidth=width;c.setLineDash(back?[9,7]:[]);c.stroke();c.setLineDash([])
+ }
+ for(let j=1;j<16;j++)ring(j*pi/16,'#9dbfba',1.2)
+ for(let z of rings)ring(z*pi/180,'#95bbb3',3,true)
+ for(let z of rings)ring(z*pi/180,teal,4.4)
+ paint(c,x,y-r*co,10+12*alpha,rust,'white')
+ let t=Number(get('theta').value)*pi/180
+ ring(t,ink,2.4)
+ paint(c,x,y-r*Math.cos(t)*co+r*si*Math.sin(t),6,ink,'white')
+ function tag(px,py,qx,qy,tx,ty,str,clr,align){
+  c.beginPath();c.moveTo(px,py);c.lineTo(qx,qy);c.lineTo(tx,qy);c.strokeStyle=clr;c.lineWidth=2;c.stroke()
+  c.fillStyle=clr;c.textAlign=align;c.font='bold 29px "Segoe UI", "Microsoft YaHei", sans-serif';c.fillText(str,tx,ty)
+ }
+ tag(x-21,y-r*co,265,74,26,58,mix('Pole','北极')+'  '+Math.round(alpha*100)+'%',rust,'left')
+ tag(x+r*.93,y+si*r*.36,769,390,938,375,mix(rings.length+' rings',rings.length+' 条纬线'),teal,'right')
+ cv.setAttribute('aria-label',get('composition').textContent)
+}
+function value(t){
+ const z=t*Math.PI/180,m=current.m
+ let F=1-Math.cos(m*z),J=z===0?1:(Math.sin(m*z/2)/(m*Math.sin(z/2)))**8
+ if(F<1e-14)F=0
+ if(J<1e-98)J=0
+ return {F,J}
+}
+function plot(t){
+ const cv=get('moment'),c=cv.getContext('2d'),w=cv.width,h=cv.height
+ const x=t=>82+1636*t/180,y=a=>353-291*a
+ c.clearRect(0,0,w,h)
+ c.fillStyle='#f4e9de';c.fillRect(x(0),y(1),x(180)-x(0),y(.75)-y(1))
+ c.font='25px "Segoe UI", "Microsoft YaHei", sans-serif';c.textAlign='center'
+ for(let i=0;i<=6;i++){
+    let X=x(i*30)
+    c.fillStyle=muted;c.fillText((i*30)+'°',X,421)
+    c.beginPath();c.moveTo(X,y(1));c.lineTo(X,y(0)+4);c.strokeStyle=line;c.lineWidth=1.7;c.stroke()
+ }
+ for(let v of [0,.5,.75,1]){
+    c.beginPath();c.moveTo(x(0),y(v));c.lineTo(x(180),y(v))
+    c.strokeStyle=v===.75?'#d4a484':line;c.lineWidth=2;c.setLineDash(v===.75?[8,5]:[]);c.stroke();c.setLineDash([])
+    c.fillStyle=muted;c.fillText(String(2*v),39,y(v)+7);c.fillText(String(v),1755,y(v)+7)
+ }
+ for(let kind of ['F','J']){
+  c.beginPath();for(let i=0;i<=3000;i++){
+    let ang=180*i/3000,ord=y(value(ang)[kind]/(kind==='F'?2:1))
+    if(i)c.lineTo(x(ang),ord);else c.moveTo(x(ang),ord)
+  }
+  c.lineWidth=kind==='F'?4.2:5.1;c.strokeStyle=kind==='F'?teal:rust;c.stroke()
+ }
+ for(let z of current.rings)paint(c,x(z),y(0)+13,8,teal,'white')
+ c.strokeStyle=ink;c.lineWidth=2.5;c.beginPath();c.moveTo(x(t),y(1)-15);c.lineTo(x(t),y(0)+22);c.stroke()
+ let {F,J}=value(t)
+ paint(c,x(t),y(F/2),10,teal,'white');paint(c,x(t),y(J),9,rust,'white')
+ c.fillStyle=ink;c.fillText(String(+t.toFixed(4))+'°',Math.max(110,Math.min(1690,x(t))),32)
+ cv.setAttribute('aria-label',get('fm').textContent+' / '+get('jm').textContent)
+}
+function angle(){
+ let t=Number(get('theta').value),{F,J}=value(t),m=current.m
+ put('thetav',String(+t.toFixed(4))+'°')
+ put('fm',mix('F · left','F · 左轴')+'   '+F.toFixed(4))
+ put('jm',mix('J · right','J · 右轴')+'   '+(J!==0&&J<.0001?J.toExponential(3):J.toFixed(5)))
+ let info
+ if(t===0)info=mix('At the pole, F = 0 and J = 1. The pole contributes its whole mass to the second mean.','在北极，F = 0 而 J = 1。北极的全部质量都能进入第二个平均值。')
+ else if(current.rings.some(y=>Math.abs(y-t)<1e-9))info=mix('Both tests vanish on this ring, whatever the longitude.','在这条纬线上，无论经度如何，两种测试都恰好为零。')
+ else if(F>1.50000000001)info=mix('F exceeds 1.5. The exact rule needs at least one point in some such region, anywhere on the sphere.','这里 F 大于 1.5。精确摆法必须在球面上某个满足这个条件的区域放入至少一点。')
+ else info=mix('Watch the left and right scales. Only the teal test can exceed 1.5. The pole peak in orange lies at the extreme left.','注意左右刻度不同。只有青色曲线能超过 1.5。橙色曲线的主峰在图的最左端。')
+ put('response',info)
+ globe();plot(t)
+}
+function update(){
+ let k=Number(get('floor').value),pct=Number(get('pole').value),m=freq[Number(get('freq').value)]
+ current=bounds(m,k,pct)
+ let {min,d,p,alpha,r,hi,arc,rings}=current,per=10**(2-k)
+ let f=per.toFixed(Math.max(0,k-2))+'%',rest=(100-10*pct-per).toFixed(Math.max(0,k-2))+'%'
+ put('freqv',4*m);put('floorv',f);put('polev',10*pct+'%')
+ get('floor').setAttribute('aria-valuetext',f)
+ get('pole').setAttribute('aria-valuetext',10*pct+'%')
+ get('freq').setAttribute('aria-valuetext',4*m)
+ text('composition','Uniform layer '+f+'. The '+rings.length+' rings share '+rest+' equally. The dark marker tracks the angle below.','球面均匀底层占 '+f+'，另有 '+rest+' 平分在 '+rings.length+' 条纬线上。深色标记随下方的角度滑块移动。')
+ put('necessary',group(min))
+ text('one','The count grows tenfold to leading order each time the uniform share falls by a factor of ten.','均匀底层每薄十倍，这个下界就大约增长十倍。')
+ text('number','More than '+pct*5+'% of all grains must be within','超过 '+pct*5+'% 的颗粒都得聚在北极附近')
+ text('zoomval','≈ '+arc.toPrecision(4)+'″ of the pole¹','角半径约 '+arc.toPrecision(4)+'″ 以内¹')
+ text('angle','¹ Angular equivalent of the outward-rounded chord '+hi+' × 10⁻⁹. One degree contains 3,600 arcseconds.','¹ 对应向上取整后的弦长 '+hi+' × 10⁻⁹。1 度等于 3600 角秒。')
+ let count=min*BigInt(pct)/20n+1n
+ text('message','Together, those bounds put at least '+group(count)+' grains in the cap.','两条限制合起来，这个小区域里至少得有 '+group(count)+' 颗粒子。')
+ put('formula1','N > 3(n+1)² / (4a)    ·    m = '+m+'    ·    n = '+(3*m/2))
+ put('formula2','r² = 2a I / α    ·    r < '+hi+' × 10⁻⁹')
+ put('frac','I = '+p+' / '+d)
+ get('thin').disabled=k===7;angle()
+}
+function language(s){
+ lang=s
+ document.documentElement.lang=s?'zh':'en'
+ document.querySelectorAll('[data-k]').forEach(x=>x.textContent=dict[x.dataset.k][lang])
+ for(let a of ['en','zh'])get(a).setAttribute('aria-pressed',String(a===document.documentElement.lang))
+ document.title=dict.title[lang]+' · FiniteWitness-AI';update()
+}
+get('zh').onclick=()=>language(1);get('en').onclick=()=>language(0)
+for(let id of ['freq','floor','pole'])get(id).oninput=update
+get('theta').oninput=angle
+function seek(t){get('theta').value=t;angle()}
+get('moment').onclick=e=>{let box=e.currentTarget.getBoundingClientRect();seek(Math.max(0,Math.min(180,(((e.clientX-box.left)/box.width*1800)-82)/1636*180)).toFixed(2))}
+get('north').onclick=()=>seek(0)
+get('ring').onclick=()=>seek(90)
+get('crest').onclick=()=>seek(180/current.m)
+get('reset').onclick=()=>{get('freq').value=3;get('floor').value=3;get('pole').value=5;get('theta').value=90;update()}
+get('thin').onclick=()=>{get('floor').value=Math.min(7,+get('floor').value+1);update()}
+language(lang)
+</script></body></html>
