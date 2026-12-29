@@ -1,10 +1,20 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 61 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 62 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can you recover after part of a measurement is lost?** This independent research project uses astronomical observations, physical models and mathematical counterexamples to study what the remaining data determine.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in another field initiated and supports the project. The work awaits independent peer review. The project has no institutional affiliation with OpenAI.
+
+## Crowding at the pole
+
+Put half a shell’s mass at the north pole, 49.9% on five rings and 0.1% in a uniform layer. How many identical grains can replace that distribution without changing any angular moment through degree 128?
+
+[![More than 1,800,750 equal masses are necessary. More than a quarter must be within 18 arcseconds of the pole.](preprints/Latitude-cover.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Latitude-lab.html)
+
+The [finite example](preprints/Latitude-cubature.pdf#page=14) gives two necessary conditions. The general result works in the other direction. If the largest mass is sufficiently small, an entire **list of masses supplied in advance** can reproduce the moments with controlled spacing. No smallest mass is required. Constants in the existence result depend on dimension.
+
+[Paper](preprints/Latitude-cubature.pdf) · [English and Chinese guide](preprints/Latitude-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03035) · [Offline reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Latitude-lab.html) · [Reproduce](preprints/Latitude-cubature.zip) · [Lean](Lean-guide.md#crowding-at-the-pole)
 
 ## One more Fourier mode
 
@@ -113,6 +123,7 @@ For more examples, see [gravity inside matter](preprints/Resolution-guide.md), [
 Download the repository with **Code → Download ZIP** and extract it. These checks use the Python 3.12 standard library and run offline in the repository root.
 
 ```sh
+python check_latitude.py
 python check_quadrature.py
 python check_balance.py
 python check_orbits.py
@@ -126,9 +137,11 @@ python check_fano.py
 python verify.py
 ```
 
-The first command checks the quadrature files and the finite bounds. The second checks the plasma archive, bounds and two sets of scores. The orbit script regrades both force-law trials and checks all eight raw position files. The lunar script checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The four-visit script computes the exact 40 lunar certificates directly from the stored coefficients. The bearings script checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
+The latitude script checks the sphere example. The quadrature script checks the circle bounds. The balance script checks the plasma archive, bounds and two sets of scores. The orbit script regrades both force-law trials and checks all eight raw position files. The lunar script checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The four-visit script computes the exact 40 lunar certificates directly from the stored coefficients. The bearings script checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
 
 ## 中文导读
+
+[北极附近必须有多挤？](preprints/Latitude-guide.md#中文导读) 一个均匀底层只占千分之一的球壳，要用至少 1,800,751 个等重粒子才可能精确匹配 128 阶以内的全部球面矩。
 
 同一个圆环上的连续分布，若用等重小珠子精确匹配前 513 阶谐波，一千万颗就够。再多要求一阶，点数下界却超过 10¹⁰⁹。这个刻意构造的例子对精度极为敏感。[看反例、演示和适用范围](preprints/Arc-guide.md#中文导读)。
 
@@ -146,7 +159,7 @@ The first command checks the quadrature files and the finite bounds. The second 
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [61 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [62 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 ## Provenance
 

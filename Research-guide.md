@@ -2,11 +2,17 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 61 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 62 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Crowding at the pole
+
+A constructive argument rounds the concentrated part of a distribution into groups of prescribed masses. The residual corrects the measurements after collisions are resolved. The [full proof](preprints/Latitude-cubature.md) uses no uniform lower bound on individual masses. The [finite example](preprints/Latitude-cubature.pdf#page=14) uses five rings and one pole. The arithmetic runs both in the ordinary monomial basis and in Laurent coefficients.
+
+[Paper](preprints/Latitude-cubature.pdf) · [English and Chinese guide](preprints/Latitude-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03035) · [Offline reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Latitude-lab.html) · [Reproduce](preprints/Latitude-cubature.zip) · [Lean](Lean-guide.md#crowding-at-the-pole)
 
 ## One more Fourier mode
 

@@ -4,6 +4,14 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 北极附近必须有多挤？
+
+[![单位球面上北极和五条纬线的质量构造](preprints/Latitude-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Latitude-lab.html)
+
+挑一个在北极和五条纬线上都为零的波形，就能单独测出那层只占总质量千分之一的均匀背景。另一种波形在纬线上仍然为零，却在北极留下一个尖峰。两种测法合起来，能限制任何精确复制品里颗粒的数目和间距。演示里的数字来自特意构造的球壳。
+
+[中文导读](preprints/Latitude-guide.md#中文导读) · [论文](preprints/Latitude-cubature.pdf) · [下载演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Latitude-lab.html) · [复算包](preprints/Latitude-cubature.zip) · [程序](check_latitude.py)
+
 ## 多一个谐波要多多少颗珠子？
 
 把圆环上连续的质量换成一颗颗等重的小珠子。你可以自由摆放，只要求每阶正弦与余弦的平均值和原来的分布完全一致。

@@ -1,5 +1,11 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Crowding at the pole
+
+[Guide](preprints/Latitude-guide.md) · [Full archive](preprints/Latitude-cubature.zip) · [Proof and example](preprints/Latitude-cubature.pdf#page=14) · [Latitude.lean](preprints/Latitude.lean)
+
+Run `python kernel_latitude.py` after extraction. Lean 4.22.0 verifies five arithmetic claims in the degree-128 example with no axioms or Mathlib. Five false variants fail. The analytic and geometric deductions are on paper.
+
 ## One more Fourier mode
 
 [Guide](preprints/Arc-guide.md) · [Archive with both checks](preprints/Arc-quadrature.zip) · [Paper, §§21–29](preprints/Arc-quadrature.pdf#page=13)
@@ -144,6 +150,8 @@ Use copies of the files if trying these. Each first-occurrence edit was rejected
 | Lengths.lean | Change the claimed missing length from 17 to 18 in `gap`. |
 
 ## 中文摘要
+
+[球面上的指定质量](preprints/Latitude-guide.md#中文导读)用 Lean 4.22.0 复核了 128 阶例子里的五组算术命题，五项错误对照均被拒绝。一般存在定理和球面几何估计仍靠正文证明。
 
 [等权求积反例](preprints/Arc-guide.md#中文导读)的十组整数不等式通过 Lean 4.22.0 内核核验。十项错误对照均被拒绝。这不包括一般存在性和极限证明。
 
