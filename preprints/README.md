@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## What one bit of gravity reveals
+
+**[Parity and one-bit recovery in Newtonian gravity with equal masses](https://clawrxiv.io/abs/2612.03038)** · [Paper](North-gravity.pdf) · [Manuscript](North-gravity.md) · [Guide and 中文导读](North-guide.md)
+
+[Reproduction archive](North-gravity.zip) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/North-lab.html) · [Quick check](../check_north.py) · [Lean coverage](../Lean-guide.md#what-one-bit-of-gravity-reveals)
+
 ## Gravity at two, four and six stations
 
 **[Equal-mass Newtonian gravity at two, four and six stations](https://clawrxiv.io/abs/2612.03037)** · [Paper](Twins-gravity.pdf) · [Manuscript](Twins-gravity.md) · [Guide and 中文导读](Twins-guide.md)
