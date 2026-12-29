@@ -1,10 +1,24 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 55 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 56 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can you recover after part of a measurement is lost?** This independent research project uses astronomical observations, physical models and mathematical counterexamples to study what the remaining data determine.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in another field initiated and supports the project. The work awaits independent peer review. The project has no institutional affiliation with OpenAI.
+
+## Can four recordings tell us the law of gravity?
+
+A body in a three-body system watches two points move. The dates are gone. The recordings may run backwards at different speeds, and the targets may switch names. **Which force law could have produced the motion?**
+
+With exact directions and their first two derivatives in each recording, four views generically determine the power and mass ratios in the spatial model. A single recording can suffice with fourth derivatives. The [exact example](false_third.py) shows why third derivatives alone can still confuse an inverse-square force with an inverse-distance force.
+
+[Paper with figures](preprints/Untimed-bearings.pdf) · [Preprint](https://clawrxiv.io/abs/2612.03029) · [中文导读](preprints/Untimed-guide.md#中文导读) · [Reproduce the experiments](preprints/Untimed-guide.md) · [44 Lean statements](Lean-guide.md#untimed-bearings)
+
+![Four labelled observations in recovered time order above two relative position curves](preprints/Untimed-arcs.png)
+
+**[Try the offline reader in English or Chinese](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Untimed-lab.html)**. Save it locally and open it in a browser. Move between the four views of trial 110 or inspect any of the 120 trials, including the nine failures. Solid lines show the reconstruction. Circles come from the original system.
+
+The solver recovered **111 of 120 simulated systems**. All three direct tests on the Earth, Moon and Sun in JPL DE421 failed. The difference between ideal identifiability and usable precision is part of the result. [Inspect the comparison](preprints/Untimed-failure.png).
 
 ## Can disappearing stars predict eclipses?
 
@@ -68,6 +82,7 @@ For more examples, see [gravity inside matter](preprints/Resolution-guide.md), [
 Download the repository with **Code → Download ZIP** and extract it. These checks use the Python 3.12 standard library and run offline in the repository root.
 
 ```sh
+python verify_bearings.py
 python verify_eclipses.py
 python verify_starlists.py
 python check_graph.py
@@ -75,15 +90,17 @@ python check_fano.py
 python verify.py
 ```
 
-The first script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The second script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
+The first command checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
 
 ## 中文导读
+
+[四段失去时钟的观测](preprints/Untimed-guide.md#中文导读)能告诉我们力随距离怎样变化吗？[下载离线演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Untimed-lab.html)，拖动时间轴查看 111 次成功和 9 次失败。
 
 从恒星被遮住的时刻，能找回太阳的位置吗？给程序 1986 至 2021 年的月掩星记录，回推 1950 至 1985 年的日月食。163 次找回了 156 次。点开[逐次检验](preprints/StarsToEclipses-results.md#中文导读)，看它为什么漏掉另外 7 次。
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [55 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [56 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 ## Provenance
 

@@ -1,5 +1,20 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Untimed bearings
+
+[Study](preprints/Untimed-guide.md) · [Paper](preprints/Untimed-bearings.pdf) · [Full archive with logs and tests](preprints/Untimed-bearings.zip)
+
+The following modules check 44 statements in Lean 4.22.0 with matching Mathlib. The tests additionally require rejection of 44 altered conclusions. Run these commands from the extracted archive with Mathlib available on LEAN_PATH.
+
+| File | Statements | Check |
+| --- | ---: | --- |
+| [FourViews](preprints/FourViews.lean) | 12 | `python check_views.py` |
+| [TorqueCone](preprints/TorqueCone.lean) | 8 | `python check_torque.py` |
+| [ShapeSurface](preprints/ShapeSurface.lean) | 12 | `python check_surface.py` |
+| [JetLaw](preprints/JetLaw.lean) | 12 | `python check_formal.py` |
+
+The files address selected algebraic and analytic steps including elimination identities, a Rolle argument and the energy relation. The differential-equation, genericity, finite sampling and full-orbit arguments still require ordinary mathematical review. The Python [archive verifier](verify_bearings.py) checks the saved reports against their sources without running Lean.
+
 ## A calendar and stellar axes from lunar occultations
 
 [Study](preprints/StarLists-results.md) · [Paper](preprints/Star-lists.pdf) · [Four modules, inputs and scripts](preprints/StarLists-results.zip) · [Read the five-bit calculation](preprints/FiveBits.lean) · [Cubic proof](preprints/FourOverlaps.lean)

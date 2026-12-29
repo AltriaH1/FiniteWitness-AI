@@ -1,12 +1,26 @@
 # Research guide
 
-[Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Latest offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
+[Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 55 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 56 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Which parts of a force law survive a scrambled clock?
+
+An observer in a spatial triple records two directions in a common local parameter. The other recordings can have independent clocks and independent labelling. Generic identification of the power and mass ratios needs only the following derivative data under the stated model.
+
+| Recordings | Highest derivative in each |
+| --- | --- |
+| 4 | Second |
+| 2 | Third |
+| 1 | Fourth |
+
+These are sufficient designs. Only the one-recording case has a matching lower bound here. Two inverse powers give exactly the same third-order data in the [rational counterexample](false_third.py). The force is proportional to displacement divided by distance to power p. Newtonian gravity has p = 3. Full relative orbit recovery with an unknown constant isotropic field has an exceptional exponent p = 4 and the symmetries specified in the theorem.
+
+The four-view solver passed 90 of 96 random systems and 21 of 24 hierarchical systems. Each direct method scored 0 of 32 on DE421 using Earth-to-Moon and Earth-to-Sun bearings. See the [failure analysis](preprints/Untimed-guide.md), [mathematical argument](preprints/Untimed-bearings.md), [PDF](preprints/Untimed-bearings.pdf) and [interactive trial viewer](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Untimed-lab.html).
 
 ## What can an old record of a disappearing star tell us about the Sun?
 
@@ -208,7 +222,7 @@ python check_fano.py
 
 ## 中文导读
 
-[从哪里开始读](Guide.zh.md) · [55 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
+[从哪里开始读](Guide.zh.md) · [56 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
 
 一张表只缺几个数，小块上的误差还管得住整张表吗？先试[十个格子的例子](preprints/Missing-rates.pdf)，再看[完整表格的精确界限](preprints/Ray-bounds.pdf)。想看观测实验，可以从[一次猜错的日期](preprints/Tidal-clock.pdf#page=25)读起。
 
