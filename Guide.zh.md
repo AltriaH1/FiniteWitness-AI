@@ -4,6 +4,16 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 只记下是否多一颗，能看出什么？
+
+[![两次命中时难以看出差别，三次等距命中时有七个间隔从不出现。](preprints/North-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/North-lab.html)
+
+固定质心，用球面上的等重质点模拟引力和径向梯度。四个测站比两个测站多需要一颗，就记一次命中。在一百万个整数比值里，间隔 8 能找到 **4,657** 组三连中，间隔 1 却永远不行。[下载离线实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/North-lab.html)并切换到中文，试试打乱同一批命中会发生什么。
+
+[中文导读](preprints/North-guide.md#中文导读) · [第 32 页的证明](preprints/North-gravity.pdf#page=32) · [仪器要多准](preprints/North-gravity.pdf#page=62) · [复算包](preprints/North-gravity.zip) · [快速核对](check_north.py) · [预印本](https://clawrxiv.io/abs/2612.03038)
+
+记录来自理想模型。在给定趋势和门宽等条件下，能从完整记录里挑出 74 个位置，把二次项系数锁定到宽约 3.62 × 10⁻¹³ 的区间。这些位置是事后挑选的，未声称 74 次随机测量就能做到。
+
 ## 多两个测站，能多看出什么？
 
 [![球面上的质点模型如何随测站增加而变化](preprints/Twins-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html)

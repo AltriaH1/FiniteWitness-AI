@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## What one bit of gravity reveals
+
+[Verification guide](preprints/North-guide.md#lean-and-audit-trail) · [Archive](preprints/North-gravity.zip) · [Proof scope](preprints/North-gravity.pdf#page=69)
+
+* [NorthObserved.readout](preprints/NorthObserved.lean) bounds a quadratic coefficient using 74 selected binary labels under explicit hypotheses. It uses [NorthRecord](preprints/NorthRecord.lean), [NorthCut](preprints/NorthCut.lean) and [NorthBox](preprints/NorthBox.lean).
+* [NorthParity](preprints/NorthParity.lean) checks the odd-list lower bound and the limiting switch at 7125/1408. [NorthCurve](preprints/NorthCurve.lean) includes the implication from derivative estimates to a uniform chord comparison.
+* The six modules report dependencies for 21 statements. The test script rejects 16 deliberate changes. The analytic optimality proof for gravity and the computations generating the labels are separate.
+
 ## Gravity at two, four and six stations
 
 [Verification guide](preprints/Twins-guide.md#formal-proofs-and-provenance) · [Archive](preprints/Twins-gravity.zip) · [Proof outline](preprints/Twins-gravity.pdf#page=29)
@@ -168,6 +176,8 @@ Use copies of the files if trying these. Each first-occurrence edit was rejected
 | Lengths.lean | Change the claimed missing length from 17 to 18 in `gap`. |
 
 ## 中文摘要
+
+[引力记录的六个 Lean 文件](preprints/North-guide.md#中文导读)包括从指定读数反推二次项系数、极限下两种摆法的比较、由曲率界推出弦偏差界。读数本身依靠手写推导和独立的区间程序。
 
 [多站引力研究](preprints/Twins-guide.md#中文导读)的 8 个 Lean 文件覆盖一个完整的理想特例，以及两个一般论证中的部分步骤。第 29 页的 914,355 颗同时有下界和可行构造。六站与月球场的整数结论还依赖书面证明与区间程序。
 

@@ -2,11 +2,21 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 64 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 65 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## What one bit of gravity reveals
+
+**[Parity and one-bit recovery in Newtonian gravity with equal masses](https://clawrxiv.io/abs/2612.03038)**
+
+The study starts with the two- and four-site geometry below and fixes the center of mass. [The odd-count rule](preprints/North-gravity.pdf#page=5) is exact. [A change of direction](preprints/North-gravity.pdf#page=39) can matter even with a tiny allowance for center motion. In the limit, pair statistics do not reveal the spacing structure in the binary count differences. Triples determine a curvature coefficient.
+
+[Recovering a coefficient](preprints/North-gravity.pdf#page=34) uses a deterministic trend bound. [The error frontier](preprints/North-gravity.pdf#page=59) allows independent deviations at all eight readings. Its normalized gap from a straight line converges uniformly to 5√3/2. The model has no observational input.
+
+[Paper](preprints/North-gravity.pdf) · [Guide](preprints/North-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03038) · [Files](preprints/North-gravity.zip) · [Lean](preprints/NorthObserved.lean) · [Quick check](check_north.py)
 
 ## Gravity at two, four and six stations
 
