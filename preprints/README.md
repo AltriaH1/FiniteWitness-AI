@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## One orbit and many force laws
+
+**[Identifying masses, time and force exponents from one N-body orbit](https://clawrxiv.io/abs/2612.03032)** A single changed pair can leave a signal in the entire orbit. Read the [illustrated paper](Orbital-calibration.pdf) or [manuscript](Orbital-calibration.md) and try each candidate pair. Both position-only trials used simulated trajectories.
+
+[Guide · 中文导读](Orbital-guide.md) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbital-lab.html) · [Reproduction archive](Orbital-calibration.zip) · [Score audit](../check_orbits.py) · [Lean](../Lean-guide.md#one-orbit-and-many-force-laws)
+
 ## A masked lunar trajectory
 
 **[Five planetary orbits and a century of eclipses from lunar motion](https://clawrxiv.io/abs/2612.03031)** A sign rule suggested by two failed planetary fits separates close alignments from equal distances. The [paper](Lunar-motion.pdf) and [manuscript](Lunar-motion.md) give the first failure, the new transfer and the century of paired timing tests.
