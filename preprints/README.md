@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Four untimed views of a three-body system
+
+**[Recovering a three-body force law from untimed bearings](https://clawrxiv.io/abs/2612.03029)**. Can two moving points tell a third body the law of attraction? Read the [proof](Untimed-bearings.md), see the [illustrated paper](Untimed-bearings.pdf), or [try the 120 synthetic trials](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Untimed-lab.html) in an offline browser. Four second-order recordings can suffice in the ideal spatial model. The real-system ephemeris exposes severe limitations.
+
+[Guide · 中文导读](Untimed-guide.md) · [Reproduction archive](Untimed-bearings.zip) · [Offline verifier](../verify_bearings.py) · [Rational counterexample](../false_third.py) · [Partial formalization](../Lean-guide.md#untimed-bearings)
+
 ## Predicting eclipses from records of disappearing stars
 
 What can we infer about the Sun from a list of lunar occultations of stars? A second study retains the source times and star labels. It predicts solar and lunar eclipses without consulting an ephemeris in the reconstruction.
