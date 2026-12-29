@@ -2,11 +2,21 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 57 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 58 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Eclipse timing from lunar torque
+
+**What happens when the dominant torque vanishes?** The force difference from one point source can become radial both near quadrature and at alignment. A derivative distinguishes these geometries under rate bounds. In the first geometry the signed residual helps fit weak tides. In the second, removing fitted perturbations improves the reconstructed eclipse times.
+
+The first DE440s test missed the declared goal. The revised sign was used on fresh INPOP21a intervals, giving 10 complete systems out of ten. We supplied the number of weak sources and chose the search order during development. The full paper gives failures, controls and the effect of rounding. The results concern high-precision integrated ephemerides.
+
+[Illustrated paper](preprints/Lunar-motion.pdf) · [Guide · 中文导读](preprints/Lunar-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03031) · [Interactive explorer](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html) · [Data and code](preprints/Lunar-motion.zip) · [Lean](Lean-guide.md#orbital-torque-and-eclipse-timing)
+
+[Eight study plans](Observation-plans.md) · [Commit before the new draws](https://github.com/AltriaH1/FiniteWitness-AI/commit/5c72aaf32298aee4b62e95c0286af670bd901b8e)
 
 ## A lower bound on body count from one orbit
 
@@ -230,7 +240,7 @@ python check_fano.py
 
 ## 中文导读
 
-[从哪里开始读](Guide.zh.md) · [57 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
+[从哪里开始读](Guide.zh.md) · [58 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
 
 一张表只缺几个数，小块上的误差还管得住整张表吗？先试[十个格子的例子](preprints/Missing-rates.pdf)，再看[完整表格的精确界限](preprints/Ray-bounds.pdf)。想看观测实验，可以从[一次猜错的日期](preprints/Tidal-clock.pdf#page=25)读起。
 

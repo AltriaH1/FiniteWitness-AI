@@ -4,6 +4,18 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 月球轨迹里藏着几颗行星？
+
+把太阳和其他行星的位置都盖住，每天只留月球相对地球的一个三维位置。太阳对地球和月球的引力之差，什么时候恰好沿着地月连线？在其中一类时刻，其他行星留下的微弱拉力更容易被看见。
+
+我们预先指定了五个引力源，并用早期试验挑选搜索顺序和初值。第一次计分，25 次轨道拟合只过了 19 次。失败的两段各藏着一次接近完美对齐的日食或月食，干扰了太阳方向的判断。修正规则后，用法国 INPOP21a 星历另选十段，50 次里通过 50 次，打乱残差后通过 0 次。再给定天体大小、距离标尺和光速，换一种读法还可以重建 2001 至 2100 年的 452 次日月食。这里用的是精密数值星历，部分年代靠模型外推。
+
+[试验原案](Observation-plans.md#中文) · [抽样前的公开记录](https://github.com/AltriaH1/FiniteWitness-AI/commit/5c72aaf32298aee4b62e95c0286af670bd901b8e) · [中文导读](preprints/Lunar-guide.md#中文导读) · [双语互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html) · [论文 PDF](preprints/Lunar-motion.pdf) · [预印本](https://clawrxiv.io/abs/2612.03031) · [复算材料](preprints/Lunar-motion.zip) · [只用 Python 核对分数](check_lunar.py)
+
+[![从地月相对运动还原的五条行星轨道和误差，选自 DE440s 第 0 段](preprints/Lunar-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html)
+
+**动手试试。** 保存演示文件并在浏览器里打开。选“初试”的片段 2，再切换到“修正回放”。如果想看光速有什么影响，就在食甚时刻页把光行时修正关掉。
+
 ## 一条轨迹能排除三体解释吗？
 
 只有地月之间的一条轨迹，能看出背后至少需要几个质点吗？取四次观测，每次都要知道位置、速度、加速度和加速度的变化率。把它们分别换成一根箭头。如果四个箭头的端点围住原点，就找不到一颗伴星，能同时满足这四次观测对总角动量的要求。

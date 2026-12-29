@@ -1,5 +1,11 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Orbital torque and eclipse timing
+
+[Equinox.lean](preprints/Equinox.lean) · [Guide](preprints/Lunar-guide.md) · [Code, data and proof logs](preprints/Lunar-motion.zip)
+
+The module checks 22 statements concerning torque derivatives, the sign inequalities, a bound on transverse contamination and the timing projection. Run `python check_equinox.py` from the unpacked archive with Lean 4.22.0 and matching Mathlib on LEAN_PATH. This includes one altered type per theorem. The smooth perturbation argument, numerical fits and interpretation of the ephemerides require separate checks.
+
 ## One relative orbit
 
 [Study and limitations](preprints/Four-guide.md) · [Paper](preprints/Four-visits.pdf) · [Download both modules and the formal logs](preprints/Four-visits.zip)
