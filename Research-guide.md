@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 59 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 60 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## How many directions?
+
+A time weight can kill the local quadratic fields, velocity terms and all relative acceleration moments simultaneously. Each particle then gives the same vector. The inradius of the set of such vectors tests an arbitrary scalar drive on an unknown fixed line. Sections 11–17 use a two-quadratic-form argument to find one mixing parameter that works in all directions.
+
+Sections 19 and 42 describe exact ambiguities. Sections 24–33 give rational lower certificates, dual bounds on the tests and separate compatible trajectories. The narrow test intervals and the wider physical intervals answer different questions. Sections 36–47 include failed controls and the distinction between overlapping and contiguous samples.
+
+[Illustrated paper](preprints/Momentum-balance.pdf) · [Guide · 中文导读](preprints/Momentum-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03033) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Momentum-lab.html) · [Code and certificates](preprints/Momentum-balance.zip) · [Lean](Lean-guide.md#how-many-directions)
 
 ## One orbit, many force laws
 

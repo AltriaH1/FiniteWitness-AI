@@ -1,5 +1,16 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## How many directions?
+
+[Guide](preprints/Momentum-guide.md) · [Both modules, tests and logs](preprints/Momentum-balance.zip) · [Manuscript](preprints/Momentum-balance.md)
+
+| Source | Recorded checks | Test from the extracted directory |
+| --- | ---: | --- |
+| [WeakBalance.lean](preprints/WeakBalance.lean) | 20 | `python check_weak.py` |
+| [TwoCosts.lean](preprints/TwoCosts.lean) | 11 | `python check_costs.py` |
+
+The first module treats moment bounds, norms and corrections. The second covers the two-form argument and its limitations. Use Lean 4.22.0 and matching Mathlib on LEAN_PATH. All 31 deliberately altered types failed with the original proofs. The scope excludes the full function-space arguments, experimental assumptions and computational pipeline.
+
 ## One orbit and many force laws
 
 [Guide](preprints/Orbital-guide.md) · [Modules, tests and logs](preprints/Orbital-calibration.zip) · [Manuscript](preprints/Orbital-calibration.md)
@@ -122,6 +133,8 @@ Use copies of the files if trying these. Each first-occurrence edit was rejected
 | Lengths.lean | Change the claimed missing length from 17 to 18 in `gap`. |
 
 ## 中文摘要
+
+[尘粒实验](preprints/Momentum-guide.md#中文导读)的两份模块分别核验了 20 条与 11 条陈述，涉及加权矩、误差界及两个二次型的论证。物理假设和连续函数空间的论证还需要独立审读。
 
 [多体轨迹研究](preprints/Orbital-guide.md#中文导读)的四个模块合计核验了 60 条代数陈述，另有 60 个改错的版本被拒绝。定理中的解析延拓与一般性论证仍需人工审读。
 

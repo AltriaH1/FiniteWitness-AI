@@ -1,10 +1,22 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 59 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 60 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can you recover after part of a measurement is lost?** This independent research project uses astronomical observations, physical models and mathematical counterexamples to study what the remaining data determine.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in another field initiated and supports the project. The work awaits independent peer review. The project has no institutional affiliation with OpenAI.
+
+## Can one hidden push explain a cloud of dust?
+
+Nine grains hover in a plasma. You can see where they go, but you do not know their masses. Give an unseen force every advantage. Let it push or pull as hard as it likes at every instant, along any **one fixed line**. How closely could that model reproduce the movie?
+
+[![Error budgets for five laboratory records, including the difference between an exclusion and an explicit construction](preprints/Momentum-cover.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Momentum-lab.html)
+
+For the nine-grain record, at least **9.04 µm** of correction is needed, rounded to two decimals. A construction works within **23.88 µm**. The gap remains open. These bounds use a mass-weighted average of continuous tracking errors and specific limits on the local fields and drag. The [original experiment](https://doi.org/10.1073/pnas.2505725122) supplies no certified error budget in this metric.
+
+[Choose a budget and try the other four records](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Momentum-lab.html). One rotating force can use two directions, and even a driven and an undriven system can produce exactly the same movie.
+
+[Illustrated paper](preprints/Momentum-balance.pdf) · [Guide · 中文导读](preprints/Momentum-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03033) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Momentum-lab.html) · [Code and certificates](preprints/Momentum-balance.zip) · [Lean](Lean-guide.md#how-many-directions)
 
 ## Which two bodies obey a different force law?
 
@@ -81,6 +93,7 @@ For more examples, see [gravity inside matter](preprints/Resolution-guide.md), [
 Download the repository with **Code → Download ZIP** and extract it. These checks use the Python 3.12 standard library and run offline in the repository root.
 
 ```sh
+python check_balance.py
 python check_orbits.py
 python check_lunar.py
 python check_four.py
@@ -92,9 +105,11 @@ python check_fano.py
 python verify.py
 ```
 
-The first command regrades both force-law trials and checks all eight raw position files. The lunar script checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The four-visit script computes the exact 40 lunar certificates directly from the stored coefficients. The bearings script checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
+The first command checks the plasma archive, bounds and two sets of scores. The orbit script regrades both force-law trials and checks all eight raw position files. The lunar script checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The four-visit script computes the exact 40 lunar certificates directly from the stored coefficients. The bearings script checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
 
 ## 中文导读
+
+[一股方向固定的力够不够？](preprints/Momentum-guide.md#中文导读) 九粒子实验中，单方向模型至少需要约 9.04 微米的轨迹修正。这个数字随物理假设而定。[下载互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Momentum-lab.html)，换一个误差预算试试。
 
 [六个物体，哪一对受力不同？](preprints/Orbital-guide.md#中文导读)在[互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbital-lab.html)里换一对试试。模拟主试验通过了 44/48 组，牛顿引力背景的附加试验只通过了 2/12 组。
 
@@ -108,7 +123,7 @@ The first command regrades both force-law trials and checks all eight raw positi
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [59 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [60 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 ## Provenance
 
