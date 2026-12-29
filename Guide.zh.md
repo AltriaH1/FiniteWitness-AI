@@ -4,6 +4,16 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 没有星等，能看见轨道收缩吗？
+
+巡天相机反复拍一对白矮星。只给程序 **606 个缺席时刻**，再告诉它周期大约七分钟，算出周期约 414.789 秒、每年缩短约 0.77 毫秒。这个天体的收缩早已被发现，这次查的是遗漏里还藏着多少信息。
+
+[![缺席时刻集中在轨道的特定位置。橙线是把全部观测日历缩放到同一总数。](preprints/Pulse-cover.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Pulse-lab.html)
+
+[先看公开预测](Pulse-checkpoint.md#中文导读) · [打开实验导读](preprints/Pulse-guide.md#中文导读) · [下载互动页](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Pulse-lab.html) · [论文](preprints/Pulse-absences.pdf) · [复算](check_pulse.py)
+
+换波段或读出通道的 275 次曝光里，每次有记录和同组无记录的曝光配对，5,112 对排对 3,668 对。后期逐帧点源表的 51 对排对了 36 对。一个自由的一年波也几乎能做到同样好。试试切换模型，看为什么想从计时确定天球方向还需要别的证据。
+
 ## 只记下是否多一颗，能看出什么？
 
 [![两次命中时难以看出差别，三次等距命中时有七个间隔从不出现。](preprints/North-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/North-lab.html)

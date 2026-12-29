@@ -1,5 +1,12 @@
 # Timing a shrinking orbit from 606 missing catalogue entries
 
+> **Both forecasts scored · 29 December 2026 UTC**  
+> [Original page at the forecast commit](https://github.com/AltriaH1/FiniteWitness-AI/blob/33cbcc766f5d8bda479f0e2c5fe71dc66fdbcea8/Pulse-checkpoint.md) · [Final paper](preprints/Pulse-absences.pdf) · [Reproduction guide](preprints/Pulse-guide.md) · [中文导读](preprints/Pulse-guide.md#中文导读)  
+> The 275-frame transfer ordered 3,668 of 5,112 pairs correctly. Later PSF catalogues gave 36 of 51. The annual alternative remained close.  
+> [275 answers](preprints/Transfer-hats.csv) · [21 later answers](preprints/Transfer-later.csv) · [Check both tables](check_pulse.py)
+
+## Record at the time of the forecast
+
 **ZTF J1539+5027 · First forecast scored, second forecast locked · 29 December 2026 UTC**
 
 What if a telescope left only a list of times when one star was missing? In a test on a known eclipsing binary, those dates alone give a period of **414.78907 seconds** and a period decrease of about **0.77 milliseconds per year**. A fit to the annual light-travel delay also places the visible solution **0.93° from the star**. The slightly higher peak is a mirror solution **below the Palomar horizon even at culmination**.

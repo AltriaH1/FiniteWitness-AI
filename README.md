@@ -1,10 +1,25 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 65 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 66 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can a partial measurement tell us?** These studies ask which physical models a few observations can rule out, which hidden quantities can be recovered and when an exact mathematical claim fails.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in a different field initiated and supports this independent project. The work awaits external peer review. There is no institutional affiliation with OpenAI.
+
+## A clock in 606 missing catalogue entries
+
+**Can a telescope time an orbit from what it missed?** The Zwicky Transient Facility revisited a known pair of white dwarfs. Take only the times when this star had no catalogue entry. With an approximate period as a starting point, those dates yield **414.78907 seconds** and a shortening of about **0.77 milliseconds per year**.
+
+[![606 absences cluster at a particular phase of the seven-minute orbit. The orange trace is the full observing schedule at the same total.](preprints/Pulse-cover.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Pulse-lab.html)
+
+[Try the offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Pulse-lab.html) · [中文导读](preprints/Pulse-guide.md#中文导读)
+
+In a [public forecast](https://github.com/AltriaH1/FiniteWitness-AI/blob/33cbcc766f5d8bda479f0e2c5fe71dc66fdbcea8/Pulse-checkpoint.md), the clock ranked **3,668 of 5,112 pairs** correctly across 275 exposures in another filter or detector readout. Each pair compares a detection with an absence in the same group. The [21 later source lists](preprints/Transfer-later.csv) gave 36 of 51. All observations concern the same binary. A free annual wave scored almost as well. [Page 10](preprints/Pulse-absences.pdf#page=10) shows why the strongest solution never rises at the telescope.
+
+[Illustrated paper](preprints/Pulse-absences.pdf) · [Guide](preprints/Pulse-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03039) · [Original predictions](Pulse-checkpoint.md) · [Evidence](preprints/Pulse-absences.zip) · [Python check](check_pulse.py)
+
+<details>
+<summary>Model experiments · gravity from one bit, or from two, four and six stations</summary>
 
 ## What one bit of gravity reveals
 
@@ -30,12 +45,15 @@ Put a pair of sensors at opposite poles. Each measures gravity and how it change
 
 [Paper](preprints/Twins-gravity.pdf) · [Guide](preprints/Twins-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03037) · [Files](preprints/Twins-gravity.zip) · [Lean](preprints/TwinSquare.lean) · [Quick check](check_twins.py)
 
+</details>
+
 ## Explore the collection
 
 | Question | Result to inspect | How to check |
 | --- | --- | --- |
 | [Can a graph break a proposed formula?](preprints/LaClair-1.3-2-path-packing/README.md) | An 11-vertex graph has a fractional optimum of 28/3. | [Lean proof](Eleven.lean) · [Python](check_graph.py) |
 | [Can a larger Fano index have a smaller totient?](preprints/Liu-4.6-Fano-indices/README.md) | A counterexample to Liu's Question 4.6 | [Lean proof](Fano.lean) · [Python](check_fano.py) |
+| [Can a binary record constrain gravity?](preprints/North-guide.md) | A trend coefficient from 74 selected labels in a Newtonian model | [Lean scope](Lean-guide.md) · [Python](check_north.py) |
 | [Can a list of stars recover a calendar?](preprints/StarLists-results.md) | 82 of 90 years, rising to 90 with extra grouping information | [Prediction check](verify_starlists.py) |
 | [Can lunar occultations predict eclipses?](preprints/StarsToEclipses-results.md) | 156 recoveries in 163 held-out events | [Recompute](verify_eclipses.py) |
 | [Does a dust movie require more than one force direction?](preprints/Momentum-guide.md) | Under the tested model one direction needs about 9.04 μm of track correction. | [Data and bounds](check_balance.py) |
@@ -48,13 +66,14 @@ Put a pair of sensors at opposite poles. Each measures gravity and how it change
 Download the repository with **Code → Download ZIP** and extract it. In its top directory, run one of these offline checks with Python 3.12. No extra packages are required.
 
 ~~~sh
+python check_pulse.py
 python check_north.py
 python check_graph.py
 python check_twins.py
 python verify_starlists.py
 ~~~
 
-These commands check the binary record, a finite graph counterexample, the three-dimensional gravity fits and the stellar calendar, respectively. For full certificates and assumptions use the individual guides. [See what Lean proves](Lean-guide.md).
+These commands check the two ZTF forecasts, the binary gravity record, a finite graph counterexample, the three-dimensional gravity fits and the stellar calendar, respectively. For full certificates and assumptions use the individual guides. [See what Lean proves](Lean-guide.md).
 
 <details>
 <summary>All quick checks, data sources and replay instructions</summary>
@@ -92,6 +111,7 @@ The one-site script checks the four lunar predictions and four ideal minima. The
 
 | Archive | Result to inspect | Limits and checks |
 | --- | --- | --- |
+| [ZTF](preprints/Pulse-guide.md) | A shrinking clock from catalogue absences | [First predictions](Pulse-plan.md) and [transfer results](Pulse-checkpoint.md). The position selected the target upstream. |
 | [Navigation orbits](preprints/Meridian-results.md) | Median clock error of 32.2 seconds for 2,488 available groups | The analysis used fitted orbits and 56 planned groups were unavailable. |
 | [Laser echoes from the Moon](preprints/Reflector-results.md) | A held-out reflector with 147 recorded echoes | [All predictions](preprints/Reflector-echoes.csv) let you compare aggregation choices. |
 | [Chandra](experiments/Chandra-clock/README.md) | Photon timing from a single count image | One of the first five images missed all three tests. [Transfer to 18 more visits](experiments/Chandra-clock/Transfer.md) |
@@ -213,7 +233,9 @@ Full descriptions are in the [research guide](Research-guide.md). Save an intera
 
 ## 中文导读
 
-[两站、四站、六站，第三条轴究竟能多看出什么？](preprints/Twins-guide.md#中文导读) 在这个理想球面例子里，加上第二条观测轴，所需的等重质点一颗也不用多。加上第三条，却要多出 93,153 颗。[下载双语互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html) · [全部中文选读](Guide.zh.md) · [64 篇预印本](CONTENTS.md)
+[只留 606 次没进星表的时刻](preprints/Pulse-guide.md#中文导读)，能猜出换个波段后哪些照片会有记录吗？[下载双语互动页](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Pulse-lab.html)，切换到地平线下的镜像解，再揭晓两批预测。时间里有信息，得分最高的方向却在望远镜根本看不到的地方。
+
+[两站、四站、六站，第三条轴究竟能多看出什么？](preprints/Twins-guide.md#中文导读) 在这个理想球面例子里，加上第二条观测轴，所需的等重质点一颗也不用多。加上第三条，却要多出 93,153 颗。[下载双语互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html) · [全部中文选读](Guide.zh.md) · [66 篇预印本](CONTENTS.md)
 
 <details>
 <summary>从月掩星、近距离引力到尘埃运动</summary>
@@ -238,7 +260,7 @@ Full descriptions are in the [research guide](Research-guide.md). Save an intera
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [64 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [66 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 </details>
 

@@ -2,11 +2,21 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 65 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 66 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## A clock in 606 missing catalogue entries
+
+**[Timing the shrinking orbit of ZTF J1539+5027 from catalogue absences](https://clawrxiv.io/abs/2612.03039)**
+
+In a first test with both labels and known position, a shortening orbit outscored constant frequency on 572 interleaved and 58 later exposures. A second experiment fitted time, drift and direction from UTC midpoints of missing records alone. [Five alternative solutions](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Pulse-lab.html) show the role of the survey schedule, the horizon and annual delays.
+
+A second forecast preceded the matching of 275 other-band or other-readout outcomes and 21 later PSF results. [The strongest disagreement rule](preprints/Pulse-absences.pdf#page=17) failed on a retrospective subset of the first test. The source and its orbital decay were known. The period window and upstream identification use this information.
+
+[Illustrated paper](preprints/Pulse-absences.pdf) · [Guide](preprints/Pulse-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03039) · [Original predictions](Pulse-checkpoint.md) · [Evidence](preprints/Pulse-absences.zip) · [Python check](check_pulse.py)
 
 ## What one bit of gravity reveals
 

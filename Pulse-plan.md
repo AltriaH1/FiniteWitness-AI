@@ -1,5 +1,12 @@
 # Can a missing catalogue entry time a seven-minute binary?
 
+> **Both forecasts scored · 29 December 2026 UTC**  
+> [Original page at the forecast commit](https://github.com/AltriaH1/FiniteWitness-AI/blob/7efa856f2c79fbb7c202ac9f8d698772a704bd66/Pulse-plan.md) · [Final paper](preprints/Pulse-absences.pdf) · [Reproduction guide](preprints/Pulse-guide.md) · [中文导读](preprints/Pulse-guide.md#中文导读)  
+> The 275-frame transfer ordered 3,668 of 5,112 pairs correctly. Later PSF catalogues gave 36 of 51. The annual alternative remained close.  
+> [275 answers](preprints/Transfer-hats.csv) · [21 later answers](preprints/Transfer-later.csv) · [Check both tables](check_pulse.py)
+
+## Record at the time of the forecast
+
 **Frozen forecast · ZTF J1539+5027 · 29 December 2026 UTC**
 
 The [original discovery](https://doi.org/10.1038/s41586-019-1403-0) established that these two white dwarfs spin through an orbit in under seven minutes and that their orbital period is decreasing. Here the measurement is whether the binary has an entry in a particular exposure. Nearby sources tell us which exposures were usable. The analysis does not read any of the individual stellar magnitudes.
