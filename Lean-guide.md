@@ -1,5 +1,18 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## One orbit and many force laws
+
+[Guide](preprints/Orbital-guide.md) · [Modules, tests and logs](preprints/Orbital-calibration.zip) · [Manuscript](preprints/Orbital-calibration.md)
+
+| Source | Recorded checks | Test from the extracted directory |
+| --- | ---: | --- |
+| [Register.lean](preprints/Register.lean) | 18 | `python check_register.py` |
+| [TensorMetric.lean](preprints/TensorMetric.lean) | 9 | `python check_tensor.py` |
+| [PowerTest.lean](preprints/PowerTest.lean) | 14 | `python check_power.py` |
+| [PairProfile.lean](preprints/PairProfile.lean) | 19 | `python check_pair.py` |
+
+Use Lean 4.22.0 and matching Mathlib on LEAN_PATH. Each check includes a modified type that must fail. The four modules verify finite algebra under their stated hypotheses. Analytic continuation, genericity, integration and numerical experiments are outside this scope. The archive checker compares each stored report with its module without launching Lean.
+
 ## Orbital torque and eclipse timing
 
 [Equinox.lean](preprints/Equinox.lean) · [Guide](preprints/Lunar-guide.md) · [Code, data and proof logs](preprints/Lunar-motion.zip)
@@ -109,5 +122,7 @@ Use copies of the files if trying these. Each first-occurrence edit was rejected
 | Lengths.lean | Change the claimed missing length from 17 to 18 in `gap`. |
 
 ## 中文摘要
+
+[多体轨迹研究](preprints/Orbital-guide.md#中文导读)的四个模块合计核验了 60 条代数陈述，另有 60 个改错的版本被拒绝。定理中的解析延拓与一般性论证仍需人工审读。
 
 11 点图的有理权重最优值为 28/3，且不能化成以 2 的幂为分母的数。这一具体反例已经用 Lean 从显式约束验到结论。另两份文件核对了取等条件、链上能量对应的分段线性公式、格点相加及加法构造的部分引理。一般图的几何与分析论证、两张大图的整套构造、低温极限和泊松过程尚未完成形式化。上面的三种改动都能使原证明失败。

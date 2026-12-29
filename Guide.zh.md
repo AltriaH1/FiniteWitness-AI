@@ -4,6 +4,18 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 六个物体，哪一对受力不同？
+
+六个物体之间有十五对相互作用。偷偷改掉其中一对受力随距离变化的规律，再把起始时刻的力调回原值，只看开头就察觉不了。现在把五段相对运动分别拉伸、旋转，连播放速度也一起调乱。还能把这对找出来吗？
+
+[![一条由六个物体共同产生的曲线，和一对物体距离的比较](preprints/Orbital-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbital-lab.html)
+
+**有个办法可以把其余十四对的影响同时消掉。** 如果它们用同一个指数，整个系统的一个量只随例外那一对的距离变化。两者靠近又分开，回到同样的距离时，这个量也必须回到原值。互动图能让你换一对看看这条规律会怎样失效。
+
+在新一轮模拟中，48 组里有 44 组同时通过原片和改动片的检验，还要把质量比例、钟速和指数都算准。剩下四组都是六体，程序没能完成校准。把背景换成牛顿引力对应的指数，12 组仅过了 2 组。检验用的是模拟轨迹，尚未从自然界找到异常力。
+
+[中文导读](preprints/Orbital-guide.md#中文导读) · [论文](preprints/Orbital-calibration.pdf) · [下载互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbital-lab.html) · [复算包](preprints/Orbital-calibration.zip) · [核验脚本](check_orbits.py)
+
 ## 月球轨迹里藏着几颗行星？
 
 把太阳和其他行星的位置都盖住，每天只留月球相对地球的一个三维位置。太阳对地球和月球的引力之差，什么时候恰好沿着地月连线？在其中一类时刻，其他行星留下的微弱拉力更容易被看见。

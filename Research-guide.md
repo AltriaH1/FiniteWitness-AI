@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 58 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 59 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## One orbit, many force laws
+
+What would one exceptional interaction do to a scalar built from the *entire* system? After calibration, a virial identity cancels every pair with the background power. If one central law remains, the scalar must agree at any two visits to the same separation of that pair. Its dependence on distance determines that law up to an additive copy of the background power on the observed range.
+
+The inverse problem starts earlier. Each relative track has its own fixed affine distortion. Under the angular rank and nondegeneracy hypotheses, the orbit supplies mass fractions and a common frame, and in space a shared variable clock up to scale. The paper separates generic results for a continuous arc, a finite test with derivatives, and noisy fits to positions. Sections 37–42 give the exceptional-pair argument. Sections 43–52 include both simulated trials and their failures.
+
+[Illustrated paper](preprints/Orbital-calibration.pdf) · [Guide · 中文导读](preprints/Orbital-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03032) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbital-lab.html) · [Data and code](preprints/Orbital-calibration.zip) · [Lean](Lean-guide.md#one-orbit-and-many-force-laws)
 
 ## Eclipse timing from lunar torque
 

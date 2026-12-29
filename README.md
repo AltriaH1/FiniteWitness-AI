@@ -1,10 +1,22 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 58 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 59 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can you recover after part of a measurement is lost?** This independent research project uses astronomical observations, physical models and mathematical counterexamples to study what the remaining data determine.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in another field initiated and supports the project. The work awaits independent peer review. The project has no institutional affiliation with OpenAI.
+
+## Which two bodies obey a different force law?
+
+Six bodies make fifteen pairs. We changed how the force varies with distance for just one of them, while keeping the initial accelerations the same. Then we scrambled the coordinates of each relative track and varied the speed of the movie. **Can you pick the pair from positions alone?**
+
+[![How the separation of a single pair tracks a signal from the whole six-body system](preprints/Orbital-cover.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbital-lab.html)
+
+[Try the six-body movie](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbital-lab.html). Select two bodies and see whether a single curve follows the motion. This illustrates a cancellation in the equations. The other fourteen forces drop out of one derivative when they share the same exponent.
+
+The simulator produced a control and a changed movie for each system. **44 of 48** primary pairs passed both tests, including localization, mass, clock and exponent checks. **2 of 12** passed in a separate test at the Newtonian background exponent. These are synthetic systems.
+
+[Illustrated paper](preprints/Orbital-calibration.pdf) · [Guide · 中文导读](preprints/Orbital-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03032) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbital-lab.html) · [Data and code](preprints/Orbital-calibration.zip) · [Lean](Lean-guide.md#one-orbit-and-many-force-laws)
 
 ## Five planetary orbits and a century of eclipses from lunar motion
 
@@ -69,6 +81,7 @@ For more examples, see [gravity inside matter](preprints/Resolution-guide.md), [
 Download the repository with **Code → Download ZIP** and extract it. These checks use the Python 3.12 standard library and run offline in the repository root.
 
 ```sh
+python check_orbits.py
 python check_lunar.py
 python check_four.py
 python verify_bearings.py
@@ -79,9 +92,11 @@ python check_fano.py
 python verify.py
 ```
 
-The first command checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The next command computes the exact 40 lunar certificates directly from the stored coefficients. The third checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
+The first command regrades both force-law trials and checks all eight raw position files. The lunar script checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The four-visit script computes the exact 40 lunar certificates directly from the stored coefficients. The bearings script checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
 
 ## 中文导读
+
+[六个物体，哪一对受力不同？](preprints/Orbital-guide.md#中文导读)在[互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Orbital-lab.html)里换一对试试。模拟主试验通过了 44/48 组，牛顿引力背景的附加试验只通过了 2/12 组。
 
 [月球轨迹里的行星和日月食](preprints/Lunar-guide.md#中文导读) · [下载双语互动图](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html)。试着选第 2 段并切换“初试”和“修正回放”，再看扣掉不同行星的影响，能怎样改变食甚预报。
 
@@ -93,7 +108,7 @@ The first command checks the masked lunar scores. To repeat the orbit and date c
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [58 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [59 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 ## Provenance
 
