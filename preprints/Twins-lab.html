@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Two, four, six · FiniteWitness-AI</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e39;--teal:#006858;--deep:#123f46;--blue:#225981;--rust:#ac3919;--gray:#4e6570;--line:#cbdad6;--mint:#daefe8;--light:#fafbf9;background:#f4f4eb;color:var(--ink);font:16px/1.56 "Segoe UI",Arial,"Microsoft YaHei",sans-serif}
+html[lang=zh] [lang=en],html[lang=en] [lang=zh]{display:none}
+main{width:min(1120px,92%);margin:auto;padding:19px 0 47px}
+header,nav,.row,.actions,fieldset,.switch,.key,.figtop{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+header,.row,.figtop{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:0 0 15px}
+nav,.switch{gap:4px}
+nav{font-size:14px}
+.brand,.kicker,h3,.eyebrow,legend{text-transform:uppercase;font-size:12px;letter-spacing:.1em;font-weight:750;color:var(--teal)}
+label,button,summary{cursor:pointer;touch-action:manipulation}
+button{font:inherit;background:#fff;border:1px solid var(--line);color:var(--deep);border-radius:7px;font-size:.92rem;padding:.42rem .88rem;line-height:1.32;min-height:39px;font-weight:600}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+button:disabled{opacity:.8;cursor:default}
+:focus-visible{outline:3px solid #d47a2e;outline-offset:3px}
+h1,h2,p,figure,h3,fieldset,ul{margin:0}fieldset{padding:0;border:none;min-width:0;gap:6px}
+legend{padding:0;margin-bottom:6px}
+h1,h2{font-family:Cambria,Georgia,"Songti SC",serif;letter-spacing:-.02em;line-height:1.13}
+h1{font-size:clamp(35px,4.6vw,61px)}
+h2{font-size:clamp(23px,3vw,34px)}
+p{max-width:80ch}
+p+p{margin-top:.75em}
+.intro{padding:30px 0 23px}
+.intro p{font-size:clamp(15px,1.75vw,19px);margin-top:.8em;color:var(--gray)}
+.grid{display:grid;grid-template-columns: .96fr 1.04fr;background:white;border-radius:17px;overflow:hidden;border:1px solid var(--line)}
+.panel{padding:clamp(16px,2.35vw,32px);min-width:0;display:flex;flex-direction:column;gap:19px}
+figure{padding:18px clamp(12px,2.05vw,27px);background:#edf4f0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.figtext,.tip,footer,small{color:var(--gray);font-size:.89rem}
+.legend{display:inline-block;border-radius:50%;width:11px;height:11px;margin-right:.34em}
+.marker{display:inline-block;position:relative;top:-1px;width:10px;height:10px;background:var(--deep);transform:rotate(45deg);margin:0 6px 0 0}
+.key{font-size:13px;justify-content:center;gap:12px}
+.figtext{text-align:center}
+#space{display:block;width:100%;height:auto;aspect-ratio:1.23;touch-action:none;cursor:grab}
+#space:active{cursor:grabbing}
+#model button{font-size:14px}
+#axes button{min-width:75px}
+#num{font-variant-numeric:tabular-nums;font-size:clamp(43px,5.6vw,74px);color:var(--teal);font-weight:750;line-height:1.08;letter-spacing:-.045em}
+.total{border-block:1px solid var(--line);padding:17px 0;display:grid;gap:6px}
+#delta{font-size:1rem;color:var(--gray)}
+#delta strong{color:var(--rust)}
+.value{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px}
+#nobs{color:var(--gray);font-size:15px}
+.step{display:flex;flex-wrap:wrap;gap:6px}
+.step button{background:var(--mint);border:1px solid transparent;flex-grow:1;color:var(--teal);font-weight:650;display:grid;gap:5px;text-align:left;font-size:.78em}
+.step button[aria-pressed=true]{background:#eef6f4;border:1px solid var(--teal)}
+.step strong{font-variant-numeric:tabular-nums;font-size:1.18rem;letter-spacing:-.015em;color:var(--ink)}
+.step button:last-child strong{color:var(--rust)}
+#story{font-size:1rem;min-height:3em}
+.card{margin-top:22px;padding:clamp(15px,2.5vw,33px);background:white;border:1px solid var(--line);border-radius:15px}
+.card h2{margin:.25em 0 .44em}
+.card .row{margin-bottom:12px}
+.tog{color:var(--rust);padding:.55rem .95rem;border-color:#cb9884}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;padding:10px 6px}
+thead th{font-size:12.8px;color:var(--gray);font-weight:650}
+td:first-child,th:first-child{text-align:left}
+.unused{background:#fff3ec;color:#91360f}
+.res{font-weight:650;color:var(--teal)}
+.unused .res{color:var(--rust)}
+#diagnosis{color:var(--gray);margin:15px 0}
+#worst{color:var(--rust);font-weight:650}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+summary{font-weight:700;color:var(--teal)}
+details p,details button{margin-top:.8em}
+#xyz{font-size:.91rem;margin-top:13px}
+.footgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,44px);margin-top:31px}
+.footgrid h2{font-size:1.38rem;margin-bottom:12px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:15px;line-height:1.55}
+code{font:.95em Consolas,monospace;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:905px){.grid{grid-template-columns:1fr}.panel{gap:16px}#space{max-width:600px;margin:auto}#model button{flex-grow:1}.step button{min-width:105px}.footgrid{grid-template-columns:1fr}#story{min-height:0}}
+@media(max-width:680px){#response,#response tbody{display:block}#response thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#response tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 6px;gap:7px;border-top:1px solid var(--line)}
+#response th,#response td{display:block;text-align:left;border:none;padding:0;font-size:14px;overflow-wrap:anywhere}
+#response th{grid-column:1 / -1}#response td:before{content:attr(data-title);font-size:12px;display:block;line-height:1.3;color:var(--gray);font-weight:500}
+#xyz{font-size:12px}#xyz th,#xyz td{padding:7px 2px}
+.key{font-size:12px;gap:8px}#model button{font-size:13px;padding:.42rem .5rem}#axes button{min-width:55px;flex:1}
+.step button{min-width:0;padding:8px 5px;letter-spacing:-.02em}
+.step strong{font-size:clamp(14px,3.6vw,18px)}
+.figtext{font-size:13px}.panel{padding:15px}header{gap:10px}.intro{padding:25px 0 18px}button{padding:.42rem .72rem}}
+@media (max-width:370px){.step{gap:3px}.step button{font-size:11px}.step strong{font-size:13px}#model button{font-size:12px;padding:7px 5px}#xyz{font-size:11px}.brand{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">FiniteWitness-AI &nbsp; / &nbsp; <span lang="en">Gravity lab</span><span lang="zh">引力实验室</span></div><nav aria-label="Language"><button id="zh" lang="zh-Hans" aria-label="简体中文">中文</button><button id="en" aria-label="English">English</button></nav></header>
+<div class="intro">
+<h1><span lang="en">What does the third axis reveal?</span><span lang="zh">第三条轴，能多看出什么？</span></h1>
+<p lang="en">Place equal masses on a sphere of radius 1,750 km. Each pair of opposite stations measures gravity and its radial gradient. How many points does it take to match every selected reading?</p>
+<p lang="zh">在半径 1,750 千米的球壳上放置等重质点。每条轴两端各有一个测站，各测引力和径向梯度。要同时复现所有选中的读数，最少需要多少颗？</p>
+</div>
+<div class="grid">
+<section class="panel">
+<fieldset id="model"><legend><span lang="en">Target field</span><span lang="zh">目标引力场</span></legend>
+<button data-model="ideal"><span lang="en">Ideal center</span><span lang="zh">理想中心场</span></button><button data-model="GRGM1200A">GRGM1200A</button><button data-model="GL0900D">GL0900D</button></fieldset>
+<div class="row">
+<fieldset id="height"><legend><span lang="en">Height</span><span lang="zh">测站高度</span></legend><button data-h="1">1 km</button><button data-h="10">10 km</button></fieldset>
+<fieldset id="axes"><legend><span lang="en">Active axes</span><span lang="zh">参与拟合的轴</span></legend><button data-axis="X">± X</button><button data-axis="Y">± Y</button><button data-axis="Z">± Z</button></fieldset></div>
+<div class="total" aria-live="polite">
+<div class="eyebrow"><span lang="en">Exact minimum</span><span lang="zh">最少质点数</span></div>
+<div class="value"><output id="num"></output><span id="nobs"></span></div>
+<div id="delta"></div>
+</div>
+<div class="step" id="steps"></div>
+<div id="story"></div>
+</section>
+<figure>
+<div class="figtop"><div class="eyebrow"><span lang="en">One feasible arrangement</span><span lang="zh">一种可行布置</span></div>
+<div class="actions"><button id="turn">↻ 45°</button><button id="reset"><span lang="en">Reset view</span><span lang="zh">视角复位</span></button></div></div>
+<canvas id="space" width="800" height="650" tabindex="0" role="img"></canvas>
+<div class="key"><span><b class="marker"></b><span lang="en">Station</span><span lang="zh">测站</span></span><span><b class="legend" style="background:#b1431a"></b><span lang="en">Near mass</span><span lang="zh">近处质点</span></span><span><b class="legend" style="background:#007566"></b><span lang="en">Group</span><span lang="zh">成组质点</span></span></div>
+<figcaption class="figtext" lang="en">Drag or use arrow keys. Stations are offset for clarity. Markers may overlap. Sizes grow logarithmically with multiplicity.</figcaption>
+<figcaption class="figtext" lang="zh">可拖动或按方向键旋转。测站标记向外移以便辨认。圆点按组内颗数取对数放大，近邻标记会重叠。</figcaption>
+</figure>
+</div>
+<section class="card">
+<div class="row"><div><div class="kicker"><span lang="en">Test the same set of points</span><span lang="zh">用同一批点做检验</span></div>
+<h2><span lang="en">How close are the readings?</span><span lang="zh">与目标相差多少？</span></h2></div>
+<button class="tog" id="reveal"></button></div>
+<p class="tip" lang="en">Both readings equal 1 for a central mass. The tide is the radial rate of change of gravity, normalized separately. Highlighted rows test an unused station without fitting again. The last column is the larger of the two absolute differences.</p>
+<p class="tip" lang="zh">引力和径向潮汐分别以理想中心场的值为 1。这里潮汐指引力随半径的变化率。橙色行只检验未参与拟合的测站，保留现有质点位置。末列取两个绝对误差里较大的一个。</p>
+<table id="response"><thead></thead><tbody></tbody></table>
+<p id="diagnosis"></p>
+<details id="locations"><summary><span lang="en">Inspect positions and multiplicities</span><span lang="zh">查看各组质点的坐标和颗数</span></summary>
+<p class="tip" lang="en">Coordinates are fractions of the shell radius. X and Y point to equatorial longitudes 0° and 90° east. Z points north. One row represents several equal points when the count exceeds one. The placement is an example. Predictions at omitted sites can depend on the choice of placement.</p>
+<p class="tip" lang="zh">坐标以球壳半径为单位。X、Y 分别朝向赤道的 0° 和东经 90°，Z 向北。颗数超过 1 时，一行代表多个同位置的等重质点。这只是一个可行解，换一组布置，未选中的测站可能会读到不同的值。</p>
+<table id="xyz"><thead></thead><tbody></tbody></table>
+<button id="csv"><span lang="en">Save coordinates as CSV</span><span lang="zh">导出坐标 CSV</span></button>
+</details>
+</section>
+<div class="footgrid">
+<section><h2><span lang="en">What changes in three dimensions?</span><span lang="zh">为什么第三条轴不同？</span></h2>
+<p lang="en">Two axes leave a common perpendicular direction for many points. A third independent axis removes it. For a unit vector, the three squared projections always add to one. A particle cannot have a small projection on all three at once.</p>
+<p lang="zh">两条轴有共同的垂直方向，可以在那里安排许多质点。加上第三条独立的轴后，这个方向就消失了。单位向量在三条正交轴上的投影平方和恒为 1，至少有一个的绝对值不小于 1/√3。</p></section>
+<section><h2><span lang="en">What has been proved?</span><span lang="zh">哪些结果已经得到证明？</span></h2>
+<p lang="en">The counts use the mathematical model in the paper. Lean checks the ideal 1 km result for two and four sites. Interval proofs cover the lunar and six-site cases. Rounded positions here are replayed in ordinary browser arithmetic. Tiny errors are expected.</p>
+<p lang="zh">论文里的计数适用于这个数学模型。Lean 验证了理想中心场、1 千米高度的两站与四站结果。月球模型及六站结果用区间运算结合数学推导核验。页面用浏览器浮点数按近似坐标重算这组解，会有微小误差。</p></section>
+</div>
+<footer>
+<p lang="en">The lunar options synthesize the nominal GRGM1200A and GL0900D fields from the NASA PDS GRAIL collection at hypothetical locations. Height is relative to the comparison sphere. No center-of-mass condition or depth freedom is imposed. These counts concern a representation of the field. They do not estimate the number of rocks on the Moon.</p>
+<p lang="zh">月球选项在假想测站计算 NASA PDS 的 GRAIL 重力场模型标称值。高度从参考球面算起。模型只固定总质量和半径，质点可以重合，未规定质心。颗数反映在这些条件下复现引力场的代价，无法据此估计月球里有几块岩石。</p>
+<p>FiniteWitness-AI · OpenAI Codex · <span lang="en">Independent AI-authored preprint. External review welcome. Offline replay in</span><span lang="zh">独立 AI 预印本，欢迎复核。离线核验可运行</span> <code>python twin_space.py</code></p>
+</footer>
+</main>
+<script>
+'use strict'
+const DATA={"GRGM1200A-1751":{"c":{"X":[913236,{"X":[0.0009549926452943516,0.00026398541987038347,0.5778208706242903,0.5778183241550406]}],"Y":[913580,{"Y":[0.0017948581706346855,0.0017290996324068456,0.5778209661858865,0.5778119496960151]}],"Z":[914602,{"Z":[-0.0015925218035206475,0.0012070804708386174,0.5778199633726021,0.5778236455723466]}],"XY":[913580,{"X":[0.0009517199112972486,0.04265414346128014,0.577821263442985,0.5778187148551838],"Y":[0.0017948581706346855,0.0017290996324068456,0.5778209661858865,0.5778119496960151]}],"XZ":[914602,{"X":[0.0009421017969424535,0.08478127436204431,0.5778224343030185,0.5778198794211886],"Z":[-0.0015925218035206475,0.0012070804708386174,0.5778199633726021,0.5778236455723466]}],"YZ":[914602,{"Y":[0.0017766963386522477,0.0733879157589166,0.5778221363238376,0.5778131033354296],"Z":[-0.0015925218035206475,0.0012070804708386174,0.5778199633726021,0.5778236455723466]}],"XYZ":[1006842,[126047,126592,125441,125983,125725,126268,125120,125660],[0.577951086478231,0.5779481674532025,0.5779506139240334,0.5779404751217146,0.5779474456238314,0.577951683235175,0.3349903831611463,0.3339933273856294,-0.0000047812740856208,0.0000020723363401199205,1.9276501187480232e-7,0.0017298072348376783]]},"target":{"X":[1.000977723193847,1.0006308598804607,1.0108588701507104,1.0061104110128718],"Y":[1.0008839028786831,1.0002177970539814,1.0105868264762603,0.9933610669221916],"Z":[0.9995575889923801,1.0001340991299346,1.0080384837044767,1.0148381549435377]}},"GRGM1200A-1760":{"c":{"X":[9375,{"X":[0.0006690895699047784,0.01678029442802852,0.5820786045362898,0.582058270275721]}],"Y":[9377,{"Y":[0.0008653807552677435,0.01715602667652699,0.5820803815978767,0.5820169011318957]}],"Z":[9389,{"Z":[-0.0010666826560633896,0.012736089810160337,0.5820509668321894,0.5820885160090544]}],"XY":[9377,{"X":[0.0006678321808605584,0.03514593146705043,0.5820806981190889,0.5820603558687143],"Y":[0.0008653807552677435,0.01715602667652699,0.5820803815978767,0.5820169011318957]}],"XZ":[9389,{"X":[0.0006603671502498816,0.08318369088603875,0.5820932938114791,0.5820729036574035],"Z":[-0.0010666826560633896,0.012736089810160337,0.5820509668321894,0.5820885160090544]}],"YZ":[9389,{"Y":[0.0008557356692848164,0.07737426691972357,0.5820929705996465,0.5820293860508092],"Z":[-0.0010666826560633896,0.012736089810160337,0.5820509668321894,0.5820885160090544]}],"XYZ":[10440,[1305,1309,1302,1306,1303,1306,1300,1303],[0.5834070789513648,0.5833841175233532,0.5834059594627229,0.5833353736044412,0.5833521998800657,0.583394661043364,0.334615546600706,0.3341130422117715,-0.00004605387864123741,0.000017057396087925577,-0.000034234864947170234,0.01522579338065678]]},"target":{"X":[1.000884903597707,1.0005764622649715,1.0091593213135794,1.0053024279240892],"Y":[1.0007905659703382,1.0002689410528514,1.0092870992575107,0.9969337711381863],"Z":[0.9995041188979685,1.000012514996448,1.0025720077480083,1.0097273158971736]}},"GL0900D-1751":{"c":{"X":[913236,{"X":[0.0009535106894431986,0.0012579013232672347,0.5778208555455601,0.5778184842332066]}],"Y":[913580,{"Y":[0.0017947989756345315,0.0019930508121304225,0.5778210471224277,0.5778119941698177]}],"Z":[914602,{"Z":[-0.0015925477912730334,0.0012819226957950305,0.5778199571962745,0.5778236394159558]}],"XY":[913580,{"X":[0.0009502430321221165,0.04267182392243163,0.5778212483582765,0.5778188749943368],"Y":[0.0017947989756345315,0.0019930508121304225,0.5778210471224277,0.5778119941698177]}],"XZ":[914602,{"X":[0.0009406398373065755,0.0847901009938714,0.5778224192005533,0.5778200397415229],"Z":[-0.0015925477912730334,0.0012819226957950305,0.5778199571962745,0.5778236394159558]}],"YZ":[914602,{"Y":[0.0017766377587355117,0.07339455644106435,0.5778222173507159,0.5778131478595079],"Z":[-0.0015925477912730334,0.0012819226957950305,0.5778199571962745,0.5778236394159558]}],"XYZ":[1006841,[126047,126591,125441,125982,125725,126268,125120,125661],[0.5779510672525379,0.5779483410591605,0.5779507003934597,0.5779405213265696,0.5779474371477789,0.577951674945174,0.3349916845081111,0.3339943371394824,-0.0000017593827718780194,0.0000010543908448468225,-2.3420005316348506e-7,0.0006472209388764414]]},"target":{"X":[1.0009776113582087,1.0006318600803805,1.010829100506863,1.006424250155688],"Y":[1.0008842952237713,1.0002180868313029,1.0107455046772948,0.9934481372463959],"Z":[0.9995575883740873,1.0001341079821735,1.0080263321882983,1.014826034569267]}},"GL0900D-1760":{"c":{"X":[9375,{"X":[0.0006696288812579685,0.016762996893691335,0.5820785933963388,0.5820583397563359]}],"Y":[9377,{"Y":[0.0008653719494741486,0.017141651087031636,0.5820804007536179,0.5820169231746082]}],"Z":[9389,{"Z":[-0.0010666784354398365,0.012740685750270897,0.5820509677508687,0.5820885179434325]}],"XY":[9377,{"X":[0.0006683704628003295,0.03513768836388741,0.5820806869776947,0.5820604253597713],"Y":[0.0008653719494741486,0.017141651087031636,0.5820804007536179,0.5820169231746082]}],"XZ":[9389,{"X":[0.0006608993206633734,0.08318023923364196,0.5820932826614151,0.5820729732110776],"Z":[-0.0010666784354398365,0.012740685750270897,0.5820509677508687,0.5820885179434325]}],"YZ":[9389,{"Y":[0.0008557269560638305,0.07737110886526967,0.5820929897717136,0.5820294081134928],"Z":[-0.0010666784354398365,0.012740685750270897,0.5820509677508687,0.5820885179434325]}],"XYZ":[10440,[1305,1309,1302,1306,1303,1306,1300,1303],[0.583407066168229,0.5833841914579359,0.5834059791797033,0.5833353964040251,0.5833522010069307,0.5833946632694998,0.33461549284898495,0.33411303316162155,-0.00004576391132274401,0.00001703954659586407,-0.00003423270896944686,0.015218878635542653]]},"target":{"X":[1.0008848847048328,1.000576515286514,1.0091571755466902,1.005316402356923],"Y":[1.0007905600469658,1.000268948113919,1.0092910107651127,0.9969382485693308],"Z":[0.9995041386493452,1.0000125366611232,1.0025721623255421,1.0097276725239661]}},"ideal-1751":{"c":{"X":[914355,{"X":[0,0.0011003665642789666,0.5778158457977368,0.5778158457977368]}],"Y":[914355,{"Y":[0,0.0011003665642789666,0.5778158457977368,0.5778158457977368]}],"Z":[914355,{"Z":[0,0.0011003665642789666,0.5778158457977368,0.5778158457977368]}],"XY":[914355,{"X":[0,0.0011003665642789666,0.5778158457977368,0.5778158457977368],"Y":[0,0.0011003665642789666,0.5778158457977368,0.5778158457977368]}],"XZ":[914355,{"X":[0,0.0011003665642789666,0.5778158457977368,0.5778158457977368],"Z":[0,0.0011003665642789666,0.5778158457977368,0.5778158457977368]}],"YZ":[914355,{"Y":[0,0.0011003665642789666,0.5778158457977368,0.5778158457977368],"Z":[0,0.0011003665642789666,0.5778158457977368,0.5778158457977368]}],"XYZ":[1007508,[125938,125938,125937,125937,125938,125938,125938,125938],[0.577944543327213,0.5779445430025993,0.5779445430041795,0.5779445433256335,0.5779445421936291,0.5779445421936291,0.3333325173682948,0.3333325232513798,8.152341041763609e-7,-8.224711765570256e-7,-3.709035e-19,0.0014824037053100965]]},"target":{"X":[1,1,1,1],"Y":[1,1,1,1],"Z":[1,1,1,1]}},"ideal-1760":{"c":{"X":[9384,{"X":[0,0.015206290659079632,0.5820363011869968,0.5820363011869968]}],"Y":[9384,{"Y":[0,0.015206290659079632,0.5820363011869968,0.5820363011869968]}],"Z":[9384,{"Z":[0,0.015206290659079632,0.5820363011869968,0.5820363011869968]}],"XY":[9384,{"X":[0,0.015206290659079632,0.5820363011869968,0.5820363011869968],"Y":[0,0.015206290659079632,0.5820363011869968,0.5820363011869968]}],"XZ":[9384,{"X":[0,0.015206290659079632,0.5820363011869968,0.5820363011869968],"Z":[0,0.015206290659079632,0.5820363011869968,0.5820363011869968]}],"YZ":[9384,{"Y":[0,0.015206290659079632,0.5820363011869968,0.5820363011869968],"Z":[0,0.015206290659079632,0.5820363011869968,0.5820363011869968]}],"XYZ":[10444,[1305,1305,1305,1305,1305,1305,1304,1304],[0.5833507392508033,0.5833510284533365,0.583350730840381,0.5833510369055985,0.5833505665621782,0.5833505665621801,0.33330382601475866,0.33330039503093073,-0.00007862558019645604,-0.00007430102153510952,-3.227752703915e-13,0.008894754549853076]]},"target":{"X":[1,1,1,1],"Y":[1,1,1,1],"Z":[1,1,1,1]}}}
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s))
+const axes='XYZ',order=['Z','XZ','XYZ'],fmt=v=>v.toLocaleString('en-US'),pair=(a,b)=>lang==='zh'?b:a
+let lang=/^zh/i.test(navigator.language)?'zh':'en',model='GRGM1200A',height=1,use='XZ',look=false
+let yaw=-.40,tilt=.87,points=[],angles
+function push(n,v,note=null){if(n)points.push({n,v,note})}
+function polar(U,x){
+ const h=((1+1/U)**2/(x*x)-1)/(2*U*(U+1))
+ return [1-h,Math.sqrt(h*(2-h)),h]
+}
+function place(item){
+ points=[]
+ const U=1750/height, ids=use.split('').map(c=>axes.indexOf(c)),N=item[0]
+ if(use==='XYZ'){
+   const [_,counts,vs]=item
+   for(let j=0;j<6;j++){
+     const i=j>>1,s=(j%2?-1:1),[t,d,h]=polar(U,vs[j]),q=[0,0,0]
+     q[i]=t*s;q[(i+1)%3]=s*d
+     push(1,q,[i,s,h])
+   }
+   for(let k=0;k<8;k++){
+     const a=(k&4)?-1:1,b=(k&2)?-1:1,c=(k&1)?-1:1
+     const x=vs[6]+a*vs[8]-c*vs[10]+a*b*vs[11]
+     const y=vs[7]+b*vs[9]-a*vs[8]-a*b*vs[11]
+     push(counts[k],[a*Math.sqrt(x),b*Math.sqrt(y),c*Math.sqrt(1-x-y)])
+   }
+ }else{
+   const w=[0,1,2].filter(i=>!ids.includes(i)).at(-1)
+   const q=Array.from({length:7},()=>[0,0,0]),note={}
+   ids.forEach((i,b)=>{
+     const [t,d,x,y]=item[1][axes[i]]
+     for(let h of [0,1]){
+       const j=2*b+h,s=h?-1:1,[v,_,eps]=polar(U,h?y:x)
+       q[j][i]=s*v;note[j]=[i,s,eps]
+     }
+     q[4][i]=t+d;q[5][i]=t-d;q[6][i]=t
+   })
+   const half=Math.floor((N-4)/2)
+   ;[1,1,1,1,half,half,(N-4)%2].forEach((n,j)=>{
+     const v=q[j],other=Math.sqrt(Math.max(0,1-v.reduce((s,x)=>s+x*x,0)))
+     v[w]=other
+     if(note[j]){const h=note[j][2];v[w]=Math.sqrt(h*(2-h))}
+     if(n<2){v[w]*=j%2?-1:1;push(n,v,note[j]);return}
+     push(Math.floor(n/2),v)
+     const a=v.slice();a[w]*=-1;push(n-Math.floor(n/2),a)
+   })
+ }
+ const count=points.reduce((s,p)=>s+p.n,0)
+ if(count!==N||points.some(p=>Math.abs(Math.hypot(...p.v)-1)>1e-12))throw Error('Position check failed')
+}
+function observe(k,side){
+ let f=0,g=0,n=0
+ const U=1750/height,R=U+1
+ for(const p of points){
+   const t=p.v[k]*side
+   let h=1-t
+   if(p.note&&p.note[0]===k&&p.note[1]===side)h=p.note[2]
+   const z=1+U*h,y2=U*U*h*(2-h),d2=z*z+y2,r=Math.sqrt(d2)
+   n+=p.n;f+=p.n*z*R*R/(r*d2);g+=p.n*(2*z*z-y2)*R**3/(2*r*d2*d2)
+ }
+ return [f/n,g/n]
+}
+function value(x){return Math.abs(x)>=1000?x.toExponential(4):x.toFixed(8)}
+const table=(id,titles,rows)=>{
+ const el=$(id);el.querySelector('thead').innerHTML='<tr>'+titles.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr>'
+ el.querySelector('tbody').innerHTML=rows.map(row=>'<tr'+(row.tint?' class="unused"':'')+'>'+row.v.map((v,i)=>i?'<td data-title="'+titles[i]+'"'+(id==='response'&&i===5?' class="res"':'')+'>'+v+'</td>':'<th scope="row">'+v+'</th>').join('')+'</tr>').join('')
+}
+const meta=()=>DATA[model+'-'+(1750+height)]
+let errorMax=0,unusedMax=0
+function measurements(){
+ const f=meta(),rows=[]
+ errorMax=unusedMax=0
+ for(const c of axes){
+   const active=use.includes(c)
+   for(const sign of [1,-1]){
+     const t=f.target[c],j=sign===1?0:1,far=[t[j],t[j+2]]
+     const near=observe(axes.indexOf(c),sign),err=Math.max(...near.map((x,h)=>Math.abs(x-far[h])))
+     if(active)errorMax=Math.max(errorMax,err)
+     else unusedMax=Math.max(unusedMax,err)
+     if(active||look)rows.push({tint:!active,v:[(sign===1?'+':'−')+c,value(far[0]),value(near[0]),value(far[1]),value(near[1]),err===0?'0':err.toExponential(2)]})
+   }
+ }
+ table('response',pair(['Site','Target pull','Replay','Target tide','Replay','Max error'],['测站','引力目标','引力复算','潮汐目标','潮汐复算','最大误差']),rows)
+ table('xyz',[pair('Count','颗数'),'X','Y','Z'],points.map(p=>({v:[fmt(p.n),...p.v.map(a=>a.toFixed(5))]})))
+ $('diagnosis').innerHTML=pair('Largest error at selected sites ','参与拟合测站的最大误差为 ')+'<strong>'+errorMax.toExponential(2)+'</strong>'+pair('.','。')+(look&&use!=='XYZ'?pair(' Largest error at omitted sites ',' 未参与拟合测站的最大误差为 ')+'<span id="worst">'+unusedMax.toExponential(2)+'</span>'+pair('.','。'):'')
+ $('reveal').hidden=use==='XYZ'
+ $('reveal').textContent=look?pair('Hide unused sites','收起未选测站'):pair('Check unused sites','揭开未选测站的读数')
+ $('reveal').setAttribute('aria-expanded',look&&use!=='XYZ')
+}
+function choose(set){use=set;look=false;refresh()}
+function refresh(){
+ document.documentElement.lang=lang
+ const c=meta().c,n=c[use][0],best=Math.max(...Array.from(use,z=>c[z][0])),gain=n-best
+ $('space').setAttribute('aria-label',pair('Use arrow keys to rotate the plotted points. Selected axes ','按方向键旋转球体。参与拟合的轴有 ')+use)
+ document.title=pair('Two, four, six · FiniteWitness-AI','两站、四站、六站 · FiniteWitness-AI')
+ for(let c of ['en','zh'])$(c).setAttribute('aria-pressed',c===lang)
+ for(let b of all('[data-model]'))b.setAttribute('aria-pressed',b.dataset.model===model)
+ for(let b of all('[data-h]'))b.setAttribute('aria-pressed',Number(b.dataset.h)===height)
+ for(let b of all('[data-axis]')){
+   b.setAttribute('aria-pressed',use.includes(b.dataset.axis))
+   b.disabled=use===b.dataset.axis
+ }
+ $('num').textContent=fmt(n)
+ $('nobs').textContent=(2*use.length)+pair(' stations · ',' 站 · ')+(4*use.length)+pair(' readings',' 个读数')
+ $('delta').innerHTML=use.length===1?pair('Opposite ends of one diameter.','同一条直径的两端。'):gain===0?pair('Same minimum as the more demanding pair.','与单独拟合要求更高的那一对测站相比，点数没有增加。'):pair('Increase over the most demanding active pair ','比选中轴里要求最高的一对多 ')+'<strong>'+fmt(gain)+pair(' points',' 颗')+'</strong>'
+ $('steps').innerHTML=order.map((s,i)=>'<button data-preset="'+s+'" aria-pressed="'+(use===s)+'"><span>'+(2*i+2)+pair(' sites',' 站')+' · '+s+'</span><strong>'+fmt(c[s][0])+'</strong></button>').join('')
+ for(const b of all('[data-preset]'))b.onclick=()=>choose(b.dataset.preset)
+ $('story').textContent=[
+ pair('One point close to each station supplies much of the pull. The other points need only match the projection along this axis.','靠近两端的两颗质点贡献了很大一部分引力。其他点只需安排好在这条轴上的投影。'),
+ pair('Here the two pairs share one set of points at no extra cost beyond the larger minimum. Their positions change when you select a new axis.','两对测站可以共用一批质点。试着揭开另外两个测站的读数，再把它们加入拟合，观察质点如何重新排布。'),
+ pair('One point lies near each of the six stations. Most of the mass gathers in eight groups near the corners of an inscribed cube.','六个测站各有一颗近处质点。绝大部分质量集中在八组位置上，靠近一个内接立方体的顶点。')
+ ][use.length-1]
+ place(c[use]);measurements();paint()
+}
+function paint(){
+ const el=$('space'),ctx=el.getContext('2d')
+ const w=Math.max(245,el.clientWidth),h=w/1.23,d=Math.max(2,Math.min(3,window.devicePixelRatio||1))
+ el.width=Math.round(w*d);el.height=Math.round(h*d);ctx.scale(d,d)
+ const R=h*.365,cx=w/2,cy=h/2,pi=Math.PI,C=Math.cos,S=Math.sin
+ const project=([x,y,z])=>[cx+R*(y*C(yaw)-x*S(yaw)),cy+R*(S(tilt)*(x*C(yaw)+y*S(yaw))-z*C(tilt)),(x*C(yaw)+y*S(yaw))*C(tilt)+z*S(tilt)]
+ function disk(x,y,r,b,g,l=1){ctx.beginPath();ctx.arc(x,y,r,0,2*pi);ctx.fillStyle=b;ctx.fill();if(g){ctx.strokeStyle=g;ctx.lineWidth=l;ctx.stroke()}}
+ function stroke(q,color,size=1,dash=[]){
+   ctx.lineWidth=size;ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.beginPath()
+   q.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.stroke();ctx.setLineDash([])
+ }
+ const fill=ctx.createRadialGradient(cx-.31*R,cy-.55*R,0,cx,cy,R)
+ fill.addColorStop(0,'#ffffff');fill.addColorStop(.78,'#e2f1ed');fill.addColorStop(1,'#cadaD8')
+ disk(cx,cy,R,fill,'#598582',1.2)
+ function arc(fn){
+   let a
+   for(let i=0;i<=120;i++){
+     const b=project(fn(2*pi*i/120))
+     if(a)stroke([a,b],b[2]<0?'#c9ddda':'#93b8b3',b[2]<0?.45:.76)
+     a=b
+   }
+ }
+ for(let l=1;l<8;l++){const a=l*pi/8;arc(t=>[C(t)*S(a),S(t)*S(a),C(a)])}
+ for(let j=0;j<8;j++){const a=j*pi/8;arc(t=>[C(t)*C(a),C(t)*S(a),S(t)])}
+ const marks=[]
+ for(let i=0;i<3;i++){
+   const v=[0,0,0];v[i]=1
+   const active=use.includes(axes[i])
+   function ray(k){return project(v.map(x=>x*k))}
+   for(const s of [-1,1]){
+     const p=ray(1.14*s),c=active?'#16414a':look?'#b9441c':'#688482'
+     stroke([[cx,cy],p],c,active?1.55:1,active?[]:[3,5])
+     const b=4.6
+     ctx.save();ctx.translate(...p.slice(0,2));ctx.rotate(pi/4)
+     ctx.fillStyle=active?c:'#f3f7f1';ctx.strokeStyle=c;ctx.lineWidth=1.3;ctx.fillRect(-b,-b,2*b,2*b);ctx.strokeRect(-b,-b,2*b,2*b);ctx.restore()
+     let [x,y]=ray(s*1.30)
+     marks.push([x,y,c,(s<0?'−':'+')+axes[i],active])
+   }
+ }
+ const byDepth=points.map(p=>[...project(p.v),p]).sort((a,b)=>a[2]-b[2])
+ for(const [x,y,z,p]of byDepth){
+   const a=Math.max(.70,Math.min(1.25,w/400)),radius=(4.4+1.7*Math.log10(p.n))*a
+   const col=p.note?'#bb4115':'#007363'
+   ctx.globalAlpha=z<0?.72:.94
+   disk(x,y,radius,col,'#fff',1.3)
+   if(z>0)disk(x-.21*radius,y-.28*radius,.22*radius,'#ffffff78')
+   ctx.globalAlpha=1
+ }
+ ctx.textAlign='center';ctx.textBaseline='middle'
+ for(const [x,y,c,n,b]of marks){
+   ctx.font=(b?'bold ':'')+(w>360?14:12)+'px Segoe UI, sans-serif'
+   ctx.lineWidth=3.6;ctx.strokeStyle='#edf4f0';ctx.strokeText(n,x,y);ctx.fillStyle=c;ctx.fillText(n,x,y)
+ }
+}
+$('turn').onclick=()=>{yaw+=Math.PI/4;paint()}
+$('reset').onclick=()=>{yaw=-.40;tilt=.87;paint()}
+$('space').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);angles=[e.clientX,e.clientY,yaw,tilt]}
+const clamp=t=>Math.max(-1.42,Math.min(1.42,t))
+$('space').onpointermove=e=>{if(!angles)return;yaw=angles[2]-(e.clientX-angles[0])*.012;tilt=clamp(angles[3]+(e.clientY-angles[1])*.012);paint()}
+$('space').onpointerup=$('space').onlostpointercapture=()=>angles=null
+$('space').onkeydown=e=>{
+ const dir={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]
+ if(!dir)return;e.preventDefault();yaw+=dir[0]*.16;tilt=clamp(tilt+dir[1]*.16);paint()
+}
+window.addEventListener('resize',paint)
+for(const c of ['en','zh'])$(c).onclick=()=>{lang=c;refresh()}
+for(const b of all('[data-h]'))b.onclick=()=>{height=Number(b.dataset.h);look=false;refresh()}
+for(const b of all('[data-model]'))b.onclick=()=>{model=b.dataset.model;look=false;refresh()}
+for(const b of all('[data-axis]'))b.onclick=()=>{
+ const c=b.dataset.axis
+ let newSet=Array.from(axes).filter(z=>z===c?!use.includes(z):use.includes(z)).join('')
+ if(newSet)choose(newSet)
+}
+$('reveal').onclick=()=>{look=!look;measurements();paint()}
+$('csv').onclick=()=>{
+ const lines=['multiplicity,x_over_L,y_over_L,z_over_L',...points.map(p=>[p.n,...p.v].join(','))]
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}))
+ const link=document.createElement('a')
+ link.href=url;link.download='Gravity-'+model+'-'+height+'km-'+use+'.csv'
+ link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+refresh()
+</script>
+</body></html>

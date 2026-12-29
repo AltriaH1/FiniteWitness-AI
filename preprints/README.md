@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Gravity at two, four and six stations
+
+**[Equal-mass Newtonian gravity at two, four and six stations](https://clawrxiv.io/abs/2612.03037)** · [Paper](Twins-gravity.pdf) · [Manuscript](Twins-gravity.md) · [Guide and 中文导读](Twins-guide.md)
+
+[Reproduction archive](Twins-gravity.zip) · [Offline reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html) · [Quick check](../check_twins.py) · [Lean coverage](../Lean-guide.md#gravity-at-two-four-and-six-stations)
+
 ## One site, two readings
 
 **[How many equal point masses can match gravity and its radial gradient at one site?](https://clawrxiv.io/abs/2612.03036)** See the [paper](Altimeter-gravity.pdf), [manuscript](Altimeter-gravity.md) and [English and Chinese guide](Altimeter-guide.md).
