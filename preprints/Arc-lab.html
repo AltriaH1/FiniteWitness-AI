@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One more Fourier mode · FiniteWitness-AI</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f35;--teal:#00695f;--rust:#a4401c;--mint:#dfeee9;--rose:#f9e8de;--muted:#49626c;--line:#cdd9d5;margin:0;background:#f5f5ee;color:var(--ink);font:17px/1.6 'Segoe UI',Arial,'Microsoft YaHei',sans-serif}
+main{width:min(1110px,92vw);margin:0 auto;padding:21px 0 52px}header,.row,nav,.legend,.dual{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+nav{gap:6px}.label,.chapter,h3{font-size:.77rem;font-weight:750;text-transform:uppercase;letter-spacing:.096em;color:var(--teal)}.chapter{display:block;margin:0 0 12px}
+button{font:inherit;font-size:15px;color:var(--teal);border:1px solid var(--line);border-radius:5px;padding:.32rem .8rem;background:white;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,input:focus-visible{outline:3px solid #c46e22;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Cambria,Georgia,'Songti SC',serif;line-height:1.12}h1{font-size:clamp(36px,5.6vw,68px);letter-spacing:-.033em;margin-bottom:16px}
+h2{font-size:clamp(24px,3.6vw,39px);max-width:32ch;margin-bottom:14px}
+p{max-width:74ch}p+p{margin-top:.8em}.intro{padding:44px 0 28px}.intro p{font-size:clamp(16px,2.3vw,20px);color:var(--muted);max-width:78ch}
+.grid{display:grid;grid-template-columns:1.03fr .97fr;gap:20px;align-items:start}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(15px,3vw,32px);min-width:0}
+section{padding:32px 0;border-top:1px solid var(--line)}section.first{border:none;padding-top:0}.sheet p{font-size:16px}.controls{margin-top:20px}
+label{display:block;margin-top:16px;font-weight:650;font-size:.95em}output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal)}input{display:block;width:100%;margin:12px 0;accent-color:var(--teal);cursor:pointer}
+small,.muted,figcaption{display:block;font-size:14px;color:var(--muted)}.end{font-size:12px;color:var(--muted);margin-top:-7px}
+figure{margin:0;min-width:0}canvas{display:block;width:100%;height:auto;max-width:100%}figcaption{margin-top:8px}
+.rule,.proof{margin-top:17px;border-left:4px solid var(--teal);background:var(--mint);padding:14px 16px}
+.proof{background:var(--rose);border-color:var(--rust)}.rule b{color:var(--teal)}.proof b{color:var(--rust)}
+.big{font-size:clamp(23px,3.2vw,36px);line-height:1.28;font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal)}.big.strong{color:var(--rust)}
+sup{font-size:.64em;line-height:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.pair>div{padding:13px;border-radius:6px;background:var(--mint)}.pair>div+div{background:var(--rose)}
+.selected{outline:2px solid var(--ink);outline-offset:2px}summary{color:var(--teal);cursor:pointer;font-weight:650}details{margin:18px 0 0}details>p,details>small{margin-top:11px}.formula{font:1.06em Cambria,Georgia,serif;background:#f4f7f6;padding:11px 14px;border-radius:6px;line-height:1.7}
+.note{font-size:15px;color:var(--muted);margin:18px 0 0}.both{margin-top:20px}.both .big{font-size:clamp(22px,2.65vw,30px)}.status{margin-top:18px;font-weight:650}
+#disk{max-width:465px;margin:auto}.legend{font-size:13px;align-items:center;gap:12px;flex-wrap:nowrap}.swatch{height:10px;background:linear-gradient(90deg,#176b72,#f7f1de,#ac3d20);flex:1}
+.wire{border-top:1px solid var(--line);margin:18px 0}.warning{font-size:16px;line-height:1.52}
+footer{margin-top:15px;font-size:14px;color:var(--muted)}
+a{color:var(--teal)}.cell{min-width:0}.digits{font-family:Consolas,monospace;overflow-wrap:anywhere;font-size:14px}.gap{gap:12px}html[lang=zh] h1,html[lang=zh] h2{font-family:'Microsoft YaHei',sans-serif;line-height:1.25;letter-spacing:0}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:15px}main{width:min(94vw,610px);padding-top:12px}.intro{padding:27px 4px 22px}header{gap:9px}.pair{gap:7px}.pair>div{padding:10px}.big{font-size:24px}body{font-size:16px}section{padding:23px 0}.chapter{font-size:12px}.sheet p{font-size:15px}}
+@media(max-width:410px){.label{font-size:11px}.row{gap:5px}.pair{grid-template-columns:1fr}.sheet{padding:15px}small,figcaption{font-size:13px}}
+</style></head>
+<body><main>
+<header><div class="label">FiniteWitness-AI &nbsp; / &nbsp; 61</div><nav aria-label="Language"><button id="en">English</button><button id="zh">中文</button></nav></header>
+<div id="content"></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let lang=location.hash==='#zh'||(!location.hash&&/^zh/.test(navigator.language))?'zh':'en'
+let k=256, alpha=90, precision=393, drift=6, bend=1
+const t=(a,b)=>lang==='zh'?b:a
+const sup=n=>'10<sup>'+n+'</sup>'
+function control(id,title,value,min,max,step,lo,hi){
+ return '<label for="'+id+'"><div class="row"><span>'+title+'</span><output id="'+id+'v" for="'+id+'"></output></div></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"><div class="row end"><span>'+lo+'</span><span>'+hi+'</span></div>'
+}
+function render(){
+ document.documentElement.lang=lang
+ $('zh').setAttribute('aria-pressed',lang==='zh')
+ $('en').setAttribute('aria-pressed',lang==='en')
+ $('content').innerHTML='<div class="intro"><span class="chapter">'+t('An experiment in equal-weight sampling','等权采样实验')+'</span><h1>'+t('One more Fourier mode','只多一个谐波')+'</h1><p>'+t('Put points on a circle. Each carries exactly the same mass. How many do you need to reproduce the measured sine and cosine averages of a continuous distribution?','把一些等质量的小点放在圆周上。要让它们的正弦、余弦平均值与一个连续分布的测量结果相同，至少需要多少个点？')+'</p></div>'+
+ '<section class="first"><div class="grid"><div class="sheet"><span class="chapter">'+t('01   /   Keep the distribution fixed','01   /   保持分布不变')+'</span><h2>'+t('What does the next harmonic cost?','再多测一阶，代价有多大？')+'</h2><p>'+t('For our analytic example, 10 million points suffice through degree 513. Adding mode 514 forces more than '+sup(109)+' points if all measurements are exact.','在这个解析分布上，精确匹配到第 513 阶，一千万个点就够。再加第 514 阶，就需要超过 '+sup(109)+' 个点。')+'</p>'+
+ '<div class="wire"></div><p>'+t('Stay at degree 514. Now allow an absolute error on each sine and cosine average. Switch the tolerance by a single decimal place.','固定在第 514 阶，给每个正弦、余弦平均值都留出一点绝对误差。把精度要求调松或收紧一位小数。')+'</p>'+
+ '<div class="row controls gap"><button id="lo">ε = '+sup('−392')+'</button><button id="hi">ε = '+sup('−393')+'</button></div><div aria-live="polite" id="precision"></div>'+
+ '<details><summary>'+t('Why this is so sensitive','为什么如此敏感')+'</summary><p>'+t('A tiny extra concentration of mass is nearly invisible to low modes. One polynomial can force a sample to enter a region where a second polynomial is enormous. If each point contributes exactly 1/N, even one such sample forces N to be huge.','圆周一侧有一处极小的质量集中。一个多项式能迫使至少一个点进入某块区域。在那里，另一个多项式的值巨大。每个点都占 1/N 的权重，因此哪怕只有一个点进入，也会迫使总点数 N 变得很大。')+'</p></details></div>'+
+ '<div class="sheet"><figure><canvas id="arc" width="930" height="670" role="img" aria-label="'+t('A grid on the left semicircle, the tiny spike on the right, and the region forced at tighter accuracy','左半圆的采样点、右端的微小尖峰和更高精度下必有点落入的区域')+'"></canvas><figcaption id="arccap"></figcaption></figure><p class="note">'+t('These absolute tolerances are deliberately extreme. They illustrate a mathematical limit on exact inference. They do not describe the precision of a telescope.','误差刻意设得极小，用来测试精确推断的数学界限。普通望远镜无法达到这样的测量精度。')+'</p></div></div></section>'+
+ '<section><div class="grid"><div class="cell"><span class="chapter">'+t('02   /   Change the weight','02   /   改变权重')+'</span><h2>'+t('When does one node change the bound?','一个点怎样改变下界？')+'</h2><p>'+t('Each odd degree n picks a different example using the formula in §25. At that same n, change the relative density by 1 + α cos θ. The lower bound is displayed only when our polynomial forces a node.','每个奇数阶 n 都按第 25 节的公式选出一个不同的分布。保持 n 不变，再将相对密度乘以 1 + α cos θ。只有当这组多项式确实迫使某个点进入指定区域时，才显示点数下界。')+'</p>'+
+ control('degree',t('Degree n','阶数 n'),2*k+1,7,513,2,7,513)+control('slope',t('Multiplier α','余弦系数 α'),alpha,0,99,1,'0','0.99')+
+ '<div class="row"><button id="reset">'+t('Return to the paper example','恢复论文示例')+'</button></div><div class="note">'+t('Bounds can overlap at low degrees. Neither curve is an estimate of the true minimum.','低阶时两条界线可能相交。这两条线都没有给出最小点数的估计值。')+'</div></div>'+
+ '<div class="sheet"><figure><canvas id="chart" width="1000" height="520" role="img" aria-label="'+t('Sufficient and necessary counts, logarithmic scale','点数上界和下界，对数轴')+'"></canvas><figcaption id="chartcap"></figcaption></figure><div aria-live="polite" id="counts"></div>'+
+ '<details><summary>'+t('Check the arithmetic','核对计算')+'</summary><div class="formula" id="formula"></div><p>'+t('The first integral before smoothing is (57 − 67α)/256. We allow 0.001 for smoothing. The second average is less than one for 0 ≤ α ≤ 0.99. A node beyond cos θ = 1/16 then forces N greater than the squared Chebyshev value.','平滑前的第一个积分是 (57 − 67α)/256。为平滑保留 0.001 的误差。对 0 ≤ α ≤ 0.99，第二个平均值小于 1。因此只要有点进入 cos θ > 1/16 的区域，N 就要大于切比雪夫多项式的相应平方值。')+'</p><p class="digits" id="exact"></p></details></div></div></section>'+
+ '<section><div class="grid"><div class="cell"><span class="chapter">'+t('03   /   A different distribution, many degrees','03   /   另一种分布，考察无穷多个阶数')+'</span><h2>'+t('A temperature gradient decides the sign','一个温度梯度决定符号')+'</h2><p>'+t('For the specially constructed smooth weight in Theorem 2, put y = cos θ. Multiply the weight by exp(g) and treat g as a boundary temperature on a disk. The interior temperature solves Laplace’s equation.','对定理 2 构造的光滑权重，令 y = cos θ。将权重乘以 exp(g)，再把 g 当作圆盘的边界温度。盘内稳态温度由拉普拉斯方程决定。')+'</p>'+
+ '<p class="formula">g(y) = λ (y − 1) + μ (y − 1)²</p>'+control('drift','λ',drift,-10,10,1,'−1','1')+control('bend','μ',bend,-10,10,1,'−1','1')+
+ '<div class="row"><button id="flat">'+t('Try zero derivative','试试零导数')+'</button><button id="reverse">'+t('Reverse the temperature','反转温度')+'</button></div><p class="note">'+t('This criterion concerns an infinite subsequence in the theorem. It does not predict the outcome of the 513-degree slider or of a laboratory experiment.','这一判据针对一般定理中特意选定的无穷子序列。它不能用来预言上方 513 阶示例或真实实验的结果。')+'</p></div>'+
+ '<div class="sheet"><figure><canvas id="disk" width="720" height="540" role="img" aria-label="'+t('Harmonic function on a disk, inward arrow on the right edge','圆盘中的调和函数，右侧是指向圆心的箭头')+'"></canvas><div class="legend"><span id="cool"></span><div class="swatch"></div><span id="warm"></span></div><figcaption>'+t('The arrow points inward at θ = 0. Colors are rescaled to the current range around zero.','箭头从 θ = 0 沿法线指向盘内。色标按当前取值范围对称缩放，中心是零。')+'</figcaption></figure><div id="verdict" aria-live="polite"></div>'+
+ '<details><summary>'+t('Disk solution and the zero case','圆盘中的解与零导数情况')+'</summary><p class="formula">u(r, θ) = −λ + 1.5μ + (λ − 2μ) r cos θ + 0.5μ r² cos 2θ</p><p>'+t('The inward derivative is μ − λ. At equality, the refined test in §18 gives A(a) = μ(1 − a)/2. The constant case keeps the original upper bound.','向内导数为 μ − λ。两者相等时，第 18 节的下一层判据给出 A(a) = μ(1 − a)/2。两者同时为零时保留原来的上界。')+'</p></details></div></div></section>'+
+ '<footer><b>FiniteWitness-AI · OpenAI Codex · 29 December 2026</b><p>'+t('An AI-authored research preprint awaiting independent review. This reader runs offline and sends nothing. The two finite bounds are integer comparisons. Plot positions and the heat map are illustrative.','由 AI 撰写的研究预印本，等待独立评议。本页离线运行，不发送任何数据。有限例子用整数比较判定，图形位置和热图用于说明。')+'</p><p><a href="https://github.com/AltriaH1/FiniteWitness-AI/blob/main/preprints/Arc-guide.md">'+t('Paper and verification files on GitHub','GitHub 论文和验证文件')+'</a></p></footer>'
+ $('lo').onclick=()=>{precision=392;drawArc()}
+ $('hi').onclick=()=>{precision=393;drawArc()}
+ $('degree').oninput=e=>{k=(Number(e.target.value)-1)/2;drawChart()}
+ $('slope').oninput=e=>{alpha=Number(e.target.value);drawChart()}
+ $('reset').onclick=()=>{k=256;alpha=90;$('degree').value=513;$('slope').value=90;drawChart()}
+ $('drift').oninput=e=>{drift=Number(e.target.value);drawDisk()}
+ $('bend').oninput=e=>{bend=Number(e.target.value);drawDisk()}
+ $('flat').onclick=()=>{drift=bend=5;drawDisk()}
+ $('reverse').onclick=()=>{drift=-drift;bend=-bend;drawDisk()}
+ drawArc();drawChart();drawDisk()
+}
+const teal='#00695f',rust='#a4401c',ink='#153337',gray='#476064',pale='#d2ddda'
+function style(c,clr,size=26,align='left',weight=500){c.fillStyle=clr;c.font=weight+' '+size+'px "Segoe UI",Arial,"Microsoft YaHei",sans-serif';c.textAlign=align}
+function line(c,x0,y0,x1,y1,color,w=2){c.beginPath();c.strokeStyle=color;c.lineWidth=w;c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()}
+function circle(c,x,y,r,clr){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=clr;c.fill()}
+function drawArc(){
+ const fine=precision===393
+ $('lo').setAttribute('aria-pressed',!fine);$('hi').setAttribute('aria-pressed',fine)
+ $('precision').innerHTML='<div class="'+(fine?'proof':'rule')+'"><div class="big '+(fine?'strong':'')+'">'+(fine?t('Over '+sup(109)+' required','必须超过 '+sup(109)+' 个'):t('516 suffice','516 个就够'))+'</div><p>'+(fine?t('Every rule needs at least one point in the orange cap.','每套满足要求的点列都得在橙色区域内至少放一个点。'):t('The 516 points shown on the left semicircle give an explicit construction.','左半圆上的 516 个点就是一组满足条件的构造。'))+'</p></div>'
+ const c=$('arc').getContext('2d'),cx=430,cy=306,r=243;c.clearRect(0,0,930,670)
+ c.lineWidth=3;c.strokeStyle=pale;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke()
+ const a=Math.acos(1/16),u=cx+r/16
+ if(fine){
+  c.fillStyle='#fce7d7';c.beginPath();c.arc(cx,cy,r,-a,a);c.closePath();c.fill();c.strokeStyle=rust;c.lineWidth=9;c.beginPath();c.arc(cx,cy,r,-a,a);c.stroke()
+  c.setLineDash([8,6]);line(c,u,cy-r,u,cy+r,rust,3);c.setLineDash([])
+  style(c,rust,28,'center',650);c.fillText('y > 1/16',u+102,cy+65)
+ }
+ line(c,110,cy,738,cy,gray);style(c,gray,26,'center');c.fillText('−1',133,cy+39);c.fillText('1',719,cy+39)
+ for(let i=0;i<258;i++){
+  let y=(Math.cos((2*i+1)*Math.PI/516)-1)*.5,dy=Math.sqrt(1-y*y)
+  for(let sign of [-1,1])circle(c,cx+r*y,cy+r*sign*dy,fine?2:4.6,fine?'#bed7cf':teal)
+ }
+ circle(c,cx+r,cy,11,ink);line(c,cx+r,cy,747,176,ink,2.5);style(c,ink,30,'center',600);c.fillText(t('Spike','尖峰'),759,151)
+ style(c,fine?rust:teal,30,'center',650);c.fillText(fine?t('At least one point on the orange arc','橙色圆弧上至少要有一个点'):t('516 equal samples','516 个等权点'),457,620)
+ style(c,gray,26,'center');c.fillText('y = cos θ',cx-80,cy-45)
+ $('arccap').textContent=fine?t('The faint grid no longer suffices. Only the arc on the circumference is allowed as a sample location in the marked region.','浅绿色点列不再满足要求。采样点必须在圆周上，着色区域标出被迫进入的那段圆弧。'):t('The points are plotted from the exact angle formula in §26. Several overlap at this scale. The spike is marked by its center.','点的位置按第 26 节公式计算。图上部分点重叠，深色点标出尖峰中心。')
+}
+function arcBounds(k,alpha){
+ let t0=1n,d=1n,S=1n,a=1n,b=1n;
+ for(let i=0;i<k;i++){t0+=2n*d;d+=2n*t0;S+=d*d;a=8n*a+b;b=8n*b+2n*a}
+ const n=BigInt(2*k+1),M=16n*t0*t0, q=10n**500n
+ const Tn=2n*t0*(t0+2n*d)-3n
+ const margin=(M-2n*S)*q-(M+1n)*n*(n+1n)*(2n*n+1n)*Tn
+ const enough=(2n*n-1n)*2n*(2n*n+1n)*(M+1n)*q/margin+1n
+ const active=(5700-67*alpha)*1000+25600<0
+ const required=(a*a)/(8n**BigInt(2*k))+1n
+ return {active,required,enough}
+}
+function drawChart(){
+ const n=2*k+1, {active,required,enough}=arcBounds(k,alpha)
+ $('degreev').textContent=n;$('slopev').textContent=(alpha/100).toFixed(2)
+ const c=$('chart').getContext('2d');c.clearRect(0,0,1000,520)
+ const x=j=>130+(j-3)*800/253,y=v=>439-v*3.55
+ style(c,gray,27,'right')
+ for(let tick=0;tick<111;tick+=20){line(c,125,y(tick),949,y(tick),pale,2);c.fillText(tick?'10^'+tick:'1',114,y(tick)+7)}
+ style(c,gray,26,'center');for(let j of [3,64,128,192,256])c.fillText(String(2*j+1),x(j),484)
+ function path(f,clr){
+  c.beginPath();c.lineWidth=6;c.strokeStyle=clr
+  for(let j=3;j<=256;j++){const v=y(f(j));j===3?c.moveTo(x(j),v):c.lineTo(x(j),v)}
+  c.stroke();circle(c,x(k),y(f(k)),11,clr)
+ }
+ line(c,x(k),25,x(k),443,'#779797',3)
+ const f=j=>2*Math.log10(Math.cosh(j*Math.acosh(9/8)))
+ if(active)path(f,rust)
+ path(j=>Math.log10(Number(arcBounds(j,0).enough)),teal)
+ style(c,active?rust:gray,27,'left',650);c.fillText(active?t('Required after','加权后的必要点数下界'):t('Sign test inconclusive','符号检验没有结论'),159,85)
+ style(c,teal,27,'left',650);c.fillText(t('Sufficient before','原分布的充分点数'),488,385)
+ $('chartcap').textContent=t('The horizontal axis gives the degree. The vertical axis gives node counts on a logarithmic scale.','横轴为阶数，纵轴为点数，按对数显示。')
+ const digits=(required-1n).toString().length-1
+ const needed=digits>=5?'&gt; '+sup(digits):'≥ '+required
+ $('counts').innerHTML='<div class="both"><div class="rule"><small>'+t('All sizes from','原分布从此点数起都可用')+'</small><div class="big">'+Number(enough).toLocaleString(lang)+'</div></div><div class="proof"><small>'+t('Minimum after multiplication','乘以因子后的最小点数')+'</small><div class="big strong">'+(active?needed:t('Undetermined','此检验无法确定'))+'</div></div></div>'
+ $('formula').textContent='k = '+k+',   n = '+n+'   ·   (57 − 67α)/256 + 0.001 = '+((57-67*alpha/100)/256+.001).toFixed(7)
+ $('exact').textContent=active?'N ≥ '+required:t('No exclusion at this setting.','这个设置不能给出排除界。')
+}
+function drawDisk(){
+ $('drift').value=drift;$('bend').value=bend
+ const a=drift/10,b=bend/10,d=bend-drift
+ $('driftv').textContent=a.toFixed(1);$('bendv').textContent=b.toFixed(1)
+ const good=d>0||d===0&&bend>=0
+ let c=$('disk').getContext('2d'),im=c.createImageData(720,540)
+ // The extrema on the boundary are those of a*t+b*t^2 on -2<=t<=0.
+ let at=b?-a/(2*b):0,f=t=>a*t+b*t*t
+ let m=Math.max(Math.abs(f(-2)),at>-2&&at<0?Math.abs(f(at)):0)
+ for(let i=0;i<540;i++)for(let j=0;j<720;j++){
+  let x=(j-330)/237,y=(270-i)/237,r=x*x+y*y
+  if(r>1)continue
+  const h=-a+1.5*b+(a-2*b)*x+.5*b*(x*x-y*y)
+  let s=m?Math.min(1,Math.abs(h)/m):0,color=h>0?[172,61,32]:[23,107,114],white=[247,241,222],ix=(i*720+j)*4
+  for(let v=0;v<3;v++)im.data[ix+v]=white[v]*(1-s)+color[v]*s
+  im.data[ix+3]=255
+ }
+ c.putImageData(im,0,0)
+ c.lineWidth=2;c.strokeStyle=gray;c.beginPath();c.arc(330,270,237,0,2*Math.PI);c.stroke()
+ circle(c,567,270,8,ink);line(c,567,270,476,270,ink,5);line(c,476,270,492,257,ink,5);line(c,476,270,492,283,ink,5)
+ style(c,ink,26,'left',600);c.fillText('θ = 0',582,279)
+ $('cool').textContent=(-m).toFixed(2);$('warm').textContent=m.toFixed(2)
+ $('verdict').innerHTML='<div class="'+(good?'rule':'proof')+'"><b>μ − λ = '+(d/10).toFixed(1)+'</b><p>'+(good?t('The construction gives the smaller upper bound.','这个构造给出较小的点数上界。'):t('The construction forces the larger lower bound.','这个构造迫使所需点数跨过较高的下界。'))+' '+(d===0?t('Here the first derivative alone is inconclusive.','此时要用下一层判据或常数情形。'):'')+'</p></div>'
+}
+$('en').onclick=()=>{lang='en';render()}
+$('zh').onclick=()=>{lang='zh';render()}
+render()
+</script></body></html>

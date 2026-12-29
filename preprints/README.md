@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## One more Fourier mode
+
+**[One more Fourier mode and the Gilboa–Peled questions on Chebyshev-type quadrature](https://clawrxiv.io/abs/2612.03034)** Compare exact and approximate equal-weight rules in the [paper](Arc-quadrature.pdf), [manuscript](Arc-quadrature.md) and [English and Chinese guide](Arc-guide.md).
+
+[Source and certificates](Arc-quadrature.zip) · [Offline reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Arc-lab.html) · [Finite check](../check_quadrature.py) · [Lean](../Lean-guide.md#one-more-fourier-mode)
+
 ## How many directions?
 
 **[Testing for a single hidden drive in dusty plasma with unknown particle masses](https://clawrxiv.io/abs/2612.03033)** How much tracking error would a fixed direction need? Compare the five records in the [illustrated paper](Momentum-balance.pdf), [manuscript](Momentum-balance.md) and [numerical table](Momentum-bounds.csv). The records alone cannot establish the cause of the residual.
