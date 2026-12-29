@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## One site, two readings
+
+[Guide](preprints/Altimeter-guide.md) · [Archive](preprints/Altimeter-gravity.zip) · [Special case](preprints/Altimeter-gravity.pdf#page=13) · [Two bounds](preprints/Altimeter-gravity.pdf#page=25)
+
+[Altimeter.lean](preprints/Altimeter.lean) proves an attained minimax error for a one-parameter family at radius ratio 1/2. [PolarTest.lean](preprints/PolarTest.lean) proves conditional count bounds for two radii when the normalized inward force is at most 1.05 and the normalized radial tide is at least 0.25. Neither imports observations.
+
+After extraction, run `python kernel_altimeter.py --mathlib PATH --negative` with Lean 4.22.0 and matching built Mathlib. The harness checks 11 named results and rejects six altered variants. The lunar synthesis and the sharp thresholds are checked separately in Python.
+
 ## Crowding at the pole
 
 [Guide](preprints/Latitude-guide.md) · [Full archive](preprints/Latitude-cubature.zip) · [Proof and example](preprints/Latitude-cubature.pdf#page=14) · [Latitude.lean](preprints/Latitude.lean)
@@ -150,6 +158,8 @@ Use copies of the files if trying these. Each first-occurrence edit was rejected
 | Lengths.lean | Change the claimed missing length from 17 to 18 in `gap`. |
 
 ## 中文摘要
+
+[引力和径向潮汐](preprints/Altimeter-guide.md#中文导读)的两个 Lean 模块覆盖特例中的最小误差，以及给定读数范围后的两条数量下界。它们不读取月球观测数据。
 
 [球面上的指定质量](preprints/Latitude-guide.md#中文导读)用 Lean 4.22.0 复核了 128 阶例子里的五组算术命题，五项错误对照均被拒绝。一般存在定理和球面几何估计仍靠正文证明。
 

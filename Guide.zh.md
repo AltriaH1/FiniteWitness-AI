@@ -4,6 +4,16 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 只在一处，测两个数
+
+[![重力和径向潮汐能排除多少个等重质点？](preprints/Altimeter-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Altimeter-lab.html)
+
+让所有质量集中在球心，在球外测出引力和它随距离变化的快慢。把质量搬到球面上，可以把一颗极轻的质点放在测点附近，其余放在远端，两份就能复现这两个数。但是如果每一颗都得一样重，答案就完全变了。
+
+我们还在公开的 GRAIL 月球重力场模型上检验了四项事前预测。测点比参考球面高 1 千米时，即使放宽误差，北极单独要求至少 777,548 个等重质点，南极至少 776,969 个。这个实验检验的是球壳上的质点模型。它没有测得月球里有多少块岩石。
+
+[中文导读](preprints/Altimeter-guide.md#中文导读) · [论文](preprints/Altimeter-gravity.pdf) · [下载计算器](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Altimeter-lab.html) · [复算包](preprints/Altimeter-gravity.zip) · [核对四项预测](check_one_site.py)
+
 ## 北极附近必须有多挤？
 
 [![单位球面上北极和五条纬线的质量构造](preprints/Latitude-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Latitude-lab.html)

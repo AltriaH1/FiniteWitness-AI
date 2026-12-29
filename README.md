@@ -1,10 +1,35 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 62 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 63 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can you recover after part of a measurement is lost?** This independent research project uses astronomical observations, physical models and mathematical counterexamples to study what the remaining data determine.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in another field initiated and supports the project. The work awaits independent peer review. The project has no institutional affiliation with OpenAI.
+
+## One site, two readings
+
+A sensor sits 1 km outside a sphere of radius 1,750 km. It measures the pull of a mass at the center and how fast that pull changes with radius. How many equal masses on the surface could give it exactly the same readings?
+
+[![An ideal central field needs at least 787,561 equal points on the surface. Let the points move 10 km inward and the minimum drops to 6,565.](preprints/Altimeter-cover.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Altimeter-lab.html)
+
+The minimum is **787,561**. If the points can move 10 km inward, **6,565** suffice. [Try different heights and masses](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Altimeter-lab.html) by saving the calculator and opening it locally.
+
+We also tested four predictions with the [GRAIL lunar gravity models](https://doi.org/10.17189/k98m-hj18). The [results on page 23](preprints/Altimeter-gravity.pdf#page=23) use model readings at hypothetical sites. They constrain a mathematical representation of gravity. They do not count rocks.
+
+[Read the paper](preprints/Altimeter-gravity.pdf) · [Guide · 中文导读](preprints/Altimeter-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03036) · [Offline calculator](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Altimeter-lab.html) · [Reproduce](preprints/Altimeter-gravity.zip) · [Lean](Lean-guide.md#one-site-two-readings)
+
+## Explore the collection
+
+| Start here | Question |
+|---|---|
+| [Short proofs](#questions-and-proofs) | Which proposed statements have small counterexamples? |
+| [Astronomical records](#astronomy-and-observational-audits) | What can a sequence of star names say about the calendar? |
+| [Laboratory measurements](preprints/Momentum-guide.md) | Could one hidden force account for a dusty plasma movie? |
+| [Formal verification](Lean-guide.md) | Which conclusions have machine-checked proofs? |
+
+<details>
+<summary>Two equal-weight problems on a sphere and a circle</summary>
+
 
 ## Crowding at the pole
 
@@ -27,6 +52,8 @@ For one explicit analytic density, **10 million points suffice through degree 51
 The [main argument](preprints/Arc-quadrature.md) answers three groups of questions posed by [Gilboa and Peled, §5](https://arxiv.org/pdf/1507.01505#page=15) about equal-weight quadrature. A single smooth weight gives counterexamples to both multiplier comparisons, sharpness of the variation bound and both locality comparisons. It is a different weight from the finite analytic example. The ten Lean checks cover the finite arithmetic.
 
 [Read the proof](preprints/Arc-quadrature.pdf) · [English and Chinese guide](preprints/Arc-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03034) · [Interactive reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Arc-lab.html) · [Reproduce](preprints/Arc-quadrature.zip) · [Lean](Lean-guide.md#one-more-fourier-mode)
+
+</details>
 
 ## Earlier experiments
 
@@ -123,6 +150,7 @@ For more examples, see [gravity inside matter](preprints/Resolution-guide.md), [
 Download the repository with **Code → Download ZIP** and extract it. These checks use the Python 3.12 standard library and run offline in the repository root.
 
 ```sh
+python check_one_site.py
 python check_latitude.py
 python check_quadrature.py
 python check_balance.py
@@ -137,9 +165,11 @@ python check_fano.py
 python verify.py
 ```
 
-The latitude script checks the sphere example. The quadrature script checks the circle bounds. The balance script checks the plasma archive, bounds and two sets of scores. The orbit script regrades both force-law trials and checks all eight raw position files. The lunar script checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The four-visit script computes the exact 40 lunar certificates directly from the stored coefficients. The bearings script checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
+The one-site script checks the four lunar predictions and four ideal minima. The latitude script checks the sphere example. The quadrature script checks the circle bounds. The balance script checks the plasma archive, bounds and two sets of scores. The orbit script regrades both force-law trials and checks all eight raw position files. The lunar script checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The four-visit script computes the exact 40 lunar certificates directly from the stored coefficients. The bearings script checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
 
 ## 中文导读
+
+[在一个地方测两个数，能排除多少种引力模型？](preprints/Altimeter-guide.md#中文导读) 理想球面上最少要 787,561 颗。允许向内移动 10 千米，就降到 6,565 颗。[下载双语计算器](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Altimeter-lab.html)，也可以试试公开的月球重力场模型。
 
 [北极附近必须有多挤？](preprints/Latitude-guide.md#中文导读) 一个均匀底层只占千分之一的球壳，要用至少 1,800,751 个等重粒子才可能精确匹配 128 阶以内的全部球面矩。
 
@@ -159,7 +189,7 @@ The latitude script checks the sphere example. The quadrature script checks the 
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [62 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [63 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 ## Provenance
 
