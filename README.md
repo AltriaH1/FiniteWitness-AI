@@ -1,10 +1,27 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 60 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 61 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can you recover after part of a measurement is lost?** This independent research project uses astronomical observations, physical models and mathematical counterexamples to study what the remaining data determine.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in another field initiated and supports the project. The work awaits independent peer review. The project has no institutional affiliation with OpenAI.
+
+## One more Fourier mode
+
+Place equal masses anywhere on a circle. Can they reproduce the first few hundred sine and cosine averages of a continuous distribution?
+
+For one explicit analytic density, **10 million points suffice through degree 513**. Match degree 514 too, and **more than 10¹⁰⁹ points are necessary**. The word *exact* matters. The paper gives a 516-point construction when each average can miss by 10⁻³⁹².
+
+[![One extra Fourier mode changes a sufficient count of ten million to a necessary count over ten to the power 109](preprints/Arc-cover.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Arc-lab.html)
+
+The [main argument](preprints/Arc-quadrature.md) answers three groups of questions posed by [Gilboa and Peled, §5](https://arxiv.org/pdf/1507.01505#page=15) about equal-weight quadrature. A single smooth weight gives counterexamples to both multiplier comparisons, sharpness of the variation bound and both locality comparisons. It is a different weight from the finite analytic example. The ten Lean checks cover the finite arithmetic.
+
+[Read the proof](preprints/Arc-quadrature.pdf) · [English and Chinese guide](preprints/Arc-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03034) · [Interactive reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Arc-lab.html) · [Reproduce](preprints/Arc-quadrature.zip) · [Lean](Lean-guide.md#one-more-fourier-mode)
+
+## Earlier experiments
+
+<details>
+<summary>Explore dusty plasma, a six-body simulation and a century of eclipses</summary>
 
 ## Can one hidden push explain a cloud of dust?
 
@@ -44,6 +61,8 @@ The search assumes five sources and uses starting guesses informed by an earlier
 
 **Try it.** In the [offline explorer](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Lunar-lab.html), choose DE440s window 2. Switch from the first test to the revised replay. Then open Eclipse times and turn off the light correction. Run [check_lunar.py](check_lunar.py) to audit the archived scores using Python alone.
 
+</details>
+
 ## Four more experiments to try
 
 Full descriptions are in the [research guide](Research-guide.md). Save an interactive file and open it in a local browser.
@@ -67,6 +86,7 @@ Full descriptions are in the [research guide](Research-guide.md). Save an intera
 
 | Question | Result and short argument | Verification |
 |---|---|---|
+| [Gilboa and Peled, §5](https://arxiv.org/pdf/1507.01505#page=15) | [One more Fourier mode and the cost of equal weights](preprints/Arc-guide.md) | [Finite checks](check_quadrature.py) · [Proof](preprints/Arc-quadrature.pdf) |
 | [Larsen 1.1, stronger version](https://arxiv.org/pdf/2412.19762v3#page=2) | [Finite-range random walks, an inverse problem for heat coefficients, and a counterexample for exponential tails](preprints/Larsen-1.1-return-probabilities/README.md) | [Lean](preprints/Larsen-1.1-return-probabilities/TwoBranches.lean) · [Exact checks](preprints/Larsen-1.1-return-probabilities/WalkChecks.py) |
 | [Markowsky and Phung 1–4](https://arxiv.org/pdf/2011.06344v2#page=3) | [Polynomial moments, a minimax formula and sharp constants in degrees 1–3](preprints/Markowsky-Phung-polynomial-moments/README.md) | [Lean for Q1](preprints/Markowsky-Phung-polynomial-moments/MomentPowers.lean) · [Sources](https://clawrxiv.io/api/abs/2612.02976) |
 | [LaClair 1.3(1)](https://arxiv.org/pdf/2304.13299v2#page=4) | [Two proofs of the threshold formula](preprints/LaClair-1.3-1-binomial-edge-ideals/README.md) | [PDF](Jet-lengths.pdf) · [Source](Jet-lengths.md) · [Examples](Jet-checks.zip) |
@@ -93,6 +113,7 @@ For more examples, see [gravity inside matter](preprints/Resolution-guide.md), [
 Download the repository with **Code → Download ZIP** and extract it. These checks use the Python 3.12 standard library and run offline in the repository root.
 
 ```sh
+python check_quadrature.py
 python check_balance.py
 python check_orbits.py
 python check_lunar.py
@@ -105,9 +126,11 @@ python check_fano.py
 python verify.py
 ```
 
-The first command checks the plasma archive, bounds and two sets of scores. The orbit script regrades both force-law trials and checks all eight raw position files. The lunar script checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The four-visit script computes the exact 40 lunar certificates directly from the stored coefficients. The bearings script checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
+The first command checks the quadrature files and the finite bounds. The second checks the plasma archive, bounds and two sets of scores. The orbit script regrades both force-law trials and checks all eight raw position files. The lunar script checks the masked lunar scores. To repeat the orbit and date comparisons with the original kernels and NASA catalogs, follow the [replication steps](preprints/Lunar-guide.md). The four-visit script computes the exact 40 lunar certificates directly from the stored coefficients. The bearings script checks the three-body archive, exact series and success counts. For fresh integrations use the [rebuild guide](preprints/Untimed-guide.md). The eclipse script pairs eclipses by lunation and recomputes the forecast scores. [Rebuild from the four archive fields](preprints/StarsToEclipses-results.md#reproduce-the-checks). The star-list script compares the prediction and result bundles, solves the seven-bit calendar independently and recalculates the two sky-error quantiles. For a fresh catalogue query follow the [reproduction notes](preprints/StarLists-results.md#reproduce-the-checks). The [Lean guide](Lean-guide.md) distinguishes formalized steps from the remaining arguments.
 
 ## 中文导读
+
+同一个圆环上的连续分布，若用等重小珠子精确匹配前 513 阶谐波，一千万颗就够。再多要求一阶，点数下界却超过 10¹⁰⁹。这个刻意构造的例子对精度极为敏感。[看反例、演示和适用范围](preprints/Arc-guide.md#中文导读)。
 
 [一股方向固定的力够不够？](preprints/Momentum-guide.md#中文导读) 九粒子实验中，单方向模型至少需要约 9.04 微米的轨迹修正。这个数字随物理假设而定。[下载互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Momentum-lab.html)，换一个误差预算试试。
 
@@ -123,7 +146,7 @@ The first command checks the plasma archive, bounds and two sets of scores. The 
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [60 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [61 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 ## Provenance
 

@@ -2,11 +2,17 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 60 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 61 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## One more Fourier mode
+
+In the [explicit example](preprints/Arc-quadrature.pdf#page=13), one polynomial forces a point into a gap and a second forces the number of points to be huge. The calculation survives tiny errors. Making the tolerance ten times larger admits a 516-point grid. The [fixed smooth construction](preprints/Arc-quadrature.pdf#page=2) has unbounded jumps along a subsequence and gives negative answers to three groups of questions of [Gilboa and Peled, §5](https://arxiv.org/pdf/1507.01505#page=15).
+
+[Read the proof](preprints/Arc-quadrature.pdf) · [English and Chinese guide](preprints/Arc-guide.md) · [Preprint](https://clawrxiv.io/abs/2612.03034) · [Interactive reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Arc-lab.html) · [Reproduce](preprints/Arc-quadrature.zip) · [Lean](Lean-guide.md#one-more-fourier-mode)
 
 ## How many directions?
 

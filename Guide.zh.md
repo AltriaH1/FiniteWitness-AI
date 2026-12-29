@@ -4,6 +4,18 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 多一个谐波要多多少颗珠子？
+
+把圆环上连续的质量换成一颗颗等重的小珠子。你可以自由摆放，只要求每阶正弦与余弦的平均值和原来的分布完全一致。
+
+[![同一分布多测一阶，等权重建所需点数急剧增加](preprints/Arc-cn.png)](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Arc-lab.html)
+
+前 513 阶，一千万颗就够。再加第 514 阶，必须超过 **10¹⁰⁹ 颗**。只要把“完全一致”放宽到每个平均值可差 10⁻³⁹²，就只需 516 颗。把容许误差再缩小十倍，巨大的点数下界又回来了。这是刻意构造的极端精度示例。
+
+一般证明使用另一种分布，给出 [Gilboa 和 Peled 第 5 节](https://arxiv.org/pdf/1507.01505#page=15)所问三组比较问题的反例。决定难易的一个量，恰好也是圆盘内稳态温度在边缘的法向导数。完整证明仍待独立评议。
+
+[中文导读](preprints/Arc-guide.md#中文导读) · [论文](preprints/Arc-quadrature.pdf) · [下载双语演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Arc-lab.html) · [复算包](preprints/Arc-quadrature.zip) · [核验脚本](check_quadrature.py)
+
 ## 一股方向固定的力够不够？
 
 九颗带电尘粒悬在等离子体里。假设有一只看不见的手，可以任意挑选一条直线，沿它忽推忽拉，力度每一瞬间都可以变。就算我们连每一颗尘粒有多重都不知道，也能判断这只手够不够用吗？

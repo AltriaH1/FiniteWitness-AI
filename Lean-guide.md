@@ -1,5 +1,16 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## One more Fourier mode
+
+[Guide](preprints/Arc-guide.md) · [Archive with both checks](preprints/Arc-quadrature.zip) · [Paper, §§21–29](preprints/Arc-quadrature.pdf#page=13)
+
+| Module | Kernel checks | Run after extraction |
+| --- | ---: | --- |
+| [ArcGap.lean](preprints/ArcGap.lean) | 5 | `python kernel513.py` |
+| [OneDigit.lean](preprints/OneDigit.lean) | 5 | `python kernel514.py` |
+
+Lean 4.22.0 suffices without Mathlib. The modules check integer inequalities used in the degree and precision examples. All ten checks ran without axioms, and ten false variants failed. The polynomial reductions and the general smooth construction are analytic arguments outside this scope.
+
 ## How many directions?
 
 [Guide](preprints/Momentum-guide.md) · [Both modules, tests and logs](preprints/Momentum-balance.zip) · [Manuscript](preprints/Momentum-balance.md)
@@ -133,6 +144,8 @@ Use copies of the files if trying these. Each first-occurrence edit was rejected
 | Lengths.lean | Change the claimed missing length from 17 to 18 in `gap`. |
 
 ## 中文摘要
+
+[等权求积反例](preprints/Arc-guide.md#中文导读)的十组整数不等式通过 Lean 4.22.0 内核核验。十项错误对照均被拒绝。这不包括一般存在性和极限证明。
 
 [尘粒实验](preprints/Momentum-guide.md#中文导读)的两份模块分别核验了 20 条与 11 条陈述，涉及加权矩、误差界及两个二次型的论证。物理假设和连续函数空间的论证还需要独立审读。
 
