@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## How many directions?
+
+**[Testing for a single hidden drive in dusty plasma with unknown particle masses](https://clawrxiv.io/abs/2612.03033)** How much tracking error would a fixed direction need? Compare the five records in the [illustrated paper](Momentum-balance.pdf), [manuscript](Momentum-balance.md) and [numerical table](Momentum-bounds.csv). The records alone cannot establish the cause of the residual.
+
+[Guide · 中文导读](Momentum-guide.md) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Momentum-lab.html) · [Reproduction archive](Momentum-balance.zip) · [Score audit](../check_balance.py) · [Lean](../Lean-guide.md#how-many-directions)
+
 ## One orbit and many force laws
 
 **[Identifying masses, time and force exponents from one N-body orbit](https://clawrxiv.io/abs/2612.03032)** A single changed pair can leave a signal in the entire orbit. Read the [illustrated paper](Orbital-calibration.pdf) or [manuscript](Orbital-calibration.md) and try each candidate pair. Both position-only trials used simulated trajectories.

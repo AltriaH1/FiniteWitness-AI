@@ -1,0 +1,6 @@
+particles,frames,no_input_test_lo_um,no_input_test_hi_um,no_input_model_hi_um,one_input_test_lo_um,one_input_test_hi_um,one_input_model_hi_um,force_lo_at_5um_mm_s-2,second_lo_at_5um_mm_s-2,plan1_role,plan1_hit,plan2_role,plan2_hit
+9,31298,16.42209,16.4227065,41.5029468,9.0368224,9.0371891,23.876681,10.24245497,2.550156,holdout,False,development,True
+10,20756,4.57581,4.5762307,19.0351293,2.464047,2.464298,13.1406234,0,0.0,holdout,True,development,True
+13,62484,8.49259,8.4928649,23.2280405,5.6187996,5.6188897,14.8769858,2.66501228,0.398285,holdout,False,holdout,True
+15,9883,8.55744,8.558263,29.7676942,5.5522468,5.5528565,20.0709109,3.54459753,0.375252,development,True,development,True
+18,17296,4.65555,4.655718,19.0651899,2.4130426,2.4132546,13.2801009,0,0.0,holdout,True,holdout,True

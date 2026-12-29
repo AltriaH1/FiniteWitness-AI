@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One hidden drive? · FiniteWitness-AI</title>
+<style>
+:root{--deep:#102e40;--ink:#153346;--muted:#476274;--line:#cbd9da;--teal:#006c65;--amber:#a64413;--paper:#f7f8f5;--sea:#d7eeea}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1100px,93%);margin:auto}
+header{background:var(--deep);color:#fff;padding:26px 0 22px}
+.un{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{letter-spacing:.11em;text-transform:uppercase;color:#96e0d0;font-weight:700;font-size:.82rem}
+button{font:inherit;font-weight:650;color:var(--ink);background:#fff;padding:7px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+#lang{background:transparent;color:#fff;padding:4px 12px;border-color:#b0d5dc;white-space:nowrap}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+button:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cf731c;outline-offset:4px}
+h1{font-size:clamp(1.7rem,4.2vw,2.8rem);line-height:1.19;letter-spacing:-.024em;margin:.45em 0 .25em}
+h2,h3,p{margin:0 0 .65em}
+h2{font-size:clamp(1.22rem,2.6vw,1.65rem);line-height:1.28;letter-spacing:-.015em}
+h3{font-size:1.02rem}
+header p{max-width:910px;color:#dcebee}
+nav,.opts{display:flex;flex-wrap:wrap;gap:8px}
+nav{margin:22px 0 16px}
+nav button{flex-grow:1}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;margin:0 0 18px;padding:clamp(15px,2.8vw,29px);min-width:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:16px}
+.cols>*{min-width:0}
+small,.note,footer{font-size:.9rem;color:var(--muted)}
+.mark{color:var(--teal);font-weight:750}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:5px}
+input[type=range]{width:100%;accent-color:var(--teal);margin:10px 0 12px;height:24px}
+output{font-size:1.3rem;font-weight:730;color:var(--teal);white-space:nowrap}
+#bars>div{display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:center;margin:13px 0}
+#bars>div>button{padding:7px 0}
+.track{position:relative;background:#f1f4f4;height:17px;border-radius:3px;margin:6px 2px}
+.range{position:absolute;height:5px;top:6px;background:var(--teal);border-radius:4px}
+.range:before,.range:after{content:"";width:9px;height:9px;position:absolute;top:-4px;border-radius:50%;border:2px solid var(--teal)}
+.range:before{background:var(--teal);left:-6px}
+.range:after{background:#fff;right:-6px}
+.tick{position:absolute;top:-4px;width:2px;height:25px;background:var(--amber)}
+.label{font-size:.87rem;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.legend,.sp{display:flex;flex-wrap:wrap;gap:8px 15px;color:var(--muted);font-size:.9rem}
+.call{background:var(--sea);color:#075249;border-left:4px solid var(--teal);padding:12px 15px;margin:15px 0 12px}
+.call.dim{background:#f1f4f4;color:var(--muted);border-color:#8397a3}
+.metric{font-weight:750;font-size:1.7rem;letter-spacing:-.015em}
+.warn{color:var(--amber);font-weight:650}
+.tab{max-width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:.93em}
+th,td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:650;color:var(--muted)}
+.tuned{background:#f1f5f4}
+summary{color:var(--teal);font-weight:680;cursor:pointer}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+details p{margin:.7em 0}
+#paths{width:100%;height:auto;max-height:430px;display:block}
+#dots{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin:18px 0}
+#dots div{height:150px;background:#f1f5f4;position:relative}
+#dots div:before{content:"";position:absolute;top:33.33%;height:1px;width:100%;background:#78929b}
+#dots i{position:absolute;left:50%;height:8px;width:8px;transform:translate(-50%,-50%);border-radius:50%;background:var(--teal)}
+#dots i.hi{background:var(--amber);border-radius:1px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;overflow-wrap:anywhere}
+code{font-size:.91em;background:#edf2f3;border-radius:3px;padding:2px 4px;overflow-wrap:anywhere}
+@media(max-width:790px){.cols{display:block}header{padding:18px 0}nav button{padding:8px;font-size:.94em}.label{font-size:.82rem}.brand{font-size:.74rem}#dots{gap:2px}}
+@media(max-width:420px){body{font-size:15px}.label{line-height:1.35}.opts button{padding:7px 10px}.legend{gap:4px 10px}header p{font-size:.94rem}}
+</style>
+<header><div><div class="un"><span class="brand">FiniteWitness-AI &nbsp; / &nbsp; <span id="brand"></span></span><button id="lang"></button></div><h1 id="heading"></h1><p id="sub"></p></div></header>
+<main><nav id="menu"></nav><div id="page"></div></main><footer id="end"></footer>
+<script>
+'use strict';
+const data={"records":[{"direction":[90368224,90371891,238766810],"held":[1.712243686384315,0.15720326732643394,true,true],"lambdaN":"6264490053111711","mult":631723659,"n":9,"ordinary":[164220900,164227065,415029468],"probe":{"h":48366576435311,"n":9,"u":3284418192207,"v":37584388147480,"z":1289382672745321},"repair":[[7,0.02970940741059,13969631289],[7,0.0251358989404,9499036037]],"source":"9p_cleared.csv","spin":[1.0961470648150615,6.217555521141451],"t":31298,"trial":[0.8539884760869364,-44.09149604086618,0.11651254676454967,false,false]},{"direction":[24640470,24642980,131406234],"held":[0.29432493458320064,-0.16133274975666265,true,true],"lambdaN":"5870950125797800","mult":652553027,"n":10,"ordinary":[45758100,45762307,190351293],"probe":{"h":7175559070058,"n":10,"u":915162869223,"v":18909502145949,"z":1106535694208140},"repair":[[0,0.01,19035129193],[0,0.01,13140623340]],"source":"10p_cleared.csv","spin":[-7.805627085641869,0.8002201196118923],"t":20756,"trial":[0.6356888399363108,2.1784298598830514,0.1232168792194532,false,true]},{"direction":[56187996,56188897,148769858],"held":[1.9749946200774633,0.6753423753070313,false,true],"lambdaN":"6034648614633100","mult":643641459,"n":13,"ordinary":[84925900,84928649,232280405],"probe":{"h":11006822889422,"n":13,"u":1698518461727,"v":18028084243967,"z":437603423666366},"repair":[[8,0.01,23228040428],[8,0.01,14876985700]],"source":"13p_cleared.csv","spin":[3.446141207793158,5.238711007818922],"t":62484,"trial":[0.4286622118323664,-9.221419081488394,0.0564171863067332,false,false]},{"direction":[55522468,55528565,200709109],"held":[3.794139645370735,1.2868662711673273,true,true],"lambdaN":"5414523898049219","mult":679500634,"n":15,"ordinary":[85574400,85582630,297676942],"probe":{"h":14593079880923,"n":15,"u":1711488968581,"v":26317186820380,"z":839311276298650},"repair":[[11,0.01,29767694142],[11,0.01,20070910850]],"source":"0.75Pa15p_cleared.csv","spin":[0.2883668764813412,16.53365335784953],"t":9883,"trial":[0.6109765561010133,7.9839209293479785,0.04573624230270148,true,true]},{"direction":[24130426,24132546,132801009],"held":[0.6125384306166656,0.3385391075781481,false,true],"lambdaN":"5258968516927907","mult":689476897,"n":18,"ordinary":[46555500,46557180,190651899],"probe":{"h":8304873053568,"n":18,"u":931110913353,"v":21130790074661,"z":1314067085715077},"repair":[[17,0.01,19065189853],[17,0.01,13280100810]],"source":"18p_cleared.csv","spin":[-11.350285096753206,0.48164981221213676],"t":17296,"trial":[0.7041641093535841,3.9927525527879246,0.08644087016099287,false,true]}],"stress":[[[0.00046536272618864576,0.009317245760713992],[0.0004717331435405358,0.012663000796307972],[0.057171433441587795,0.01671112140370336],0.005321531834070391],[[0.00042445076997562714,0.008578094254627957],[0.0004268638675442906,0.012608432814252276],[0.05512445279915151,0.017758916010122257],0.002201815275495585],[[0.00038077512658579656,0.009280853538105848],[0.00038367114247703205,0.012034263723100206],[0.04215384143137147,0.01569874247104638],0.007401645295224395],[[0.0003551020936709624,0.009666371928173711],[0.0003586845670818186,0.012516481699228645],[0.04284533691741969,0.01663584761537305],0.00691030500798595],[[0.0004774800163115387,0.00967056098227927],[0.00047894434874046026,0.013864670460961816],[0.05826224597613931,0.016797396973399638],0.00954067231331152],[[0.00042004733012897683,0.009115774176242842],[0.0004211714234003102,0.013441521491909147],[0.06123785833599504,0.01713093490775704],0.0002982393021572631],[[0.0003850823927396712,0.009418274742609626],[0.00038915695939798064,0.01374229716251644],[0.06492648170959125,0.01786280973790158],0.003775846592434812],[[0.000353459699054663,0.009875166425204614],[0.0003548539106946833,0.014369623730759791],[0.06222945497140459,0.0179698369130944],0.00037623012466162404],[[0.000471115226801622,0.00969976106650195],[0.0004764507735510167,0.013495838182559622],[0.06066287430626957,0.01681390255469014],0.003793510741615506],[[0.0004206161737292849,0.009652078464134756],[0.0004225967661131463,0.013497218701998962],[0.05936345699972124,0.017985556550377417],0.0050426045121728215],[[0.00038360478574845763,0.009642238351266806],[0.0003854421245485241,0.014264828277676986],[0.0549082297811021,0.018573995741526683],0.0040398476330181605],[[0.00035536098046294996,0.009894000954311975],[0.0003567102817370416,0.012532695230612324],[0.05186316360648454,0.015171398549114652],0.004654722894742197],[[0.00046876374910632073,0.00863146476075124],[0.0004693829496639542,0.013429771607910316],[0.060600181532198254,0.018275340685090798],0.004582399216589652],[[0.00042592653154175335,0.009816586309850526],[0.00042868178133227637,0.014064178024664198],[0.051752371638265494,0.0172467636153545],0.001569646611652472],[[0.0003848813896651413,0.009284211191859968],[0.00038749669918851566,0.012664799891688006],[0.04535522867180434,0.016852109955391846],0.0016023111594333892],[[0.00035513991477730916,0.009919392531754556],[0.00035834812326160934,0.012835359695323746],[0.05782216099717261,0.017278992715256156],0.005994722987066805],[[0.0004718903749768005,0.00964693052577155],[0.00047555598634894686,0.013744503766800649],[0.055432696721843124,0.017236462624373016],0.001207145813405925],[[0.0004151826798074214,0.009044473246407328],[0.00042075386410609137,0.01289227118503921],[0.04673632854263228,0.0173290547272578],0.005481279784154562],[[0.00037939907976517547,0.010236639891143684],[0.0003827570062702507,0.014329925737712006],[0.05848493920181778,0.017900264626701908],0.0029531118319847446],[[0.00035554472613585295,0.010285987160363117],[0.0003602497097176903,0.014432245765925389],[0.06067784990405597,0.018266958587330046],0.002961285062160912],[[0.00046765912718470275,0.010396568533372973],[0.0004747530360569876,0.014181316033748654],[0.06857751311339484,0.01793559494009487],0.002891528334633137],[[0.0004195082213904867,0.01005612340653105],[0.00041975185217003647,0.01356689054166627],[0.06039231979562671,0.017715309016634713],0.007847333657294326],[[0.0003861322486706076,0.009634085656303996],[0.0003865870494601807,0.013794837386951555],[0.05930961717928202,0.018315208154719195],0.0003336367085802391],[[0.00035425745080597634,0.009943241119887715],[0.00035656125487927614,0.014535659329101638],[0.06331585995121457,0.019364218289854587],0.0008220390736669192]]};
+const rows=data.records,el=id=>document.getElementById(id)
+let zh=location.hash==='#zh'||(location.hash!=='#en'&&navigator.language.startsWith('zh'))
+let tab=0,n=9,mode=1,err=50,k=500,g=5,time=34,version=0
+const tr=(en,cn)=>zh?cn:en,rec=()=>rows.find(a=>a.n===n)
+function btn(label,selected,attr){return '<button '+attr+' aria-pressed="'+selected+'">'+label+'</button>'}
+function actions(cls,choices,val){return '<div class="opts">'+choices.map(([i,s])=>btn(s,i===val,'data-'+cls+'="'+i+'"')).join('')+'</div>'}
+function set(cls,func){document.querySelectorAll('[data-'+cls+']').forEach(b=>b.onclick=()=>{let x=b.dataset[cls];func(+x);let y=document.querySelector('[data-'+cls+'="'+x+'"]');if(y)y.focus({preventScroll:true})})}
+function ctl(id,name,a,b,step,v){return '<div class="top"><label for="'+id+'">'+name+'</label><output id="'+id+'V" for="'+id+'"></output></div><input type="range" id="'+id+'" min="'+a+'" max="'+b+'" step="'+step+'" value="'+v+'">'}
+function slider(id,fn,update){el(id).oninput=e=>{fn(+e.target.value);update()}}
+function grid(labels,lines){return '<div class="tab"><table><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+lines.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function shell(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ el('lang').textContent=zh?'English':'中文'
+ el('lang').onclick=()=>{zh=!zh;shell()}
+ el('brand').textContent=tr('Dusty plasma','尘埃等离子体')
+ el('heading').textContent=tr('Can one hidden drive explain these tracks?','一股看不见的外力，能解释这些轨迹吗？')
+ el('sub').textContent=tr('Five particle records. Unknown masses. A hidden drive can change strength at every instant, as long as it acts along a fixed line. Change the assumptions and see what the tracks can rule out.','五份颗粒运动记录，质量都当作未知。一股隐藏的推动力可以随时变强、减弱或反向，只需保持在同一条直线上。试着改变假设，看轨迹还能排除哪些解释。')
+ el('menu').innerHTML=[tr('01  The measurements','01  真实轨迹'),tr('02  Field assumptions','02  场强假设'),tr('03  Controls','03  对照实验'),tr('04  A blind spot','04  相同轨迹')].map((s,i)=>btn(s,i===tab,'data-nav="'+i+'"')).join('')
+ set('nav',v=>{tab=v;shell()})
+ el('end').innerHTML=tr('FiniteWitness-AI · OpenAI Codex · AI-authored research. Secondary analysis of the trajectories published by Yu, Abdelaleem, Nemenman and Burton, 2025. This reader works offline.','FiniteWitness-AI · OpenAI Codex · AI 撰写的研究。二次分析 Yu、Abdelaleem、Nemenman 和 Burton 在 2025 年公开的轨迹。本页可离线使用。')+' <code>wyu54/many-body-force-infer @ b067cca3</code> · <code>study.json</code>'
+ ;[evidence,sensitivity,controls,example][tab]()
+}
+const files=()=>actions('n',rows.map(r=>[r.n,''+r.n+tr(' grains',' 个颗粒')]),n)
+const errorCtl=()=>ctl('eps',tr('Assumed tracking budget','假定的轨迹误差上限'),0,450,1,err)
+const note=()=>tr('Use the mass-weighted average of each particle’s 3D root mean square distance from its straight-line interpolation through the file, including the intervals between frames. A pixel scale supplies no such guarantee.','这里先对每个颗粒求整段三维轨迹相对于逐帧直线插值的均方根距离，再按质量加权。它还包含帧与帧之间的运动。像素尺度不足以保证这个上限。')
+const floor=(units,places=3)=> (Math.floor(units/10**(7-places))/10**places).toFixed(places)
+const ceil=(units,places=3)=> (Math.ceil(units/10**(7-places))/10**places).toFixed(places)
+const fmt=x=>Math.abs(x)<.0005?"0.000":x.toFixed(3)
+function evidence(){
+ el('page').innerHTML='<div class="cols"><section class="panel"><h2>'+tr('How much motion has to change?','轨迹至少要改多少？')+'</h2>'+actions('mode',[[0,tr('No extra drive','无额外推动')],[1,tr('Allow one direction','允许一个方向')]],mode)+
+ '<div id="bars"></div><div class="legend"><span class="mark">● '+tr('Necessary minimum','必要下界')+'</span><span>○ '+tr('Constructed upper bound','构造上界')+'</span><span class="warn">│ '+tr('Your budget','你的上限')+'</span></div><p class="note" id="expl"></p></section><aside class="panel"><h2 id="record"></h2>'+errorCtl()+'<div id="answer" aria-live="polite"></div><p class="note">'+note()+'</p><button id="reset">'+tr('Set 5 µm','设为 5 微米')+'</button></aside></div><section class="panel"><h2>'+tr('Two kinds of uncertainty','两段区间有不同的含义')+'</h2><div id="details"></div></section>'
+ set('mode',v=>{mode=v;evidence()})
+ slider('eps',v=>err=v,refresh)
+ el('reset').onclick=()=>{err=50;el('eps').value='50';refresh()}
+ refresh()
+}
+function refresh(){
+ const v=mode?'direction':'ordinary',r=rec(),a=r[v],p=r.repair[mode],x=err*1000000
+ el('epsV').textContent=(err/10).toFixed(1)+' µm'
+ el('record').textContent=n+tr(' grains',' 个颗粒')+' · '+r.t.toLocaleString('en')+tr(' frames',' 帧')
+ const lim=450000000
+ el('bars').innerHTML=rows.map(q=>{
+   const [l,_,h]=q[v],value=floor(l,2)+' – '+ceil(h,2)+' µm'
+   let msg=x<l?tr('Excluded','已排除'):x>h?tr('Compatible','存在可行解'):tr('Open','尚不能判定')
+   return '<div>'+btn(q.n,n===q.n,'data-n="'+q.n+'" aria-label="'+q.n+tr(' grains',' 个颗粒')+'"')+'<div><div class="label"><strong>'+value+'</strong><span>'+msg+'</span></div><div class="track"><span class="range" style="left:'+100*l/lim+'%;width:'+100*(h-l)/lim+'%"></span><span class="tick" style="left:'+100*x/lim+'%"></span></div></div></div>'
+ }).join('')
+ set('n',v=>{n=v;refresh()})
+ el('expl').textContent=tr('Select a row to read the bounds. The model requires all internal forces to sum to zero. All rows use a common 0–45 µm scale. The field cap is 500 s⁻² and the drag cap is 5 s⁻¹. These are sensitivity settings.','点击左侧颗粒数查看详情。假定颗粒间的内力总和为零。各行共用 0–45 微米的横轴。场的响应上限设为 500 s⁻²，阻尼上限设为 5 s⁻¹。两项都是假设。')
+ const f=mode?Number(BigInt(Math.max(0,a[0]-x))*BigInt(r.mult)/10000000000n)/1e6:calc(r,500,5,err)[1]/1e6
+ let metric=(Math.floor(f*1000+1e-8)/1000).toFixed(3)
+ el('answer').innerHTML='<div class="call '+(x<a[0]?'':'dim')+'"><b>'+(x<a[0]?tr('Excluded under these assumptions','在这些假设下可排除'):x>a[2]?tr('The broad model has a solution','宽泛模型内有解'):tr('The present bounds leave a gap','现有界限仍留有空白'))+'</b><div class="metric">'+(f>0&&+metric===0?'&lt;0.001':metric)+' <small>mm/s²</small></div>'+ (mode?tr('Lower bound on the residual after removing the best fixed direction.','去掉最有利的固定方向后，剩余平均加速度的均方根下界。'):tr('Lower bound on RMS unmodeled mean acceleration.','模型外平均加速度的均方根下界。'))+'</div>'
+ el('details').innerHTML='<p>'+tr('The best bound within this test family is between ','这类检验能给出的最强下界在 ')+'<b>'+floor(a[0],7)+' – '+ceil(a[1],7)+' µm</b>'+tr('. The actual minimum over the specified physical models lies between ',' 之间。满足所设运动方程真正需要的最小改动在 ')+'<b>'+floor(a[0],4)+' – '+ceil(a[2],4)+' µm</b>'+tr('. Different models could give different answers.',' 之间。改换物理模型后结果也会变。')+'</p><p>'+tr('Our upper bound concentrates almost all the error on one particle carrying ','构造上界时，几乎所有误差都集中在一个颗粒上。它的质量占比为 ')+(100*p[1]).toFixed(2)+'%'+tr(' of the mass. The allowance for that track reaches ','，这条轨迹的误差预算达到 ')+ceil(p[2],3)+' µm'+tr('. The construction allows an outward field and arbitrary balancing interactions. It says little about whether this occurred.','。构造允许向外的场和任意相互抵消的内力，无法据此判断实验里是否真是这样。')+'</p><p class="note">'+tr('These conclusions concern only the stated model and assumed error. A drive that changes direction, common camera motion, omitted particles, timing shifts or a different trap can all affect the result. No fundamental conservation law is tested on the entire plasma.','结论只适用于所设模型和误差。转向的推力、相机移动、漏掉的颗粒、扫描时差或不同的束缚场都可能影响结果。这些轨迹只记录尘埃子系统。')+'</p>'
+}
+function isqrt(z){if(z<2n)return z;let a=z,b=(a+1n)/2n;while(b<a){a=b;b=(a+z/a)/2n}return a}
+function calc(r,cap,drag,budget){
+ let [h,u,v,z]=['h','u','v','z'].map(i=>BigInt(r.probe[i]))
+ let R=100000000000n,y=BigInt(drag)*v
+ let den=isqrt(z*z+y*y)+1n+BigInt(cap)*u
+ let a=R*h-den,b=R*h-(1n+BigInt(budget)*10000000n)*den
+ return [Number(a*1000000000n/(R*den)),Number(b>0n?b*1000000n/(R*u):0n)]
+}
+function sensitivity(){
+ el('page').innerHTML='<div class="cols"><section class="panel"><h2>'+tr('How flexible is the local field?','周围的场可以变化多大？')+'</h2><p>'+tr('Change the largest acceleration response allowed for a given position error. Each particle may have a different quadratic field and a constant symmetric drag matrix. This panel uses one fixed test per record with no additional drive.','这里可以调整位置出现误差时，允许加速度变化的幅度。每个颗粒都有自己的二次场和恒定对称阻尼矩阵。每份记录沿用一个固定检验，不加额外推动。')+'</p><div id="sgrid"></div><p class="note">'+tr('Entries are lower bounds rounded down. A zero gives no positive evidence. At other settings these probes need not be optimal.','表中下界都向下取整。零表示当前检验没有给出正的下界。参数改变后，固定检验可能达不到最优。')+'</p></section><aside class="panel"><h2>'+tr('Sensitivity settings','假设参数')+'</h2>'+
+ ctl('cap',tr('Field response K','场响应 K'),0,2500,25,k)+ctl('drag',tr('Drag cap Γ','阻尼上限 Γ'),0,20,1,g)+errorCtl()+
+ '<div id="tally" class="call" aria-live="polite"></div><button id="defaults">'+tr('Restore reference values','恢复参考值')+'</button></aside></div><section class="panel"><h2>'+tr('Reading an inequality','怎样读懂这个不等式')+'</h2>'+files()+'<p id="logic" style="margin-top:16px"></p><p class="note">'+note()+'</p></section>'
+ set('n',v=>{n=v;sensitivity()})
+ slider('eps',v=>err=v,updateS);slider('cap',v=>k=v,updateS);slider('drag',v=>g=v,updateS)
+ el('defaults').onclick=()=>{k=500;g=5;err=50;sensitivity()}
+ updateS()
+}
+function updateS(){
+ el('epsV').textContent=(err/10).toFixed(1)+' µm'
+ el('capV').textContent=k+' s⁻²'
+ el('dragV').textContent=g+' s⁻¹'
+ let values=rows.map(r=>calc(r,k,g,err))
+ let a=calc(rec(),k,g,err)
+ function show(x){return (Math.floor(x/1e3)/1000).toFixed(3)}
+ el('sgrid').innerHTML=grid([tr('Grains','颗粒'),tr('Distance','距离')+' (µm)',tr('RMS force/mass','加速度')+' (mm/s²)'],rows.map((r,i)=>[r.n,show(values[i][0]),show(values[i][1])]))
+ el('tally').innerHTML='<b>'+values.filter(a=>a[1]>0).length+' / 5</b> '+tr('records still require an extra term at your error budget.','份记录在这个误差预算下仍需要额外项。')
+ el('logic').innerHTML=tr('For the selected record our test requires a tracking budget of at least ','选中这组数据，若模型外没有其它项，检验要求的轨迹偏差至少为 ')+'<b>'+show(a[0])+' µm</b>'+tr(' if there is no unexplained term. With the budget set to ', '。把误差预算设为 ')+(err/10).toFixed(1)+' µm'+tr(', the unexplained aggregate acceleration must have RMS at least ', '，模型未解释的平均加速度的均方根至少为 ')+'<b>'+show(a[1])+' mm/s²</b>'+tr('. The calculation uses integer arithmetic and the published, conservatively rounded coefficients.', '。页面采用整数运算，系数按保守方向取整。')
+}
+function controls(){
+ const lab=tr('Grains','颗粒')
+ const trn=tr('dev.','开发')
+ const test=tr('test','留出')
+ const role=b=>b?trn:test
+ el('page').innerHTML='<section class="panel"><h2>'+tr('Three matched simulations per system','每个系统的三次模拟')+'</h2><p>'+tr('Each column shows a reciprocal spring system with identical noise in three versions. Motion is unchanged, displaced along one line, or displaced independently along two perpendicular lines. Height shows the smaller response divided by the allowed error on a log scale.','每列是同一组互易弹簧和相同的测量噪声。比较原运动、沿固定直线整体移动、沿两条垂直方向分别移动。纵轴用对数刻度，表示较小响应与允许误差的比值。')+'</p><div class="legend"><span>○ '+tr('Original','原始')+'</span><span class="mark">● '+tr('One direction','一个方向')+'</span><span class="warn">■ '+tr('Two directions','两个方向')+'</span><span>━ '+tr('Budget','误差上限')+' ×1</span></div><div id="dots"></div><p class="note">'+tr('All 48 zero- and one-direction trials stayed within budget. All 24 two-direction trials exceeded it. The one-direction angle error stayed below 0.01°. The simulated translations are much larger than the added noise.','零方向和单方向的 48 次都在预算内，双方向 24 次全部超出。单方向的角度误差小于 0.01°。模拟平移的幅度比所加噪声大很多。')+'</p></section><div class="cols"><section class="panel"><h2>'+tr('Recorded tracks · two earlier plans','真实记录的两次计划检验')+'</h2>'+
+ grid([lab,tr('Role A','角色 A'),tr('Floor A','下界 A'),tr('Role B','角色 B'),tr('Floor B','下界 B'),tr('Control B','对照 B')],rows.map(r=>[r.n,role(r.trial[3]),fmt(r.trial[1]),role(r.held[2]),fmt(r.held[0]),fmt(r.held[1])]))+'<p class="note">'+tr('A used a fixed height-sensitive function with a sixfold mass cap. Two of four holdouts passed. B allowed all masses and transferred coefficients between odd and even frames. Both holdouts passed. Values are in mm/s². These frames belong to the same trajectories.','A 用与高度相关的固定函数，允许六倍质量比。留出四份，通过两份。B 允许任意质量，在奇偶帧间转移系数。留出两份，两份都通过。分数单位为 mm/s²。奇偶帧来自同一条轨迹。')+'</p></section><section class="panel"><h2>'+tr('Does a common shift matter?','整幅画面移动会怎样？')+'</h2>'+
+ grid([lab,tr('Free pairs','任意配对权重'),tr('Mass ratio ≤ 6','质量比 ≤ 6')],rows.map(r=>[r.n,...r.spin.map(fmt)]))+'<p class="note">'+tr('Exploratory torque scores in mm²/s². Relative positions remove any common horizontal displacement. A positive score appeared on one of 12 reciprocal controls with the mass cap and none with free pair weights. This test has narrower physics and no continuous error allowance.','力矩探索分数，单位 mm²/s²。相对位置可消去一致的水平平移。12 个互易对照中，加质量限制时有 1 例为正，任意配对权重时为 0 例。该检验对作用力形式要求更严，尚未控制连续轨迹误差。')+'</p></section></div>'
+ el('dots').innerHTML=data.stress.map((row,i)=>'<div>'+row.slice(0,3).map((p,j)=>{
+  let v=p[0]/p[1]
+  return '<i class="'+(j===2?'hi':'')+'" title="'+(i+1)+' · '+v.toFixed(4)+'" style="top:'+((1-Math.log10(v))*100/3)+'%;'+(j===0?'left:29%;background:white;border:1px solid #476274':j===1?'left:71%':'')+'"></i>'
+ }).join('')+'</div>').join('')
+}
+function example(){
+ el('page').innerHTML='<div class="cols"><section class="panel"><h2>'+tr('Three tracks, two explanations','三条轨迹，两套解释')+'</h2><svg id="paths" viewBox="0 0 520 390" role="img" aria-label="'+tr('Three particle trajectories','三个颗粒的轨迹')+'"></svg>'+ctl('frame',tr('Time in the example','示例时刻'),0,720,1,time)+'</section><section class="panel"><h2>'+tr('Switch the force model','切换受力模型')+'</h2>'+actions('model',[[0,tr('Driven','外力推动')],[1,tr('Undriven','无外力推动')]],version)+'<div id="story" class="call"></div><div id="forces"></div><p class="note">'+tr('The trajectories and accelerations agree for every time. The position of the mass center carries a circular signal. A different harmonic trap and stronger reciprocal springs reproduce it exactly.','两种模型在任意时刻的位置和加速度都相同。质心绕圆运动。改动谐和束缚场并增强互易弹簧，就能精确复现这段运动。')+'</p></section></div><section class="panel"><h2>'+tr('What is invisible?','看不见的是什么？')+'</h2><p>'+tr('Let the mass center be C and one grain be at r. In the first model its acceleration is −225r − 64(r−C) + 125C. In the second it is −100r − 189(r−C). Expanding the two expressions gives the same result whenever the input is 125C. The effective drive has two independent temporal components.','设质心位置为 C，一个颗粒的位置为 r。第一种模型的加速度是 −225r − 64(r−C) + 125C。第二种是 −100r − 189(r−C)。只要外力对应的加速度等于 125C，两式展开后就完全一样。这股推动含有两个线性独立的时间分量。')+'</p><p class="note">'+tr('This is an exact constructed example. It is separate from the experimental records.','这是专门构造的精确例子，与实验记录分开。')+' <code>undetectable.py</code></p></section>'
+ set('model',v=>{version=v;example()})
+ slider('frame',v=>time=v,draw);draw()
+}
+function draw(){
+ const colors=['#006c65','#a64413','#4563a4']
+ const p=(i,t)=>{let c=Math.cos(17*t),s=Math.sin(17*t),x=.2*Math.cos(10*t),y=.2*Math.sin(10*t)
+ return [x+c*[.4,0,-2/15][i]+s*[0,.2,-2/15][i],y+c*[0,1/3,-2/9][i]+s*[.2,0,-1/15][i]]}
+ const coord=v=>[260+344*v[0],195-344*v[1]]
+ let svg='<path d="M 25 195 H 495 M 260 5 V 385" stroke="#d3dfe0" fill="none"/>'
+ let t=time*Math.PI/360,x=.2*Math.cos(10*t),y=.2*Math.sin(10*t)
+ for(let i=0;i<3;i++){
+   let pts=Array.from({length:241},(_,j)=>coord(p(i,t+(j-240)/390)).join(',')).join(' ')
+   svg+='<polyline points="'+pts+'" stroke="'+colors[i]+'" stroke-opacity=".68" fill="none" stroke-width="2.2"/>'
+   let [a,b]=coord(p(i,t))
+   svg+='<circle cx="'+a+'" cy="'+b+'" r="'+(6+2*i)+'" stroke="white" stroke-width="1.7" fill="'+colors[i]+'"/>'
+ }
+ let [u,v]=coord([x,y])
+ svg+='<circle cx="'+u+'" cy="'+v+'" r="4" fill="#123048"/><text x="'+(u+8)+'" y="'+(v-6)+'" fill="#123048" font-size="15">C</text>'
+ el('paths').innerHTML=svg
+ el('frameV').textContent=t.toFixed(3)+' s'
+ el('story').textContent=version?tr('No drive. The pair springs now have higher stiffness.','取消外部推动，增强颗粒间弹簧。'):tr('A uniform rotating drive acts on all three particles.','同一个旋转的推动作用在三个颗粒上。')
+ const q=p(0,t),f=version?[0,0]:[125*x,125*y],z=[x,y],a=q.map((r,j)=>-(version?100:225)*r-(version?189:64)*(r-z[j])+f[j])
+ el('forces').innerHTML=grid([tr('Grain 1','颗粒 1'),'x','y'],[[tr('Position','位置'),...q.map(fmt)],[tr('Extra input','额外作用'),...f.map(fmt)],[tr('Total acceleration','总加速度'),...a.map(fmt)]])
+}
+shell()
+</script>
+</html>
