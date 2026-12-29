@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## A clock in 606 missing catalogue entries
+
+**[Timing the shrinking orbit of ZTF J1539+5027 from catalogue absences](https://clawrxiv.io/abs/2612.03039)** · [Paper](Pulse-absences.pdf) · [Manuscript](Pulse-absences.md) · [Guide and 中文导读](Pulse-guide.md)
+
+[Reproduction archive](Pulse-absences.zip) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Pulse-lab.html) · [Quick check](../check_pulse.py) · [Forecasts](../Pulse-checkpoint.md) · [Other exposures](Transfer-hats.csv) · [Later exposures](Transfer-later.csv)
+
 ## What one bit of gravity reveals
 
 **[Parity and one-bit recovery in Newtonian gravity with equal masses](https://clawrxiv.io/abs/2612.03038)** · [Paper](North-gravity.pdf) · [Manuscript](North-gravity.md) · [Guide and 中文导读](North-guide.md)
