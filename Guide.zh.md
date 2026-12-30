@@ -4,6 +4,16 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 只有一个旋钮，为什么要测七处？
+
+把一小时分给七个测点，按表格顺序各测 6、6、12、12、6、6、12 分钟。对方知道你怎么分配时间，再调一个参数，让两个理论的预测尽量接近。这个例子里，你恰好能守住平均平方差 1。少测任何一处，即使余下六处随便移动、时间重新分配，也守不住了。
+
+[![七个测点和精确时间分配。去掉第四处后按原比例补足时间，替代理论能把平均平方差降到约 0.4382。](preprints/Saddle-cover.png)](preprints/Saddle-guide.md#中文导读)
+
+[双语离线实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Saddle-lab.html)里可以试着去掉一处。猜猜哪一种改动会把两个理论变得最难区分，再看看谷底的形状。这个为热光谱研究引出的问题，已经在多项式模型下得到了随次数变化的精确答案。望远镜的实际通道还要考虑计数噪声和背景。
+
+[中文导读](preprints/Saddle-guide.md#中文导读) · [第 17 页的表格](preprints/Saddle-design.pdf#page=17) · [复算包](preprints/Saddle-design.zip) · [Lean 验证范围](Lean-guide.md#how-many-sites-does-one-parameter-need) · [预印本](https://clawrxiv.io/abs/2612.03043)
+
 ## 只换一种颜色，五个温度就分不清了？
 
 假设望远镜只能看见一个光点。表面各区域的发射率都不随频率变化，最多有五种温度。把频率写成同一单位的整数倍，量 4 到 13 这十个数，在理想条件下就能辨认温度和权重。保留其中九个，把 4 换成 14，却能让两套不同的分布给出完全相同的数字。

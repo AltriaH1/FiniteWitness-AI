@@ -1,5 +1,15 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## How many sites does one parameter need?
+
+[Article](preprints/Saddle-design.pdf) · [Build instructions](preprints/Saddle-guide.md#formal-checks-and-time-records) · [Check the proof inventory](preprints/check_proofs.py) · [All files](preprints/Saddle-design.zip)
+
+The ten source files build with Lean 4.22.0 and Mathlib v4.22.0. The check counts 73 declarations and inspects their axiom reports. The permitted list consists of propext, Classical.choice and Quot.sound.
+
+* [SaddleDesign](preprints/SaddleDesign.lean), [SaddleValue](preprints/SaddleValue.lean), [SaddleBias](preprints/SaddleBias.lean) and [SaddleStationary](preprints/SaddleStationary.lean) cover the nested polynomial tests and biased designs.
+* [ThreeSites](preprints/ThreeSites.lean) handles arbitrary finite designs. [ContactOrder](preprints/ContactOrder.lean) gives the local sign test. [FiveSites](preprints/FiveSites.lean) and [SevenSites](preprints/SevenSites.lean) check the envelopes and the conclusions on weights after restriction to the listed sites.
+* [SaddleRank](preprints/SaddleRank.lean) and [SiteCount](preprints/SiteCount.lean) check conditional estimates. The general minimax, quadrature, extremum-counting and implicit-function proofs are on paper.
+
 ## Two positive mixtures and a counting bound
 
 [Article](preprints/Planck-colors.pdf) · [Verification guide](preprints/Planck-guide.md#lean-and-time-records) · [Counterexample in Python](preprints/check_planck_pair.py)

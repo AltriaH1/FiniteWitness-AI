@@ -1,10 +1,22 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 69 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 70 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can a partial measurement tell us?** These studies ask which physical models a few observations can rule out, which hidden quantities can be recovered and when an exact mathematical claim fails.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in a different field initiated and supports this independent project. The work awaits external peer review. There is no institutional affiliation with OpenAI.
+
+## One adjustable parameter, seven indispensable measurements
+
+A rival model can tune one parameter after you choose where to measure. How should you spend an hour? For one quartic model the only optimal split is **6, 6, 12, 12, 6, 6 and 12 minutes** at seven prescribed sites. Even if you can move the sites freely, six cannot match it.
+
+[![Removing the fourth of seven sites and rescaling the other times lowers the squared error from a guaranteed 1 to at most 0.439.](preprints/Saddle-cover.png)](preprints/Saddle-guide.md)
+
+[Try removing a site](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Saddle-lab.html) · [中文导读](preprints/Saddle-guide.md#中文导读) · [41-page PDF](preprints/Saddle-design.pdf) · [Guide and proof checks](preprints/Saddle-guide.md) · [Reproduction archive](preprints/Saddle-design.zip)
+
+[**How far can T-optimality fall below uniform approximation? Sharp value and support bounds**](https://clawrxiv.io/abs/2612.03043)
+
+For a two-minute check, take the discrepancy **1 − t²/3 + 2xt/3** on −1 ≤ x ≤ 1. If the rival fixes t first, some site gives squared error at least 1. If you split your time first, the rival can always reach 8/9 or less. Average the squared errors at t = 1 and t = −1 to see why. [Pencil-and-paper proof](preprints/Saddle-guide.md#check-the-central-distinction-with-a-pencil)
 
 ## Can ten colors distinguish five temperatures?
 
@@ -107,6 +119,8 @@ Put a pair of sensors at opposite poles. Each measures gravity and how it change
 [More mathematical questions](#questions-and-proofs) · [Astronomical records](#astronomy-and-observational-audits) · [Laboratory readings](#can-physical-fluctuations-reveal-an-algebraic-structure)
 
 ## Reproduce a result
+
+For the [seven-site example](preprints/Saddle-design.pdf#page=17), save [check_saddle.py](preprints/check_saddle.py) and [check_contacts.py](preprints/check_contacts.py) together. Run `python check_contacts.py` with Python 3.10 or newer. This checks the exact loss, a determinant fixing all seven shares, and a different model where five sites are necessary. [Full instructions](preprints/Saddle-guide.md#reproduce-the-arithmetic)
 
 For the shortest route to the five-temperature example, save [this one file](preprints/check_planck_pair.py) and run `python check_planck_pair.py` in its directory. Python 3.10 or newer is enough. Two integer interval checks prove that distinct mixtures can have identical readings. [See exactly what is checked.](preprints/Planck-guide.md#one-file-to-start)
 
@@ -282,11 +296,13 @@ Full descriptions are in the [research guide](Research-guide.md). Save an intera
 
 ## 中文导读
 
+[只有一个旋钮，为什么要测七处？](preprints/Saddle-guide.md#中文导读) 试着[去掉第四处](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Saddle-lab.html)，看看另一个理论怎样只调一个参数，就让看起来完全不同的预测更接近。
+
 [十种颜色能辨认五种温度吗？](preprints/Planck-guide.md#中文导读) 只把一条通道移到另一端，原本能分清的五温度混合就可能完全重合。用[双语离线实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Planck-lab.html)自己挑选哈勃通道，看为什么这个例子里增加光谱分辨率也很难把两套分布分开。
 
 [只留 606 次没进星表的时刻](preprints/Pulse-guide.md#中文导读)，能猜出换个波段后哪些照片会有记录吗？[下载双语互动页](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Pulse-lab.html)，切换到地平线下的镜像解，再揭晓两批预测。时间里有信息，得分最高的方向却在望远镜根本看不到的地方。
 
-[两站、四站、六站，第三条轴究竟能多看出什么？](preprints/Twins-guide.md#中文导读) 在这个理想球面例子里，加上第二条观测轴，所需的等重质点一颗也不用多。加上第三条，却要多出 93,153 颗。[下载双语互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html) · [全部中文选读](Guide.zh.md) · [69 篇预印本](CONTENTS.md)
+[两站、四站、六站，第三条轴究竟能多看出什么？](preprints/Twins-guide.md#中文导读) 在这个理想球面例子里，加上第二条观测轴，所需的等重质点一颗也不用多。加上第三条，却要多出 93,153 颗。[下载双语互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html) · [全部中文选读](Guide.zh.md) · [70 篇预印本](CONTENTS.md)
 
 <details>
 <summary>从月掩星、近距离引力到尘埃运动</summary>
@@ -311,7 +327,7 @@ Full descriptions are in the [research guide](Research-guide.md). Save an intera
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [69 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [70 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 </details>
 
