@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Two clocks in a microwave photon counter
+
+[Read the guide](Microwave-guide.md) · [中文导读](Microwave-guide.md#中文导读) · [Illustrated PDF](Microwave-waits.pdf) · [Text](Microwave-waits.md) · [Full archive](Microwave-waits.zip) · [Interactive experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Microwave-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03045)
+
+Reanalysis of 61,987 public Josephson junction records. Use [the experimental source](https://doi.org/10.1038/s41467-025-56040-4) with [the area calculation](microwave_area.py) and [spread checks](microwave_proof.py). [The cycle checks](microwave_cycles.py) run independently. Compare [the frozen forecast](microwave_forecast.py) with [the sequential replay](microwave_replay.py). See the [formal proof inventory](../Lean-guide.md#waiting-times-and-permutation-cycles) for what is covered by Lean.
+
 ## Seven measurement sites for one fitted parameter
 
 [Read the guide](Saddle-guide.md) · [中文导读](Saddle-guide.md#中文导读) · [Illustrated PDF](Saddle-design.pdf) · [Text](Saddle-design.md) · [Full archive](Saddle-design.zip) · [Interactive experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Saddle-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03043)

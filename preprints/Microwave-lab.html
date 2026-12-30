@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>微波光子的两只钟 · Two clocks in a microwave counter</title>
+<style>
+:root{--ink:#152c44;--soft:#466079;--bg:#f5f5ef;--line:#d6dfde;--paper:#fff;--teal:#04695d;--mint:#e1f2e9;--lit:#b6481d;--peach:#fff0e7;--blue:#225398;--aqua:#d4ece8;--muted:#eef2f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.59 'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:19px 25px}
+header,nav,.row,.legend,.section{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+header{border-bottom:1px solid #b4c7c3;padding-bottom:13px;margin-bottom:24px}
+.brand,.tag,h3{font-weight:740;letter-spacing:.08em;color:var(--teal);font-size:13px}
+header .brand{display:flex;align-items:center;gap:9px}
+.brand b{background:var(--teal);display:inline-block;width:10px;height:10px;transform:rotate(45deg)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.4vw,42px);line-height:1.19;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(22px,2.7vw,29px);line-height:1.35;text-wrap:balance}
+h3{font-size:14px;letter-spacing:.04em}
+p.intro{margin:12px 0 21px;color:var(--soft);max-width:80ch}
+button,select{font:inherit;color:inherit;line-height:1.4;cursor:pointer}
+button{border:1px solid #c1d1d0;border-radius:7px;min-height:40px;padding:.46em .92em;background:white;font-size:14px;font-weight:600}
+button:hover{border-color:var(--teal);background:var(--mint)}
+button[aria-pressed=true],button.on{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #be5b20;outline-offset:4px}
+nav{justify-content:flex-start;gap:8px;margin-bottom:17px}
+nav button{font-size:15px;flex:1;min-width:max-content}
+nav button em{font-style:normal;opacity:.8;font-size:12px;margin-right:.6em}
+button.hot{color:var(--lit);border-color:#c78e72;background:var(--peach)}
+section{border:1px solid var(--line);background:var(--paper);border-radius:14px;box-shadow:0 10px 34px #12344008;padding:clamp(15px,2.75vw,31px);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+section p{margin-top:10px}
+section>p{max-width:93ch}
+small,footer,.note,.legend,figcaption{font-size:14px;color:var(--soft);line-height:1.58}
+.note{margin-top:10px}
+.section{align-items:baseline}
+.tag{letter-spacing:.015em;background:var(--mint);padding:4px 9px;border-radius:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(234px,1fr);gap:clamp(16px,3.5vw,38px);align-items:center;margin:17px 0}
+.grid>div,figure{min-width:0;margin:0}
+.kpi{background:var(--mint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:16px 17px}
+.kpi.loss{background:var(--peach);border-color:var(--lit)}
+.kpi.loss h3,.kpi.loss .number{color:var(--lit)}
+.number{display:block;font-size:clamp(28px,3.65vw,42px);line-height:1.2;letter-spacing:-.02em;font-weight:690;color:var(--teal);margin:6px 0 9px}
+.kpi p{font-size:15px;line-height:1.6}
+.legend{gap:.7rem 1.2rem;justify-content:flex-start;margin:1px 0 8px;font-weight:550}
+.legend span:before{content:"";display:inline-block;width:20px;vertical-align:middle;margin-right:7px;border-top:3px solid var(--teal)}
+.legend .dash:before{border-top:2px dashed var(--soft)}
+.legend .loss:before{border-color:var(--lit)}
+.row{margin:10px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:13px 0 4px}
+.tiles button{font-weight:600;display:flex;flex-direction:column;align-items:center;padding:9px 3px;overflow:hidden;background:#fbfcfb;min-width:0}
+.tiles button[aria-pressed=true]{background:var(--peach);color:var(--lit);border-color:var(--lit)}
+.tiles button:hover{border-color:var(--teal)}
+.tiles button[aria-pressed=true]:hover{border-color:var(--lit)}
+.tiles b{font-size:15px;line-height:1.25}
+.tiles .bar{width:min(40px,60%);display:block;background:var(--teal);border-radius:4px 4px 0 0}
+.tiles .track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:45px;margin:4px 0;border-bottom:1px solid #b9cac7}
+.tiles .pos{font-size:13px;color:var(--soft)}
+.tiles strong{font-size:16px;letter-spacing:-.02em}
+.tiles button[aria-pressed=true] .bar{background:var(--lit)}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:11px}
+summary{color:var(--teal);cursor:pointer;font-weight:650;font-size:15px}
+details p{max-width:88ch;font-size:15px}
+.formula{font-family:Georgia,'Cambria Math',serif;background:var(--muted);border-radius:7px;padding:9px 14px;line-height:1.7}
+svg.plot{display:block;width:100%;height:auto;overflow:visible}
+.output{font-weight:680;color:var(--blue);font-size:18px}
+input[type=range]{accent-color:var(--teal);width:100%;height:27px;cursor:pointer;margin:3px 0 6px}
+.rail{display:flex;width:100%;border-radius:6px;overflow:hidden;margin:4px 0;background:var(--muted);height:12px}
+.rail i:first-child{background:var(--blue)}.rail i:last-child{background:#d6a74a}
+.nums{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.controls{margin:19px 0 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.control{border-bottom:1px solid var(--line);padding-bottom:7px}
+label{font-weight:600}
+.resultbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;gap:12px}
+.metric{border-top:3px solid var(--blue);padding:14px;background:#f2f6fa;border-radius:0 0 7px 7px}
+.metric:first-child{background:var(--mint);border-color:var(--teal)}
+.metric span{font-weight:640;font-size:14px}
+.metric strong{font-size:32px;line-height:1.23;display:block}
+.plot text{font-family:'Segoe UI','Microsoft YaHei',Arial,sans-serif}
+footer{padding:18px 2px 26px;display:flex;gap:7px 20px;justify-content:space-between;flex-wrap:wrap}
+footer span:first-child{font-weight:650;color:var(--teal)}
+@media(max-width:770px){
+main{padding:13px 14px}.grid{grid-template-columns:1fr;gap:14px}.kpi{padding:13px}.kpi p{font-size:15px}.kpi .number{font-size:31px}.controls{gap:10px}.tiles{gap:4px}.tiles .pos{font-size:12px}
+}
+@media(max-width:560px){
+header{margin-bottom:18px}.brand{font-size:11px}header button{font-size:13px}body{font-size:15px}nav{gap:6px}nav button{font-size:14px;min-width:30%;padding:.45em .25em;line-height:1.25}nav button em{display:block;margin:0 0 4px}
+.controls{grid-template-columns:1fr}.control{padding:0}.resultbar{gap:5px}.metric{padding:9px}.metric span{font-size:13px}.metric strong{font-size:26px}
+.tiles strong,.tiles b{font-size:13px}.tiles .pos{display:none}.tiles .track{height:38px}.tiles button{padding:8px 0}.tiles{gap:3px}.row button{font-size:13px}.legend{font-size:13px;gap:.4em .85em}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media(max-width:360px){.tiles strong{font-size:11px}.tiles button{padding-inline:0}}
+
+select{border:1px solid #adc6c7;background:white;border-radius:6px;min-height:40px;padding:4px 7px;font-size:15px}
+.row input{flex:1;min-width:120px}
+.kpi.blue{background:#eaf1f8;border-color:var(--blue)}
+.kpi.blue h3,.kpi.blue .number{color:var(--blue)}
+#clockRows{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
+#clockRows button{flex:1;white-space:nowrap}
+.status{font-size:15px;margin-top:12px;color:var(--soft)}
+.sub{font-size:14px;color:var(--soft);font-weight:600}
+.fig{width:100%;min-width:0}
+#fit{margin-left:8px}
+hr{height:0;border:none;border-top:1px solid var(--line);margin:18px 0}
+.panelText{font-size:16px}
+.dataLink{color:var(--teal);font-weight:600;text-decoration-thickness:1px}
+@media(max-width:540px){
+ #clockRows{gap:4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#clockRows button{min-width:0;padding:8px 0;font-size:12px}
+ .panelText{font-size:15px}.kpi p{font-size:14px}.row{gap:.3em}#fit{margin-left:0}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><b></b>FINITEWITNESS-AI &nbsp; / &nbsp; 71</span><button id="lang">English</button></header>
+<h1 id="title"></h1><p id="intro" class="intro"></p>
+<nav><button id="b0"></button><button id="b1"></button><button id="b2"></button></nav>
+<section>
+<div class="section"><h2 id="h"></h2><span class="tag" id="tag"></span></div>
+<p class="panelText" id="desc"></p>
+<div id="c0"><div class="row"><label id="l0" for="temp"></label><select id="temp"></select></div>
+<div class="row"><label id="l1" for="tol"></label><output for="tol" class="output" id="dt"></output></div>
+<input type="range" min="0" max="8" step="1" value="4" id="tol">
+<div class="nums"><span>0 ms</span><span>40 ms</span></div></div>
+<div id="c1" hidden><div class="row"><label id="l2" for="rate"></label><output class="output" id="rv" for="rate"></output><button id="fit"></button></div>
+<input type="range" id="rate" min="4000" max="26000" value="14191" step="1">
+<div class="nums"><span>0.4 / s</span><span>2.6 / s</span></div></div>
+<div id="c2" hidden><div id="clockRows"></div></div>
+<div class="grid"><div class="fig">
+<svg role="img" class="plot" id="chart"></svg><figcaption id="cap" class="note"></figcaption>
+</div><aside id="card" class="kpi" aria-live="polite"><h3 id="label"></h3><strong class="number" id="metric"></strong><p id="result"></p></aside></div>
+<details><summary id="more"></summary><p id="detail"></p><p id="limit"></p></details>
+</section>
+<footer><span id="foot"></span><span><a class="dataLink" href="https://doi.org/10.1038/s41467-025-56040-4" rel="noreferrer" target="_blank" id="paper"></a> · <a class="dataLink" href="https://github.com/AltriaH1/FiniteWitness-AI/blob/main/preprints/Microwave-guide.md" rel="noreferrer" target="_blank" id="guide"></a></span></footer>
+</main>
+<script>
+'use strict'
+const [bounds,forecast]=[{"21":[0,0,0,0,0,0,0,0,0],"34":[0,0,0,0,0,0,0,0,0],"38":[7936995,7936995,7892016,7786199,7484828,7184182,6464731,5092475,2826668],"40":[3727490,3727490,3704909,3629679,3426966,3232505,2758380,1869471,528257],"43":[1694684,1694684,1675968,1616252,1474966,1338790,1054021,601547,0],"45":[914906,913060,898022,849249,724582,605745,363290,75947,0],"47":[728275,726392,704302,636559,462156,317078,80087,0,0],"50":[231078,230191,216380,174156,79880,16710,0,0,0],"52":[118368,117077,64402,41037,0,0,0,0,0],"58":[0,0,0,0,0,0,0,0,0],"62":[0,0,0,0,0,0,0,0,0],"68":[0,0,0,0,0,0,0,0,0],"75":[82,0,0,0,0,0,0,0,0],"80":[2989,871,0,0,0,0,0,0,0]},{"40":[3799,1310,720,1292,674,-9.211883,-6.821093,0.042207,0.036819,102.398583],"43":[3798,1328,696,1258,553,1.998117,2.154675,0.042487,0.037526,102.3986],"50":[3798,1281,723,1353,603,17.341594,13.180464,0.0417,0.0381,102.398813],"52":[3798,1282,660,1334,589,4.172291,1.712918,0.041837,0.038412,102.399366],"58":[3799,1253,675,1362,573,14.876661,13.07055,0.040483,0.037901,102.399225]}]
+const $=id=>document.getElementById(id), T=Object.keys(bounds), ts=[0,.02,.25,1,3,5,10,20,40]
+let en=false,tab=0,clock='50'
+const t=(a,b)=>en?b:a, put=(id,a,b)=>$(id).textContent=t(a,b)
+const ink='#152c44',green='#04695d',rust='#b6481d',blue='#225398',soft='#466079',grid='#d6dfde',light='#b0c3cb'
+const line=(x,y,a,b,c,w=1,d='')=>'<line x1="'+x+'" x2="'+a+'" y1="'+y+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'
+const label=(x,y,s,c=soft,anch='middle',fs=14,b=500)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anch+'" fill="'+c+'" font-size="'+fs+'" font-weight="'+b+'">'+s+'</text>'
+const dot=(x,y,c,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.5"/>'
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'"/>'
+function plot(w,h,s){
+ const el=$('chart')
+ el.setAttribute('viewBox','0 0 '+w+' '+h)
+ el.setAttribute('aria-label',$('cap').textContent)
+ el.innerHTML=s
+}
+const W=()=>Math.max(300,Math.round($('chart').getBoundingClientRect().width))
+function area(){
+ put('h','用数据倒推光场相关性','What would the field need?')
+ put('desc','假如探测器每次开启都能记录第一个有效事件，光场需要保持多久的相关性，才能解释这些等待时间？选择腔温，再试着放宽计时误差。','Suppose every gate records its first eligible event. How much field correlation would the long and short waits require? Choose a cavity temperature and relax the timing tolerance.')
+ put('tag','14 组记录','14 runs')
+ put('l0','微波腔温度','Cavity temperature')
+ put('l1','每次测量允许的绝对误差','Allowed absolute error per wait')
+ const j=Number($('tol').value),temp=$('temp').value
+ const value=bounds[temp][j]/1000,ref=2*7340/(Math.PI*8.81e9)*1e6
+ $('dt').textContent=ts[j]+' ms'
+ const w=W(),h=293,yy=v=>237-(Math.log10(v)+1.3)*37
+ const x=i=>43+(i+.5)*(w-52)/T.length
+ let a=label(2,15,t('相关包络积分下限 · 微秒','Envelope area bound · µs'),ink,'start',14,650)
+ for(const k of [.1,1,10,100,1000,10000]){
+   let y=yy(k);a+=line(45,y,w-5,y,grid)+label(40,y+4,k,soft,'end',12)
+ }
+ const y0=yy(ref)
+ a+=line(45,y0,w-5,y0,rust,1.8,'5 3')+label(49,y0-7,'0.53',rust,'start',12,700)
+ T.forEach((k,i)=>{
+  const q=bounds[k][j]/1000,y=q?yy(q):242,c=k===temp?blue:green
+  if(q)a+=line(x(i),239,x(i),y,c,k===temp?4:1.8)
+  a+=dot(x(i),y,q||k===temp?c:light,k===temp?6.7:4.5)
+  a+=label(x(i),w<405?260+14*(i%2):265,k,k===temp?blue:ink,'middle',w<405?12:13,k===temp?800:500)
+ })
+ a+=label((45+w)/2,292,t('腔温 · 毫开尔文','Temperature · mK'),ink)
+ put('cap','纵轴为对数。下边缘的点表示得不到正下限。橙色虚线按论文的两个腔模作理想洛伦兹谱估算。','Log scale. Points on the bottom edge have no positive bound. The orange line is an ideal Lorentzian estimate using the two reported cavity modes.')
+ plot(w,h,a)
+ $('card').className='kpi blue'
+ put('label',temp+' mK 对应的条件下限',temp+' mK · conditional bound')
+ $('metric').textContent=value?(value>=1000?Math.floor(value/10)/100+' ms':Math.floor(value*100)/100+' µs'):t('无法限定','Inconclusive')
+ const times=Math.floor(value/ref)
+ const ratio=times>1?t('约为两腔模估算上界的 '+times.toLocaleString('en-US')+' 倍。','About '+times.toLocaleString('en-US')+' times the two-mode estimate. '):''
+ put('result',ratio+(value?'这是理想探测模型需要的尺度，不能解读为直接测得的相干时间。':'这组记录在当前误差下不能给出正下限。仍可能存在仪器效应。'),ratio+(value?'This model requirement depends on the detector assumptions. A direct measurement would need separate observations.':'These records yield no positive lower bound at this tolerance. Instrument effects remain possible.'))
+ put('detail','面积取归一化一阶场协方差的单调包络，在正负时延上积分。计算假定平稳圆对称复高斯场、恒定暗计数率、可依照以往记录调整的复位间隔。定理允许各轮共享同一个光场。','The area integrates a monotone envelope of normalized field covariance over positive and negative lags. The theorem allows a shared stationary proper Gaussian field, constant dark rate and blind times chosen from earlier records.')
+ put('limit','误差是情景假设，仪器并未给出这种逐条保证。每组真实试次数只允许落在文件名标称数减二至标称数之间，且不得少于现有记录数。下限取所有这些可能性中最保守的结果。','Error tolerances are scenarios, without a per-record guarantee from the instrument. Total trials lie between the filename count minus two and the filename count, at least the rows seen. The weakest admissible bound is shown.')
+}
+function twinBars(groups,rows,cols,titles,top,unit){
+ const w=W(),h=270,p=w<480?10:20,bw=(w-2*p)/2
+ const ww=Math.min(70,(bw-15)/2.3),yy=v=>224-161*v/top
+ let s=''
+ for(let k=0;k<2;k++)s+=rect(p+k*bw,12,12,12,cols[k])+label(p+17+k*bw,23,titles[k],cols[k],'start',w<470?12:14,700)
+ for(let i=0;i<2;i++){
+  const m=p+bw*(i+.5)
+  s+=label(m,249,groups[i],ink,'middle',w<420?12:14,600)
+  for(let k=0;k<2;k++){
+    const x=m+(k-.5)*(ww+6),y=yy(rows[i][k])
+    s+=rect(x-ww/2,y,ww,224-y,cols[k])+label(x,y-8,rows[i][k].toFixed(unit)+'%',cols[k],'middle',w<420?12:15,700)
+  }
+ }
+ s+=line(p,224,w-p,224,light,1.5)
+ plot(w,h,s)
+}
+function tails(){
+ put('h','一种速率能解释两头吗？','Can one rate fit both tails?')
+ put('tag','38 mK · 误差 3 ms','38 mK · 3 ms error')
+ put('desc','每 5,000 次至少有 1,006 次很快结束，另有至少 1,248 次等得很久。试着调节指数分布的速率，让它在两头都能给出足够的事件。','At least 1,006 out of 5,000 gates end early and at least 1,248 last a long time. Try to adjust an exponential rate so it supplies enough events at both ends.')
+ put('l2','每秒事件数','Events per second')
+ put('fit','试试交点附近','Near the crossing')
+ const v=Number($('rate').value)/10000,early=100*(1-Math.exp(-v*.081154296875)),late=100*Math.exp(-v*1.30408984375)
+ $('rv').textContent=v.toFixed(4)
+ put('cap','早结束为 81.1543 毫秒以内，长等待为至少 1.30409 秒，界点按原始小数计算。深绿柱用缺一条记录也成立的保守比例。','Early means by 81.1543 ms, late means at least 1.30409 s, using unrounded cuts. Green gives conservative proportions allowing one missing trial.')
+ twinBars([t('早结束','Early'),t('长等待','Late')],[[20.12,early],[24.96,late]],[green,blue],[t('观测下限','Observed floor'),t('指数模型','Exponential')],Math.max(28,late+2),2)
+ const a=20.12-early,b=24.96-late
+ $('card').className='kpi loss'
+ put('label','较大的缺口 · 百分点','Larger shortfall · points')
+ $('metric').textContent=Math.max(a,b).toFixed(2)
+ put('result',(a>b?'短等待不够多。增大速率会让长等待更少。':'长等待不够多。减小速率会让短等待更少。')+'无论怎样调，至少一端相差 9.24 个百分点。',(a>b?'Too few short waits. Raising the rate reduces long waits. ':'Too few long waits. Lowering the rate reduces short waits. ')+'One tail always falls short by at least 9.24 percentage points.')
+ put('detail','将 4,999 条记录从短到长排列。第 1,006 个数加上误差给出早端界点，第 3,752 个数减去误差给出晚端界点。若只计现有记录，比例还会略升。','Order the 4,999 archived waits. Add the tolerance to row 1,006 and subtract it from row 3,752. These give the two cuts. The observed fractions rise slightly when only visible rows count.')
+ put('limit','热光本身允许成团。完整证明通过排列的循环分组，算出热光相对指数参照分布能多产生多少偏离。这里先展示容易手算的一步。','Thermal light permits bunching. The full proof groups events by permutation cycles and bounds deviations from an exponential reference. This panel isolates the easy arithmetic step.')
+}
+function clocks(){
+ put('h','只看过去，能猜中下一次吗？','Can an earlier clock reading help?')
+ put('tag','18,992 次预测','18,992 forecasts')
+ put('desc','47 mK 那组的测量间隙中出现了约 102.399 Hz 的节拍。锁定算法后，换五个温度，预测下一次等待会不会超过该组训练期中位数。','The 47 mK pilot revealed a rhythm near 102.399 Hz in time outside the recorded waits. A frozen algorithm then forecast waits above the training median at five different temperatures.')
+ const [n,u,a,v,b,score,mark,gh,gl,hz]=forecast[clock]
+ for(const e of $('clockRows').children)e.setAttribute('aria-pressed',String(e.dataset.k===clock))
+ put('cap','每个温度只用前 1,200 对相邻记录确定节拍和门槛，随后滚动追踪相位。左侧给出 '+a+' / '+u+' 和 '+b+' / '+v+'，右侧是模型在两组中都可使用的同一常数。','The first 1,200 pairs set the rate and threshold, then phase tracking uses earlier rows. Left shows '+a+' / '+u+' and '+b+' / '+v+'. The best constant comparator on the right uses every suffix row.')
+ const p=100*a/u,q=100*b/v,c={40:53.11924,43:47.57767,50:49.63138,52:48.1306,58:47.82838}[clock]
+ twinBars([t('超过中位数','Above median'),t('最佳恒定预测','Best fixed forecast')],[[p,q],[c,c]],[green,rust],[t('相位得分高','High phase score'),t('相位得分低','Low phase score')],65,1)
+ $('card').className='kpi'+(score<0?' loss':'')
+ put('label','对数评分提升 · '+n+' 次','Log gain · '+n+' trials')
+ $('metric').textContent=(score>0?'+':'')+score.toFixed(2)+' nats'
+ const head=score<0?t('这组输给了恒定预测。','The constant won here. '):t('这组胜过恒定预测。','The clock won here. ')
+ $('result').textContent=head+t('五组合计提升 29.18。相反相位组的平均测量间隙相差 '+((gh-gl)*1000).toFixed(2)+' 毫秒。','The combined gain is 29.18. Time outside the wait differs by '+((gh-gl)*1000).toFixed(2)+' ms between the two groups.')
+ put('detail','本组拟合频率为 '+hz.toFixed(5)+' Hz。相位得分大于 0.5 或小于 −0.5 的两端用于展示。对数评分使用每次预测，包括得分居中的时段。多数事件仍无法确定地预报。','The fitted frequency here is '+hz.toFixed(5)+' Hz. High and low groups use scores above 0.5 and below −0.5. Log scores use all predictions including the middle. Each outcome remains uncertain.')
+ put('limit','此前已见这些记录的总体分布和相邻相关性。这是同一档案中的交叉检验，仍需新实验。记录系统、复位过程或环境都可能影响结果。','Marginal and serial summaries were known before the cross-run test. New experiments are needed to separate the recording system, detector recovery and environment.')
+}
+function draw(){
+ for(let i=0;i<3;i++){
+  $('b'+i).setAttribute('aria-pressed',String(i===tab))
+  $('c'+i).hidden=tab!==i
+ }
+ ;[area,tails,clocks][tab]()
+}
+function translate(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ put('lang','English','中文')
+ put('title','微波光子的两只钟','Two clocks in a microwave counter')
+ put('intro','一只钟记录探测器等了多久，另一只钟记录实验实际过了多久。沿着 61,987 条公开记录，检查理想热光模型的限制，再用过去的钟表读数做预测。','One clock tracks the wait for a switch. Another tracks elapsed time in the experiment. Explore bounds on the ideal thermal model and predictions from earlier readings in 61,987 archived records.')
+ put('b0','01　相关尺度','01   Correlation')
+ put('b1','02　两端计数','02   Two tails')
+ put('b2','03　相位预测','03   Forecasting')
+ put('foot','离线实验 · AI 预印本 · 未经同行评审','Offline analysis · AI preprint · Not peer reviewed')
+ put('more','计算方法和适用范围','Method and limits')
+ put('paper','原始实验与数据','Experiment and data')
+ put('guide','导读和复算','Guide and code')
+ draw()
+}
+T.forEach(k=>$('temp').add(new Option(k+' mK',k)))
+$('temp').value='38'
+for(const k of Object.keys(forecast)){
+ const btn=document.createElement('button')
+ btn.textContent=k+' mK';btn.dataset.k=k;btn.onclick=()=>{clock=k;draw()}
+ $('clockRows').appendChild(btn)
+}
+for(let i=0;i<3;i++)$('b'+i).onclick=()=>{tab=i;draw()}
+$('lang').onclick=()=>{en=!en;translate()}
+$('fit').onclick=()=>{$('rate').value=14191;draw()}
+for(const id of ['temp','tol','rate'])$(id).addEventListener('input',draw)
+window.addEventListener('resize',draw)
+translate()
+</script>
+</body>
+</html>
