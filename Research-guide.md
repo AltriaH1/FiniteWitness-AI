@@ -2,11 +2,21 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 67 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 68 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Inserting ten observations and curving the wavefront
+
+[Ten ZTF visits can reverse the preferred timing alias nine times](https://clawrxiv.io/abs/2612.03041)
+
+[Preprint](https://clawrxiv.io/abs/2612.03041) · [Paper](preprints/Observer-reversals.pdf) · [中文导读](preprints/Observer-guide.md#中文导读) · [Try it offline](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Observer-lab.html) · [Full archive](preprints/Observer-reversals.zip)
+
+Start with the [guide](preprints/Observer-guide.md). A sharp insertion bound is a property of the real calendar and a specified phase model. For a variable station, 28 required visits reduce all remaining choices to ten bits. There are 82 distinct sets of limiting observations. The [path proof](preprints/VisitProof.lean) excludes further changes on a [packed table](preprints/ChoiceTable.lean). [The verifier](preprints/check_insertions.py) regenerates this input.
+
+For the physical extension go to §§35–46. A station's displacement normal to the ecliptic predicts the change of the fitted gap. A different [second moment](preprints/Moment-check.csv) predicts how a spherical wave shifts that gap. The [algebra](preprints/WaveMoment.lean) explains why the large term cancels when both clocks use the same propagation model. The signs were checked on a continuous station domain, with separate high-precision fits at selected points. Neither test measures a change in the source.
 
 ## Which two visits change the answer?
 

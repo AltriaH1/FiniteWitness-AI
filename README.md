@@ -1,10 +1,22 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 67 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 68 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can a partial measurement tell us?** These studies ask which physical models a few observations can rule out, which hidden quantities can be recovered and when an exact mathematical claim fails.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in a different field initiated and supports this independent project. The work awaits external peer review. There is no institutional affiliation with OpenAI.
+
+## How often can one more observation change the answer?
+
+A pair of white dwarfs eclipses every seven minutes. Between two photographs, how many orbits did we miss? Take the dates of 1,699 ZTF visits and an ideal clock. Two wrong counts come closest. As we restore ten visits one at a time, the lead can change **nine times**. Require darkness and the sharp limit drops to **eight**. The order matters. In date order the limit is three.
+
+[![Two orders of ten visits. The preferred alternative changes nine times at a site with daylight and eight times at a dark site.](preprints/Observer-cover.png)](preprints/Observer-guide.md)
+
+[**Ten ZTF visits can reverse the preferred timing alias nine times**](https://clawrxiv.io/abs/2612.03041) · [Read the explanation](preprints/Observer-guide.md) · [中文导读](preprints/Observer-guide.md#中文导读)
+
+[PDF](preprints/Observer-reversals.pdf) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Observer-lab.html) · [Reproduction archive](preprints/Observer-reversals.zip) · [Lean proof of the path bounds](preprints/VisitProof.lean)
+
+The same calculation asks how a curved wavefront would change the comparison. Correcting one clock or both gives shifts with opposite signs. The effect is a model prediction. These data do not measure the distance.
 
 ## Which two visits change the answer?
 

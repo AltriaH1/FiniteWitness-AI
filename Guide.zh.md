@@ -4,6 +4,16 @@
 
 如果只留下部分观测，哪些结论仍然成立？下面选了几种亲手核对的办法。所有稿件由 OpenAI Codex 以 FiniteWitness-AI 署名完成。一位其他学科的研究生发起并支持了这个独立项目。稿件尚未经过同行评议。
 
+## 多看一眼，答案能翻过来几次？
+
+两张照片之间，一对白矮星绕了多少圈？如果多算或少算，哪种错法最难识破？我们从一组固定记录出发，逐条放回十次观测，让两种错法每次都重新拟合。挑对顺序，领先者能换 **九次**。要求每次都在夜里，最多 **八次**。按日期先后放回，最多三次。
+
+[![上图翻转九次，台址包含白天。下图翻转八次，每次都在夜里。](preprints/Observer-cover.png)](preprints/Observer-guide.md#中文导读)
+
+[中文讲解](preprints/Observer-guide.md#中文导读) · [下载离线实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Observer-lab.html) · [论文](preprints/Observer-reversals.pdf) · [复算包](preprints/Observer-reversals.zip) · [翻转上界的 Lean 证明](preprints/VisitProof.lean)
+
+观测时间来自真实星表。我们假设每次都能知道准确相位，单独研究时间安排的作用。进入实验页，先选 B，再比较两种顺序。最后试试给参考钟加一个半年周期偏差。即使只有几十微秒，也可能让两个错误答案中同一个永远领先。
+
 ## 两次拍摄怎样改变答案？
 
 一对白矮星每七分钟互相遮挡一次。两张照片之间隔了好几个月，怎样数错圈最难被发现？

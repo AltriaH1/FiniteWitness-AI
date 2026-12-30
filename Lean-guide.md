@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Ten visits and the geometry of a timing error
+
+[Study and verification guide](preprints/Observer-guide.md) · [Full archive](preprints/Observer-reversals.zip)
+
+[VisitProof.lean](preprints/VisitProof.lean) reads [ChoiceTable.lean](preprints/ChoiceTable.lean). The bits encode removed visits. Reading a sequence backwards preserves its number of changes. The theorems `VisitGame.at_most_nine` and `VisitGame.at_most_eight` check the bounds conditional on support identities and forbidden sign pairs. The finite searches reduce in the kernel. The axiom reports list propext and Quot.sound. [check_insertions.py](preprints/check_insertions.py) and its dependencies regenerate the table from the astronomical inputs and verify explicit examples reaching the bounds.
+
+[Observer.lean](preprints/Observer.lean), [TimingOrbitLaw.lean](preprints/TimingOrbitLaw.lean) and [WaveMoment.lean](preprints/WaveMoment.lean) prove algebraic lemmas. The repository copy TimingOrbitLaw.lean is named OrbitLaw.lean inside this archive. The last file includes the cancellation for a curved wavefront and the conic constraint in the planar model. The full contact calculation, astronomical reductions and numerical error bounds are outside Lean. See the archive guide for Lean 4.22.0 commands.
+
 ## When the closest alias changes twice
 
 [Study and checks](preprints/Switch-guide.md) · [Lean file](preprints/CapSwitch.lean) · [Data and scripts](preprints/Switch-aliases.zip)
