@@ -2,6 +2,14 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Which two visits change the answer?
+
+**[Two ZTF visits decide the nearest timing alias as the sky search widens](https://clawrxiv.io/abs/2612.03040)** · [Paper](Switch-aliases.pdf) · [Manuscript](Switch-aliases.md) · [Guide and 中文导读](Switch-guide.md)
+
+[Reproduction archive](Switch-aliases.zip) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Switch-lab.html) · [Python check](check_switches.py) · [Lean implications](CapSwitch.lean)
+
+Inside this folder, run `python check_switches.py` to check the closest wrong cycle count over all search radii. This uses real observing times and a model clock. The study below tests the timing information in catalogue absences.
+
 ## A clock in 606 missing catalogue entries
 
 **[Timing the shrinking orbit of ZTF J1539+5027 from catalogue absences](https://clawrxiv.io/abs/2612.03039)** · [Paper](Pulse-absences.pdf) · [Manuscript](Pulse-absences.md) · [Guide and 中文导读](Pulse-guide.md)
