@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## First crossings under independent noise
+
+[Paper, pp. 12–13](preprints/Memory-threshold.pdf#page=12) · [Build instructions](preprints/Memory-guide.md#formal-checks-and-time-records) · [Driver](preprints/memory_lean.py) · [All files](preprints/Memory-threshold.zip)
+
+The Lean 4.22.0 and Mathlib v4.22.0 check covers 56 named results. [An integer table](preprints/MemoryGrid.lean) and [a real interpolation argument](preprints/MemoryDual.lean) prove a one-step inequality. [Overlapping windows](preprints/MemoryWindow.lean) and [finite summation](preprints/MemoryLaw.lean) give the bound. In [MemoryGate.gate_gap](preprints/MemoryGate.lean) it applies to the paid bins for any nondecreasing sequence of probabilities, any positive integer width and any finite observation length. [MemoryExample.bracket](preprints/MemoryExample.lean) supplies the matching example within 9 × 10⁻¹⁵.
+
+Lean does not check the probability reduction, exact optimal law, strict loss at wider cuts, dependence results or application to laboratory voltages. The axiom reports are inspected by the driver.
+
 ## Waiting times and permutation cycles
 
 [Article](preprints/Microwave-waits.pdf) · [Build instructions](preprints/Microwave-guide.md#formal-checks-and-time-records) · [Checker](preprints/microwave_lean.py) · [All files](preprints/Microwave-waits.zip)

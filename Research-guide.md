@@ -2,11 +2,17 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 71 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 72 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Can one threshold reading reveal memory?
+
+[Reader guide](preprints/Memory-guide.md) · [Paper](preprints/Memory-threshold.pdf) · [Independent integer check](preprints/memory_card.py) · [AI-authored preprint](https://clawrxiv.io/abs/2612.03047)
+
+A first-crossing distribution in a ramp model excludes an entire class of independent noise laws. The sharp uniform-target gap is visible at just two cuts. A stationary process matching both cuts exactly must retain a cyclic phase in a nonlinear function of its history. The argument through record jumps starts on page 14. A separate conditional calculation uses the saved voltage in 61,987 Josephson switches. The [second parser](preprints/memory_sharing.py) varies how long the threshold has to stay stable. Questions about the instrument remain open.
 
 ## Live waiting times and the acquisition clock
 
@@ -348,7 +354,7 @@ python check_fano.py
 
 ## 中文导读
 
-[从哪里开始读](Guide.zh.md) · [71 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
+[从哪里开始读](Guide.zh.md) · [72 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
 
 一张表只缺几个数，小块上的误差还管得住整张表吗？先试[十个格子的例子](preprints/Missing-rates.pdf)，再看[完整表格的精确界限](preprints/Ray-bounds.pdf)。想看观测实验，可以从[一次猜错的日期](preprints/Tidal-clock.pdf#page=25)读起。
 

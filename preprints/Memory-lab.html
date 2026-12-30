@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>First crossings · FiniteWitness-AI</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f6f6f2;--paper:#fff;--ink:#142b40;--soft:#456074;--rule:#d1dcdf;--teal:#026961;--mint:#e0f3ed;--rust:#ad4122;--peach:#fff0e6;--gray:#63778a;--blue:#24568f}
+html{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;font-size:16px;background:var(--bg);color:var(--ink)}
+body,p,h1,h2,h3,figure{margin:0}
+body{max-width:1210px;margin:auto;padding:24px 34px 46px}
+header,footer,.line,.summary,.switches,.legend{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding-bottom:16px}
+.brand,.caps{font-size:.77rem;font-weight:730;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:28px;height:26px}
+button,select{font:inherit;font-size:.91rem;font-weight:570;border:1px solid var(--rule);color:var(--ink);background:var(--paper);padding:9px 14px;cursor:pointer;border-radius:7px}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC","SimSun",serif;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,3.75vw,3.3rem);line-height:1.1;max-width:950px;margin-top:23px}
+h2{font-size:1.55rem;line-height:1.25}
+h3{font-size:1.04rem;line-height:1.44}
+p,figcaption{line-height:1.6;font-size:.96rem}
+.lead{max-width:850px;font-size:1.04rem;color:var(--soft);margin:12px 0 24px}
+nav,.switches{display:flex;gap:8px;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--rule);margin-bottom:22px}
+nav button,nav button[aria-pressed=true]{background:none;padding:12px 2px;border:0;border-bottom:3px solid transparent;border-radius:0;margin-right:23px;font-size:1rem;color:var(--soft)}
+nav button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:750}
+.two{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(310px,1fr);gap:24px;align-items:start}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:21px 24px}
+.small,figcaption,footer,details{font-size:.865rem;line-height:1.58;color:var(--soft)}
+.box p,.box .switches{margin-top:12px}
+.legend{justify-content:flex-start;gap:18px;font-size:.82rem;color:var(--soft);margin:13px 0 6px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{height:0;width:22px;border-top:3px solid var(--teal)}
+.legend i.dash{border-top:2.5px dashed var(--gray)}
+.legend i.warm{border-color:var(--rust);border-top-style:dashed}
+.plot{width:100%;height:auto;display:block;margin:6px 0 8px;overflow:visible}
+svg text{font-size:14px;fill:var(--soft);font-family:inherit}
+svg .base{stroke:var(--rule);stroke-width:1}
+svg .curve{stroke:var(--teal);fill:none;stroke-width:3.5;stroke-linejoin:round}
+svg .accent{fill:var(--teal);font-weight:720}
+.big{font-family:Georgia,"Noto Serif CJK SC",serif;font-size:clamp(2.1rem,4.1vw,3.3rem);line-height:1.1;letter-spacing:-.04em;color:var(--teal)}
+.big small{font:600 .9rem system-ui;letter-spacing:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--rule);padding-top:16px;margin-top:16px}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat b{font-size:1.25rem;line-height:1.25}
+.stat span{font-size:.82rem;color:var(--soft)}
+.note{padding:13px 15px;background:var(--mint);border-left:3px solid var(--teal);font-size:.9rem;line-height:1.55;margin-top:16px}
+.note.warn{background:var(--peach);border-left-color:var(--rust)}
+.control{display:grid;align-items:center;grid-template-columns:78px minmax(80px,1fr) 69px;gap:10px;font-size:.9rem;margin:10px 0}
+.control label{font-weight:600}
+input[type=range]{width:100%;margin:0;accent-color:var(--teal);cursor:pointer;height:28px;min-width:0}
+output{text-align:right;color:var(--teal);font-weight:680}
+hr{border:0;border-top:1px solid var(--rule);margin:18px 0}
+details{border-top:1px solid var(--rule);padding:14px 0 0;margin-top:18px}
+details p{font-size:.91rem;max-width:880px;margin-top:8px}
+summary{cursor:pointer;font-weight:680;color:var(--ink)}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule)}
+.field{display:flex;flex-direction:column;gap:7px;font-size:.91rem;margin-top:14px}
+.field label{font-weight:640}
+.field output{text-align:left}
+[hidden]{display:none!important}
+@media(max-width:840px){.two{grid-template-columns:1fr;gap:14px}body{padding:16px 18px 34px}.sheet{padding:18px}.box{grid-row:2}.box .switches{gap:6px}}
+@media(max-width:520px){body{padding:13px 12px 25px}.sheet{padding:16px 13px}button,select{font-size:.87rem;padding:8px 10px}.control{gap:7px;grid-template-columns:66px minmax(78px,1fr) 63px}.brand{font-size:.66rem}nav{gap:0}nav button{margin-right:12px;font-size:.89rem}.stat b{font-size:1.03rem}.stat span{font-size:.74rem}.stats{gap:7px}.legend{gap:9px}svg text{font-size:15px}h2{font-size:1.35rem}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1821;--paper:#162734;--ink:#eef5f5;--soft:#b1c5d4;--rule:#3e5261;--teal:#79dfc8;--mint:#153e40;--rust:#ffa87c;--peach:#442620;--gray:#a0b7c7;--blue:#90bae6}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 28 26" fill="none" aria-hidden="true"><path d="M1 22H26M1 12H26" stroke="var(--rule)" stroke-width="2"/><path d="M2 21V16H9V10H16V4H25" stroke="var(--teal)" stroke-width="3"/><circle cx="16" cy="10" r="3" fill="var(--rust)"/></svg>FiniteWitness-AI &nbsp; / &nbsp; <span id="edition"></span></div><button id="lang" type="button"></button></header>
+<h1 id="title"></h1><p class="lead" id="lead"></p>
+<nav><button id="tab0" aria-controls="model" aria-pressed="true"></button><button id="tab1" aria-controls="sensor" aria-pressed="false"></button></nav>
+<main>
+<section id="model">
+<div class="two">
+<figure class="sheet">
+<div class="line"><h2 id="name0"></h2><div class="big"><span id="dist"></span> <small id="unit"></small></div></div>
+<div class="legend"><span><i></i><span id="modelKey"></span></span><span><i class="dash"></i><span id="uniformKey"></span></span></div>
+<svg id="curve" class="plot" viewBox="0 0 560 301" role="img" aria-labelledby="curveAlt"></svg>
+<figcaption id="curveCaption"></figcaption>
+<div class="stats" aria-live="polite"><div class="stat"><b id="p0"></b><span id="p0Label"></span></div><div class="stat"><b id="p1"></b><span id="p1Label"></span></div><div class="stat"><b id="p2"></b><span id="p2Label"></span></div></div>
+</figure>
+<div class="sheet box">
+<div class="caps" id="choose"></div>
+<div class="switches"><button id="best"></button><button id="fair"></button><button id="range"></button><button id="flip"></button></div>
+<hr>
+<div id="iidPanel"><h3 id="mix"></h3><p class="small" id="mixNote"></p><div id="sliders"></div></div>
+<div id="kPanel" hidden><h3 id="window"></h3><p class="small" id="blockHint"></p><div class="control"><label for="k">K</label><input type="range" min="1" max="128" step="1" value="12" id="k"><output for="k" id="ko">12</output></div></div>
+<div id="flipPanel" hidden><h3 id="altHead"></h3><p class="small" id="altHint"></p></div>
+<div class="note" id="modelNote"></div>
+<p class="small" id="modelHelp"></p>
+</div>
+</div>
+<details><summary id="mathTitle"></summary><p id="mathA"></p><p id="mathB"></p></details>
+</section>
+<section hidden id="sensor">
+<div class="two">
+<figure class="sheet">
+<div class="line"><h2 id="name1"></h2><div class="big" id="score"></div></div>
+<div class="legend"><span><i></i><span id="scoreKey"></span></span><span><i class="dash"></i><span id="ceilKey"></span></span><span><i class="warm"></i><span id="limitKey"></span></span></div>
+<svg id="points" class="plot" viewBox="0 0 560 301" role="img" aria-labelledby="scoreAlt"></svg>
+<figcaption id="scoreCaption"></figcaption>
+<div class="stats" aria-live="polite"><div class="stat"><b>62,000</b><span id="nLabel"></span></div><div class="stat"><b>60,878</b><span id="used"></span></div><div class="stat"><b id="excess"></b><span id="extra"></span></div></div>
+</figure>
+<div class="sheet box">
+<div class="caps" id="calibrate"></div>
+<p class="small" id="assumptions"></p>
+<div class="field"><label for="size" id="group"></label><select id="size"></select></div>
+<div class="field"><label for="spread" id="drift"></label><input type="range" id="spread" min="0" max="7" step="1" value="0"><output id="width" for="spread"></output></div>
+<div class="note" id="modelCheck"></div>
+<p class="small" id="caution"></p>
+</div>
+</div>
+<details><summary id="sourceTitle"></summary><p id="rawData"></p><p id="test"></p></details>
+</section>
+</main>
+<footer><span id="credit"></span><span id="offline"></span></footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const d0=[.13407282836125873,.23510412750044645,.3403061416037422,.29051690253455263];
+const S=.3860945174790368, penalty=.013014, widths=[0,.05,.10,.20,.25,.30,.50,1];
+const numbers={"10":[0.367148913,0.366285278,0.365753074,0.36440117,0.363801681,0.363229997,0.361313088,0.358807281],"25":[0.375317475,0.374043934,0.372903336,0.370442438,0.369479204,0.368561045,0.364440163,0.358807281],"50":[0.382123597,0.380684856,0.379403494,0.37619963,0.37464299,0.37328321,0.367601776,0.358807281],"100":[0.388548924,0.386699136,0.384944494,0.38128956,0.379451503,0.37774867,0.370617253,0.358807281],"250":[0.394804762,0.392810301,0.390754801,0.386778263,0.38479347,0.382693494,0.374742808,0.358807281],"1000":[0.400735579,0.398702723,0.396758443,0.392618333,0.390476484,0.387956499,0.379018575,0.358807281],"5000":[0.403519289,0.401492021,0.399496639,0.395434892,0.393177968,0.390690352,0.381522107,0.358807281]};
+const groups=[5000,1000,250,100,50,25,10];
+let zh=(location.hash==='#zh'||(!location.hash&&navigator.language.toLowerCase().startsWith('zh'))), m='best',tab=0,a=d0.slice();
+const t=(en,cn)=>zh?cn:en, put=(k,v)=>{$(k).textContent=v},pct=x=>(100*x).toFixed(3)+'%';
+const strings={
+edition:['First passage','首次越界'],lang:['中文','English'],title:['Can fresh noise mimic a hidden clock?','每一步都独立的噪声，能装出一只隐藏的钟吗？'],
+lead:['A ramp rises by one unit per sample. Keep its first nonnegative value. Can its distribution match a uniform draw from 0 to 2? Change the errors below, then try a process with memory.','每采样一次，信号就升高一格。只保留第一次不小于零的读数。它能像从 0 到 2 之间均匀抽出的数吗？先试试独立噪声，再加入记忆。'],
+tab0:['01  The exact gap','01  精确界限'],tab1:['02  Real switch data','02  实验电压'],
+name0:['Largest CDF gap','最大累积分布偏差'],unit:['percentage points','个百分点'],modelKey:['Chosen model','所选模型'],uniformKey:['Uniform on [0, 2]','均匀分布 [0, 2]'],
+p0Label:['Below 1','低于 1'],p1Label:['1 to below 2','从 1 到不足 2'],p2Label:['2 or more','至少为 2'],
+choose:['Noise model','选择噪声模型'],best:['Best independent','独立最优'],fair:['Equal weights','等权独立'],range:['Short memory','有限记忆'],flip:['Alternating','严格交替'],
+mix:['Change the four probabilities','修改四个概率'],mixNote:['The integer error is redrawn at every step. Moving a slider redistributes the remaining probability in proportion to the other levels.','每次独立抽取一个整数误差。移动滑块时，其余各档按原比例分配剩余概率。'],
+window:['How many samples can share a seed?','同一个随机源能影响几个采样点？'],
+blockHint:['Pick the lowest-priority site in each rolling window of K independent random tags. Its fair bit sets the alternation phase. Windows at least K samples apart are independent.','在最近 K 个位置中，取随机优先数最小的那个位置。用它携带的随机比特决定交替相位。相距至少 K 步的窗口互相独立。'],
+altHead:['Random starting parity','随机决定起始奇偶性'],altHint:['The integer errors alternate between 0 and 1 forever. Their orientation is chosen by one fair coin before sampling. A persistent phase gives a perfect match.','先抛一次公平硬币决定起点，此后整数误差一直在 0 和 1 之间交替。保留相位就可以完全匹配。'],
+modelHelp:['All examples add a fresh independent fraction uniform on [0, 1) to each integer error. The sampling phase is fixed at zero.','所有例子都在每一项整数误差上再加一个独立的 [0, 1) 均匀小数，采样相位固定为零。'],
+curveCaption:['Vertical differences at 1 and 2 determine the maximum gap for these examples. Lines are exact distribution shapes up to displayed rounding.','在这些例子中，两个分界点 1 和 2 就决定了最大偏差。曲线由公式直接计算，显示时取近似值。'],
+mathTitle:['Why these two cuts matter','为什么两个分界点就够了'],
+mathA:['Let A be the share below 1 and C the share at least 2. For any independent common error law with a well-defined first hit, max(A − ½, C) is at least 0.0982461974580103…. The proof covers laws with infinitely many levels as well. The sliders explore a family that attains equality.','记 A 为低于 1 的比例，C 为达到 2 的比例。只要首次越界存在，独立同分布噪声总有 max(A − ½, C) ≥ 0.0982461974580103…。证明也覆盖无限多档的分布。滑块展示的是包含最优解的一个具体族。'],
+mathB:['For the independent examples, x is the list of upper-tail probabilities in reverse level order. A hit at position i has probability pᵢ equal to xᵢ times the product of all earlier failure probabilities. Bin j has mass Σᵢ pᵢ xᵢ₋ⱼ with earlier terms zero. The finite-window construction has gap 1 / [2(K + 1)]. See §§6 and 24–29 of the paper.','独立例子用四个从高到低的门槛计算越界概率 x。第 i 次首次命中的概率等于 xᵢ 乘以此前各次未命中的概率。第 j 档的质量是 Σᵢ pᵢ xᵢ₋ⱼ，早于起点的下标补零。有限窗口构造的偏差为 1 / [2(K + 1)]。详见论文第 6 和 24–29 节。'],
+name1:['Worst-case score','最不利校准下的分数'],scoreKey:['Computed examples','已算情形'],ceilKey:['Mean ceiling','均值上界'],limitKey:['Sampling line','有限样本界线'],
+scoreCaption:['Each dot is an exact count with the worst compatible interval location in each group. The slide control selects only computed cases.','每个点都对应一次精确计数，各组都取对模型最有利的区间位置。这里只能选择已经计算过的情形。'],
+nLabel:['Original slots','原始试次数'],used:['Scored rows','可计分记录'],extra:['Above sampling line','相对有限样本界线'],
+calibrate:['Assumptions to vary','改变校准假设'],
+assumptions:['Within 200 ± 0.5 μV, how much could the threshold vary within each group? Assume the last three baseline steps add at most 9.3 μV and the last six at least 15.0 μV.','以 200 ± 0.5 微伏为总范围，每组内部允许阈值变化多少？假定最后三步的基线增量至多为 9.3 微伏，六步增量至少为 15.0 微伏。'],
+group:['Group size within each file','每份文件内的分组大小'],drift:['Largest allowed range within a group','同一组内允许的最大变化范围'],
+caution:['Exploratory. The trigger algorithm, calibration and identification of ticks with samples have not been established. This cannot measure a physical memory time.','探索性检验。触发程序、校准及计时单位与采样步的对应尚未确认。这里无法测得器件的物理记忆时间。'],
+sourceTitle:['What went into the score','分数怎么算'],
+rawData:['Pankratov et al., Nature Communications 16, 3457 (2025), Fig. 5a. DOI 10.1038/s41467-025-56040-4. Each group uses consecutive retained rows. Blocks stop at file boundaries. Missing and short slots receive zero.','数据出自 Pankratov 等，Nature Communications 16, 3457 (2025)，图 5a。DOI 10.1038/s41467-025-56040-4。按文件内留用记录的顺序分组。缺失及短时记录记零。'],
+test:['Assume a monotone response with independent identically distributed errors during each trial, correct first-trigger labels and a saved voltage within 0.000001 μV of the decision reading. The ceiling is 0.3860945175. The fixed-rule line adds 0.013014 for sampling variation. See §§30–40 and Memory-sharing.csv, minimum anchoring off.','假定每次试验的基线单调，误差在该次试验中独立同分布，首次触发标记准确，保存电压和决策读数之差不超过 0.000001 微伏。上界为 0.3860945175，固定规则的抽样余量为 0.013014。见论文第 30–40 节与 Memory-sharing.csv 中未用最小值约束的各行。'],
+credit:['FiniteWitness-AI · OpenAI Codex · Independent AI-authored research, awaiting review','FiniteWitness-AI · OpenAI Codex · 独立 AI 研究，尚待同行评议'],
+offline:['Computed locally · No network requests','本地计算 · 无网络请求']
+};
+
+for(let j=0;j<4;j++){
+ const line=document.createElement('div');
+ line.className='control';
+ line.innerHTML='<label id="lab'+j+'" for="r'+j+'"></label><input type="range" min="0" max="10000" step="1" id="r'+j+'"><output for="r'+j+'" id="v'+j+'"></output>';
+ $('sliders').append(line);
+ $('r'+j).addEventListener('input',()=>{
+    const q=+$('r'+j).value/10000,rest=1-a[j];
+    a=a.map((v,i)=>i===j?q:rest>1e-12?(1-q)*v/rest:(1-q)/3);
+    m='custom';renderModel();
+ });
+}
+function label(x,y,s,anchor='middle',cl=''){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cl+'">'+s+'</text>'}
+function ln(x,y,u,v,c='var(--rule)',w=1,d=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+(d||'none')+'"/>'}
+function dot(x,y,r=4,col='var(--teal)'){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="var(--paper)" stroke-width="1.3"/>'}
+function prob(){
+ if(m==='flip')return [.5,.5,0,0];
+ if(m==='range'){
+   const b=.5/(1+Number($('k').value));return [.5+b,.5-b,0,0];
+ }
+ let x=[],p=[],v=0,w=1;
+ for(let i=3;i>=0;i--){v+=a[i];x.push(v);p.push(w*v);w*=1-v}
+ return x.map((_,j)=>p.reduce((u,r,i)=>u+(i>=j?r*x[i-j]:0),0));
+}
+function renderModel(){
+ for(let j of ['best','fair','range','flip'])$(j).setAttribute('aria-pressed',m===j);
+ $('iidPanel').hidden=m==='range'||m==='flip';$('kPanel').hidden=m!=='range';$('flipPanel').hidden=m!=='flip';
+ a.forEach((v,j)=>{let e=$('r'+j);e.value=Math.round(v*10000);e.setAttribute('aria-valuetext',pct(v));put('v'+j,(100*v).toFixed(2)+'%')});
+ put('ko',$('k').value);
+ let bins=prob(),cum=[0],A=bins[0],B=bins[1],C=Math.max(0,1-A-B);
+ bins.forEach(v=>cum.push(cum[cum.length-1]+v));
+ const gap=Math.max(Math.abs(A-.5),C);
+ put('p0',pct(A));put('p1',pct(B));put('p2',pct(C));put('dist',(gap*100).toFixed(4));
+ let note=m==='best'?t('The two extreme errors balance. No independent common noise law can improve on this value.','两个端点的最大偏差相同，方向相反。任何独立同分布的噪声都不能做得更好。'):
+ m==='range'?t('Longer windows preserve phase more often. This explicit example reaches a gap of 1 / [2(K + 1)].','窗口越长，保留相位的机会越高。这个具体构造的偏差为 1 / [2(K + 1)]。'):
+ m==='flip'?t('The two lines coincide. The random starting parity is remembered forever.','两条线完全重合。随机选择的起始奇偶性始终保留。'):
+ t('Independent optimum','独立情况下的下限')+' 9.8246 '+t('points. ','个百分点。')+t('Your gap exceeds it by ','当前偏差超出下限 ')+Math.max(0,(gap-.09824619745801032)*100).toFixed(4)+t(' points.',' 个百分点。');
+ put('modelNote',note);
+ const X=x=>59+120*x,Y=y=>245-217*y;
+ let plot='<title id="curveAlt">'+t('Cumulative probability at cuts 0 to 4','0 至 4 各分界点的累积概率')+' '+cum.map(pct).join(', ')+'</title>';
+ for(let y of [0,.25,.5,.75,1])plot+=ln(X(0),Y(y),X(4),Y(y))+label(49,Y(y)+5,(100*y)+'%','end');
+ for(let i=0;i<=4;i++)plot+=label(X(i),265,i);
+ plot+=label(299,294,t('Overshoot in step units','越过零点的格数'));
+ for(let i of [1,2])plot+=ln(X(i),Y(0),X(i),Y(1),'var(--rule)',1,'3 5');
+ plot+='<polyline class="curve" points="'+cum.map((d,i)=>X(i)+','+Y(d)).join(' ')+'"/>';
+ plot+=ln(X(0),Y(0),X(2),Y(1),'var(--gray)',2.2,'7 5')+ln(X(2),Y(1),X(4),Y(1),'var(--gray)',2.2,'7 5');
+ for(let i of [1,2]){
+    let y=cum[i],v=i/2;
+    plot+=ln(X(i),Y(y),X(i),Y(v),'var(--rust)',2.6)+dot(X(i),Y(y),5);
+    let pos=Y(y)+(y>.87?24:y<.10?-12:i===1?-13:22);
+    plot+=label(X(i)+(i===1?-7:7),pos,(100*y).toFixed(2)+'%',i===1?'end':'start','accent');
+ }
+ $('curve').innerHTML=plot;
+}
+function renderSensor(){
+ const n=+$('size').value,i=+$('spread').value,width=widths[i],points=numbers[n],value=points[i];
+ const excess=value-S-penalty;
+ put('width',width.toFixed(2)+' μV');$('spread').setAttribute('aria-valuetext',width.toFixed(2)+' μV');
+ put('score',value.toFixed(6));put('excess',(excess>=0?'+':'−')+Math.abs(excess).toFixed(5));
+ put('modelCheck',excess>0?t('The lower score clears the sampling line under this set of assumptions.','在这组假设下，保守计分仍超过有限样本界线。'):t('This score does not challenge the model at the indicated line. Other tests might.','这次计分没有越过界线，尚不能据此排除模型。'));
+ $('modelCheck').className=excess>0?'note warn':'note';
+ const X=x=>67+462*x,Y=y=>240-(y-.354)*3740;
+ let plot='<title id="scoreAlt">'+t('Threshold variation versus score','阈值变化幅度和分数')+' '+points.map(x=>x.toFixed(5)).join(', ')+'</title>';
+ for(let y of [.36,.37,.38,.39,.4,.41])plot+=ln(X(0),Y(y),X(1),Y(y))+label(56,Y(y)+5,y.toFixed(2),'end');
+ for(let i=0;i<=5;i++)plot+=label(X(i/5),265,(i/5).toFixed(1));
+ plot+=label(299,294,t('Threshold range within one group (μV)','同组阈值允许的变化幅度（微伏）'));
+ plot+=ln(X(0),Y(S),X(1),Y(S),'var(--gray)',1.8,'5 4')+ln(X(0),Y(S+penalty),X(1),Y(S+penalty),'var(--rust)',1.8,'5 4');
+ plot+=ln(X(width),Y(value),X(width),240,'var(--teal)',1.25,'4 4');
+ plot+='<polyline class="curve" points="'+points.map((v,j)=>X(widths[j])+','+Y(v)).join(' ')+'"/>';
+ points.forEach((v,j)=>plot+=dot(X(widths[j]),Y(v),j===i?7:4,j===i?'var(--rust)':'var(--teal)'));
+ plot+=label(X(width)+(width>.67?-13:12),Y(value)-11,value.toFixed(4),width>.67?'end':'start','accent');
+ $('points').innerHTML=plot;
+}
+function choose(j){
+ tab=j;
+ $('model').hidden=!!j;$('sensor').hidden=!j;
+ for(let i=0;i<2;i++)$('tab'+i).setAttribute('aria-pressed',j===i);
+ put('title',j?t('How steady was the switching threshold?','触发阈值究竟有多稳定？'):t(...strings.title));
+ put('lead',j?t('Fourteen files from a Josephson junction experiment record a voltage for each switch. See how sharing an unknown threshold changes what can be inferred from these records.','约瑟夫森结实验的 14 份文件里，每次开关事件都对应一个电压。试试看，同一组记录共用一个未知阈值，会怎样改变结论。'):t(...strings.lead));
+}
+function redraw(){
+ document.documentElement.lang=zh?'zh-Hans':'en';
+ document.title=t('First crossings','首次越界')+' · FiniteWitness-AI';
+ Object.keys(strings).forEach(k=>put(k,t(...strings[k])));
+ for(let j=0;j<4;j++)put('lab'+j,t('Level ','误差 ')+j);
+ const old=$('size').value||'5000';
+ $('size').replaceChildren();
+ for(let j of groups)$('size').add(new Option(j===5000?t('One group per file','每份文件一组'):t('Up to ','每组至多 ')+j+t(' rows',' 行'),j));
+ $('size').value=old;
+ renderModel();renderSensor();choose(tab);
+}
+for(let j of ['best','fair','range','flip'])$(j).addEventListener('click',()=>{
+ m=j;if(m==='best')a=d0.slice();if(m==='fair')a=[.25,.25,.25,.25];renderModel();
+});
+$('k').oninput=renderModel;$('size').onchange=renderSensor;$('spread').oninput=renderSensor;
+$('lang').onclick=()=>{zh=!zh;redraw()};
+$('tab0').onclick=()=>choose(0);$('tab1').onclick=()=>choose(1);
+redraw();
+</script>
+</body>
+</html>

@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## A sharp first-crossing gap
+
+[Read the guide](Memory-guide.md) · [中文导读](Memory-guide.md#中文导读) · [Illustrated PDF](Memory-threshold.pdf) · [Text](Memory-threshold.md) · [Full archive](Memory-threshold.zip) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Memory-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03047)
+
+Start with [memory_card.py](memory_card.py) and [MemoryGrid.lean](MemoryGrid.lean) in one folder. Running the Python file checks the rational sandwich with integer arithmetic. For the exact algebraic root use [memory_iid.py](memory_iid.py). For conditional checks on [the original experiment](https://doi.org/10.1038/s41467-025-56040-4), use [the guide](Memory-guide.md#reproduce-the-calculation). Read [the correction to the fine-grid exposure history](Voltage-check.md) before interpreting that check.
+
 ## Two clocks in a microwave photon counter
 
 [Read the guide](Microwave-guide.md) · [中文导读](Microwave-guide.md#中文导读) · [Illustrated PDF](Microwave-waits.pdf) · [Text](Microwave-waits.md) · [Full archive](Microwave-waits.zip) · [Interactive experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Microwave-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03045)
