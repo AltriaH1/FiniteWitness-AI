@@ -1,5 +1,15 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Two positive mixtures and a counting bound
+
+[Article](preprints/Planck-colors.pdf) · [Verification guide](preprints/Planck-guide.md#lean-and-time-records) · [Counterexample in Python](preprints/check_planck_pair.py)
+
+[ColorCollision.lean](preprints/ColorCollision.lean) supplies six results on matrices. Given positive maximal minors after deleting one row and a vanishing determinant, the alternating cofactor vector produces two nonnegative solutions. The file includes a total-weight lemma and a two-interval existence argument under explicit sign and continuity assumptions.
+
+[ColorAccuracy.lean](preprints/ColorAccuracy.lean) contains six inequalities and identities for mixing, interval bounds, square-root distances, thermal occupation and the finite affinity bound. The analyses of Poisson processes, the Euler derivative determinants, all Taylor tails and the instrument-specific signs remain outside these formal checks.
+
+Use Lean 4.22.0 and Mathlib v4.22.0. Both files stand alone in that environment. All twelve declarations report only propext, Classical.choice and Quot.sound.
+
 ## Ten visits and the geometry of a timing error
 
 [Study and verification guide](preprints/Observer-guide.md) · [Full archive](preprints/Observer-reversals.zip)

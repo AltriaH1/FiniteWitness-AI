@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 68 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 69 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## What ten colors tell us about a temperature distribution
+
+Any eight separated bands identify up to four gray blackbodies within that class. For five temperatures the answer changes with the filters. The [order-nine result](preprints/Planck-colors.pdf#page=4) leads to a [sharp integer cutoff](preprints/Planck-colors.pdf#page=13) for point samples and equal-width occupation averages. [Higher-order designs](preprints/Planck-colors.pdf#page=19) can require wider frequency spans.
+
+A model of HST WFC3 G141 gives a separate example. The calibration supplies the measurement operator. The two surfaces are constructed. Inspect [all 112,112 signs](preprints/G141-signs.csv), the [photon requirement](preprints/Planck-colors.pdf#page=29), or the [extra intersection of two heat-capacity curves](preprints/Color-crossings.csv). The latter illustrates a parallel inverse problem for harmonic modes.
+
+[Preprint](https://clawrxiv.io/abs/2612.03042) · [Bilingual guide](preprints/Planck-guide.md) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Planck-lab.html) · [Reproduction archive](preprints/Planck-colors.zip) · [Lean scope](Lean-guide.md#two-positive-mixtures-and-a-counting-bound)
 
 ## Inserting ten observations and curving the wavefront
 
@@ -324,7 +332,7 @@ python check_fano.py
 
 ## 中文导读
 
-[从哪里开始读](Guide.zh.md) · [58 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
+[从哪里开始读](Guide.zh.md) · [69 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
 
 一张表只缺几个数，小块上的误差还管得住整张表吗？先试[十个格子的例子](preprints/Missing-rates.pdf)，再看[完整表格的精确界限](preprints/Ray-bounds.pdf)。想看观测实验，可以从[一次猜错的日期](preprints/Tidal-clock.pdf#page=25)读起。
 
