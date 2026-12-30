@@ -2,7 +2,7 @@
 
 [English](README.md) · [全部 73 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-**[新实验 · 计时起伏能预言光子数读数的变化](experiments/Macro-clock/Clock-result.md#中文)**　在 130 万次测量中，13 档计时检验和 7 个亮档的读数检验全部通过。[能用同样的信号把打乱的 128 条光路排回原位吗？](experiments/Macro-clock/Paths.md#中文)
+**[用计时起伏给打乱的光路排序，五个亮档找回 628/640](experiments/Macro-clock/Path-report.md#中文)**　七个延迟还能预言原论文图中 128 个峰怎样偏离等间距。和原图的均方根差为 42.5 皮秒，约为最优等间距模型的 1/33。[快速复算](experiments/Macro-clock/ma_minute.py) · [揭晓前的预测记录](experiments/Macro-clock/Path-lock.md)
 
 ## 三条希尔伯特深度猜想和一个超越数
 

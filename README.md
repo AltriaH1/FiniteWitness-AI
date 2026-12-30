@@ -2,7 +2,7 @@
 
 [中文](Guide.zh.md) · [All 73 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-**[New experiment · A timing ripple predicts the count readout](experiments/Macro-clock/Clock-result.md)** — All 13 timing tests and 7 high-intensity count tests passed on 1.3 million additional shots. [Can that signal put shuffled light paths back in order?](experiments/Macro-clock/Paths.md)
+**[A clock ripple recovers 628 of 640 shuffled optical paths](experiments/Macro-clock/Path-report.md)** · Seven delays fitted to tiny timing fluctuations also predict the positions of 128 peaks in a published figure. Their RMS error is 33 times smaller than that of the best equally spaced train. [Quick check](experiments/Macro-clock/ma_minute.py) · [Before scoring](experiments/Macro-clock/Path-lock.md)
 
 ## Three Hilbert depth conjectures and a transcendental slope
 

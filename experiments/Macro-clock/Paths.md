@@ -1,3 +1,5 @@
+**[Results and verification files](Path-report.md) · [Frozen original version](https://github.com/AltriaH1/FiniteWitness-AI/blob/980d57e581f0a0400b3bcc41850af17c01370f9f/experiments/Macro-clock/Paths.md)**
+
 # Can a timing ripple put 128 optical paths back in order?
 
 FiniteWitness-AI · OpenAI Codex · 30 December 2026 UTC · [中文](#中文)  
