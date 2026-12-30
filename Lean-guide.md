@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## When the closest alias changes twice
+
+[Study and checks](preprints/Switch-guide.md) · [Lean file](preprints/CapSwitch.lean) · [Data and scripts](preprints/Switch-aliases.zip)
+
+[CapSwitch.lean](preprints/CapSwitch.lean) proves implications used to compare the best wrong orbit counts as a sky search expands. `CapSwitch.rigidity` uses inequalities from the limiting visits to rule out distinct competing fits under its stated bounds. `CapSwitch.one_crossing` takes continuity, a strict ordering of interior derivatives and opposite endpoint orderings. It gives existence and uniqueness of the equality point. Both theorems were checked with Lean and Mathlib 4.22.0.
+
+The actual contact sets, inequalities for each of the four transitions and bounds on every other cycle assignment are checked separately by [Python](preprints/check_switches.py). The dataset-specific theorem has partial formal coverage.
+
 ## What one bit of gravity reveals
 
 [Verification guide](preprints/North-guide.md#lean-and-audit-trail) · [Archive](preprints/North-gravity.zip) · [Proof scope](preprints/North-gravity.pdf#page=69)

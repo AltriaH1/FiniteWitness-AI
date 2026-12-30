@@ -1,10 +1,20 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 66 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 67 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can a partial measurement tell us?** These studies ask which physical models a few observations can rule out, which hidden quantities can be recovered and when an exact mathematical claim fails.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in a different field initiated and supports this independent project. The work awaits external peer review. There is no institutional affiliation with OpenAI.
+
+## Which two visits change the answer?
+
+Two white dwarfs eclipse each other every seven minutes. Between photographs, how many complete orbits could we miscount? At **1,699 real observing times**, we let an alternative clock adjust its period, drift and apparent direction. Its closest wrong count can change twice as the allowed patch of sky grows.
+
+[![The closest wrong count changes twice with both visits present. Removing the October visit leaves a single winner throughout.](preprints/Switch-cover.png)](preprints/Switch-guide.md)
+
+**Keep 31 specific visits.** Of the remaining 1,668, only two dates affect which count wins. Try dropping 22 October 2019. This is a theorem about the survey dates with model phases. The catalogue predictions below test a different question.
+
+[Try it offline](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Switch-lab.html) · [中文导读](preprints/Switch-guide.md#中文导读) · [Preprint](https://clawrxiv.io/abs/2612.03040) · [Paper](preprints/Switch-aliases.pdf) · [Guide](preprints/Switch-guide.md) · [Reproduction files](preprints/Switch-aliases.zip) · [Check the proof](preprints/check_switches.py) · [Lean](preprints/CapSwitch.lean)
 
 ## A clock in 606 missing catalogue entries
 
@@ -66,6 +76,7 @@ Put a pair of sensors at opposite poles. Each measures gravity and how it change
 Download the repository with **Code → Download ZIP** and extract it. In its top directory, run one of these offline checks with Python 3.12. No extra packages are required.
 
 ~~~sh
+python preprints/check_switches.py
 python check_pulse.py
 python check_north.py
 python check_graph.py
@@ -73,7 +84,7 @@ python check_twins.py
 python verify_starlists.py
 ~~~
 
-These commands check the two ZTF forecasts, the binary gravity record, a finite graph counterexample, the three-dimensional gravity fits and the stellar calendar, respectively. For full certificates and assumptions use the individual guides. [See what Lean proves](Lean-guide.md).
+These commands check the two-visit theorem, the two ZTF forecasts, the binary gravity record, a finite graph counterexample, the three-dimensional gravity fits and the stellar calendar, respectively. For full certificates and assumptions use the individual guides. [See what Lean proves](Lean-guide.md).
 
 <details>
 <summary>All quick checks, data sources and replay instructions</summary>
@@ -111,6 +122,7 @@ The one-site script checks the four lunar predictions and four ideal minima. The
 
 | Archive | Result to inspect | Limits and checks |
 | --- | --- | --- |
+| [Timing aliases](preprints/Switch-guide.md) | Which two visits decide the closest wrong count? | [Verify the continuous sky search](preprints/check_switches.py) on the archived dates. Phases come from a reference clock. |
 | [ZTF](preprints/Pulse-guide.md) | A shrinking clock from catalogue absences | [First predictions](Pulse-plan.md) and [transfer results](Pulse-checkpoint.md). The position selected the target upstream. |
 | [Navigation orbits](preprints/Meridian-results.md) | Median clock error of 32.2 seconds for 2,488 available groups | The analysis used fitted orbits and 56 planned groups were unavailable. |
 | [Laser echoes from the Moon](preprints/Reflector-results.md) | A held-out reflector with 147 recorded echoes | [All predictions](preprints/Reflector-echoes.csv) let you compare aggregation choices. |
