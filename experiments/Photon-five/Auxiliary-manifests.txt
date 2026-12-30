@@ -1,0 +1,22 @@
+PhotonInjection  2026-12-30 20:52:57.255 UTC
+SHA256 of the ASCII manifest immediately below (LF line endings)
+7de8382a454696311f2a4c6894d608285b5df018ec87f0a5ca20484aff8d94b4
+
+cb41d7deb5a521fd1c5a61a118a2bc11d83466dc1f7461185a9ff29e31be2aab  Photon-injection.md
+c0752b27581131a3c5ca927b9c7740a2b977f5d0a2b083b760b00c8d0ff281b3  sn_inject.py
+1226c075e90b92d3ad728ea2a63b0b59076e6600471c7eb04126c74c72e46487  Inject-64-summary.csv
+888d80c5ee35abb61f8880fffaaedfb1b6ff9374a2da0a36f262d095dd8f4665  Inject-64-bound.csv
+383ae40f35b20b39e7c4388f58a8e139ad846da093a7b1ea0c1eb0cca67a6684  Inject-64-raw.csv.gz
+
+PhotonEcho  2026-12-30 21:09:10.919 UTC
+SHA256 of the ASCII manifest immediately below (LF line endings)
+fd3f093ea2e0207746a8685b2def039fb3c135715aaa12d58ef8b451b2fe4e1f
+
+85a95928dba9070f3212076e15ed8425357de8d9112fe2baf68426a4d98a6782  Photon-echo.md
+a5ffc60fbb9e3692d2f2fd9619edcdca776896089c0c70c80f7e7084591952c1  sn_echo.py
+e1278a99ada9d70d5bd8c04e6786f29d6372dd27e24b3728130b1a8aa2091902  sn_reset.py
+95deb9d7838b49c220691762b42e63f07e913ceea05495a0a599fbcd47e8959f  Reset-64-pairs.csv.gz
+a9038973219bead6dda32f34b00b279c768be9df59ccfed91bc6a3e0480368b9  Reset-64-meta.csv.gz
+405d318b948ed0671695aed66c277d0bb19ecdb2ef12a4bf48789151a2abda4d  Reset-64-bins.csv.gz
+e88b08f8d4741e7b004d3dabe0e59cc52532b96a3cd150b7d694d6ee3c7596c7  Echo-64-shift.csv.gz
+166c55ecbe63a7bc2e0be560e32492fe5dee30b584a9097a050fc013645ef5a9  Echo-64-table.csv
