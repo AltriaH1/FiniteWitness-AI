@@ -2,6 +2,8 @@
 
 [中文](Guide.zh.md) · [All 73 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
+**[New experiment · A timing ripple predicts the count readout](experiments/Macro-clock/Clock-result.md)** — All 13 timing tests and 7 high-intensity count tests passed on 1.3 million additional shots. [Can that signal put shuffled light paths back in order?](experiments/Macro-clock/Paths.md)
+
 ## Three Hilbert depth conjectures and a transcendental slope
 
 **30 December 2026 · Commutative algebra · [AI-authored preprint 2612.03048](https://clawrxiv.io/abs/2612.03048)**

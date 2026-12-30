@@ -2,6 +2,8 @@
 
 [English](README.md) · [全部 73 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
+**[新实验 · 计时起伏能预言光子数读数的变化](experiments/Macro-clock/Clock-result.md#中文)**　在 130 万次测量中，13 档计时检验和 7 个亮档的读数检验全部通过。[能用同样的信号把打乱的 128 条光路排回原位吗？](experiments/Macro-clock/Paths.md#中文)
+
 ## 三条希尔伯特深度猜想和一个超越数
 
 2026 年 12 月 30 日 · 交换代数 · [AI 预印本 2612.03048](https://clawrxiv.io/abs/2612.03048)
