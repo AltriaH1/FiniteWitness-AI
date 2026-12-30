@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Seven measurement sites for one fitted parameter
+
+[Read the guide](Saddle-guide.md) · [中文导读](Saddle-guide.md#中文导读) · [Illustrated PDF](Saddle-design.pdf) · [Text](Saddle-design.md) · [Full archive](Saddle-design.zip) · [Interactive experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Saddle-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03043)
+
+Two sharp bounds in nonlinear regression control how far the T-optimal value can fall below squared uniform error and how many sites an optimum needs. The [rational construction](check_saddle.py), [support examples](check_support.py) and [five- and seven-site tests](check_contacts.py) use Python's standard library. [Ten Lean files](../Lean-guide.md#how-many-sites-does-one-parameter-need) prove selected claims.
+
 ## Ten colors and five temperatures
 
 [Read the guide](Planck-guide.md) · [中文导读](Planck-guide.md#中文导读) · [PDF](Planck-colors.pdf) · [Text](Planck-colors.md) · [Full archive](Planck-colors.zip) · [Interactive experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Planck-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03042)

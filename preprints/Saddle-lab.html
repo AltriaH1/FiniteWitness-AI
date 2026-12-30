@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>一个参数，七个测点 · One parameter, seven sites</title>
+<style>
+:root{--ink:#152c44;--soft:#466079;--bg:#f5f5ef;--line:#d6dfde;--paper:#fff;--teal:#04695d;--mint:#e1f2e9;--lit:#b6481d;--peach:#fff0e7;--blue:#225398;--aqua:#d4ece8;--muted:#eef2f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.59 'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:19px 25px}
+header,nav,.row,.legend,.section{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+header{border-bottom:1px solid #b4c7c3;padding-bottom:13px;margin-bottom:24px}
+.brand,.tag,h3{font-weight:740;letter-spacing:.08em;color:var(--teal);font-size:13px}
+header .brand{display:flex;align-items:center;gap:9px}
+.brand b{background:var(--teal);display:inline-block;width:10px;height:10px;transform:rotate(45deg)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.4vw,42px);line-height:1.19;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(22px,2.7vw,29px);line-height:1.35;text-wrap:balance}
+h3{font-size:14px;letter-spacing:.04em}
+p.intro{margin:12px 0 21px;color:var(--soft);max-width:80ch}
+button,select{font:inherit;color:inherit;line-height:1.4;cursor:pointer}
+button{border:1px solid #c1d1d0;border-radius:7px;min-height:40px;padding:.46em .92em;background:white;font-size:14px;font-weight:600}
+button:hover{border-color:var(--teal);background:var(--mint)}
+button[aria-pressed=true],button.on{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #be5b20;outline-offset:4px}
+nav{justify-content:flex-start;gap:8px;margin-bottom:17px}
+nav button{font-size:15px;flex:1;min-width:max-content}
+nav button em{font-style:normal;opacity:.8;font-size:12px;margin-right:.6em}
+button.hot{color:var(--lit);border-color:#c78e72;background:var(--peach)}
+section{border:1px solid var(--line);background:var(--paper);border-radius:14px;box-shadow:0 10px 34px #12344008;padding:clamp(15px,2.75vw,31px);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+section p{margin-top:10px}
+section>p{max-width:93ch}
+small,footer,.note,.legend,figcaption{font-size:14px;color:var(--soft);line-height:1.58}
+.note{margin-top:10px}
+.section{align-items:baseline}
+.tag{letter-spacing:.015em;background:var(--mint);padding:4px 9px;border-radius:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(234px,1fr);gap:clamp(16px,3.5vw,38px);align-items:center;margin:17px 0}
+.grid>div,figure{min-width:0;margin:0}
+.kpi{background:var(--mint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:16px 17px}
+.kpi.loss{background:var(--peach);border-color:var(--lit)}
+.kpi.loss h3,.kpi.loss .number{color:var(--lit)}
+.number{display:block;font-size:clamp(28px,3.65vw,42px);line-height:1.2;letter-spacing:-.02em;font-weight:690;color:var(--teal);margin:6px 0 9px}
+.kpi p{font-size:15px;line-height:1.6}
+.legend{gap:.7rem 1.2rem;justify-content:flex-start;margin:1px 0 8px;font-weight:550}
+.legend span:before{content:"";display:inline-block;width:20px;vertical-align:middle;margin-right:7px;border-top:3px solid var(--teal)}
+.legend .dash:before{border-top:2px dashed var(--soft)}
+.legend .loss:before{border-color:var(--lit)}
+.row{margin:10px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:13px 0 4px}
+.tiles button{font-weight:600;display:flex;flex-direction:column;align-items:center;padding:9px 3px;overflow:hidden;background:#fbfcfb;min-width:0}
+.tiles button[aria-pressed=true]{background:var(--peach);color:var(--lit);border-color:var(--lit)}
+.tiles button:hover{border-color:var(--teal)}
+.tiles button[aria-pressed=true]:hover{border-color:var(--lit)}
+.tiles b{font-size:15px;line-height:1.25}
+.tiles .bar{width:min(40px,60%);display:block;background:var(--teal);border-radius:4px 4px 0 0}
+.tiles .track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:45px;margin:4px 0;border-bottom:1px solid #b9cac7}
+.tiles .pos{font-size:13px;color:var(--soft)}
+.tiles strong{font-size:16px;letter-spacing:-.02em}
+.tiles button[aria-pressed=true] .bar{background:var(--lit)}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:11px}
+summary{color:var(--teal);cursor:pointer;font-weight:650;font-size:15px}
+details p{max-width:88ch;font-size:15px}
+.formula{font-family:Georgia,'Cambria Math',serif;background:var(--muted);border-radius:7px;padding:9px 14px;line-height:1.7}
+svg.plot{display:block;width:100%;height:auto;overflow:visible}
+.output{font-weight:680;color:var(--blue);font-size:18px}
+input[type=range]{accent-color:var(--teal);width:100%;height:27px;cursor:pointer;margin:3px 0 6px}
+.rail{display:flex;width:100%;border-radius:6px;overflow:hidden;margin:4px 0;background:var(--muted);height:12px}
+.rail i:first-child{background:var(--blue)}.rail i:last-child{background:#d6a74a}
+.nums{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.controls{margin:19px 0 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.control{border-bottom:1px solid var(--line);padding-bottom:7px}
+label{font-weight:600}
+.resultbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;gap:12px}
+.metric{border-top:3px solid var(--blue);padding:14px;background:#f2f6fa;border-radius:0 0 7px 7px}
+.metric:first-child{background:var(--mint);border-color:var(--teal)}
+.metric span{font-weight:640;font-size:14px}
+.metric strong{font-size:32px;line-height:1.23;display:block}
+.plot text{font-family:'Segoe UI','Microsoft YaHei',Arial,sans-serif}
+footer{padding:18px 2px 26px;display:flex;gap:7px 20px;justify-content:space-between;flex-wrap:wrap}
+footer span:first-child{font-weight:650;color:var(--teal)}
+@media(max-width:770px){
+main{padding:13px 14px}.grid{grid-template-columns:1fr;gap:14px}.kpi{padding:13px}.kpi p{font-size:15px}.kpi .number{font-size:31px}.controls{gap:10px}.tiles{gap:4px}.tiles .pos{font-size:12px}
+}
+@media(max-width:560px){
+header{margin-bottom:18px}.brand{font-size:11px}header button{font-size:13px}body{font-size:15px}nav{gap:6px}nav button{font-size:14px;min-width:30%;padding:.45em .25em;line-height:1.25}nav button em{display:block;margin:0 0 4px}
+.controls{grid-template-columns:1fr}.control{padding:0}.resultbar{gap:5px}.metric{padding:9px}.metric span{font-size:13px}.metric strong{font-size:26px}
+.tiles strong,.tiles b{font-size:13px}.tiles .pos{display:none}.tiles .track{height:38px}.tiles button{padding:8px 0}.tiles{gap:3px}.row button{font-size:13px}.legend{font-size:13px;gap:.4em .85em}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media(max-width:360px){.tiles strong{font-size:11px}.tiles button{padding-inline:0}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><b></b>FINITEWITNESS &nbsp;/&nbsp; 70</div><button id="lang" type="button" aria-label="English / 中文">English</button></header>
+<h1 id="title"></h1>
+<p id="intro" class="intro"></p>
+<nav id="tabs"></nav>
+<section id="panel0">
+<div class="section"><h2 id="seven"></h2><span class="tag">§§17–18</span></div>
+<p id="sevenText"></p>
+<div class="row"><h3 id="weights"></h3><button id="reset"></button></div>
+<div class="tiles" id="tiles"></div>
+<div class="grid">
+<figure><div class="legend"><span id="benchKey"></span><span class="loss" id="tryKey"></span></div>
+<div id="mainPlot"></div><figcaption id="pcap"></figcaption></figure>
+<div class="kpi" id="testKpi" aria-live="polite"><h3 id="kpiTitle"></h3><strong class="number" id="testValue"></strong><p id="fit"></p><p id="proofNote"></p></div>
+</div>
+<details id="sevenMore"><summary id="sSummary"></summary>
+<p id="sexplain"></p><p class="formula">F(t) = 1 + 9(t² − 1)⁴ / 125</p>
+<p id="proof"></p><p id="exact" class="formula"></p>
+</details>
+</section>
+<section id="panel1" hidden>
+<div class="section"><h2 id="trapTitle"></h2><span class="tag">§§5–7</span></div>
+<p id="trapText"></p>
+<div class="row"><label for="bias" id="aLabel"></label><output class="output" for="bias" id="aValue"></output></div>
+<input type="range" id="bias" step="1" min="0" max="99" value="90">
+<div class="rail"><i id="left"></i><i id="right"></i></div><div class="nums"><span id="lText"></span><span id="rText"></span></div>
+<div class="grid">
+<figure><div class="legend"><span class="loss" id="localKey"></span><span class="dash" id="optKey"></span></div><div id="trapPlot"></div><figcaption id="trapCap"></figcaption></figure>
+<div class="kpi loss" aria-live="polite"><h3 id="effTitle"></h3><strong class="number" id="eff"></strong><p id="loc"></p><p id="glob"></p></div>
+</div>
+<p id="aCaution" class="note"></p>
+<details><summary id="trapMore"></summary><p id="trapExplain"></p><p class="formula">r(x,t) = 1 − t²/3 + 2xt/3 + (4t² + 2at/3)(1 − t²)²</p><p id="trapReason"></p></details>
+</section>
+<section id="panel2" hidden>
+<div class="section"><h2 id="capTitle"></h2><span class="tag">§§2, 27, 30</span></div>
+<p id="capText"></p>
+<div class="controls">
+<div class="control"><div class="row"><label for="p" id="pLabel"></label><output class="output" for="p" id="pp"></output></div><input type="range" id="p" min="1" max="16" value="4"></div>
+<div class="control"><div class="row"><label for="k" id="kLabel"></label><output class="output" for="k" id="kk"></output></div><input type="range" id="k" min="1" max="4" value="2"></div>
+<div class="control"><div class="row"><label for="n" id="nLabel"></label><output class="output" for="n" id="nn"></output></div><input type="range" id="n" min="0" max="32" value="6"></div>
+</div>
+<div class="resultbar" aria-live="polite"><div class="metric"><span id="capLabel"></span><strong id="capValue"></strong></div>
+<div class="metric"><span id="allLabel"></span><strong id="allValue"></strong></div>
+<div class="metric"><span id="oneLabel"></span><strong id="oneValue"></strong></div></div>
+<p class="note" id="metricNote"></p>
+<div class="grid"><figure><h3 id="fitTrend"></h3><div id="trend"></div><figcaption id="trendCap"></figcaption></figure>
+<div><h3 id="minimumTitle"></h3><strong id="minimum" class="number"></strong><p id="minNote"></p><p class="formula">V / M ≥ 1 / min(n + 1, p, k)</p></div></div>
+<details open><summary id="formulaTitle"></summary><p class="formula">min(n + 1, 2p + 1 − ⌈p / k⌉)</p><p id="formulaText"></p><p id="corner"></p></details>
+</section>
+<footer><span>FiniteWitness-AI · OpenAI Codex</span><span id="foot"></span></footer>
+</main>
+<script>
+'use strict'
+const rows=[[8,-6,-9,6,0,1],[8,6,-9,-6,0,1],[10,0,-1,2,0,2],[10,0,3,-6,-3,2],[10,0,-4,2,0,1],[10,0,4,-2,-2,1],[10,0,7,4,-5,2]]
+const points=['−a','a','√3/2','1/2','0','−1/2','−√3/2']
+const trials=[-11,11,-13,-30,-11,-26,28]
+const $=id=>document.getElementById(id)
+let en=false,tab=0,miss=3
+const T=(cn,eng)=>en?eng:cn
+const put=(id,cn,eng)=>{$(id).textContent=T(cn,eng??cn)}
+const ink='#152c44',soft='#466079',teal='#04695d',lit='#b6481d',blue='#225398',line='#d6dfde'
+const fixed=(x,d=3)=>(+x.toFixed(d)).toString().replace('-','−')
+const pct=x=>fixed(x,1)+'%'
+const graph=(id,items,xlim,ylim,ticks,ytics,marks,txt,label)=>{
+ const narrow=$(id).clientWidth<410
+ const W=narrow?368:560,H=narrow?241:258,x0=narrow?44:48,x1=W-15,y0=16,y1=H-40
+ const X=x=>x0+(x1-x0)*(x-xlim[0])/(xlim[1]-xlim[0]),Y=y=>y1-(y1-y0)*(y-ylim[0])/(ylim[1]-ylim[0])
+ const L=(x,y,u,v,c,w,d='')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'
+ const A=(x,y,str,anchor='middle',c=soft,bold=500)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+(narrow?13:14)+'" fill="'+c+'" font-weight="'+bold+'">'+str+'</text>'
+ let s='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+label+'" class="plot" viewBox="0 0 '+W+' '+H+'"><title>'+label+'</title>'
+ s+='<defs><clipPath id="'+id+'Clip"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'"/></clipPath></defs>'
+ for(const q of ytics){s+=L(x0,Y(q),x1,Y(q),q===1?'#95aaa7':line,1)+A(x0-8,Y(q)+5,fixed(q),'end')}
+ for(const q of ticks){s+=A(X(q),y1+18,fixed(q))}
+ s+=L(x0,y1,x1,y1,line,1)+A((x0+x1)/2,H-2,txt)
+ s+='<g clip-path="url(#'+id+'Clip)">'
+ for(const item of items){
+   if(item.bar){
+     const dx=(x1-x0)/(xlim[1]-xlim[0])
+     for(let i=0;i<item.values.length;i++){
+      let y=Y(item.values[i])
+      const c=i===item.sel?teal:'#b8d9d4'
+      const w=Math.min(90,dx*.7)
+      s+='<rect x="'+(X(i+1)-w/2)+'" y="'+y+'" width="'+w+'" height="'+(y1-y)+'" rx="2" fill="'+c+'"/>'
+      if(!narrow||item.values.length<12||i===item.sel||i===0||i===item.values.length-1)
+       s+=A(X(i+1),y-7,item.values[i],'middle',i===item.sel?teal:ink,700)
+     }
+   }else{
+     let path=''
+     for(let i=0;i<=520;i++){let t=xlim[0]+(xlim[1]-xlim[0])*i/520
+       path+=(i?'L':'M')+X(t).toFixed(3)+' '+Y(item.fn(t)).toFixed(3)}
+     s+='<path d="'+path+'" fill="none" stroke="'+item.c+'" stroke-width="'+(item.w||3)+'" stroke-linejoin="round" stroke-dasharray="'+(item.dash||'')+'"/>'
+   }
+ }
+ s+='</g>'
+ for(const [u,v,c]of marks)s+='<circle cx="'+X(u)+'" cy="'+Y(v)+'" r="5.1" stroke="'+c+'" stroke-width="3" fill="white"/>'
+ $(id).innerHTML=s+'</svg>'
+}
+function exactAt(i,r){
+ const d=20n,t=BigInt(r),q=t*t-d*d
+ let a=0n,b=0n
+ rows.forEach((row,j)=>{
+   if(i===j)return
+   const [u,v,l,c,w,k]=row.map(x=>BigInt(x))
+   const z=u*d**4n+v*t*d**3n+q*(l*d*d+c*t*d+w*q)
+   a+=k*z*z;b+=100n*k*d**8n
+ })
+ const gcd=(x,y)=>y===0n?x:gcd(y,x%y)
+ const g=gcd(a,b)
+ return {a:a/g,b:b/g,y:Number(a)/Number(b),upper:Number((a*10000n+b-1n)/b)/10000}
+}
+function sevenLoss(i,t){
+ let a=0,b=0
+ rows.forEach(([u,v,d,c,e,w],j)=>{
+   if(i===j)return
+   const q=t*t-1,g=u+v*t+q*(d+c*t+e*q)
+   a+=w*g*g;b+=100*w
+ })
+ return a/b
+}
+function initButtons(){
+ const el=$('tiles')
+ if(el.children.length===7)return
+ for(let i=0;i<7;i++){
+  const a=document.createElement('button')
+  a.id='site'+i
+  a.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b><span class="pos">'+points[i]+'</span><span class="track"><i class="bar"></i></span><strong></strong>'
+  a.onclick=()=>{miss=miss===i?-1:i; seven()}
+  el.append(a)
+ }
+}
+function seven(){
+ const full=miss<0,id=miss+1
+ let trial=full?20:trials[miss],q=exactAt(miss,trial)
+ const wt=10-(full?0:rows[miss][5])
+ for(let i=0;i<7;i++){
+    const a=$('site'+i),v=i===miss?0:rows[i][5]*100/wt
+    a.setAttribute('aria-pressed',String(i===miss))
+    const action=i===miss?T('第 '+(i+1)+' 处已移除，恢复全部','Site '+(i+1)+' omitted, restore all'):T('去掉第 '+(i+1)+' 处','Omit site '+(i+1))
+    a.title=action+' · x = '+points[i]
+    a.setAttribute('aria-label',action+' · x = '+points[i]+' · '+pct(v))
+    a.querySelector('strong').textContent=pct(v)
+    a.querySelector('i').style.height=Math.max(2,v*3.7)+'%'
+ }
+ $('testKpi').classList.toggle('loss',!full)
+ put('kpiTitle',full?'可保证的分离度':'去掉第 '+id+' 处，按图中比例最多保证',full?'Guaranteed separation':'Upper bound for this split without site '+id)
+ put('testValue',full?'1':q.upper.toFixed(4))
+ let par=fixed(trial/20,2)
+ put('fit',full?'把时间按原比例分给七处。对手最好的两种解释是 t = −1 和 t = 1。':'只要对手选 t = '+par+'，平均平方误差就已经低于 1。继续优化还可能更低。',
+     full?'With all seven sites at the stated weights, the best alternatives are t = −1 and t = 1.':'Choosing t = '+par+' already brings the mean squared error below 1. A better fit may lower it further.')
+ put('proofNote',full?'任何分配都不能超过 1。':'这里只把余下的时间按比例放大。即便重新分配，也无法恢复到 1，证明见下方。',full?'No allocation can exceed 1.':'Here the remaining weights grow proportionally. Even a new allocation cannot restore 1. See below.')
+ put('exact','F('+par+') = '+(q.b===1n?q.a:q.a+' / '+q.b))
+ $('tryKey').hidden=full
+ const items=[{fn:t=>1+9/125*(t*t-1)**4,c:teal,w:full?3:2.6}]
+ const marks=[[-1,1,teal],[1,1,teal]]
+ if(!full){items.push({fn:t=>sevenLoss(miss,t),c:lit});marks.push([trial/20,q.y,lit])}
+ graph('mainPlot',items,[-1.6,1.6],[.32,1.82],[-1.5,-1,0,1,1.5],[.4,.7,1,1.3,1.6],marks,T('拟合参数 t','Fitted parameter t'),T('平均平方误差随参数变化','Mean squared error as a function of t'))
+}
+function trap(){
+ const result=+$('bias').value,a=result/100,L=(100+result)/2,R=100-L
+ $('bias').setAttribute('aria-valuetext',pct(result))
+ put('aValue',pct(result))
+ put('lText','左端 '+pct(L),'Left site '+pct(L));put('rText','右端 '+pct(R),'Right site '+pct(R))
+ $('left').style.width=L+'%';$('right').style.width=R+'%'
+ let min=(1-a)*8/9
+ function fn(t){
+   let r=1-t*t/3+(4*t*t+2*a*t/3)*(1-t*t)**2,d=2*t/3
+   return L/100*(r-d)**2+R/100*(r+d)**2
+ }
+ put('eff',pct(100-result))
+ put('loc','局部拟合 t = 0 的代价恰好为 1。','The local fit at t = 0 costs exactly 1.')
+ const where=result?'1':'±1'
+ put('glob','全局最佳拟合 t = '+where+' 的代价约为 '+min.toFixed(5)+'。','The global minimum at t = '+where+' costs about '+min.toFixed(5)+'.')
+ const marks=[[0,1,lit],[1,min,lit]]
+ if(!result)marks.push([-1,min,lit])
+ graph('trapPlot',[{fn:()=>8/9,c:soft,dash:'5 4',w:2},{fn,c:lit}],[-1.12,1.12],[-.12,3.35],[-1,-.5,0,.5,1],[0,1,2,3],marks,T('拟合参数 t','Fitted parameter t'),T('局部拟合和全局最佳拟合的代价','Costs of the local and global fits'))
+}
+function counts(){
+ const p=+$('p').value,n=+$('n').value
+ $('k').max=p
+ const k=Math.min(+$('k').value,p)
+ $('k').value=k
+ put('pp',p);put('nn',n);put('kk',k)
+ const sites=j=>Math.min(n+1,2*p+1-Math.ceil(p/j))
+ const s=sites(k),D=Math.min(n+1,p,k)
+ put('capValue',s);put('allValue',sites(1));put('oneValue',Math.min(n+1,Math.max(2,2*p-1)))
+ put('minimum',D===1?'1':'1 / '+D)
+ const q=Array.from({length:p},(_,i)=>i+1)
+ const tick=q.filter(x=>x===1||x===p||x===k||p<11||x%2===0)
+ let ymax=sites(p),dy=Math.max(1,Math.ceil(ymax/4)),ys=Array.from({length:1+Math.floor(ymax/dy)},(_,i)=>i*dy)
+ graph('trend',[{bar:true,values:q.map(sites),sel:k-1}],[.5,p+.5],[0,ymax*1.19+.25],tick,ys,[],T('允许的最佳拟合数 k','Maximum number of fits k'),T('测点上限随并列数变化','Site bound against the number of allowed fits'))
+ put('corner','本组数值给出 min('+ (n+1)+', '+(2*p+1)+' − '+Math.ceil(p/k)+') = '+s+'。','These settings give min('+(n+1)+', '+(2*p+1)+' − '+Math.ceil(p/k)+') = '+s+'.')
+}
+
+function draw(){[seven,trap,counts][tab]()}
+function show(i){
+ tab=i
+ for(let j=0;j<3;j++){
+  $('panel'+j).hidden=i!==j
+  $('tab'+j).setAttribute('aria-pressed',String(i===j))
+ }
+ draw()
+}
+function translate(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ put('lang','English','中文')
+ put('title','一个参数，为什么得测七处？','One parameter. Why seven sites?')
+ put('intro','假设两套理论对同一实验给出了不同的预测。你能把有限的观测时间分到不同位置，对手可以在看过你的方案后挑一个最合适的参数。你想让它最好的解释也尽量差。','Two theories predict different readings. Allocate a fixed observing time across sites. The rival gets to fit one number after seeing your plan. Your aim is to keep even the best rival explanation far from the target.')
+ const tabs=T(['少测一处','局部陷阱','测点数公式'],['Omit a site','Local trap','Site count'])
+ $('tabs').setAttribute('aria-label',T('选择实验','Choose an experiment'))
+ $('tabs').innerHTML=tabs.map((s,i)=>'<button id="tab'+i+'" aria-controls="panel'+i+'"><em>0'+(i+1)+'</em>'+s+'</button>').join('')
+ tabs.forEach((_,i)=>$('tab'+i).onclick=()=>show(i))
+ put('seven','拿走一个测点，会损失多少？','What happens if you skip a measurement site?')
+ put('sevenText','在这个构造的实验里，位置是 x，对手只能调一个数 t。用平均平方误差衡量分离度，越大越容易区分两套模型。点任意一列，去掉该处，再点一次可恢复。','In this constructed experiment x is the site and t is the rival’s only adjustable number. Larger mean squared error gives more separation. Choose a column to omit a site. Choose it again to restore all seven.')
+ put('weights','各处观测时间占比 · 按论文表格顺序','Observing time by site, in table order')
+ put('reset','恢复全部七处','Restore all seven')
+ put('benchKey','原方案','All seven')
+ put('tryKey','少测一处','One omitted')
+ put('pcap','纵轴为平均平方误差。图只放大 t 在 −1.6 到 1.6 之间的部分，允许区间是 [−2, 2]。每个圆点是一次指定检验。','Vertical axis, mean squared error. The plot shows t from −1.6 to 1.6 inside the full range [−2, 2]. Circles mark specific tests.')
+ put('sSummary','为什么重新分配时间也救不回来？','Why can’t a new allocation rescue the experiment?')
+ put('sexplain','把对手在 t = ±1 的两个误差取平均，在整个连续测量区间上都不超过 1，只有这七处正好等于 1。所以任何能达到 1 的方案只能用这七处。原方案的平均误差恰好是下式。','Average the squared errors at t = ±1. The result never exceeds 1 on the continuous site interval. Equality occurs only at these seven sites. Any design attaining 1 must stay there. The all-site allocation gives the following loss.')
+ put('proof','若要保住 1，曲线在 ±1 两处都不能向下穿过 1。由表中系数可知，两处的二阶导数之和为零。因此两处各自的一、二、三阶导数都要为零。剩下的线性方程唯一确定时间比例 1、1、2、2、1、1、2。这里的端点 a = cos(arccos(4/5)/6)。下方是本次圆点处的精确分数，去掉测点时上方把分离度上界向上取到四位小数。','To retain 1 the curve may never dip below it. The two second derivatives at ±1 sum to zero by the row identities. Thus the first three derivatives must vanish at both fits. The linear system forces weights proportional to 1, 1, 2, 2, 1, 1, 2. The endpoints are ±a with a = cos(arccos(4/5)/6). The exact test fraction is below. For an omitted site the displayed upper bound rounds up to four decimals.')
+ put('trapTitle','最低点可能还在别处','A convincing local minimum')
+ put('trapText','现在只有左右两个测点。把均分方案的一部分时间改为只测左端。每个滑块位置对应一个新的对手模型，所有这些模型的最优分配都是左右各一半。','Now there are two sites. Reassign a fraction of a balanced plan to the left site alone. Each slider setting also defines a new rival model. For each member of this family the best plan still splits time equally.')
+ put('aLabel','转成只测左端的比例 a','Fraction a reassigned to the left')
+ put('localKey','当前方案的平均平方误差','Loss of the selected plan')
+ put('optKey','最优方案保证的 8/9','Optimal guarantee, 8/9')
+ put('effTitle','当前方案的效率','Efficiency of the selected plan')
+ put('trapCap','为看清低谷，只画出 [−1.12, 1.12]，完整区间是 [−1.5, 1.5]。','The plot focuses on [−1.12, 1.12] within the full interval [−1.5, 1.5].')
+ put('aCaution','效率等于当前方案能保证的最小误差除以最优值 8/9。a 每增加一个百分点，效率恰好下降一个百分点。','Efficiency divides the minimum loss by the optimal value 8/9. Each percentage point added to a removes one percentage point of efficiency.')
+ put('trapMore','局部优化为什么会失手？','Why might local optimization miss the answer?')
+ put('trapExplain','最佳一致逼近选择 t = 0。这里它也是当前加权误差的严格局部极小点，附近怎么改动都会变差。但下面的函数还藏着更深的低谷。','Uniform approximation chooses t = 0. Here it is also a strict local minimum of the selected plan. Every small change makes the fit worse, even though a deeper valley exists.')
+ put('trapReason','左右位置分别取 x = −1 和 1，误差为 r 的平方。左端在 t = 1 的误差为零。均分方案在 t = ±1 的误差都为 8/9，且全局不会更小。因此新方案能保证的值恰好是 (1−a) × 8/9。','Use x = −1 and 1. Loss is the square of r. The left site has zero loss at t = 1. The balanced plan has minimum 8/9 at both t = ±1. So the selected plan guarantees exactly (1−a) × 8/9.')
+ put('capTitle','多少处测量才够？','How many sites can be necessary?')
+ put('capText','这里研究残差是多项式的情形。p 是 t 的最高允许次数，n 是位置 x 的最高允许次数。k 限制每套最优方案里有多少个参数值能并列达到最小误差。','Here the residual is a polynomial. The degree limits are p in the fitted parameter t and n in the site x. Every optimal design is assumed to have at most k tied values of t attaining the smallest loss.')
+ put('pLabel','参数次数 p','Degree in t, p');put('nLabel','位置次数 n','Degree in x, n');put('kLabel','并列数上限 k','Fit limit k')
+ put('capLabel','当前限制下','Selected limits')
+ put('allLabel','每套都单解','All optima regular')
+ put('oneLabel','至少一套单解','One optimum regular')
+ put('metricNote','数字都是最坏情况下必须准备的测点数。后两列分别用不同的单解条件替代 k 的限制，不叠加。','These are worst-case site counts. The last two columns replace the k constraint by separate assumptions that every optimum or at least one optimum has a unique fit. This is called regularity here.')
+ put('fitTrend','测点数随 k 的变化','Site count as k grows')
+ put('trendCap','深色柱为当前 k。位置次数较低时，点数先碰到 n + 1 的上限。','The dark bar marks the selected k. A low site degree can cap the count early at n + 1.')
+ put('minimumTitle','最坏情况下的比值 V / M','Smallest possible ratio V / M')
+ put('minNote','M 是对手先选参数、你再挑位置时的最小最大误差。V 是你先分配时间、对手再拟合时能保证的误差。这里假定 M 大于零。','M lets you choose the site after the fit. V lets the rival fit after you choose an allocation. This ratio assumes M is positive.')
+ put('formulaTitle','当前测点数怎么算','Formula for the selected site count')
+ put('formulaText','⌈p/k⌉ 表示向上取整。这是对整类问题的保证。具体仪器可能只需要更少的测点，达到最低比值的例子也可以与需要最多测点的例子不同。','The brackets round p/k up. This is a guarantee for a class of problems. A specific instrument may need fewer sites. The examples attaining the smallest ratio and the largest site count may differ.')
+ put('foot','离线数学实验 · AI 预印本 · 未经同行评审','Offline mathematics experiment · AI preprint · Not peer reviewed')
+ show(tab)
+}
+$('lang').onclick=()=>{en=!en;translate()}
+$('reset').onclick=()=>{miss=-1;seven()}
+for(const id of ['bias','p','n','k']) $(id).addEventListener('input',draw)
+window.addEventListener('resize',draw)
+initButtons();translate()
+</script>
+</body>
+</html>
