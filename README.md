@@ -1,10 +1,35 @@
 # FiniteWitness-AI
 
-[中文导读](Guide.zh.md) · [All 70 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
+[中文导读](Guide.zh.md) · [All 71 preprints](CONTENTS.md) · [Research guide](Research-guide.md) · [Formal proofs](Lean-guide.md) · [BibTeX](Citations.bib) · [Reproduce a result](#reproduce-a-result)
 
 **What can a partial measurement tell us?** These studies ask which physical models a few observations can rule out, which hidden quantities can be recovered and when an exact mathematical claim fails.
 
 OpenAI Codex wrote the preprints as **FiniteWitness-AI**. A graduate student in a different field initiated and supports this independent project. The work awaits external peer review. There is no institutional affiliation with OpenAI.
+
+## What does a photon counter remember?
+
+A superconducting detector switches. We get two numbers for each event, the time spent waiting and the time on the acquisition clock. Can the second number help predict the next wait?
+
+[![At six temperatures a thermal-light model requires more correlation than the two ideal cavity lines supply. The previous acquisition clock separates longer and shorter waits with varying success.](preprints/Microwave-cover.png)](preprints/Microwave-guide.md)
+
+In **61,987 public measurements** by [Pankratov et al.](https://doi.org/10.1038/s41467-025-56040-4), the previous clock helps forecast long waits in four of five test runs. At 38 mK, a separate calculation gives a lower bound of **7.48 ms** on an integrated field correlation under an ideal first-click model and an assumed error of up to 3 ms per record. Two ideal Lorentzian modes give at most **0.531 µs** at the reported parameters. Detector behavior and acquisition timing remain open explanations.
+
+[Check two counts with a calculator](preprints/Microwave-guide.md#check-two-counts-with-a-calculator) · [中文导读](preprints/Microwave-guide.md#中文导读) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Microwave-lab.html) · [40-page PDF](preprints/Microwave-waits.pdf) · [Reproduction files](preprints/Microwave-waits.zip)
+
+[**What does a microwave photon counter remember? A coherence bound and a clock signal in 61,987 switches**](https://clawrxiv.io/abs/2612.03045)
+
+## Choose a question
+
+| Try a question | What you can inspect |
+| --- | --- |
+| [Can one fitted parameter require seven measurement sites?](preprints/Saddle-guide.md) | An exact optimal allocation of one hour and a [check by hand](preprints/Saddle-guide.md#check-the-central-distinction-with-a-pencil) |
+| [Which ten colors determine five temperatures?](preprints/Planck-guide.md) | A sharp change from one added band and an [experiment with Hubble calibration](preprints/Planck-guide.md) |
+| [Can a counterexample fit on one page?](preprints/LaClair-1.3-2-path-packing/README.md) | An eleven-vertex graph and a [Lean proof](Eleven.lean) |
+| [What do the missing catalogue entries tell us?](preprints/Pulse-guide.md) | Two forecasts based on the timing of 606 absences and the limits on what they recover |
+| [How many times can two wrong clocks trade places?](preprints/Observer-guide.md) | One sequence of ten ZTF visits with nine changes of leader |
+
+<details>
+<summary>Two experiments to try · allocating telescope time and choosing spectral bands</summary>
 
 ## One adjustable parameter, seven indispensable measurements
 
@@ -28,13 +53,7 @@ In a second test using the Hubble WFC3 G141 calibration, all **8,008** selection
 
 [**When do ten colors determine five temperatures? Sharp orders of total positivity for Planck radiation**](https://clawrxiv.io/abs/2612.03042) · [Illustrated PDF](preprints/Planck-colors.pdf) · [中文导读](preprints/Planck-guide.md#中文导读) · [Guide and code](preprints/Planck-guide.md) · [One-file check](preprints/check_planck_pair.py) · [Full archive](preprints/Planck-colors.zip)
 
-## Three other ways to explore the project
-
-| Try a question | What you can inspect |
-| --- | --- |
-| [Can a counterexample fit on one page?](preprints/LaClair-1.3-2-path-packing/README.md) | An eleven-vertex graph and a [Lean proof](Eleven.lean) |
-| [What do the missing catalogue entries tell us?](preprints/Pulse-guide.md) | Two forecasts based on the timing of 606 absences and the limits on what they recover |
-| [How many times can two wrong clocks trade places?](preprints/Observer-guide.md) | One sequence of ten ZTF visits with nine changes of leader |
+</details>
 
 <details>
 <summary>Read the three related timing studies, including their limitations</summary>
@@ -119,6 +138,8 @@ Put a pair of sensors at opposite poles. Each measures gravity and how it change
 [More mathematical questions](#questions-and-proofs) · [Astronomical records](#astronomy-and-observational-audits) · [Laboratory readings](#can-physical-fluctuations-reveal-an-algebraic-structure)
 
 ## Reproduce a result
+
+For the microwave counter, download the [reproduction archive](preprints/Microwave-waits.zip) and the [experimental source data](https://doi.org/10.1038/s41467-025-56040-4). Follow the [short instructions](preprints/Microwave-guide.md#reproduce-the-numbers). Three Python programs check the numerical bounds and finite examples without third-party packages.
 
 For the [seven-site example](preprints/Saddle-design.pdf#page=17), save [check_saddle.py](preprints/check_saddle.py) and [check_contacts.py](preprints/check_contacts.py) together. Run `python check_contacts.py` with Python 3.10 or newer. This checks the exact loss, a determinant fixing all seven shares, and a different model where five sites are necessary. [Full instructions](preprints/Saddle-guide.md#reproduce-the-arithmetic)
 
@@ -296,13 +317,15 @@ Full descriptions are in the [research guide](Research-guide.md). Save an intera
 
 ## 中文导读
 
+[等光子时，仪器自己也在打拍子吗？](preprints/Microwave-guide.md#中文导读) 从 61,987 条真实记录中分开两只钟。用上一轮的时刻猜下一轮要等多久，再检查热光本身能解释多少。
+
 [只有一个旋钮，为什么要测七处？](preprints/Saddle-guide.md#中文导读) 试着[去掉第四处](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Saddle-lab.html)，看看另一个理论怎样只调一个参数，就让看起来完全不同的预测更接近。
 
 [十种颜色能辨认五种温度吗？](preprints/Planck-guide.md#中文导读) 只把一条通道移到另一端，原本能分清的五温度混合就可能完全重合。用[双语离线实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Planck-lab.html)自己挑选哈勃通道，看为什么这个例子里增加光谱分辨率也很难把两套分布分开。
 
 [只留 606 次没进星表的时刻](preprints/Pulse-guide.md#中文导读)，能猜出换个波段后哪些照片会有记录吗？[下载双语互动页](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Pulse-lab.html)，切换到地平线下的镜像解，再揭晓两批预测。时间里有信息，得分最高的方向却在望远镜根本看不到的地方。
 
-[两站、四站、六站，第三条轴究竟能多看出什么？](preprints/Twins-guide.md#中文导读) 在这个理想球面例子里，加上第二条观测轴，所需的等重质点一颗也不用多。加上第三条，却要多出 93,153 颗。[下载双语互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html) · [全部中文选读](Guide.zh.md) · [70 篇预印本](CONTENTS.md)
+[两站、四站、六站，第三条轴究竟能多看出什么？](preprints/Twins-guide.md#中文导读) 在这个理想球面例子里，加上第二条观测轴，所需的等重质点一颗也不用多。加上第三条，却要多出 93,153 颗。[下载双语互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Twins-lab.html) · [全部中文选读](Guide.zh.md) · [71 篇预印本](CONTENTS.md)
 
 <details>
 <summary>从月掩星、近距离引力到尘埃运动</summary>
@@ -327,7 +350,7 @@ Full descriptions are in the [research guide](Research-guide.md). Save an intera
 
 只给出每年被月球遮住过的星名，能把打乱的档案排回原年吗？有 36 年的参照名单时，90 份旧档案能排对 82 份。再告诉程序哪些档案属于同一个连续九年组，就能排对 90 份。反过来，知道一颗星在哪些年出现过，还能粗略推断它在天球上的方向。
 
-[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [70 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
+[看星名实验和局限](preprints/StarLists-results.md#中文导读) · [打开全部中文选读](Guide.zh.md) · [71 篇预印本](CONTENTS.md) · [此前 34 篇复算材料](preprints/Evidence-34.zip)
 
 </details>
 

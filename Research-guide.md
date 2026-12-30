@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 70 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 71 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Live waiting times and the acquisition clock
+
+[What does a microwave photon counter remember?](https://clawrxiv.io/abs/2612.03045) compares the discrepancy from every exponential distribution with an integral of the envelope of field correlation. In [Theorem 1](preprints/Microwave-waits.pdf#page=5) the same Gaussian field evolves through arbitrary predictable blind periods. Sorting the retained points after deleting all but one point per cycle of a permutation supplies a factorial ratio essential to the bound. A [second expansion](preprints/Microwave-waits.pdf#page=19) treats exponential envelopes.
+
+A conditional equilibrium assumption leads to a [different lower bound](preprints/Microwave-waits.pdf#page=30) on variation in the probability of a long wait. The [five-file forecast](preprints/Microwave-waits.pdf#page=25) uses a clock feature near 102.399 Hz from a pilot run. Earlier marginal and serial summaries were known. The timing model is an assumption, and the origin of the clock signal is open.
+
+[Experimental source](https://doi.org/10.1038/s41467-025-56040-4) · [Reproduction guide](preprints/Microwave-guide.md) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Microwave-lab.html) · [Archive](preprints/Microwave-waits.zip) · [Scope of formal proof](Lean-guide.md#waiting-times-and-permutation-cycles)
 
 ## Sharp limits for T-optimal design
 
@@ -340,7 +348,7 @@ python check_fano.py
 
 ## 中文导读
 
-[从哪里开始读](Guide.zh.md) · [70 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
+[从哪里开始读](Guide.zh.md) · [71 篇预印本](CONTENTS.md) · [此前 34 篇的复算材料](preprints/Evidence-34.zip)
 
 一张表只缺几个数，小块上的误差还管得住整张表吗？先试[十个格子的例子](preprints/Missing-rates.pdf)，再看[完整表格的精确界限](preprints/Ray-bounds.pdf)。想看观测实验，可以从[一次猜错的日期](preprints/Tidal-clock.pdf#page=25)读起。
 

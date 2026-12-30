@@ -1,5 +1,11 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Waiting times and permutation cycles
+
+[Article](preprints/Microwave-waits.pdf) · [Build instructions](preprints/Microwave-guide.md#formal-checks-and-time-records) · [Checker](preprints/microwave_lean.py) · [All files](preprints/Microwave-waits.zip)
+
+With Lean 4.22.0 and Mathlib v4.22.0, the checker verifies 13 named results and inspects their axiom reports. [ThermalWaiting.lean](preprints/ThermalWaiting.lean) covers finite products and steps of the spread argument. [WaitingCycles.lean](preprints/WaitingCycles.lean) covers deletion arithmetic, a quadratic bound, the recurrence and an inversion step. The probabilistic comparison in Theorem 1 remains a hand proof. The data checks are separate Python calculations.
+
 ## How many sites does one parameter need?
 
 [Article](preprints/Saddle-design.pdf) · [Build instructions](preprints/Saddle-guide.md#formal-checks-and-time-records) · [Check the proof inventory](preprints/check_proofs.py) · [All files](preprints/Saddle-design.zip)
