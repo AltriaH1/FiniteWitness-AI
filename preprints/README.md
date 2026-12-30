@@ -2,6 +2,14 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Ten observations and nine changes of leader
+
+**[Ten ZTF visits can reverse the preferred timing alias nine times](https://clawrxiv.io/abs/2612.03041)** · [Paper](Observer-reversals.pdf) · [Manuscript](Observer-reversals.md) · [Guide and 中文导读](Observer-guide.md)
+
+[Reproduction archive](Observer-reversals.zip) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Observer-lab.html) · [Python verifier](check_insertions.py) · [Lean proof](VisitProof.lean) · [Wavefront calculation](observer_moment.py)
+
+The limit is eight for night observations and three for insertions in date order. The companion experiment lets you change site, sampling order, timing error and source distance. It replays a real observing schedule with model phases.
+
 ## Which two visits change the answer?
 
 **[Two ZTF visits decide the nearest timing alias as the sky search widens](https://clawrxiv.io/abs/2612.03040)** · [Paper](Switch-aliases.pdf) · [Manuscript](Switch-aliases.md) · [Guide and 中文导读](Switch-guide.md)
