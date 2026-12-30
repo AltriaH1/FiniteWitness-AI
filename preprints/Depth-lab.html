@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Which integer wins? · Hilbert depth · FiniteWitness-AI</title>
+<style>
+:root{color-scheme:light;--paper:#f5f4ef;--bg:#fffefa;--ink:#142c43;--soft:#475e6e;--line:#cad6d8;--accent:#00685e;--tint:#e0f2ec;--rust:#ac401e;--warm:#ffeddf;--blue:#355b9a;--grid:#e7eced;--serif:Georgia,'Songti SC','Source Han Serif SC','SimSun',serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#101d26;--bg:#152735;--ink:#eff3ee;--line:#395263;--soft:#c1d1d8;--accent:#74dfc7;--tint:#19403c;--rust:#ffad87;--warm:#482e25;--blue:#98bdfb;--grid:#253d4d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:auto;padding:20px 0 30px}
+header,footer,.row,.tags,nav,.band,.tools,.across{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.across{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:0 0 14px}
+footer{color:var(--soft);font-size:13px;margin-top:16px}
+.badge,.eyebrow{font-size:12px;font-weight:720;letter-spacing:.105em;text-transform:uppercase;color:var(--accent)}
+.badge{display:flex;align-items:center;gap:10px;letter-spacing:.08em}
+.seal{width:24px;height:24px;color:var(--accent)}
+button,input{font:inherit;line-height:1.35;color:var(--ink);max-width:100%}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:8px 14px;border-radius:7px;font-size:14px;font-weight:630;min-height:39px}
+button:hover{color:var(--accent);border-color:var(--accent)}
+button[aria-pressed=true],button.action{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input[type=number],input[type=text]{font-weight:650;background:var(--paper);border:1px solid var(--line);padding:8px 9px;min-width:0;border-radius:6px}
+input[type=number]{width:7em}
+input[type=text]{flex:1 1 130px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 0;min-height:29px;cursor:pointer}
+#lang{border-radius:20px;min-height:32px;padding:5px 14px}
+nav{gap:6px;margin:20px 0 24px;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{text-align:left;background:transparent;border-width:0 0 2px;border-radius:0;padding:10px 5px 13px;color:var(--soft);font-size:15.5px}
+nav button[aria-pressed=true]{background:transparent;color:var(--accent);border-color:var(--accent)}
+.idx{font:italic 1.1em var(--serif);margin-right:9px}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(28px,4.4vw,48px)/1.14 var(--serif);letter-spacing:-.025em;text-wrap:balance;margin:10px 0}
+:lang(zh) h1,:lang(zh) h2{letter-spacing:.015em;line-height:1.32}
+h2{font:600 clamp(20px,2vw,23px)/1.28 var(--serif)}
+h3,label{font-weight:680;font-size:14px}
+p{overflow-wrap:anywhere}
+.intro{max-width:875px;font-size:16.5px;color:var(--soft)}
+#sheet{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:clamp(17px,3vw,32px);margin-top:22px;box-shadow:0 8px 22px #14354a05}
+.tools{gap:9px;align-items:center}
+#controls{display:flex;align-items:flex-end;justify-content:space-between;gap:17px;flex-wrap:wrap;padding-bottom:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.wide{flex:1 1 250px}
+.tags{gap:6px}
+.tags button{padding:7px 12px;min-height:36px;font-weight:610}
+.high{color:var(--rust)}
+.key{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 19px;padding:16px 0;gap:12px;border-block:1px solid var(--line)}
+.metric{min-width:0;padding-right:6px}
+.metric+.metric{border-left:1px solid var(--line);padding-left:clamp(12px,2.8vw,30px)}
+.value{font:600 clamp(25px,3.2vw,38px)/1.27 var(--serif);font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere}
+.small,figcaption{font-size:13.5px;line-height:1.48;color:var(--soft);overflow-wrap:anywhere}
+figure{margin:0;padding:0}
+.chart{width:100%;display:block;overflow:visible}
+svg text{font:13px/1.1 system-ui,"Microsoft YaHei",sans-serif;fill:var(--soft)}
+svg text.mark{font-weight:700;fill:var(--ink)}
+.band{background:var(--tint);color:var(--accent);border-radius:8px;padding:15px 18px;margin:18px 0;gap:12px;justify-content:space-between}
+.band p{flex:1 1 315px}
+.band.fail{color:var(--rust);background:var(--warm)}
+#readout{min-width:0}
+#readout .row{gap:7px}
+#extra{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+h2+.small,h3+.small{margin-top:5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--grid);text-align:right;overflow-wrap:anywhere}
+th{text-align:left;color:var(--soft);font-weight:560}
+td:last-child{font-weight:720}
+tr:last-child td,tr:last-child th{border:none}
+blockquote{margin:20px 0 0;border-left:3px solid var(--accent);padding-left:15px;font-size:15px;color:var(--soft)}
+#notice{font-weight:680;color:var(--rust);margin-bottom:5px}
+#notice:empty,[hidden]{display:none!important}
+.center{text-align:center}
+@media(max-width:730px){
+main{width:94%;padding-top:14px}
+nav{grid-template-columns:1fr 1fr;gap:0 10px;margin:12px 0 17px}
+nav button{padding:8px 2px;font-size:14px}
+h1{margin:8px 0 10px}
+body,.intro{font-size:15px}
+#sheet{padding:16px;margin-top:17px}
+.grid{display:block}
+.grid>*+*{margin-top:15px}
+.metric+.metric{padding-left:9px}
+.stats{gap:4px}
+.small,figcaption{font-size:13px}
+.tags button,button{padding:7px 9px}
+.tools{gap:6px}
+.band{padding:12px}
+}
+@media(max-width:475px){
+.stats{display:flex;flex-direction:column;gap:8px;padding:12px 0}
+.metric,.metric+.metric{display:flex;align-items:center;justify-content:space-between;border:none;padding:0;gap:10px}
+.metric .small{flex:1 1 70px}
+.metric .value{text-align:right;font-size:24px}
+.idx{margin-right:5px}
+.badge{font-size:11px}
+#sheet{padding:13px}
+#controls{gap:12px}
+#lang{font-size:13px}
+table{font-size:13.5px}
+td,th{padding:7px 3px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="badge"><svg class="seal" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 23h6v-8h6V8h6V3h6M2 26L26 2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>FiniteWitness-AI</span></div><button id="lang"></button></header>
+<nav id="tabs"></nav>
+<div class="eyebrow" id="part"></div>
+<h1 id="title"></h1>
+<p class="intro" id="lead"></p>
+<section id="sheet" aria-labelledby="title">
+<div id="controls"></div><div id="notice" role="alert"></div>
+<div id="readout" aria-live="polite" aria-atomic="true"></div>
+<div id="extra"></div>
+</section>
+<blockquote id="explain"></blockquote>
+<footer><span id="foot"></span><span>FiniteWitness-AI · 2026</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let zh=navigator.language.toLowerCase().startsWith('zh'),tab=0;
+const T=(en,cn)=>zh?cn:en;
+const put=(id,s)=>{$(id).innerHTML=s};
+const num=(id,lo,hi,fallback)=>{let a=$(id),v=a.value===''?fallback:Math.round(+a.value);v=Math.min(hi,Math.max(lo,v));a.value=v;return v};
+const nfmt=n=>n.toLocaleString('en-US');
+function metric(label,v,style=''){return '<div class="metric"><div class="small">'+label+'</div><div class="value '+style+'">'+v+'</div></div>'}
+const stats=(...x)=>'<div class="stats">'+x.join('')+'</div>';
+const verdict=(ok,html,tool='')=>'<div class="band'+(ok?'':' fail')+'"><p>'+html+'</p>'+tool+'</div>';
+function field(id,label,v,min,max){
+ return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="number" min="'+min+'" max="'+max+'" value="'+v+'" step="1"></div>'
+}
+function presets(id,a){
+ return '<div class="tags">'+a.map((v,i)=>'<button type="button" id="'+id+i+'">'+v+'</button>').join('')+'</div>'
+}
+function svg(W,H,label,inside){
+ return '<svg class="chart" role="img" aria-label="'+label+'" viewBox="0 0 '+W+' '+H+'">'+inside+'</svg>'
+}
+function line(x,y,u,v,c='--line',t=1,d=''){return '<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="var('+c+')" stroke-width="'+t+'" stroke-dasharray="'+d+'"/>'}
+function rect(x,y,w,h,c,r=0){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="var('+c+')"/>'}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="var(--bg)" stroke-width="1.6" fill="var('+c+')"/>'}
+function ink(x,y,s,anchor='middle',hi=false){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+(hi?'mark':'')+'">'+s+'</text>'}
+const W=()=>Math.max(248,$('readout').clientWidth);
+const Z={n:116,plus:false,parts:[2,2,2,2],j:0,N:64,m:26,l:3,q:248,h:16,z:2};
+const A0=18170070375845955928222797738n,den=10n**28n,del=7755843125125070493606040n;
+const binom=(n,r)=>{
+ if(n<r||r<0)return 0n;
+ let v=1n;r=Math.min(r,n-r);
+ for(let i=1;i<=r;i++)v=v*BigInt(n+1-i)/BigInt(i);
+ return v
+};
+const memo=new Map();
+function scan(n,b){
+ const key=n*100000+b;
+ if(memo.has(key))return memo.get(key);
+ let tests=0,neg=0,first=0,end=0;
+ if(!b){tests=neg=Math.ceil(n/2);first=1;end=2*tests-1}
+ else{
+ let A=binom(n+b-2,b-1),B=1n,C=1n;
+ for(let k=1;k<=n-b;k++){
+  A=A*BigInt(n+b+k-2)/BigInt(n+k-1);
+  B=B*BigInt(b+k-1)/BigInt(k);
+  C=C*BigInt(n-b+1-k)/BigInt(k);
+  if(k%2){tests++;if(A<B+C){if(!neg)first=k;neg++;end=k}}
+ }}
+ const result={tests,neg,first,end};
+ if(memo.size>90)memo.clear();
+ memo.set(key,result);
+ return result
+}
+function forecast(n){
+ let f=A0*BigInt(n),top=Number(f/den)-1;
+ if((f+BigInt(n))/den!==f/den)throw Error('slope precision');
+ let phase=Number(f%den)/Number(den);
+ let middle=2*n-1-top;
+ let exact=top-Number(scan(n,middle).neg>0);
+ let t=.88315748136308254,z=t-.5,c=.1829929624154044072,D=Math.log((1+t)/(1-t));
+ let bare=(Number(del)/1e25-phase)*D;
+ const L=(a,h)=>(h*(h+1)+1/6)/(2*a),s=phase;
+ const Q=h=>L(1-c,-s)-L(z,h)-L(1-c-z,-s-h)-L(1+c+z,s+h-2)+L(c,s-1)+L(1+z,h-1);
+ let K=Q(0)-(Q(-1)+Q(1))/2,v=(Q(1)-Q(-1))/(4*K);
+ let target=n*z+v,odd=2*Math.floor(target/2)+1;
+ let corrected=bare+Q(odd-n*z)/n;
+ return {phase,exact,top,bare,corrected,odd}
+}
+
+function dialControls(){
+ const sizes=[12,116,1739,3209,11876];
+ put('controls',field('n',T('Size n · 2 to 26,384','规模 n · 2 至 26,384'),Z.n,2,26384)+
+ '<div class="field"><h3>'+T('A typical size, then four surprising cases','一个普通例子和四个例外')+'</h3>'+presets('pick',sizes.map(nfmt))+'</div>');
+ const choose=n=>{Z.n=n;Z.plus=false;$('n').value=n;dial()};
+ $('n').onchange=()=>choose(num('n',2,26384,Z.n));
+ sizes.forEach((n,i)=>$('pick'+i).onclick=()=>choose(n))
+}
+function dial(){
+ const {n,plus}=Z, {phase,exact,top,bare,corrected,odd}=forecast(n);
+ const limit=Number(del)/1e25, exp=top-Number(bare>0),refined=top-Number(corrected>0);
+ let depth=exact+Number(plus), f=scan(n,2*n-1-depth);
+ const w=W(),x=t=>12+t*(w-24),j=x(phase),q=x(limit);
+ let plot=rect(12,41,q-12,29,'--tint',4)+rect(q,41,w-q-12,29,'--warm',4);
+ plot+=ink(x(limit/2),61,nfmt(top-1),'middle',true)+ink((q+w-12)/2,61,nfmt(top),'middle',true);
+ plot+=line(q,33,q,82,'--ink',1.4,'4 3')+ink(q,99,'δ ≈ 0.775584');
+ plot+=line(j,25,j,39,'--blue',2.8)+line(j,69,j,78,'--blue',2.8)+dot(j,41,6,'--blue');
+ plot+=ink(Math.max(58,Math.min(w-58,j)),18,phase.toFixed(8),'middle',true)+ink(12,96,'0','start')+ink(w-12,96,'1','end');
+ const msg=bare>0?T('Below the boundary the first rule picks the smaller integer.','在分界线下方，第一条规则选择小整数。'):T('Above the boundary the first rule picks the larger integer.','在分界线上方，第一条规则选择大整数。');
+ function ruleRow(title,k){
+ return '<tr><th scope="row">'+title+'</th><td>'+nfmt(k)+'</td><td class="'+(k===exact?'key':'high')+'">'+(k===exact?T('Hit','命中'):T('Miss','失误'))+'</td></tr>'
+ }
+ let toggle='<button id="higher">'+(plus?T('Return to the maximum','回到最大可行值'):T('Raise the depth by 1','把深度加一'))+'</button>';
+ const v=f.neg?T('At depth <b>'+nfmt(depth)+'</b>, <b>'+nfmt(f.neg)+'</b> coefficients are negative. The first is at k = '+nfmt(f.first)+' (degree '+nfmt(n-1+f.first)+').','深度取 <b>'+nfmt(depth)+'</b> 时，出现 <b>'+nfmt(f.neg)+'</b> 个负系数。第一个出现在 k = '+nfmt(f.first)+'，即 '+nfmt(n-1+f.first)+' 次项。'):
+ T('At depth <b>'+nfmt(depth)+'</b>, all '+nfmt(f.tests)+' potentially obstructing coefficients pass. Every other degree passes by the formula.','深度取 <b>'+nfmt(depth)+'</b> 时，'+nfmt(f.tests)+' 个可能出错的系数全部通过。其余各次由公式保证。');
+ put('readout',stats(metric(T('Two candidates','两个候选值'),nfmt(top-1)+' / '+nfmt(top)),metric(T('Exact depth','精确深度'),nfmt(exact),'key'),metric(T('Phase','相位'),phase.toFixed(6)))+
+ '<figure><h2>'+T('The fractional part of αn','αn 的小数部分')+'</h2>'+svg(w,113,T('Phase and limiting threshold','相位与极限分界线'),plot)+
+ '<figcaption>'+msg+' '+T('Blue marks this size. The dashed line is the limiting boundary.','蓝色标出当前规模，虚线是极限分界。')+'</figcaption></figure>'+
+ verdict(!f.neg,v,toggle));
+ $('higher').onclick=()=>{Z.plus=!Z.plus;dial();$('higher').focus({preventScroll:true})};
+ put('extra','<div class="grid"><div><h2>'+T('Two forecasts','两种预测')+'</h2><table><tbody>'+
+ ruleRow(T('Phase alone','只看相位'),exp)+ruleRow(T('Odd-degree correction','加入奇数修正'),refined)+'</tbody></table></div><div><h3>'+
+ (exp!==exact?T('The first rule misses here','这里第一条规则猜错了'):T('A moving boundary','分界线会移动'))+'</h3><p class="small">'+
+ T('Only odd indices k can block the trial. The second forecast shifts the boundary by the distance to the nearest odd index in a continuous approximation. Both forecasts can be tested against exact integers.','只有奇数下标 k 可能造成失败。第二条规则根据连续近似的峰顶离最近奇数有多远来调整分界。两种预测都可以和精确整数运算核对。')+'</p></div></div>')
+}
+function reflectControls(){
+ put('controls','<div class="field wide"><label for="parts">'+T('Block sizes · up to 12 blocks, total ≤ 96','每组大小 · 最多 12 组，总数不超过 96')+'</label><div class="tools"><input id="parts" type="text" value="'+Z.parts.join(' ')+'"><button class="action" id="apply">'+T('Apply','计算')+'</button></div></div>'+
+ presets('groups',['2, 2, 2, 2','3, 5, 8','4, 7, 11, 14'])+
+ '<div class="field wide"><label for="digit">'+T('Move the mirror pair','移动镜像配对')+'</label><input id="digit" type="range" min="0" max="0" value="0"></div>');
+ const select=()=>{
+ const input=$('parts').value.trim(),parts=input.split(/[,\s，、]+/).map(Number);
+ if(input.length>128||!/^[0-9,\s，、]+$/.test(input)||parts.length>12||parts.some(s=>!Number.isInteger(s)||s<1)||parts.reduce((x,y)=>x+y)>96){
+ $('notice').textContent=T('Use 1 to 12 positive integers totaling at most 96. The last valid result stays below.','请输入 1 至 12 个正整数，总数不超过 96。下方保留上一次有效结果。');return
+ }
+ put('notice','');Z.parts=parts;Z.j=0;reflect()
+ };
+ $('apply').onclick=select;
+ $('parts').onkeydown=e=>{if(e.key==='Enter')select()};
+ for(let i=0;i<3;i++)$('groups'+i).onclick=()=>{$('parts').value=$('groups'+i).textContent;select()};
+ $('digit').oninput=()=>{Z.j=+$('digit').value;reflect()}
+}
+function digits(parts){
+ let a=[1n];
+ for(let r of parts){
+  let b=Array(a.length+r-1).fill(0n);
+  for(let i=0;i<a.length;i++)for(let j=0;j<r;j++)b[i+j]+=a[i];
+  a=b
+ }
+ return a
+}
+function reflect(){
+ const {parts,j}=Z, r=parts.length, N=parts.reduce((x,y)=>x+y),D=N-r,d=Math.floor((N+r)/2),a=digits(parts),p=a.reduce((x,y)=>x+y),bad=BigInt(2*(N-d-1)-D)*p/2n;
+ $('digit').max=D;$('digit').value=j;
+ let w=W(),x=i=>10+(i+.5)*(w-20)/(D+1),bw=(w-20)/(D+1),v=Math.max(...a.map(Number)),g=line(10,152,w-10,152);
+ for(let i=0;i<=D;i++){
+   let h=125*Number(a[i])/v, b=Math.max(1,Math.min(72,bw*.85));
+   g+=rect(x(i)-b/2,152-h,b,h,i===j?'--accent':i===D-j?'--rust':'--line',Math.min(b/8,3));
+   if(i===j||i===D-j||i===0||i===D){
+    if(i===j||i===D-j)g+=dot(x(i),146-h,4.8,i===j?'--accent':'--rust');
+    if(D<=12||i===0||i===D)g+=ink(x(i),173,i)
+   }
+ }
+ put('readout',stats(metric(T('Total variables N','变量总数 N'),N),metric(T('Depth ⌊(N + r)/2⌋','深度 ⌊(N + r)/2⌋'),d,'key'),metric(T('Separate blocks only','逐组计算的下界'),parts.reduce((x,y)=>x+Math.ceil(y/2),0)))+
+ '<h2>'+T('Digit sums have a mirror','数字和的镜像')+'</h2><figure>'+svg(w,186,T('Number of digit choices at each sum','每种数字和的选法数'),g)+
+ '<figcaption>'+T('From a block of size b, choose a digit from 0 to b − 1. Each bar counts the choices giving this sum.','大小为 b 的组里选一个数字，范围从 0 到 b − 1。每根柱子表示得到相应总和的选法数。')+'</figcaption></figure>'+
+ verdict(true,T('Sums <b>'+j+'</b> and <b>'+(D-j)+'</b> both occur <b>'+nfmt(a[j])+'</b> times. Reflect every digit to match one sum with the other.','总和 <b>'+j+'</b> 和 <b>'+(D-j)+'</b> 都有 <b>'+nfmt(a[j])+'</b> 种选法。把每个数字都换成它在本组的镜像，两个和就能一一配对。')));
+ put('extra','<div class="grid"><div><h2>'+T('Why this is enough','为什么足够')+'</h2><p class="small">'+T('Take p = 1 − X. At this depth the paired terms have the form p⁻ˢ and p⁻ᵘ with s = '+(N-d-Math.min(j,D-j))+' and u = '+(N-d-Math.max(j,D-j))+'. Since s ≥ |u|, the first term covers every possible negative coefficient of the second.','令 p = 1 − X。当前两项形如 p⁻ˢ 和 p⁻ᵘ，其中 s = '+(N-d-Math.min(j,D-j))+'，u = '+(N-d-Math.max(j,D-j))+'。由于 s ≥ |u|，第一项在每一阶都足以抵消第二项可能出现的负数。')+'</p></div><div><h3>'+T('Raise depth by one','再加一会怎样')+'</h3><p class="small">'+T('At depth '+(d+1)+', the coefficient of degree '+(r+1)+' is <b class="high">'+nfmt(bad)+'</b>. One negative coefficient rules out this depth and all larger ones.','取深度 '+(d+1)+' 时，'+(r+1)+' 次项的系数为 <b class="high">'+nfmt(bad)+'</b>。只要一个系数为负，这个深度和更大的深度就全部被排除了。')+'</p></div></div>')
+}
+
+const tri=[[1n]];
+function C(n,j){
+ if(n<j||j<0)return 0n;
+ for(let i=tri.length;i<=n;i++){
+   let row=[1n];for(let k=1;k<i;k++)row.push(tri[i-1][k]+tri[i-1][k-1]);row.push(1n);tri.push(row)
+ }
+ return tri[n][j]
+}
+function series(n,m,an=1,am=1){
+ let a=1,b=n+1;
+ while(a+1<b){
+   let d=(a+b)>>1,ok=true;
+   for(let j=2;j<=d;j+=2){
+     let f=an===1?C(n-d+j-1,j):BigInt(an)*C(n-d+j-1,j);
+     let v=m>d?C(m-d+j-1,j):C(d-m,j);
+     if(f+BigInt(am)*v<BigInt(an+am-1)*C(d,j)){ok=false;break}
+   }
+   if(ok)a=d;else b=d
+ }
+ return a
+}
+function interval(n,l){
+ let d=Math.ceil(n/2)+l,L=d+1,R=d,i=0,k=0;
+ for(let j=2;j<=2*l;j+=2){
+  let gap=C(d,j)-C(n-d+j-1,j),v=j;
+  while(C(v,j)<gap)v++;
+  if(d-v+1<=L){L=d-v+1;i=j}
+  if(d+v-j>=R){R=d+v-j;k=j}
+ }
+ return [L,R,i,k]
+}
+function staircase(a,idx,target,first,last,axis){
+ const w=W(),lo=Math.min(...a,target),hi=Math.max(...a,target),pad=38,b=(w-pad-9)/a.length;
+ const x=i=>pad+(i-.5)*b, y=v=>162-119*(v-lo)/(hi-lo||1);
+ let g='';
+ if(first<=last)g+=rect(x(first)-b/2,20,b*(last+1-first),157,'--warm',3);
+ for(let v of new Set([lo,hi,target])){
+  if(v!==target&&Math.abs(y(v)-y(target))<18)continue;
+  g+=line(pad,y(v),w-9,y(v),v===target?'--rust':'--line',1.4,v===target?'5 4':'')+ink(pad-7,y(v)+5,v,'end',v===target)
+ }
+ let points='';
+ a.forEach((v,t)=>{points+=(x(t+1)-b/2)+','+y(v)+' '+(x(t+1)+b/2)+','+y(v)+' '});
+ g+='<polyline fill="none" stroke="var(--accent)" stroke-linejoin="round" stroke-width="2.8" points="'+points+'"/>';
+ g+=line(x(idx),y(a[idx-1]),x(idx),180,'--blue',1.4,'3 3')+dot(x(idx),y(a[idx-1]),6.5,'--blue');
+ const labels=[];
+ for(let i of [idx,1,a.length,Math.round(a.length/2),first,last]){
+  if(i>=1&&i<=a.length&&!labels.some(u=>Math.abs(x(u)-x(i))<36)){
+    labels.push(i);g+=ink(x(i),198,i,'middle',i===idx)
+  }
+ }
+ return svg(w+10,208,axis,g)
+}
+let histKey=0,gs=[];
+function graphControls(){
+ put('controls','<div class="tools">'+field('large',T('Larger n','大组 n'),Z.N,2,180)+field('step',T('Extra ℓ','提升 ℓ'),Z.l,1,Math.floor(Z.N/2))+'</div>'+
+ '<div class="field wide"><label for="little" id="littleLabel"></label><input id="little" type="range" min="1"></div>'+presets('pair',['64 / 3','96 / 1','120 / 5']));
+ function choose(n,l){
+  Z.N=n;Z.l=Math.min(l,Math.floor(n/2));Z.m=Math.min(Z.m,n);
+  $('large').value=n;$('step').max=Math.floor(n/2);$('step').value=Z.l;
+  graph()
+ }
+ $('large').onchange=()=>choose(num('large',2,180,Z.N),Z.l);
+ $('step').onchange=()=>choose(Z.N,num('step',1,Math.floor(Z.N/2),Z.l));
+ $('little').oninput=()=>{Z.m=+$('little').value;graph()};
+ [[64,3],[96,1],[120,5]].forEach(([n,l],i)=>$('pair'+i).onclick=()=>choose(n,l))
+}
+function graph(){
+ let {N:n,m,l}=Z,d=Math.ceil(n/2)+l;
+ $('little').max=n;$('little').value=m;$('littleLabel').textContent=T('Smaller part m = ','小组 m = ')+m;
+ if(histKey!==n){gs=Array.from({length:n},(_,i)=>series(n,i+1));histKey=n}
+ const [L,R,i,k]=interval(n,l),x=Math.max(1,L),y=Math.min(n,R),pass=gs[m-1]>=d;
+ put('readout',stats(metric(T('Depth target','目标深度'),d),metric(T('Actual depth','实际深度'),gs[m-1],pass?'key':'high'),metric(T('Excluded m','排除的 m'),x+' – '+y,'high'))+
+ '<h2>'+T('A single forbidden interval','只有一段禁区')+'</h2><figure>'+staircase(gs,m,d,x,y,T('Depth by smaller part size','深度随小组大小的变化'))+
+ '<figcaption>'+T('Move m along the horizontal axis. The dashed line is the target. The shaded interval marks every smaller part that fails.','拖动 m 沿横轴移动。虚线是目标深度，底色标出达不到目标的所有小组大小。')+'</figcaption></figure>'+
+ verdict(pass,T('At <b>m = '+m+'</b> this graph '+(pass?'reaches':'falls short of')+' the target. <b>'+(y-x+1)+'</b> of '+n+' possible smaller parts are excluded.','当 <b>m = '+m+'</b> 时，这个图'+(pass?'能达到':'达不到')+'目标。总计 '+n+' 种小组大小中，有 <b>'+(y-x+1)+'</b> 种被排除。')));
+ put('extra','<div class="grid"><div><h3>'+T('Which degrees set the edges?','两端由哪几次项控制？')+'</h3><p class="small">'+T('The full integer interval runs from '+L+' to '+R+', before clipping to 1 through '+n+'. Its left and right endpoints are set by j = '+i+' and j = '+k+' respectively.','截取到 1 至 '+n+' 之前，完整整数区间从 '+L+' 至 '+R+'。左端由 j = '+i+' 决定，右端由 j = '+k+' 决定。')+'</p></div>'+
+ '<div><h3>'+T('Why one interval?','为什么没有断点？')+'</h3><p class="small">'+T('Each relevant even degree rules out an interval containing m = '+d+'. Their union stays connected. The step curve is computed separately from the coefficients.','每个相关的偶数次项都排除一个包含 m = '+d+' 的区间。它们有公共点，合并后仍是一段。阶梯线则另外从系数直接计算。')+'</p></div></div>')
+}
+let mixKey=0,mix=[];
+function rigidControls(){
+ put('controls','<div class="tools">'+field('long',T('Largest n','最大组 n'),Z.q,2,360)+field('count',T('Parts h','组数 h'),Z.h,2,36)+'</div>'+
+ '<div class="field wide"><label for="mult" id="mc"></label><input id="mult" type="range" min="1"></div>'+presets('mix',['248 / 16','138 / 12','96 / 3']));
+ function choose(n,h,z){
+  Z.q=n;Z.h=h;Z.z=Math.min(z,h);$('long').value=n;$('count').value=h;rigid()
+ }
+ $('long').onchange=()=>choose(num('long',2,360,Z.q),Z.h,Z.z);
+ $('count').onchange=()=>choose(Z.q,num('count',2,36,Z.h),Z.z);
+ $('mult').oninput=()=>{Z.z=+$('mult').value;rigid()};
+ [[248,16,2],[138,12,2],[96,3,1]].forEach((u,i)=>$('mix'+i).onclick=()=>choose(...u))
+}
+function rigid(){
+ let {q:n,h,z}=Z;
+ $('mult').max=h;$('mult').value=z;$('mc').textContent=T('Large parts z = ','取最大值的组数 z = ')+z;
+ if(n*100+h!==mixKey){
+   mix=Array.from({length:h},(_,i)=>series(n,1,i+1,h-i-1));mixKey=n*100+h
+ }
+ const M=Math.max(...mix),J=2*(M-Math.ceil(n/2)),eq=J>0&&M===h*J;
+ const winners=mix.map((v,i)=>v===M?i+1:0).filter(Boolean),unique=eq&&winners.length===1;
+ let m=1;while(m<n&&(n-m)*(n-m-1)>=(h-1)*m*(m+1))m++;
+ const ok=mix[z-1]===M;
+ let fact=unique?T('<b>The entire partition is forced.</b> Among all partitions with these n and h, the only way to get depth '+M+' is to take '+winners[0]+' parts of size '+n+' and '+(h-winners[0])+' singletons, up to order.','<b>整个分组被唯一确定。</b> 固定 n 和 h，要达到深度 '+M+'，只能有 '+winners[0]+' 组取 '+n+'，另 '+(h-winners[0])+' 组取 1，顺序无关。'):
+ T('Among mixtures of the two endpoint sizes, the winning counts of large parts are <b>'+winners.join(', ')+'</b>. '+(eq?'The bound forces every part to be an endpoint.':'This test does not decide uniqueness over all partitions.'),'只用两种端点大小时，能达到最大深度的大组数是 <b>'+winners.join('、')+'</b>。'+(eq?'等号条件保证每一组都必须取端点。':'本次判据无法确定全部分组中的唯一性。'));
+ put('readout',stats(metric(T('All partitions · min','所有分组的最小值'),m),metric(T('All partitions · max','所有分组的最大值'),M,'key'),metric(T('Chosen mixture','当前分组的深度'),mix[z-1],ok?'key':'high'))+
+ '<h2>'+T('How many large parts?','几组取最大值？')+'</h2><figure>'+staircase(mix,z,M,h+1,0,T('Depth by number of large parts','深度随大组数量变化'))+
+ '<figcaption>'+T('The horizontal axis counts parts of size '+n+'. All other parts have size 1. The dashed line marks the maximum.','横轴表示有几组大小取 '+n+'，其余组大小取 1。虚线标出最大深度。')+'</figcaption></figure>'+
+ verdict(ok,T('<b>'+z+'</b> large and <b>'+(h-z)+'</b> singleton parts '+(ok?'reach the maximum.':'miss the maximum by '+(M-mix[z-1])+'.'),'<b>'+z+'</b> 组取最大值，<b>'+(h-z)+'</b> 组取 1，'+(ok?'达到了最大深度。':'距最大深度还差 '+(M-mix[z-1])+'。'))));
+ put('extra','<div class="grid"><div><h2>'+T('Can we reverse the calculation?','能从深度反推分组吗？')+'</h2><p class="small">'+fact+'</p></div><div><h3>'+T('The equality test','等号检验')+'</h3><p class="small">'+T('For the maximum d, put J = 2(d − ⌈n/2⌉). Here J = '+J+', so hJ = '+(h*J)+' and d = '+M+'. When hJ = d, any part strictly between 1 and n would spoil equality.','令最大深度为 d，J = 2(d − ⌈n/2⌉)。此时 J = '+J+'，所以 hJ = '+(h*J)+'，d = '+M+'。当 hJ = d 时，任何介于 1 和 n 之间的组都会破坏等号。')+'</p></div></div>')
+}
+
+const renderers=[dial,reflect,graph,rigid];
+function page(){
+ const menu=T(['Two integers','Reflection','Forbidden interval','Recover the graph'],['两个整数','镜像配对','禁区','反推分组']);
+ const names=T(['Which integer wins?','Why do the pieces fit?','Why can a larger part do worse?','Can one number reveal every part?'],['究竟是哪一个整数？','为什么镜像配对足够？','为什么组变大了，深度反而下降？','一个数字能揭示全部分组吗？']);
+ const lead=T([
+ 'A transcendental slope α ≈ 1.817007 fixes two neighboring choices. Try n = 116. The usual phase prediction misses, and the odd-degree correction explains why.',
+ 'An allowed monomial has to use at least one variable from every block. Reflecting the choices within each block gives an exact formula for all block sizes.',
+ 'In a complete bipartite graph all edges go between the two parts. An allowed set lies on one side. Fix a target ℓ steps above half the larger size rounded up.',
+ 'Fix the largest part and the number of parts in a complete multipartite graph. To find the maximum depth, we can reduce every part to one of the two endpoint sizes.'
+ ],[
+ '超越数 α ≈ 1.817007 把深度限制在相邻两个整数之间。试试 n = 116。只看小数部分会猜错，奇数次项的修正能解释原因。',
+ '合格的单项式必须在每组中至少使用一个变量。把每组的选法按镜像配对，就能得到适用于任意组大小的精确公式。',
+ '完全二分图分成两组，每一对跨组顶点都有边。合格的集合只能留在某一组。以大组大小的一半向上取整为起点，再提高 ℓ 级作为目标。',
+ '固定完全多分图的最大组大小和组数。寻找最大深度时，每组只需要考虑取最小值 1 或最大值 n。'
+ ]);
+ const notes=T([
+ 'The ring excludes monomials using all n − 1 compulsory variables and at least one of n ordinary variables. Hilbert depth is the largest d for which multiplying its counting series by (1 − X)ᵈ leaves every coefficient nonnegative. The exact result here uses the two-integer theorem, a certified interval for α and an integer scan. The two forecasts are numerical approximations.',
+ 'The counting series records how many allowed monomials have each total degree. Multiplying it by (1 − X)ᵈ takes d rounds of differences. The largest d keeping every coefficient nonnegative is the Hilbert depth. The bars show the auxiliary digit distribution used in the reflection proof.',
+ 'The ring excludes monomials on both sides of an edge. Its series is p⁻ⁿ + p⁻ᵐ − 1 with p = 1 − X. Hilbert depth is the greatest integer d such that every coefficient after multiplication by pᵈ is nonnegative.',
+ 'The series is the sum of p⁻ʳ over the part sizes r, minus h − 1, where p = 1 − X. The maximum uses exact coefficients for every endpoint mixture. The minimum uses the sharp degree-two bound over all partitions. The full proof gives a faster two-mixture search.'
+ ],[
+ '这里排除同时包含全部 n − 1 个必选变量和至少一个普通变量的单项式，普通变量有 n 个。希尔伯特深度指计数级数乘以 (1 − X)ᵈ 后系数仍全部非负的最大 d。精确结果用到了二选一定理、已圈定的 α 区间和整数逐项检验。两条预测都是数值近似。',
+ '计数级数按总次数记录合格单项式的个数。乘以 (1 − X)ᵈ 相当于做 d 次差分。所有系数仍然非负的最大 d 就是希尔伯特深度。图中画的是证明所用的辅助数字和分布。',
+ '这里排除同时使用一条边两个端点的单项式。令 p = 1 − X，计数级数为 p⁻ⁿ + p⁻ᵐ − 1。希尔伯特深度是乘以 pᵈ 后所有系数仍非负的最大整数 d。',
+ '令 p = 1 − X。把各组大小 r 对应的 p⁻ʳ 相加，再减去 h − 1，就是计数级数。此处逐个检验端点配比的精确系数求最大值，用二次项的精确界求所有分组中的最小值。论文还给出了只查两种配比的算法。'
+ ]);
+ document.documentElement.lang=zh?'zh-CN':'en';$('lang').textContent=T('中文','English');
+ document.title=names[tab]+' · FiniteWitness-AI';
+ $('tabs').setAttribute('aria-label',T('Choose an experiment','选择实验'));
+ put('tabs',menu.map((s,i)=>'<button id="tab'+i+'" aria-pressed="'+(i===tab)+'"><span class="idx">0'+(i+1)+'</span>'+s+'</button>').join(''));
+ menu.forEach((_,i)=>$('tab'+i).onclick=()=>{tab=i;page();$('tab'+i).focus({preventScroll:true})});
+ put('part',T('Hilbert depth · Offline experiment · §§','希尔伯特深度 · 离线实验 · §§')+['7–23','4–6','37–45','47–54'][tab]);
+ put('title',names[tab]);put('lead',lead[tab]);put('explain',notes[tab]);
+ put('foot',T('All calculations run on this device. AI-authored preprint, awaiting review.','计算全部在本机进行。AI 撰写的预印本，待独立审阅。'));put('notice','');
+ [dialControls,reflectControls,graphControls,rigidControls][tab]();renderers[tab]()
+}
+$('lang').onclick=()=>{zh=!zh;page()};
+let timer;
+window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>renderers[tab](),70)});
+page();
+</script>
+</body>
+</html>

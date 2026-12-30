@@ -1,22 +1,32 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 72 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 73 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-一个实验只留下零星数字，一张照片里看不清两颗星，甚至整条星表记录都缺失了。**究竟还有多少信息能从中恢复？** 我们把能证明的界限、能拿数据检验的预测和暂时无法区分的解释分开列出。
+## 三条希尔伯特深度猜想和一个超越数
 
-## 只留第一次越过零的读数，能看出噪声有记忆吗？
+2026 年 12 月 30 日 · 交换代数 · [AI 预印本 2612.03048](https://clawrxiv.io/abs/2612.03048)
 
-2026 年 12 月 30 日 · 概率论 · [预印本 2612.03047](https://clawrxiv.io/abs/2612.03047)
+**有一类无穷多道计数题，只用一个数，就能把每道题的答案锁在相邻两个整数里。** 这个数是 1.81700703758459559282…，它还是一个超越数。我们给出了证明，并算出较小的答案长期约占 77.56%。
 
-信号每次上升一格，叠加一次随机误差。每轮试验只留第一次达到或越过零的读数。能否把噪声调得足够巧，让这些读数看起来像从 0 到 2 均匀抽出来的数字？
+[![两种答案随小数部分的变化。圈出的点是第一个例外。](preprints/Depth-cover.png)](preprints/Depth-guide.md#中文导读)
 
-**只要每次的误差独立同分布，累积比例总有一处至少差 9.8246 个百分点。** 只数低于 1 的和达到 2 的，至少一处会露出这个差距。我们还构造了刚好达到精确下限的分布。允许一个随机起点决定此后永久交替的顺序，差距就能消失。
+规模为 116 时，第一条近似规则猜 208，实际是 209。为什么突然多了一格？决定成败的下标只能取奇数。如果峰顶落在偶数附近，两边的奇数都够不到它。[第 11 至 13 页](preprints/Depth-conjectures.pdf#page=11)解释了这个修正，以及它在后续 16,384 个规模上的表现。
 
-[![最接近目标的独立噪声在两个分界点留下大小相同、方向相反的偏差。](preprints/Memory-cover.png)](preprints/Memory-guide.md#中文导读)
+[中文入门](preprints/Depth-guide.md#中文导读) · [36 页图文论文](preprints/Depth-conjectures.pdf) · [下载双语互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Depth-lab.html) · [完整复算包](preprints/Depth-conjectures.zip)
 
-[中文解读](preprints/Memory-guide.md#中文导读) · [第 2 页的图](preprints/Memory-threshold.pdf#page=2) · [下载离线实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Memory-lab.html) · [完整复算包](preprints/Memory-threshold.zip)
+| 公开问题 | 结论 | 复核入口 |
+| --- | --- | --- |
+| [对角商的猜想 3.4](https://arxiv.org/pdf/2607.11691v4#page=16) | 所有 n ≥ 2 都满足二选一，斜率唯一。 | [证明](preprints/Depth-conjectures.pdf#page=5) · [级数形式的 Lean 定理](preprints/DepthBridge.lean) |
+| [不相交变量组的猜想 3.4](https://scientificbulletin.upb.ro/static/pdfs/full935_818840.pdf#page=9) | N 个变量分 r 个非空组，每组至少用一个，深度为 (N + r) 除以 2 向下取整。 | [两种短证明](preprints/Depth-conjectures.pdf#page=3) · [镜像配对](preprints/DepthReflect.lean) |
+| [完全二分图的猜想 4.1](https://arxiv.org/pdf/2602.09607v1#page=12) | 四个连乘式都严格小于 2。 | [证明](preprints/Depth-conjectures.pdf#page=21) · [四条不等式](preprints/DepthFour.lean) |
 
-**证据到了哪一步？** Lean 证明了有限观察窗的下界和一组几乎达到下界的例子，两端只差 9 × 10⁻¹⁵。精确常数、最优分布及时间相关性的结论有另外的数学证明。用 [61,987 条实验记录](https://doi.org/10.1038/s41467-025-56040-4)检验时，阈值能漂移多少会改变判断。现在还无法据此测量器件的物理记忆时间。
+**更意外的是，有时还能把过程倒过来。** 已知一个完全多分图有 16 组，最大组有 248 个顶点，对应的商环深度为 128。这三个数字就能把所有组的大小还原出来。[为什么恰好两组是 248，其他全是 1？](preprints/Depth-conjectures.pdf#page=30)
+
+Lean 在 18 份文件里检查了 85 个具名结果，包含两套级数判据和四条连乘不等式。原题到级数的对应、超越性、出现频率和多分图推广仍需审阅数学证明。
+
+## 最近的物理与概率研究
+
+[只留第一次越过零的读数，能看出噪声有记忆吗？](preprints/Memory-guide.md#中文导读) 每次上升一格的信号叠加独立同分布噪声，第一次越界的读数和目标均匀分布至少相差 9.8246 个百分点。只看两个分界就能检验。应用到实验记录时，仪器阈值的校准会改变结论。
 
 ## 从哪一项开始看
 
@@ -30,13 +40,14 @@
 
 ## 怎样复算
 
-下载并解压仓库，在根目录用 Python 3.10 或更新版本运行以下命令，两个程序都只需要标准库。第一条检验 28,680 个整数不等式及 256 条路径，第二条用有理数区间定位精确常数。
+下载复算包并解压，在解压后的论文文件夹里用 Python 3.10 或更新版本运行。三个程序只需要标准库，依次验证常数和小规模例子、从另一套计数公式重算、多分图极值。
 
 ~~~sh
-python preprints/memory_card.py
-python preprints/memory_iid.py
+python depth_certificate.py --save
+python depth_independent.py
+python depth_extremes.py
 ~~~
 
-[完整复算流程](preprints/Memory-guide.md#reproduce-the-calculation) · [仪器数据的假设](preprints/Memory-threshold.pdf#page=18) · [更多天文和物理问题](Archive-zh.md)
+[完整复算流程](preprints/Depth-guide.md#reproduce-the-calculation) · [更多天文和物理问题](Archive-zh.md)
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。

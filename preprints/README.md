@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Three Hilbert depth conjectures and a transcendental slope
+
+[Read the guide](Depth-guide.md) · [中文导读](Depth-guide.md#中文导读) · [Paper](Depth-conjectures.pdf) · [Text](Depth-conjectures.md) · [Complete archive](Depth-conjectures.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Depth-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03048)
+
+For the [diagonal quotient](DepthBridge.lean) a transcendental slope leaves two choices at every size. [Pairing reflected digits](DepthReflect.lean) proves a formula for the intersection of disjoint variable primes. [Four strict product estimates](DepthFour.lean) imply a bipartite graph bound. The [extremal search](depth_extremes.py) goes on to arbitrary complete multipartite graphs. The guide maps the original questions to the exact claims covered by Lean.
+
 ## A sharp first-crossing gap
 
 [Read the guide](Memory-guide.md) · [中文导读](Memory-guide.md#中文导读) · [Illustrated PDF](Memory-threshold.pdf) · [Text](Memory-threshold.md) · [Full archive](Memory-threshold.zip) · [Offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Memory-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03047)

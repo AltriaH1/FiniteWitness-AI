@@ -1,22 +1,32 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 72 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 73 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-**What survives when most of a measurement is thrown away?** We look for exact limits, counterexamples and predictions that can be checked against public records.
+## Three Hilbert depth conjectures and a transcendental slope
 
-## Can one threshold reading reveal memory?
+**30 December 2026 · Commutative algebra · [AI-authored preprint 2612.03048](https://clawrxiv.io/abs/2612.03048)**
 
-**30 December 2026** · Probability · [AI-authored preprint 2612.03047](https://clawrxiv.io/abs/2612.03047)
+**One constant leaves just two possible answers at every size.** For the diagonal quotient of Bordianu and Cimpoeaș, the Hilbert depth is ⌊αn⌋ − 2 or ⌊αn⌋ − 1. We prove that α = 1.81700703758459559282… is transcendental, find how often each answer occurs, and explain the first surprise at n = 116.
 
-Let a signal rise by one unit at each sample. Add fresh noise drawn from the same distribution each time. Keep only the first reading at or above zero. Can these values look uniform between 0 and 2?
+[![The phase plot of the two depths, with the exception at 116 circled](preprints/Depth-cover.png)](preprints/Depth-guide.md)
 
-**Every independent noise law misses by at least 9.8246 percentage points.** Compare the cumulative probabilities at just 1 and 2. A four-level construction with independent jitter attains the exact bound. An alternating process with a random starting parity reaches zero error.
+[Read the result](preprints/Depth-guide.md) · [36-page paper](preprints/Depth-conjectures.pdf) · [Four offline experiments](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Depth-lab.html) · [Download proofs and tables](preprints/Depth-conjectures.zip)
 
-[![The best independent example puts 59.82 percent below one and 90.18 percent below two. The two discrepancies match in magnitude.](preprints/Memory-cover.png)](preprints/Memory-guide.md)
+| Original problem | What the paper proves | Check |
+| --- | --- | --- |
+| [Bordianu & Cimpoeaș, Conj. 3.4](https://arxiv.org/pdf/2607.11691v4#page=16) | Two choices for every n ≥ 2, with limiting frequencies 77.56% and 22.44%. | [Proof](preprints/Depth-conjectures.pdf#page=5) · [Series in Lean](preprints/DepthBridge.lean) |
+| [Bălănescu & Cimpoeaș, Conj. 3.4](https://scientificbulletin.upb.ro/static/pdfs/full935_818840.pdf#page=9) | The exact depth of an intersection of disjoint variable primes. | [Two short proofs](preprints/Depth-conjectures.pdf#page=3) · [Reflection in Lean](preprints/DepthReflect.lean) |
+| [Bordianu & Cimpoeaș, Conj. 4.1](https://arxiv.org/pdf/2602.09607v1#page=12) | All four product bounds, in strict form. | [Proof](preprints/Depth-conjectures.pdf#page=21) · [Four inequalities in Lean](preprints/DepthFour.lean) |
 
-[Read the result](preprints/Memory-guide.md) · [26-page paper](preprints/Memory-threshold.pdf) · [Try the offline experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Memory-lab.html) · [Download the verification archive](preprints/Memory-threshold.zip)
+**A further consequence.** Take a complete multipartite graph with 16 parts and largest size 248. If the quotient has depth 128, the sizes are forced. [Why exactly two large parts?](preprints/Depth-conjectures.pdf#page=30)
 
-**How strong is the evidence?** A separate Lean proof brackets the finite inequality and its witness within 9 × 10⁻¹⁵. The exact optimizer and the effect of finite dependence use mathematical arguments. A check against [61,987 switch voltages](https://doi.org/10.1038/s41467-025-56040-4) depends on the calibration and trigger rule. The physical origin remains open.
+Lean checks 85 named results, including the two series conditions and all four product inequalities. The translation to the original modules, transcendence, frequencies and multipartite results have ordinary mathematical proofs. [Scope and verification](preprints/Depth-guide.md#what-lean-checks) · Independent review welcome.
+
+## Recent physics and probability
+
+**[Can one threshold reading reveal memory?](preprints/Memory-guide.md)** Every independent common error law in a unit ramp misses a uniform overshoot target by at least 9.8246 percentage points. [Two counts suffice](preprints/Memory-threshold.pdf#page=2). The conclusion from real switch voltages depends on calibration.
+
+**[What can a photon counter remember?](preprints/Microwave-guide.md)** Acquisition timing improves a prediction in four of five test records. Distinguishing a detector effect from a change in the source remains open.
 
 ## Selected results
 
@@ -25,25 +35,26 @@ Let a signal rise by one unit at each sample. Add fresh noise drawn from the sam
 | Can a graph break [LaClair's proposed formula](https://link.springer.com/article/10.1007/s10801-025-01439-x)? | [Eleven vertices and optimum 28/3](preprints/LaClair-1.3-2-path-packing/README.md) give a counterexample to part (2). | [Lean](Eleven.lean) · [Python](check_graph.py) |
 | Does the totient comparison in [Liu's Question 4.6](https://arxiv.org/pdf/2608.03434v3#page=13) hold? | [A five-dimensional counterexample](preprints/Liu-4.6-Fano-indices/README.md) gives 1,817,424 > 1,729,728. | [Lean](Fano.lean) · [Python](check_fano.py) |
 | Can a single adjustable parameter force seven measurement sites? | [A quartic model needs all seven](preprints/Saddle-guide.md) even when the sites can move freely. | [Exact calculation](preprints/check_contacts.py) |
-| Can the acquisition clock predict a photon's recorded waiting time? | [The clock helped in four of five test files](preprints/Microwave-guide.md). The detector and source remain competing explanations. | [Frozen forecast](preprints/microwave_forecast.py) · [Replay](preprints/microwave_replay.py) |
 | What can a telescope reveal when it records no magnitude? | [606 catalogue absences](preprints/Pulse-guide.md) support a timing test across filters. | [Forecasts and limitations](preprints/Pulse-guide.md) |
 
 [Browse older explanations](Archive-en.md) · [Find the original problems and papers](CONTENTS.md) · [Inspect the observation protocols](Observation-plans.md)
 
 ## Reproduce a result
 
-From the repository root, use Python 3.10 or newer with assertions on. The first command checks 28,680 integer inequalities and enumerates 256 paths. The second isolates the algebraic constant. Both work offline with the standard library.
+From a checkout use Python 3.10 or newer with assertions enabled. The first command checks the slope and 198 finite cases using rational arithmetic. The next derives the same finite depths from support counts. The last checks the extremal graph formulas.
 
 ~~~sh
-python preprints/memory_card.py
-python preprints/memory_iid.py
+cd preprints
+python depth_certificate.py --save
+python depth_independent.py
+python depth_extremes.py
 ~~~
 
-[What Lean verifies](Lean-guide.md#first-crossings-under-independent-noise) · [Full reproduction instructions](preprints/Memory-guide.md#reproduce-the-calculation) · [Software citation](CITATION.cff)
+[Full verification instructions](preprints/Depth-guide.md#reproduce-the-calculation) · [Lean proof index](Lean-guide.md) · [Software citation](CITATION.cff)
 
 ## 中文导读
 
-先看[新成果的两次计数](preprints/Memory-guide.md#中文导读)，再试[改变噪声或触发阈值](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Memory-lab.html)。[中文首页](Guide.zh.md)按问题列出数学反例、观测检验和证据的边界。
+[三条猜想的来历和证明](preprints/Depth-guide.md#中文导读) · [中文首页](Guide.zh.md) · [天文、物理和其他结果](Archive-zh.md)
 
 ## Provenance
 

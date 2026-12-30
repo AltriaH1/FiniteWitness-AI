@@ -2,11 +2,17 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 72 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 73 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Which of two integers is the Hilbert depth?
+
+[Original statements and proofs](preprints/Depth-guide.md#three-problems-and-three-ways-to-check) · [Illustrated paper](preprints/Depth-conjectures.pdf) · [AI-authored preprint](https://clawrxiv.io/abs/2612.03048) · [Integer certificate](preprints/depth_certificate.py)
+
+A counting factor from a detector model is also the Hilbert numerator of a monomial ideal. Reflection suffices for the ideal. The quotient problem needs a different idea. Two binomial coefficients can be tilted so that all their large exponential terms cancel, leaving two adjacent possible depths and an odd-index correction. [The second oscillation](preprints/Depth-conjectures.pdf#page=11) explains why the first phase threshold fails at n = 116. [The final graph results](preprints/Depth-conjectures.pdf#page=28) show that a small amount of depth information can determine the entire partition. The detector analogy was a source of questions. We have no physical application of the slope law yet.
 
 ## Can one threshold reading reveal memory?
 

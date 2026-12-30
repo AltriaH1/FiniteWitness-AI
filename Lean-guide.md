@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Two Hilbert series and four product inequalities
+
+[Exact scope on p. 34](preprints/Depth-conjectures.pdf#page=34) · [Guide](preprints/Depth-guide.md#what-lean-checks) · [Driver](preprints/depth_lean.py) · [Complete archive](preprints/Depth-conjectures.zip)
+
+Lean 4.22.0 and Mathlib v4.22.0 check 85 named results in 18 files. In [DepthBridge.lean](preprints/DepthBridge.lean), **series_diagonal** gives two adjacent choices for the maximal passing depth for every size, and **series_ideal** gives the exact one for intersections. The [slope witness](preprints/DepthRoot.lean), [small cases](preprints/DepthFinite.lean), [global comparison](preprints/DepthGlobal.lean) and [shift identity](preprints/DepthPower.lean) feed the full series statements. In [DepthFour.lean](preprints/DepthFour.lean), **conjecture41a** through **conjecture41d** give the four strict product inequalities.
+
+The translation from monomials to the two series and the invocation of Uliczka’s criterion remain mathematical steps. Transcendence, the density and correction, general proportions, multipartite graph results and experimental calculations are outside these files.
+
 ## First crossings under independent noise
 
 [Paper, pp. 12–13](preprints/Memory-threshold.pdf#page=12) · [Build instructions](preprints/Memory-guide.md#formal-checks-and-time-records) · [Driver](preprints/memory_lean.py) · [All files](preprints/Memory-threshold.zip)
