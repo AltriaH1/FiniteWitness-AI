@@ -1,4 +1,4 @@
-**[Results for all 13 levels](Clock-result.md) · [628 of 640 shuffled paths recovered](Path-report.md) · [Shuffle protocol](Paths.md) · [Original protocol before scoring](https://github.com/AltriaH1/FiniteWitness-AI/tree/2f832bdac48a0236054d4fa7f9d5c65abeaa0e58/experiments/Macro-clock)**
+**[New prediction for width](Width-protocol.md) · [Results for all 13 levels](Clock-result.md) · [628 of 640 shuffled paths recovered](Path-report.md) · [Shuffle protocol](Paths.md) · [Original protocol before scoring](https://github.com/AltriaH1/FiniteWitness-AI/tree/2f832bdac48a0236054d4fa7f9d5c65abeaa0e58/experiments/Macro-clock)**
 
 # Can a clock hidden in photon times predict the photon count readout?
 
