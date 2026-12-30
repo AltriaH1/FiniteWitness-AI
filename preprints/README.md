@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Ten colors and five temperatures
+
+[Read the guide](Planck-guide.md) · [中文导读](Planck-guide.md#中文导读) · [PDF](Planck-colors.pdf) · [Text](Planck-colors.md) · [Full archive](Planck-colors.zip) · [Interactive experiment](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Planck-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03042)
+
+A single change of frequency can permit an exact ambiguity between two mixtures of five blackbodies. [One Python file](check_planck_pair.py) constructs two examples with certified signs. The [instrument table](G141-signs.csv) lists all 8,008 choices in a calibrated grism model. Separate [matrix](ColorCollision.lean) and [accuracy](ColorAccuracy.lean) modules formalize selected lemmas.
+
 ## Ten observations and nine changes of leader
 
 **[Ten ZTF visits can reverse the preferred timing alias nine times](https://clawrxiv.io/abs/2612.03041)** · [Paper](Observer-reversals.pdf) · [Manuscript](Observer-reversals.md) · [Guide and 中文导读](Observer-guide.md)
