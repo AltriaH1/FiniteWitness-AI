@@ -46,6 +46,8 @@ def borders(start,W,slot,ring,side,limit=8):
     best=state.copy()
     total=energy(state,W,slot,ring)
     for _ in range(limit):
+        # A new sweep begins from the polished state, including on the first move.
+        tmp[:]=state
         old=total
         for trans in [0,1]:
             for width in [1,2,3,4]:

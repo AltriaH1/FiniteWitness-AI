@@ -2,6 +2,18 @@
 
 [中文](Guide.zh.md) · [All 75 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
+## Recovering 47 of 50 Rydberg atom arrays without a single misplaced site
+
+**[Experimental reanalysis and verification files](experiments/Tweezer-grid) · 31 December 2026 · Atomic physics**
+
+We removed the coordinates and scrambled the sensor rows of 50 experimental layouts. Given the square size and binary snapshots, the estimator placed **10,225 of 10,230 sites** correctly up to a rotation or reflection. Shuffling the order of shots independently at each sensor left only 121 correct placements.
+
+[![One 289-atom layout recovered from unlabelled readouts and a separate missing-site test](experiments/Tweezer-grid/Tweezer-figure.png)](experiments/Tweezer-grid)
+
+In a separate test, we removed all records and location labels on one of four sublattices. Visible neighbours alone sufficed to classify every hidden cell in **37 of 50 layouts**. Hiding half the grid left errors in all 50. These are reconstructions of programmed sites from [Ebadi et al.'s public data](https://doi.org/10.5281/zenodo.6462687).
+
+[Predictions before scoring](experiments/Tweezer-grid/Tweezer-files.md) · [Every array](experiments/Tweezer-grid/Tweezer-array.csv) · [Every mask](experiments/Tweezer-grid/Tweezer-hidden.csv) · [Methods and limitations](experiments/Tweezer-grid#what-the-results-mean)
+
 ## Every thousand-bit integer is a clique count on 1,071 vertices
 
 **[The range of clique counts and sharp bounds for independent-set spectra](preprints/Cliques-guide.md) · 31 December 2026 · Combinatorics and statistical mechanics · [AI-authored preprint](https://clawrxiv.io/abs/2612.03050)**

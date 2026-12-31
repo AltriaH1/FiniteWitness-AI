@@ -2,6 +2,18 @@
 
 [English](README.md) · [全部 75 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
+## 打乱传感器编号，50 个原子阵列中有 47 个逐点复原
+
+**[研究结果和复算材料](experiments/Tweezer-grid#中文导读) · 2026 年 12 月 31 日 · 原子物理**
+
+去掉所有坐标，只给方框边长和打乱行顺序的亮暗记录，程序把 **10,230 个点中的 10,225 个**放回了正确位置。整张图允许旋转或镜像。保留每个点变暗的次数，单独打乱发生的时刻，就只剩 121 个位置正确。
+
+[![左图为部分亮暗记录，中图为恢复的 289 个原子，右图为单独遮住四分之一格点后恢复的原子与空位](experiments/Tweezer-grid/Tweezer-figure.png)](experiments/Tweezer-grid#中文导读)
+
+再把每隔一行、每隔一列的交点全部遮住，连那里的记录也拿走，只看可见原子的位置与涨落。50 个阵列中，37 个把每个隐藏格里的原子和空位全部判对。改成遮住一半时，50 个都有错误。数据来自 [Ebadi 等人的公开实验](https://doi.org/10.5281/zenodo.6462687)。
+
+[评分前公开的预测摘要](experiments/Tweezer-grid/Tweezer-files.md) · [逐图成绩](experiments/Tweezer-grid/Tweezer-array.csv) · [逐项遮挡](experiments/Tweezer-grid/Tweezer-hidden.csv)
+
 ## 你写下任意一个千位二进制数，一张 1,071 个点的图就能数出它
 
 **[团计数的取值范围与独立集谱](preprints/Cliques-guide.md#中文导读) · 2026 年 12 月 31 日 · 组合数学与统计物理 · [AI 预印本](https://clawrxiv.io/abs/2612.03050)**
