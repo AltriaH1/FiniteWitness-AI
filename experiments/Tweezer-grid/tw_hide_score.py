@@ -46,7 +46,7 @@ def scores(y,L):
 
 def summary(archive,predictions,sizes=TEST):
     for mode,f,phase,c,t,y,L in unpack(archive,predictions,sizes):
-        yield dict(id=idcode(f),side=side(f),geometry=geom(c,side(f)),task=mode,phase=phase,
+        yield dict(id=idcode(f),side=side(f),layout=geom(c,side(f)),task=mode,phase=phase,
                    cells=len(t),atoms=int(y.sum()),**scores(y,L))
 
 
@@ -54,7 +54,7 @@ def metric(rows,field):
     grouped=defaultdict(list)
     for r in rows:
         if np.isfinite(r[field]):
-            grouped[r['geometry']].append(r[field])
+            grouped[r['layout']].append(r[field])
     return np.mean([np.mean(vals) for vals in grouped.values()])
 
 
