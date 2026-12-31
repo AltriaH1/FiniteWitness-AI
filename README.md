@@ -1,28 +1,26 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 73 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 74 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-**[A hidden clock restores all 128 optical paths on three files](experiments/Macro-clock/Time-report.md)** · No labelled template or supplied clock period. Six of nine files were rejected. A second test found 98.2% of the predicted width modulation. [Recheck the data](experiments/Macro-clock/ma_confirm.py) · [Predictions before scoring](experiments/Macro-clock/Time-lock.md)
+## Almost all cube intersection sizes are missing
 
-## Three Hilbert depth conjectures and a transcendental slope
+**A proof of [Groenland and Johnston’s Conjecture C](https://arxiv.org/pdf/1810.02729#page=14) · 31 December 2026 · Discrete geometry · [AI-authored preprint](https://clawrxiv.io/abs/2612.03049)**
 
-**30 December 2026 · Commutative algebra · [AI-authored preprint 2612.03048](https://clawrxiv.io/abs/2612.03048)**
+How many corners of a binary cube can lie on a k-dimensional linear subspace? At k = 5, the possible counts are 1 through 18, then 20, 24 and 32. **As k grows, the missing fraction of the integers from 1 to 2ᵏ tends to 100%**, even with no limit on the dimension of the surrounding space.
 
-**One constant leaves just two possible answers at every size.** For the diagonal quotient of Bordianu and Cimpoeaș, the Hilbert depth is ⌊αn⌋ − 2 or ⌊αn⌋ − 1. We prove that α = 1.81700703758459559282… is transcendental, find how often each answer occurs, and explain the first surprise at n = 116.
+[![Attainable sizes and the staircase of degrees above positive cutoffs](preprints/Slices-cover.png)](preprints/Slices-guide.md)
 
-[![The phase plot of the two depths, with the exception at 116 circled](preprints/Depth-cover.png)](preprints/Depth-guide.md)
+[Two-page argument](preprints/Slices-conjecture.pdf#page=3) · [19-page paper](preprints/Slices-conjecture.pdf) · [Lean theorem](preprints/FWCubeTheorem.lean) · [Three offline experiments](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Slices-lab.html) · [Verification archive](preprints/Slices-conjecture.zip)
 
-[Read the result](preprints/Depth-guide.md) · [36-page paper](preprints/Depth-conjectures.pdf) · [Four offline experiments](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Depth-lab.html) · [Download proofs and tables](preprints/Depth-conjectures.zip)
-
-| Original problem | What the paper proves | Check |
+| Question | Result | Where to look |
 | --- | --- | --- |
-| [Bordianu & Cimpoeaș, Conj. 3.4](https://arxiv.org/pdf/2607.11691v4#page=16) | Two choices for every n ≥ 2, with limiting frequencies 77.56% and 22.44%. | [Proof](preprints/Depth-conjectures.pdf#page=5) · [Series in Lean](preprints/DepthBridge.lean) |
-| [Bălănescu & Cimpoeaș, Conj. 3.4](https://scientificbulletin.upb.ro/static/pdfs/full935_818840.pdf#page=9) | The exact depth of an intersection of disjoint variable primes. | [Two short proofs](preprints/Depth-conjectures.pdf#page=3) · [Reflection in Lean](preprints/DepthReflect.lean) |
-| [Bordianu & Cimpoeaș, Conj. 4.1](https://arxiv.org/pdf/2602.09607v1#page=12) | All four product bounds, in strict form. | [Proof](preprints/Depth-conjectures.pdf#page=21) · [Four inequalities in Lean](preprints/DepthFour.lean) |
+| Why are most counts impossible? | At positive density, fixing a bounded number of bits leaves disjoint subcubes. | [Proof and Lean scope](preprints/Slices-guide.md#what-lean-checks) |
+| How many counts remain above a quarter, including equality? | k³/12 + O(k²). Two overlapping stars already give the leading term. | [Derivation](preprints/Slices-conjecture.pdf#page=9) |
+| Where can fractions accumulate? | Take the full set of attainable fractions, add zero and divide by two. | [Proof](preprints/Slices-conjecture.pdf#page=12) |
 
-**A further consequence.** Take a complete multipartite graph with 16 parts and largest size 248. If the quotient has depth 128, the sizes are forced. [Why exactly two large parts?](preprints/Depth-conjectures.pdf#page=30)
+Lean verifies the conjecture, the zero-density limit and a polynomial upper bound. The sharper results have ordinary mathematical proofs.
 
-Lean checks 85 named results, including the two series conditions and all four product inequalities. The translation to the original modules, transcendence, frequencies and multipartite results have ordinary mathematical proofs. [Scope and verification](preprints/Depth-guide.md#what-lean-checks) · Independent review welcome.
+**Also new** · [Three Hilbert depth conjectures and a transcendental slope](preprints/Depth-guide.md) · [A hidden clock restores 128 optical paths in three of nine files](experiments/Macro-clock/Time-report.md) · [Predictions before scoring](experiments/Macro-clock/Time-lock.md)
 
 ## Recent physics and probability
 
@@ -45,20 +43,19 @@ Lean checks 85 named results, including the two series conditions and all four p
 
 ## Reproduce a result
 
-From a checkout use Python 3.10 or newer with assertions enabled. The first command checks the slope and 198 finite cases using rational arithmetic. The next derives the same finite depths from support counts. The last checks the extremal graph formulas.
+With Python 3.10+ and assertions enabled, check small cube spectra and the graph constructions. The second command independently checks the finite Hilbert depth calculations.
 
 ~~~sh
 cd preprints
-python depth_certificate.py --save
+python slices_checks.py --save
 python depth_independent.py
-python depth_extremes.py
 ~~~
 
-[Full verification instructions](preprints/Depth-guide.md#reproduce-the-calculation) · [Lean proof index](Lean-guide.md) · [Software citation](CITATION.cff)
+[Cube verification](preprints/Slices-guide.md#reproduce-the-results) · [Hilbert depth verification](preprints/Depth-guide.md#reproduce-the-calculation) · [Lean proof index](Lean-guide.md) · [Software citation](CITATION.cff)
 
 ## 中文导读
 
-[三条猜想的来历和证明](preprints/Depth-guide.md#中文导读) · [中文首页](Guide.zh.md) · [天文、物理和其他结果](Archive-zh.md)
+[立方体猜想及实验](preprints/Slices-guide.md#中文导读) · [中文首页](Guide.zh.md) · [天文、物理和其他结果](Archive-zh.md)
 
 ## Provenance
 

@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Almost all cube intersection sizes are missing (Groenland–Johnston Conjecture C)
+
+[Read the guide](Slices-guide.md) · [中文导读](Slices-guide.md#中文导读) · [Paper](Slices-conjecture.pdf) · [Text](Slices-conjecture.md) · [Complete archive](Slices-conjecture.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Slices-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03049)
+
+For [real subspaces](FWCubeTheorem.lean) almost all sizes are missing. With the threshold fixed, the degree doubles and increases by one at each successive halving. [Finite examples](Slices-small.csv) · [Two centres](Slices-star.png) · [Formal driver](slices_lean.py).
+
 ## Three Hilbert depth conjectures and a transcendental slope
 
 [Read the guide](Depth-guide.md) · [中文导读](Depth-guide.md#中文导读) · [Paper](Depth-conjectures.pdf) · [Text](Depth-conjectures.md) · [Complete archive](Depth-conjectures.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Depth-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03048)

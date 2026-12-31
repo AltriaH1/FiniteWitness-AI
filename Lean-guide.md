@@ -1,5 +1,11 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## A real subspace and the Boolean cube
+
+[Original question](https://arxiv.org/pdf/1810.02729#page=14) · [Statement](preprints/FWCubeTheorem.lean) · [Interface on p. 17](preprints/Slices-conjecture.pdf#page=17) · [Driver](preprints/slices_lean.py) · [Archive](preprints/Slices-conjecture.zip) · [Verification](preprints/Slices-guide.md#reproduce-the-results)
+
+Lean 4.22.0 and Mathlib v4.22.0 check 52 named results in 13 files. A [coordinate chart](preprints/FWCubeChart.lean) and [point correspondence](preprints/FWCubePoints.lean) connect any real linear subspace to binary constraints. The proof uses a [bounded core](preprints/FWCubeCore.lean) and [power-of-two fibers](preprints/FWCubeFiber.lean). The final file proves **Groenland_Johnston**, **zero_density** and **H_polynomial**. The inverse-square binary-weight bound, sharp degrees, leading quarter coefficient and accumulation theorem have ordinary proofs.
+
 ## Two Hilbert series and four product inequalities
 
 [Exact scope on p. 34](preprints/Depth-conjectures.pdf#page=34) · [Guide](preprints/Depth-guide.md#what-lean-checks) · [Driver](preprints/depth_lean.py) · [Complete archive](preprints/Depth-conjectures.zip)

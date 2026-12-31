@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Which cube sizes survive? · FiniteWitness-AI</title>
+<style>
+:root{--ink:#102c43;--soft:#4d6476;--hair:#cbd9e1;--teal:#006f64;--gold:#b74921;--pale:#def2ec;--wash:#edf4f6}
+*{box-sizing:border-box}body{margin:0;background:#fbfcfd;color:var(--ink);font:16px/1.6 system-ui,"Segoe UI","Microsoft Yahei",sans-serif}
+body>header,main,footer{margin:auto;max-width:1050px;padding:0 24px}header{display:flex;align-items:center;justify-content:space-between;height:75px;border-bottom:1px solid var(--hair)}header span{letter-spacing:.15em;text-transform:uppercase;font-weight:760;color:var(--teal);font-size:.78rem}
+h1,h2,p{margin:0 0 .6em}h1{font-size:clamp(2.15rem,5vw,3.5rem);font-family:Cambria,Georgia,serif;letter-spacing:-.025em;line-height:1.1;margin-top:.75em}
+h2{font-size:1.32rem;line-height:1.35}p{color:var(--soft);max-width:78ch}strong{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:25px 0 18px;border-bottom:2px solid var(--hair)}
+button,select{font:inherit;color:var(--ink);border:1px solid #b5c6cf;border-radius:6px;background:white;min-height:38px;padding:5px 13px;cursor:pointer}
+button:hover,select:hover{background:var(--wash)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav button{border:0;border-radius:7px 7px 0 0;padding:10px 18px;font-weight:bold;background:var(--wash)}
+:focus-visible{outline:3px solid #d56d33;outline-offset:2px}
+section{padding:22px 24px;background:white;border:1px solid var(--hair);border-radius:12px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:1em 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px 22px;margin:20px 0;align-items:start}input[type=range]{display:block;width:100%;accent-color:var(--teal);margin:8px 0}
+label{font-weight:620;font-size:.94em}output{float:right;font-variant-numeric:tabular-nums;color:var(--teal);font-weight:800}
+aside{background:var(--wash);padding:14px 20px;border-radius:9px;margin:18px 0 12px}
+.big{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:1.13rem;font-weight:650}
+.big strong{font-size:1.9rem;line-height:1.36;color:var(--teal)}.caption{font-size:.91rem;color:var(--soft);margin-top:.65em;line-height:1.55}.formula{font:1.12rem/1.55 Cambria,Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+#matrix{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}#matrix label{display:grid;gap:5px;align-items:center;text-align:center;background:var(--wash);padding:5px 7px 8px;border-radius:8px}
+#matrix select{font-size:1.05em;padding:3px 6px;text-align:center;font-weight:700;min-width:54px}
+#board{display:grid;gap:5px;width:100%;margin-top:15px}#board div{padding:6px 2px;font:600 clamp(.65rem,1.32vw,.86rem)/1.4 Consolas,monospace;background:#f0f3f6;border:1px solid #e3e9ed;border-radius:4px;color:#556473;text-align:center}
+#board .yes{background:var(--teal);color:white;border-color:var(--teal)}
+#board .no{color:var(--soft);text-decoration:line-through}
+.band{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;align-items:end;gap:10px;margin:13px 0}
+.band div{background:var(--pale);font-size:1.3rem;font-weight:bold;text-align:center;overflow-wrap:anywhere;padding:18px 4px;border-radius:8px;color:var(--teal)}
+.band span{display:block;font-size:.78rem;font-weight:600;color:var(--soft)}
+#degree{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:12px 0 24px}#degree div{flex:1 1 55px;background:var(--wash);padding:5px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:.88rem;font-weight:600}
+#degree .now{background:var(--pale);color:var(--teal);outline:2px solid var(--teal)}
+#degree b{font-size:1.3rem}#numberline{height:162px;position:relative;margin:17px 8px 9px;background:linear-gradient(white 48%,var(--hair) 48%,var(--hair) 49%,white 49%)}
+.pin{position:absolute;bottom:51%;width:5px;border-radius:5px 5px 0 0;background:var(--teal);transform:translateX(-50%)}.pin.hit{height:63px!important;background:var(--gold);width:9px;z-index:2}.pin.base{height:37px;background:var(--ink);bottom:auto;top:49%;border-radius:0 0 5px 5px}
+#numberline .lab{display:block;position:absolute;bottom:0;color:var(--soft);font-size:.8rem}
+#numberline .limit{position:absolute;top:74%;color:var(--ink);font-weight:600;font-size:.84rem}
+footer{font-size:.83rem;color:var(--soft);padding-top:18px;padding-bottom:30px}
+@media(max-width:630px){body>header,main,footer{padding-left:13px;padding-right:13px}section{padding:15px}nav button{font-size:.87em;padding:9px 10px}header span{font-size:.67rem}.band{grid-template-columns:repeat(2,1fr)}#matrix{gap:4px}#matrix label{padding:5px}#board{gap:2px}#degree{gap:3px}#degree div{flex:1 1 0;min-width:0;font-size:.67rem;padding:5px 0}#degree b{font-size:1.07rem}h1{font-size:1.8rem}.big strong{font-size:1.45rem}}
+</style></head><body>
+<header><span>FiniteWitness-AI &nbsp; / &nbsp; 74</span><button id="language">中文</button></header>
+<main>
+<h1 data-zh="立方体还剩几个顶点？">Which cube sizes survive?</h1>
+<p data-zh="每个顶点是一串 0 和 1。加上实线性条件，数一数还有多少串合格。三个小实验分别对应论文第 4、13 和 22 节。">Start with every string of zeros and ones. Apply linear tests and count what remains. The three experiments follow §§4, 13 and 22 of the paper.</p>
+<nav>
+<button aria-pressed="true" data-zh="01　尝试截面">01　Cut a cube</button>
+<button aria-pressed="false" data-zh="02　两个中心">02　Two centres</button>
+<button aria-pressed="false" data-zh="03　寻找极限">03　Limits</button>
+</nav>
+<section>
+<h2 data-zh="额外一个坐标能筛掉多少种选择？">What can one extra coordinate remove?</h2>
+<p data-zh="给每一位一个系数。新坐标等于系数乘以对应位再求和。只有当新坐标也是 0 或 1 时，原来的选择才会留下。">Choose one coefficient for each bit. The extra coordinate is their weighted sum. Keep a string when that sum is zero or one.</p>
+<div class="row"><button id="rare" data-zh="找回特殊的 35">The exceptional 35</button><button id="edge" data-zh="只留四分之三">Three quarters</button><button id="clear" data-zh="全部保留">Keep everything</button></div>
+<div class="controls"><label><span data-zh="维度 k">Dimension k</span><output id="bits-out"></output><input id="bits" type="range" min="2" max="7" value="6"></label></div>
+<div id="matrix"></div>
+<aside aria-live="polite"><div class="big" id="ratio"></div><div id="weighted" class="formula"></div></aside>
+<div class="caption" data-zh="绿色为通过。划掉的是被排除的串。这个实验只用一个额外坐标，论文允许任意多个。">Green strings pass. Crossed-out strings fail. The theorem allows arbitrarily many extra coordinates. This example uses one.</div>
+<div id="board"></div>
+</section>
+<section hidden>
+<h2 data-zh="两颗星共用一部分邻居">Two stars with shared neighbours</h2>
+<p data-zh="从图中选择任意一些顶点，要求相邻顶点不能一起入选。每条边两端的数字之和只能是 0 或 1，这就给出了线性条件。">Choose any set of vertices with no adjacent pair. Each edge is one linear test because its two bits can add up to zero or one only.</p>
+<div class="controls">
+<label><span data-zh="只与 A 相连">A only</span><output id="a-out"></output><input id="a" type="range" min="0" max="9" value="1"></label>
+<label><span data-zh="只与 B 相连">B only</span><output id="b-out"></output><input id="b" type="range" min="0" max="9" value="3"></label>
+<label><span data-zh="共同邻居">Shared</span><output id="c-out"></output><input id="c" type="range" min="0" max="9" value="2"></label>
+<label><span data-zh="孤立点">Isolated</span><output id="pad-out"></output><input id="pad" type="range" min="0" max="6" value="0"></label>
+</div>
+<div id="terms" class="band"></div>
+<aside aria-live="polite"><div class="big" id="star"></div><div id="digits" class="formula"></div></aside>
+<p class="caption" data-zh="四种中心选择分别贡献 2 的幂。加一个孤立点，四项都会翻倍，保留比例保持不变。">Each choice of centres contributes a power of two. Add an isolated vertex to double every term while preserving the fraction.</p>
+</section>
+<section hidden>
+<h2 data-zh="每减半一次，可能值的增长有多快？">How much does each halving change?</h2>
+<p data-zh="固定至少保留多少比例，再让维度 k 增大。不同交点数的个数按 k 的一个幂次增长。下图显示这些次数。">Fix a minimum fraction, then increase k. The number of distinct sizes grows like a power of k. These are the exponents.</p>
+<div class="controls"><label><span data-zh="最低保留比例">Cutoff</span><output id="th-out"></output><input id="th" type="range" min="0" max="6" value="2"></label></div>
+<div id="degree"></div>
+<h2 data-zh="用一颗星逼近原比例的一半">Approach half of any attainable fraction</h2>
+<p data-zh="取上一个实验的图，再加一个与原图分开的星形图。若这颗星有 s 个叶子，其独立集比例为 (1 + 2⁻ˢ)/2。两个图的比例相乘。">Take the graph in the preceding tab and add a disjoint star with s leaves. Its fraction of independent sets is (1 + 2⁻ˢ)/2. Multiply the two fractions.</p>
+<div class="controls"><label><span data-zh="新星的叶子数 s">New leaves s</span><output id="leaves-out"></output><input id="leaves" type="range" min="1" max="18" value="3"></label></div>
+<div id="numberline"></div>
+<aside id="toward" class="formula" aria-live="polite"></aside>
+</section>
+</main>
+<footer data-zh="本地离线实验 · 2026 年 12 月 31 日 · 所有示例直接计算。一般性证明请看论文。">Offline lab · 31 December 2026 · Examples are computed directly. See the paper for proofs.</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),num=id=>+el(id).value,fmt=x=>x.toFixed(8).replace(/0+$/,'').replace(/[.]$/,'');
+let zh=false,co=[1,1,1,-1,-1,-1,0],density=0;
+const say=(en,cn)=>zh?cn:en;
+function renderMatrix(){
+  let root=el('matrix');root.replaceChildren();
+  for(let i=0;i<num('bits');i++){
+    let label=document.createElement('label'),box=document.createElement('select');
+    label.append('x'+(i+1),box);
+    for(let j=-2;j<=2;j++)box.add(new Option(String(j),String(j)));
+    box.value=String(co[i]);box.addEventListener('change',()=>{co[i]=+box.value;cut()});
+    root.append(label)
+  }
+}
+function cut(){
+  let k=num('bits'),answer=0,items=[];
+  for(let n=0;n<2**k;n++){
+    let x=n.toString(2).padStart(k,'0');
+    let s=[...x].reduce((u,w,i)=>u+Number(w)*co[i],0),yes=s===0||s===1;
+    if(yes)answer++;
+    items.push('<div class="'+(yes?'yes':'no')+'" title="'+x+' → '+s+'">'+x+'</div>');
+  }
+  el('bits-out').textContent=k;
+  el('ratio').innerHTML='<strong>'+answer+' / '+2**k+'</strong><span>'+fmt(answer*100/2**k)+'%</span>';
+  el('weighted').textContent=co.slice(0,k).map((v,i)=>(v<0?'− ':i?' + ':'')+(Math.abs(v)===1?'':Math.abs(v))+'x'+'₁₂₃₄₅₆₇'[i]).join(' ').replaceAll('  + ',' + ')+' ∈ {0, 1}';
+  el('board').style.gridTemplateColumns='repeat('+Math.min(matchMedia('(max-width:630px)').matches?4:8,2**k)+',1fr)';
+  el('board').innerHTML=items.join('');
+}
+function stars(){
+  let a=num('a'),b=num('b'),c=num('c'),z=num('pad'),k=2+a+b+c+z;
+  let ex=[k-2,b+z,a+z,z],m=ex.reduce((u,e)=>u+2**e,0);density=m/2**k;
+  let labels=zh?['皆不选','只选 A','只选 B','都选']:['Neither','A alone','B alone','Both'];
+  for(let i of ['a','b','c','pad'])el(i+'-out').textContent=num(i);
+  el('terms').innerHTML=ex.map((e,j)=>'<div><span>'+labels[j]+'</span>2<sup>'+e+'</sup></div>').join('');
+  el('star').innerHTML='<strong>'+m+' / '+2**k+'</strong><span>k = '+k+' · '+fmt(100*density)+'%</span>';
+  el('digits').textContent=m+' = '+ex.map(e=>2**e).join(' + ')+' = '+m.toString(2)+'₂';limits()
+}
+function limits(){
+  let t=num('th'),s=num('leaves');
+  el('leaves-out').textContent=s;el('th-out').textContent='1 / '+2**t;
+  let html='';
+  for(let i=0;i<7;i++)html+='<div class="'+(t===i?'now':'')+'" style="height:'+(64+10*i)+'px"><b>'+(2**i-1)+'</b><span>1/'+2**i+'</span></div>';
+  el('degree').innerHTML=html;
+  let v=density/2,at=k=>v*(1+2**(-k)),pos=k=>4+90*2**(1-k);
+  let h='<div class="pin base" style="left:4%"></div><span class="limit" style="left:2%">'+say('Limit ','极限 ')+fmt(v)+'</span>';
+  for(let i=18;i>=1;i--)h+='<div class="pin '+(s===i?'hit':'')+'" title="s = '+i+'" style="height:'+(26+18*(i%2))+'px;left:'+pos(i)+'%"></div>';
+  el('numberline').innerHTML=h+'<span class="lab" style="right:0">'+fmt(at(1))+'</span>';
+  el('toward').textContent=fmt(density)+' × (1 + 2⁻ˢ)/2 = '+fmt(at(s))+'  →  '+fmt(v)
+}
+function render(){renderMatrix();cut();stars()}
+for(let b of document.querySelectorAll('[data-zh]'))b.dataset.en=b.textContent;
+el('language').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh-Hans':'en';el('language').textContent=zh?'English':'中文';
+  for(let b of document.querySelectorAll('[data-zh]'))b.textContent=zh?b.dataset.zh:b.dataset.en;
+  render()};
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));
+  document.querySelectorAll('section').forEach((x,j)=>x.hidden=i!==j);render()});
+for(let b of document.querySelectorAll('input'))b.oninput=render;
+for(let [id,v] of [['rare',[1,1,1,-1,-1,-1,0]],['edge',[1,1,0,0,0,0,0]],['clear',[0,0,0,0,0,0,0]]])
+ el(id).onclick=()=>{co=v.slice();el('bits').value=6;render()};
+window.addEventListener('resize',cut);render();
+</script></body></html>

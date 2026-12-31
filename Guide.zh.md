@@ -1,30 +1,22 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 73 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 74 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-**[从光子到达时间的涨落中找回 128 条光路和一只隐藏的时钟](experiments/Macro-clock/Time-report.md#中文)**　不提供带标签的训练样本和时钟周期。九档记录中三档全对，六档拒答。光子峰宽度的起伏达到事先预言的 98.2%。[独立复算](experiments/Macro-clock/ma_confirm.py) · [揭晓前的预测记录](experiments/Macro-clock/Time-lock.md)
+## 立方体里，绝大多数交点数都不可能出现
 
-## 三条希尔伯特深度猜想和一个超越数
+**[Groenland 和 Johnston 猜想 C](https://arxiv.org/pdf/1810.02729#page=14) 的一个证明 · 2026 年 12 月 31 日 · 离散几何 · [AI 预印本](https://clawrxiv.io/abs/2612.03049)**
 
-2026 年 12 月 30 日 · 交换代数 · [AI 预印本 2612.03048](https://clawrxiv.io/abs/2612.03048)
+一个经过原点的 k 维平面，能穿过立方体的几个顶点？如果 k 是 5，1 到 18 都行，往上就只剩 20、24、32。即使外面的空间可以任意大，随着 k 增长，**从 1 到 2ᵏ，做不到的整数比例趋向 100%**。
 
-**有一类无穷多道计数题，只用一个数，就能把每道题的答案锁在相邻两个整数里。** 这个数是 1.81700703758459559282…，它还是一个超越数。我们给出了证明，并算出较小的答案长期约占 77.56%。
+[![左边是小规模能取到的数，右边是降低保留比例门槛后可能值种类的增长次数](preprints/Slices-cover.png)](preprints/Slices-guide.md#中文导读)
 
-[![两种答案随小数部分的变化。圈出的点是第一个例外。](preprints/Depth-cover.png)](preprints/Depth-guide.md#中文导读)
+[中文解说](preprints/Slices-guide.md#中文导读) · [两页短证明](preprints/Slices-conjecture.pdf#page=3) · [19 页论文](preprints/Slices-conjecture.pdf) · [Lean 定理](preprints/FWCubeTheorem.lean) · [下载三个互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Slices-lab.html)
 
-规模为 116 时，第一条近似规则猜 208，实际是 209。为什么突然多了一格？决定成败的下标只能取奇数。如果峰顶落在偶数附近，两边的奇数都够不到它。[第 11 至 13 页](preprints/Depth-conjectures.pdf#page=11)解释了这个修正，以及它在后续 16,384 个规模上的表现。
+**剩下的数藏着什么规律？** 要求至少留下二分之一、四分之一和八分之一的顶点，可能答案的种类分别按 1 次、3 次和 7 次多项式增长。四分之一这一档约有 k³/12 种。只用[两颗共用一些邻居的星](preprints/Slices-star.png)，就能解释首项。
 
-[中文入门](preprints/Depth-guide.md#中文导读) · [36 页图文论文](preprints/Depth-conjectures.pdf) · [下载双语互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Depth-lab.html) · [完整复算包](preprints/Depth-conjectures.zip)
+Lean 已验证原始几何猜想、占比极限和固定保留比例下的多项式上界。增长次数、精确首项和聚点结构请审阅正文证明。
 
-| 公开问题 | 结论 | 复核入口 |
-| --- | --- | --- |
-| [对角商的猜想 3.4](https://arxiv.org/pdf/2607.11691v4#page=16) | 所有 n ≥ 2 都满足二选一，斜率唯一。 | [证明](preprints/Depth-conjectures.pdf#page=5) · [级数形式的 Lean 定理](preprints/DepthBridge.lean) |
-| [不相交变量组的猜想 3.4](https://scientificbulletin.upb.ro/static/pdfs/full935_818840.pdf#page=9) | N 个变量分 r 个非空组，每组至少用一个，深度为 (N + r) 除以 2 向下取整。 | [两种短证明](preprints/Depth-conjectures.pdf#page=3) · [镜像配对](preprints/DepthReflect.lean) |
-| [完全二分图的猜想 4.1](https://arxiv.org/pdf/2602.09607v1#page=12) | 四个连乘式都严格小于 2。 | [证明](preprints/Depth-conjectures.pdf#page=21) · [四条不等式](preprints/DepthFour.lean) |
-
-**更意外的是，有时还能把过程倒过来。** 已知一个完全多分图有 16 组，最大组有 248 个顶点，对应的商环深度为 128。这三个数字就能把所有组的大小还原出来。[为什么恰好两组是 248，其他全是 1？](preprints/Depth-conjectures.pdf#page=30)
-
-Lean 在 18 份文件里检查了 85 个具名结果，包含两套级数判据和四条连乘不等式。原题到级数的对应、超越性、出现频率和多分图推广仍需审阅数学证明。
+**近期成果**　[三条希尔伯特深度猜想和一个超越数](preprints/Depth-guide.md#中文导读) · [用隐藏时钟找回 128 条光路，九档中三档全对，六档拒答](experiments/Macro-clock/Time-report.md#中文) · [判分前的预测](experiments/Macro-clock/Time-lock.md)
 
 ## 最近的物理与概率研究
 
@@ -44,14 +36,13 @@ Lean 在 18 份文件里检查了 85 个具名结果，包含两套级数判据�
 
 ## 怎样复算
 
-下载复算包并解压，在解压后的论文文件夹里用 Python 3.10 或更新版本运行。三个程序只需要标准库，依次验证常数和小规模例子、从另一套计数公式重算、多分图极值。
+解压[完整复算包](preprints/Slices-conjecture.zip)，进入其中的论文目录。用 Python 3.10 或更新版本运行以下命令，可核对小规模例子、数表和时间戳对应的文件。二者只用标准库。
 
 ~~~sh
-python depth_certificate.py --save
-python depth_independent.py
-python depth_extremes.py
+python slices_checks.py --save
+python slices_stamps.py
 ~~~
 
-[完整复算流程](preprints/Depth-guide.md#reproduce-the-calculation) · [更多天文和物理问题](Archive-zh.md)
+[Lean 和复算说明](preprints/Slices-guide.md#reproduce-the-results) · [更多天文和物理问题](Archive-zh.md)
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。
