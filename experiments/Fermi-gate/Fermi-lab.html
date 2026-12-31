@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>64 | Fermi GBM · FiniteWitness-AI</title>
+<style>
+:root{--page:#edf3f4;--fg:#11344a;--mut:#476579;--line:#c0d1da;--a:#036e93;--b:#aa462b;--c:#016858;--bg:white;--tint:#eaf6ef;--lite:#faf2e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:24px 28px}
+header,.between,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between,header{justify-content:space-between}
+header{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c)}
+h1{letter-spacing:-.034em;font-size:clamp(25px,3.6vw,42px);line-height:1.22;margin:18px 0 10px}
+h2{font-size:18px;line-height:1.36;margin:0 0 12px}
+h3{font-size:15px;margin:16px 0 5px}
+p{margin:0 0 12px}p.small,small,footer{color:var(--mut);font-size:13px}
+.lead{max-width:880px;color:var(--mut);margin-bottom:20px}
+button{min-height:38px;min-width:42px;cursor:pointer;color:var(--fg);font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 13px;font-weight:600}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:hover{border-color:var(--c)}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(280px,34fr) minmax(0,66fr);gap:14px;align-items:stretch}
+section{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+input[type=range]{display:block;width:100%;margin:10px 0;accent-color:var(--c);height:28px}
+#hval{font-size:22px;line-height:1.1;color:var(--c)}
+#tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:16px 0 6px}
+#tiles i{aspect-ratio:1;border-radius:35%;background:var(--line)}
+#tiles i.on{background:var(--c)}
+.answer{padding:12px 15px;margin-top:16px;border-radius:10px;background:var(--tint);border-left:4px solid var(--c)}
+.answer.center{background:var(--lite);border-color:var(--b)}
+#choice{font-size:17px;display:block}
+#score{font-size:29px;line-height:1.45;font-weight:700;display:block;letter-spacing:-.015em}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:13px;color:var(--mut)}
+#plot{width:100%;overflow:visible;display:block;touch-action:pan-y;margin:8px 0 0}
+#plot text{font-family:inherit}
+#lab table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 3px;text-align:right}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+#rows{min-height:46px}
+#selectbar button{flex:1}
+.detail{margin-top:14px}
+details summary{cursor:pointer;font-weight:650}
+details p{font-size:14px;color:var(--mut);margin:9px 0}
+footer{padding:14px 0}
+@media(max-width:765px){main{padding:16px}.layout{grid-template-columns:1fr}section{padding:15px}.lead{font-size:15px}#tiles{max-width:310px}#score{font-size:24px}.answer{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center}.answer small{width:100%}}
+@media(max-width:400px){main{padding:12px}section{padding:12px}button{padding:5px 10px;min-width:36px}#lab table{font-size:12px}.buttons{gap:6px}}
+@media(prefers-color-scheme:dark){:root{--page:#0e2128;--fg:#e5f2f2;--mut:#adcad3;--line:#3b5861;--a:#78ccff;--b:#ffab83;--c:#60dbb4;--bg:#142e39;--tint:#123e3c;--lite:#463331}}
+</style></head>
+<body><main id="lab">
+<header><span>FERMI GBM &nbsp; · &nbsp; FINITEWITNESS-AI</span><button id="language">English</button></header>
+<h1 data-k="title"></h1><p class="lead" data-k="lead"></p>
+<div class="layout">
+<section>
+<div class="between"><label for="h"><strong data-k="visible"></strong></label><strong id="hval"></strong></div>
+<div id="tiles" aria-hidden="true"></div>
+<input id="h" type="range" min="1" max="60" value="32">
+<div class="buttons" id="selectbar"><button>4</button><button>32</button><button>48</button><button>50</button><button>60</button></div>
+<hr>
+<h2 data-k="hint"></h2>
+<div class="buttons" id="accuracy"><button>½</button><button>⅔</button><button>⅘</button><button>1</button></div>
+<p class="small" style="margin-top:10px" data-k="bit"></p>
+<div class="answer" aria-live="polite" id="answer"><strong id="choice"></strong><span id="score"></span><small data-k="model"></small></div>
+</section>
+<section>
+<h2 data-k="plotTitle"></h2>
+<div class="legend"><span style="color:var(--fg)" data-k="curve"></span><span id="sA" style="color:var(--a)">● A · 2022</span><span id="sB" style="color:var(--b)">■ B · 2025</span><span style="color:var(--c)">◆ C · 2023</span></div>
+<svg id="plot" role="img"></svg>
+<p class="small" data-k="note"></p>
+<div id="rows"></div>
+</section>
+</div>
+<section class="detail"><h2 data-k="try"></h2><p data-k="example"></p>
+<details><summary data-k="how"></summary><p data-k="method"></p><p data-k="limit"></p><p data-k="source"></p></details></section>
+<footer data-k="footer"></footer>
+</main><script>
+'use strict';
+const samples=[[0,"A",32,0.08201174689214968,0.0794284564180612,0.08518799038103897,0.07358756694897314],[0,"A",40,0.06421733718947692,0.06205612715377584,0.06987616384904671,0.058298865204914785],[0,"A",48,0.01289445841407133,0.008866660362174872,0.019080823492420518,0.013857626900415254],[0,"A",50,-0.006294659694167204,-0.009975172600817928,-0.0005879421784793504,-0.0058315918957524415],[0,"A",52,-0.02935151694566629,-0.03416322980676112,-0.022471707454478018,-0.03152185897205728],[0,"A",54,-0.0674336864226317,-0.07505460099778538,-0.05993729995529229,-0.0659810838323942],[0,"A",56,-0.11677677516560392,-0.12861972952541434,-0.10781058780387642,-0.11422693005473539],[0,"A",60,-0.3261734270437404,-0.3381516533157698,-0.30639270645943073,-0.3088090579691334],[0,"B",32,0.07373350231727446,0.07085464791376206,0.07649682201400693,0.07358756694897314],[0,"B",40,0.053027725611024645,0.04887313652788983,0.05785983170870018,0.058298865204914785],[0,"B",48,0.010174709114332381,0.004702908756115676,0.01482302641175609,0.013857626900415254],[0,"B",50,-0.015260572806683914,-0.023673679199811448,-0.010823697932680565,-0.0058315918957524415],[0,"B",52,-0.05024230378301353,-0.05953548795943986,-0.04559814572277021,-0.03152185897205728],[0,"B",54,-0.08661366266975501,-0.0979396822670543,-0.082329432456548,-0.0659810838323942],[0,"B",56,-0.14289479893392731,-0.1590811014275917,-0.13359073776286667,-0.11422693005473539],[0,"B",60,-0.3439170413243362,-0.3654377849341557,-0.33322885606006714,-0.3088090579691334],[0,"C",4,0.02042028763389277,0.01932004759978951,0.021392124908179856,0.019816965897710342],[0,"C",32,0.06932849140203459,0.06694319778757118,0.07251774180831508,0.07358756694897317],[0,"C",60,-0.30516831922512777,-0.3112250641956087,-0.2977417567682501,-0.30880905796913183],[1,"C",4,-0.029385781978858633,-0.030497565119344525,-0.02809098312856398,-0.03044185206215215],[1,"C",32,0.024815407358197705,0.022302331891578042,0.02889356628077916,0.029303260217028504],[1,"C",60,-0.3911679317297643,-0.3987129711990849,-0.3827537726130763,-0.39558587497869535],[2,"C",4,-0.1409513779114202,-0.14208901761020315,-0.13888944402738485,-0.1430216042922443],[2,"C",32,-0.07489390089999792,-0.07887188470932616,-0.06882458690090243,-0.06989358686252678],[2,"C",60,-0.5838070990175561,-0.5946859347854532,-0.5731807226094654,-0.5899659433273206],[3,"C",4,-0.4278343388808654,-0.43129979204792157,-0.4224069114432759,-0.4325123957410524],[3,"C",32,-0.33128926499250055,-0.33903415596879305,-0.3200998379395116,-0.32497119363852733],[3,"C",60,-1.0791651817411303,-1.0986167420937858,-1.0628502416730767,-1.089800393666322]];
+const $=id=>document.getElementById(id);
+const labels={
+zh:{
+ title:'只看一部分记录，时间线该从哪里切开？',
+ lead:'64 条探测记录中，分界之前是否恰好有 32 条？同一个问题，在中点和偏开约 5% 的位置各问一次。我们比较看到部分记录后，预测比只看基准概率改善了多少。',
+ visible:'能看到多少条',hint:'奇偶提示的正确率',bit:'提示告诉你全部 64 条中，分界之前的条数是不是偶数。½ 相当于没有提示。彩色方格只示意可见的数量。',
+ shift:'两侧平均得分更高',center:'中点得分更高',model:'理想模型的分数差，正数偏向两侧',
+ plotTitle:'先算出预测，再对照卫星记录',curve:'━ 二项模型',note:'横轴是可见条数。点击图或移动滑块，查看预先选定的实验点。线是模型，点是按各组记录算出的结果。',
+ none:'这组设置只给出理论值，没有预先指定的观测点。',src:'数据组',est:'实测分差',range:'每次去掉一份文件后的范围',
+ try:'试试 4、32、60 这三个数',example:'把正确率设成 ⅔，按顺序选 4、32、60。模型的选择依次是中点、偏开、再回到中点。把提示调到 ½，还会这样吗？',
+ how:'这些数值能说明什么？',method:'每 66 条连续记录的首尾两条用作时钟。按脉冲高度从高到低选出可见记录，只把其中分界之前的条数交给预测者。相同高度的所有合法选择按概率平均。比较两种预测的均方误差改善量，并除以中点基准概率的平方。最后用两侧平均改善量减去中点改善量。',
+ limit:'观测用真实的费米卫星 GBM 记录。隐藏记录和奇偶提示由事后分析构造，提示有错和无错的情况按概率平均。这里比较的是已经选好的三个位置。数据不能确定无限大样本的精确分界，也没有测到卫星的真实漏检率。',
+ source:'A 组为 2022 年 7 月 1 日 n5 探测器，B 组为 2025 年 7 月 1 日 nb，C 组为 2023 年 4 月 1 日 n2。每组取相隔三小时的八个文件。原始数据由 NASA HEASARC 提供。',
+ footer:'本页离线计算，不发送数据。三个日期的原始预言、判定规则和程序保存在 GitHub 项目 AltriaH1/FiniteWitness-AI 的 experiments/Fermi-gate 目录。',
+ alt:'展示分数差随可见条数的变化，当前模型值为'
+},
+en:{
+ title:'Where should you split a stream of 64 events?',
+ lead:'Did exactly 32 events arrive before a time gate? Ask at the midpoint and about 5% to either side. How much does a partial observation improve on the baseline forecast at each gate?',
+ visible:'Visible events',hint:'Accuracy of a parity hint',bit:'The hint reports whether the full number before the gate is even. At ½ it tells you nothing. The squares illustrate the visible fraction.',
+ shift:'Shifted gates win on average',center:'The midpoint wins',model:'Model contrast. Positive favours a shift.',
+ plotTitle:'Compare a prediction with satellite data',curve:'━ Binomial model',note:'The horizontal axis counts visible events. Click the plot or move the slider. The line shows theory. Markers show the scores for the settings we specified in advance.',
+ none:'Model only. No test at this setting was specified in advance.',src:'Test',est:'Observed',range:'Omit one file at a time',
+ try:'Try 4, 32 and 60 visible events',example:'Set accuracy to ⅔. Try 4, 32 and 60 in order. The model favours the midpoint, then a shift, then the midpoint again. What happens at ½?',
+ how:'How were the scores computed?',method:'Use the first and last of 66 consecutive events as a clock. Among the 64 inside, reveal the count before the gate among the highest pulse heights. Average the losses over all ties at the cutoff. Divide improvement in squared error over each baseline by the squared baseline probability at the midpoint. Subtract the midpoint score from the mean of the other two.',
+ limit:'These are Fermi GBM records. Hiding events and generating a noisy bit are retrospective operations. Both bit outcomes are probability-weighted. The test compares three specified gates. It cannot determine an exact large-sample threshold or measure real losses in the detector.',
+ source:'A uses n5 on 1 July 2022. B uses nb on 1 July 2025. C uses n2 on 1 April 2023. Each uses eight files spaced three hours apart. Event records come from NASA HEASARC.',
+ footer:'Offline calculation. No network calls. Find the protocols, decisions and code in experiments/Fermi-gate at AltriaH1/FiniteWitness-AI on GitHub.',
+ alt:'Contrast by number of visible events. Current model value'
+}};
+const delta=[0,1/3,.6,1];
+let lang='zh',row=0;
+function bin(n,q){
+ let p=[1];
+ for(let i=0;i<n;i++){
+   let t=new Array(p.length+1).fill(0);
+   for(let k=0;k<p.length;k++){t[k]+=p[k]*(1-q);t[k+1]+=p[k]*q}
+   p=t;
+ }
+ return p;
+}
+const p0=bin(64,.5)[32];
+function model(h,q,d){
+ const p=bin(h,q),other=bin(64-h,q),prior=bin(64,q)[32];
+ let sum=0;
+ for(let j=0;j<=h;j++){
+   const g=other[32-j]||0;
+   for(const b of [1,-1]){
+     const w=1+b*d*(j%2?-1:1)*Math.pow(1-2*q,64-h);
+     const f=g*(1+b*d)/w;
+     sum+=p[j]*w/2*(f-prior)**2;
+   }
+ }
+ return sum/p0**2;
+}
+const q=1/(1+Math.exp(-.2));
+const curves=delta.map(d=>Array.from({length:61},(_,h)=>h?model(h,q,d)-model(h,.5,d):0));
+const signed=t=>(t>=0?'+':'−')+Math.abs(t).toFixed(5);
+function display(){
+ const d=labels[lang],h=+$('h').value,val=curves[row][h];
+ const view=samples.filter(s=>s[0]===row);
+ const cells=view.filter(s=>s[2]===h);
+ $('hval').textContent=h+' / 64';
+ $('tiles').innerHTML=Array.from({length:64},(_,j)=>'<i class="'+(j<h?'on':'')+'"></i>').join('');
+ [...$('selectbar').children].forEach(b=>b.setAttribute('aria-pressed',+b.textContent===h));
+ [...$('accuracy').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===row));
+ $('choice').textContent=val>0?d.shift:d.center;
+ $('score').textContent=signed(val);
+ $('answer').classList.toggle('center',val<=0);
+ $('sA').hidden=$('sB').hidden=row!==0;
+ $('rows').innerHTML=cells.length?'<table><tr><th>'+d.src+'</th><th>'+d.est+'</th><th>'+d.range+'</th></tr>'+
+ cells.map(s=>'<tr><td>'+s[1]+'</td><td>'+signed(s[3])+'</td><td>'+signed(s[4])+' … '+signed(s[5])+'</td></tr>').join('')+
+ '</table>':'<p class="small">'+d.none+'</p>';
+ const p=$('plot'),w=Math.max(215,p.getBoundingClientRect().width),height=w<440?235:264;
+ const top=14,base=height-27,l=41,r=w-14;
+ const bottom=[-.40,-.47,-.70,-1.24][row];
+ const ys=[[.1,0,-.1,-.2,-.3,-.4],[.1,0,-.1,-.2,-.3,-.4],[0,-.2,-.4,-.6],[0,-.3,-.6,-.9,-1.2]][row];
+ const max=[.135,.10,.06,.11][row];
+ const x=j=>l+(j-1)*(r-l)/59, y=t=>base-(base-top)*(t-bottom)/(max-bottom);
+ let a='<rect fill="var(--tint)" x="'+l+'" width="'+(r-l)+'" y="'+top+'" height="'+(y(0)-top)+'"/>'+
+ '<rect fill="var(--lite)" x="'+l+'" width="'+(r-l)+'" y="'+y(0)+'" height="'+(base-y(0))+'"/>';
+ const text=(cx,cy,t,anchor)=>'<text font-size="12" fill="var(--mut)" x="'+cx+'" y="'+cy+'" text-anchor="'+anchor+'">'+t+'</text>';
+ const line=(x1,y1,x2,y2,c,dash='')=>'<line stroke="var(--'+c+')" stroke-dasharray="'+dash+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';
+ for(const z of ys){
+   a+=line(l,y(z),r,y(z),z===0?'mut':'line')+text(l-7,y(z)+4,z?z.toFixed(1):0,'end')
+ }
+ for(const j of (w<340?[4,16,32,48,60]:[4,12,20,28,36,44,52,60]))a+=text(x(j),base+20,j,'middle');
+ a+='<path d="'+curves[row].slice(1).map((z,i)=>(i?'L':'M')+x(i+1)+' '+y(z)).join(' ')+'" stroke="var(--fg)" stroke-width="2.1" fill="none"/>';
+ a+=line(x(h),top,x(h),base,'mut','4 3');
+ a+='<circle fill="var(--bg)" stroke="var(--fg)" stroke-width="2.2" cx="'+x(h)+'" cy="'+y(val)+'" r="6.3"/>';
+ for(const [i,t,j,z,m,M] of view){
+   const X=x(j),Y=y(z),c=t.toLowerCase();
+   let tag=t==='A'?'<circle r="4"':t==='B'?'<rect x="-3.8" y="-3.8" width="7.6" height="7.6"':'<path d="M0 -5L5 0L0 5L-5 0Z"';
+   a+=tag+' transform="translate('+X+' '+Y+')" fill="var(--'+c+')" stroke="var(--bg)" stroke-width=".8"><title>'+t+' · '+j+' / 64 · '+signed(z)+'</title></'+(t==='A'?'circle':t==='B'?'rect':'path')+'>'
+ }
+ p.setAttribute('viewBox','0 0 '+w+' '+height);
+ p.style.height=height+'px';p.setAttribute('aria-label',d.alt+' '+signed(val));p.innerHTML=a;
+}
+function translate(){
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+ for(const el of document.querySelectorAll('[data-k]'))el.textContent=labels[lang][el.dataset.k];
+ $('language').textContent=lang==='zh'?'English':'中文';display();
+}
+$('language').onclick=()=>{lang=lang==='zh'?'en':'zh';translate()};
+$('h').oninput=display;
+[...$('selectbar').children].forEach(b=>b.onclick=()=>{$('h').value=b.textContent;display()});
+[...$('accuracy').children].forEach((b,i)=>b.onclick=()=>{row=i;display()});
+$('plot').addEventListener('click',e=>{
+ const box=$('plot').getBoundingClientRect();
+ $('h').value=Math.round(1+59*(e.clientX-box.left-41)/(box.width-55));
+ display();
+});
+window.addEventListener('resize',display);translate();
+</script></body>
+</html>

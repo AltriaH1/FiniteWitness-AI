@@ -20,6 +20,8 @@
 
 ### 近期实验与证明
 
+- **[多给一条可能出错的提示，最佳分界会变两次](experiments/Fermi-gate#中文导读)**。在费米卫星 1,213,472 包记录上检验计数预言。给出事后构造的奇偶提示后，看到的记录增多，中点先胜、再负、又胜。[提前公开的方案和复算方法](experiments/Fermi-gate#reproduce-the-tests) · [离线实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/Fermi-gate/Fermi-lab.html)。
+
 - [遮住原子缺口和最近邻，从更远的亮暗认回缺口](experiments/KZ-vacancy#中文导读)。1,217 对留出数据中，两组正确率为 71.4% 和 74.5%。一项更强的预测复现失败。[亲手试一试](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/KZ-vacancy/KZ-try.html)。
 - [打乱传感器编号，50 个原子阵列中有 47 个逐点复原](experiments/Tweezer-grid#中文导读)。10,230 个点中放对了 10,225 个。
 - [任意千位二进制数都可以是一张 1,071 点图的团总数](preprints/Cliques-guide.md#中文导读) · [形式化证明](preprints/FWCliqueGraph.lean)。
