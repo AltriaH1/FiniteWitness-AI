@@ -2,6 +2,16 @@
 
 [English](README.md) · [全部 75 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
+## 遮住原子缺口和最近邻，靠周围的亮暗还能找回来吗？
+
+**[实验结果与十项检验](experiments/KZ-vacancy#中文导读) · 2026 年 12 月 31 日 · [亲手试 1,217 对真实记录](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/KZ-vacancy/KZ-try.html)**
+
+两张末态图、两个候选缺口。两张图上都遮住相同的位置和最近邻，只看第二格、第三格。平局计半分，23 位点配对正确率 **71.4%**，31 位点 **74.5%**，随机配对为 50%。
+
+[![两张遮住缺口的末态记录和随距离交替变化的暗点概率](experiments/KZ-vacancy/KZ-figure.png)](experiments/KZ-vacancy#中文导读)
+
+第四、五格都还能测出交替变化。关于起初缺位与末态未激发有何差别的更强预测，在两组长链上都没复现。[预先公开的规则](https://github.com/AltriaH1/FiniteWitness-AI/commit/02e8eb4b07f461e904503e0cffbdf2e41cb2ec3d) · [原始数据](https://doi.org/10.5281/zenodo.14979884) · [从 35,254 张画面复核](experiments/KZ-vacancy/kz_audit.py)
+
 ## 打乱传感器编号，50 个原子阵列中有 47 个逐点复原
 
 **[研究结果和复算材料](experiments/Tweezer-grid#中文导读) · 2026 年 12 月 31 日 · 原子物理**

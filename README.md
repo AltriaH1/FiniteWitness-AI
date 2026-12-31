@@ -2,6 +2,16 @@
 
 [中文](Guide.zh.md) · [All 75 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
+## Finding an initial gap in an atom chain from the surrounding atoms
+
+**[Experimental reanalysis](experiments/KZ-vacancy) · 31 December 2026 · [Try 1,217 real pairs offline](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/KZ-vacancy/KZ-try.html)**
+
+Two final camera records, two possible starting gaps. Both gaps and both immediate neighborhoods are hidden in each record. Dark readings just two and three sites away gave **71.4% and 74.5%** correct assignments in held-out 23- and 31-site experiments, counting ties as half. Chance is 50%.
+
+[![Pairing two masked records from an atom chain and the change in darkness with distance](experiments/KZ-vacancy/KZ-figure.png)](experiments/KZ-vacancy)
+
+An alternating change was measurable at four and five steps in both lengths. A stronger prediction about how deleting a site differs from conditioning on a final outcome **failed to replicate**. The two lengths share an apparatus. [Before scoring](https://github.com/AltriaH1/FiniteWitness-AI/commit/02e8eb4b07f461e904503e0cffbdf2e41cb2ec3d) · [All ten tests](experiments/KZ-vacancy#all-ten-tests) · [Independent image audit](experiments/KZ-vacancy/kz_audit.py) · [Original data by Zhang et al.](https://doi.org/10.5281/zenodo.14979884)
+
 ## Recovering 47 of 50 Rydberg atom arrays without a single misplaced site
 
 **[Experimental reanalysis and verification files](experiments/Tweezer-grid) · 31 December 2026 · Atomic physics**

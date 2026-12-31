@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>Which site was empty? · FiniteWitness-AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f0;color:#153649;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1060px;margin:auto;padding:26px 4vw}header,.line,.actions,.stats,.pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.spread{justify-content:space-between}header{border-bottom:1px solid #c7d4d7;padding-bottom:13px;font-size:14px;letter-spacing:.06em}h1{font-weight:730;font-size:clamp(24px,4vw,39px);line-height:1.22;margin:.78em 0 .4em}p{margin:.45em 0;color:#415f6d}.box{background:white;border-radius:15px;border:1px solid #d4dede;padding:21px 24px;margin:20px 0 12px;box-shadow:0 4px 9px #0c354007}button,select,input{font:inherit;color:inherit;padding:8px 14px;background:#fff;border:1px solid #b3c2c7;border-radius:8px;line-height:1.35}button,select{cursor:pointer}button:hover:not(:disabled){border-color:#117970;background:#edf7f6}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dfa51c;outline-offset:2px}button:disabled{opacity:.53;cursor:default}input{width:96px;text-align:center}a{color:#066e72}small,.quiet,footer{font-size:14px;color:#536d78}button.solid{background:#086961;border-color:#086961;color:white;font-weight:600}button.solid:hover:not(:disabled){background:#07554d}button.mark{border-color:#0c7d72;color:#07554d;background:#ebf7f4;font-weight:700;opacity:1}.legend{display:inline-flex;gap:6px;align-items:center}.dot{width:14px;height:14px;border-radius:50%;display:inline-block;background:#153649}.light{background:#ffecae;border:1.4px solid #ac8931}.mask{background:#e3eaec;display:inline-grid;border-radius:3px;width:19px;height:20px;place-content:center}.stats{column-gap:24px;margin:16px 0 2px}.stats strong{font-size:22px;color:#086961;margin-right:5px}.total{font-feature-settings:"tnum"}#stage svg{display:block;width:100%;height:auto;overflow:visible}#stage{margin:12px 0}.actions{border-top:1px solid #d6e2e2;padding-top:15px;gap:10px}.actions button{flex:auto}.out{padding:13px 0 1px;line-height:1.6}#truth{font-weight:bold;color:#075e58}#source{overflow-wrap:anywhere;font-family:ui-monospace,"Cascadia Mono",monospace;font-size:13px}details{margin:15px 4px;padding-top:7px}summary{font-weight:630;cursor:pointer}footer{border-top:1px solid #c7d4d7;padding-top:13px;margin-top:20px}#bar{background:#d1e6e2;border-radius:6px;padding:8px 14px;display:inline-block;font-weight:600}body.en [lang=zh],body:not(.en) [lang=en]{display:none!important}.line label{display:inline-flex;align-items:center;gap:8px}.ding{color:#925030;font-weight:bold}.hide{display:none!important}
+@media(max-width:680px){body{font-size:15px}main{padding:15px 13px}.box{padding:13px 10px;border-radius:12px}.line,.pick,.stats{gap:9px}button,select,input{padding:7px 10px;font-size:14px}input{width:72px}.stats strong{font-size:18px}#stage{margin:12px 0 9px}small,.quiet,footer{font-size:13px}.actions{gap:7px}header{font-size:12px}#bar{font-size:14px}.actions button{min-width:38%}}
+#stage .zoom{display:none}@media(max-width:680px){#stage .zoom{display:block}#stage .overview{display:none}}
+</style>
+</head>
+<body><main>
+<header class="spread"><b>FINITEWITNESS-AI &nbsp; / &nbsp; RYDBERG ARRAYS</b><button id="lang">English</button></header>
+<h1><span lang="zh">哪一处起初少了一颗原子？</span><span lang="en">Which site was empty at the start?</span></h1>
+<p lang="zh">每次实验起初只有一处暗点。一张在 A，另一张在 B。两张末态记录遮住了相同的位置。只看外面的亮暗变化，把两张记录配回去。</p>
+<p lang="en">Each run began with one dark site. One was at A and the other at B. Both final records hide the same sites. Match the two records using only the visible pattern.</p>
+<div class="stats"><div><strong>71.4%</strong><span lang="zh">23 位点 · 511 对</span><span lang="en">23 sites · 511 pairs</span></div><div><strong>74.5%</strong><span lang="zh">31 位点 · 706 对</span><span lang="en">31 sites · 706 pairs</span></div><span class="quiet" lang="zh">程序得分，平局计半分。随机配对为 50%。</span><span class="quiet" lang="en">Rule accuracy with half credit for ties. Chance is 50%.</span></div>
+<section class="box">
+<div class="line spread">
+<div class="pick"><select id="len" aria-label="Chain length"><option value="23">L = 23</option><option value="31">L = 31</option></select>
+<label><span lang="zh">样本</span><span lang="en">Pair</span><input id="num" aria-label="Pair number" type="number" min="1" step="1"><small id="total"></small></label>
+<button id="shuffle"><span lang="zh">随机换一对</span><span lang="en">Shuffle</span></button></div>
+<div class="line quiet">
+<span class="legend"><i class="dot"></i><span lang="zh">暗</span><span lang="en">Dark</span></span>
+<span class="legend"><i class="dot light"></i><span lang="zh">亮</span><span lang="en">Bright</span></span>
+<span class="legend"><i class="mask">×</i><span lang="zh">遮挡</span><span lang="en">Masked</span></span></div></div>
+<div id="stage"></div>
+<div class="actions">
+<button id="left"><span lang="zh">第一张对应 A</span><span lang="en">Record 1 was A</span></button>
+<button id="right"><span lang="zh">第一张对应 B</span><span lang="en">Record 1 was B</span></button>
+<button id="show"><span lang="zh">直接揭晓</span><span lang="en">Reveal</span></button>
+<button class="solid" id="next"><span lang="zh">下一对 →</span><span lang="en">Next pair →</span></button>
+</div>
+<div class="out" aria-live="polite"><div id="truth"></div><p id="hint"></p><div id="source"></div></div>
+</section>
+<div class="line spread"><span id="bar"></span><button id="reset"><span lang="zh">清零</span><span lang="en">Reset score</span></button></div>
+<details><summary><span lang="zh">程序怎么判断？</span><span lang="en">How does the rule decide?</span></summary>
+<p lang="zh">对每个候选点，在能完整看到两个位置的一侧，第三格暗记 +1，第二格暗记 −1，亮记 0。取各侧平均后除以 2。程序给两种配法分别求两张的分数之和，选分数高的一种。选定后显示程序用到的位置。紫色小标记指向刚揭晓的缺口，图上仍然是末态亮暗。</p>
+<p lang="en">For each candidate, count a dark site three steps away as +1 and one two steps away as −1. Bright sites count as zero. Average over directions with both sites available and divide by two. Maximize the sum over both records. On reveal, an outline marks the sites used by the rule. A purple marker identifies the initial gap. The dots still show final readings.</p>
+<p lang="zh">这是同一实验档案中的 1,217 对留出记录。候选点由起初的画面给定，相隔至少六格。暗点可能来自激发、丢失或读出误差。这里的配对成绩不能理解为随便给一张照片就能定位任意缺口。页面离线运行，不上传你的选择。</p>
+<p lang="en">All 1,217 held-out pairs come from the same experimental archive. Initial images supply the two candidate locations at least six steps apart. A dark reading can reflect excitation, loss or a detection error. Assignment accuracy does not measure unrestricted localization. Choices remain in this page.</p>
+</details>
+<footer>FiniteWitness-AI · 2026 &nbsp; / &nbsp; T. Zhang et al. · <a href="https://doi.org/10.5281/zenodo.14979884">Zenodo 14979884</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/AltriaH1/FiniteWitness-AI/tree/main/experiments/KZ-vacancy">Protocol &amp; results</a>
+<br><span lang="zh">根据原始光学画面重新定位并二值化。界面位点从 1 开始，文件内从 0 开始。</span><span lang="en">Derived by refitting sites and thresholding original images. Displayed sites start at 1. Table indices start at 0.</span></footer>
+</main>
+<script>
+'use strict'
+const db=__FWPAIRS__
+const $=i=>document.getElementById(i)
+let en=false,L=23,idx=__FWINDEX__,flip=false,reveal=false,guess='',n=0,hit=0
+const txt=(a,b)=>en?b:a
+function rule(s,j){
+ const d=[-1,1].filter(t=>j+3*t>=0&&j+3*t<s.length)
+ return d.reduce((acc,t)=>acc+Number(s[j+3*t])-Number(s[j+2*t]),0)/(2*d.length)
+}
+function item(){
+ const [run,x,y,j,k,a,b,w]=db[L][idx]
+ const left=Math.min(j,k),right=Math.max(j,k), sig=flip?[b,a]:[a,b],pos=flip?[k,j]:[j,k]
+ const sc=sig.map(s=>[rule(s,left),rule(s,right)])
+ const v=sc[0][0]+sc[1][1]-sc[0][1]-sc[1][0]
+ return {run,ids:flip?[y,x]:[x,y],pos,sig,left,right,answer:pos[0]===left?'A':'B',v}
+}
+function zoom(o){
+ let s='<svg class="zoom" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Detail at both possible gaps" viewBox="0 0 398 158">'
+ for(const [j,l,xc]of [[o.left,'A',111],[o.right,'B',301]]){
+  s+='<rect x="'+(xc-35)+'" y="36" width="70" height="92" rx="7" fill="#e6eef0"/>'
+  s+='<text x="'+xc+'" y="24" font-size="18" font-weight="700" text-anchor="middle" fill="#153649">'+l+' · '+(j+1)+'</text>'
+  for(let r=0;r<2;r++){
+   const y=62+43*r
+   if(l==='A')s+='<text x="4" y="'+(y+6)+'" font-size="18" font-weight="700" fill="#153649">'+(r+1)+'</text>'
+   for(let k=-3;k<=3;k++){
+    let i=j+k,x=xc+24*k
+    if(i<0||i>=L)continue
+    const dark=o.sig[r][i]==='1'
+    if(r===0)s+='<text x="'+x+'" y="149" font-size="13" text-anchor="middle" fill="#536d78">'+(i+1)+'</text>'
+    if(!reveal&&Math.abs(k)<=1){s+='<path d="M'+(x-5)+' '+(y-5)+' l10 10 m0 -10 l-10 10" stroke="#567484" stroke-width="2.3" stroke-linecap="round"/>';continue}
+    s+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+(dark?'#153649':'#ffecae')+'" stroke="'+(dark?'#153649':'#ac8931')+'" stroke-width="1.3"/>'
+    if(reveal&&o.pos[r]===i)s+='<path d="M'+(x-5)+' '+(y-20)+' h10 l-5 8Z" fill="#853cb6"/>'
+    if(reveal&&Math.abs(k)>=2&&j+Math.sign(k)*3>=0&&j+Math.sign(k)*3<L)s+='<circle cx="'+x+'" cy="'+y+'" r="10.6" fill="none" stroke="#0b8275" stroke-width="1.45"/>'
+   }
+  }
+ }
+ return s+'</svg>'
+}
+function plot(o){
+ const w=L*30+82,h=194,at=i=>66+i*30
+ let s='<svg class="overview" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two final observations" viewBox="0 0 '+w+' '+h+'">'
+ for(const [j,l]of [[o.left,'A'],[o.right,'B']]){
+  const a=at(Math.max(0,j-1))-14,b=at(Math.min(L-1,j+1))+14
+  s+='<rect x="'+a+'" y="42" width="'+(b-a)+'" height="112" rx="8" fill="#e6eef0"/>'
+  s+='<text x="'+at(j)+'" y="30" font-size="21" font-weight="700" text-anchor="middle" fill="#153649">'+l+' · '+(j+1)+'</text>'
+ }
+ for(let r=0;r<2;r++){
+  const y=71+54*r
+  s+='<text x="7" y="'+(y+7)+'" font-size="22" font-weight="700" fill="#153649">'+(r+1)+'</text>'
+  for(let i=0;i<L;i++){
+   const x=at(i),dark=o.sig[r][i]==='1'
+   const mask=Math.min(Math.abs(i-o.left),Math.abs(i-o.right))<=1
+   if(mask&&!reveal){s+='<path d="M'+(x-6)+' '+(y-6)+' l12 12 m0 -12 l-12 12" stroke="#567484" stroke-width="2.6" stroke-linecap="round"/>';continue}
+   s+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="'+(dark?'#153649':'#ffecae')+'" stroke="'+(dark?'#153649':'#ac8931')+'" stroke-width="1.5"/>'
+   if(reveal&&o.pos[r]===i)s+='<path d="M'+(x-6)+' '+(y-23)+' h12 l-6 9Z" fill="#853cb6"/>'
+   if(reveal&&[o.left,o.right].some(j=>[-1,1].some(t=>j+3*t>=0&&j+3*t<L&&[2,3].includes((i-j)*t))))s+='<circle cx="'+x+'" cy="'+y+'" r="13.1" fill="none" stroke="#0b8275" stroke-width="1.8"/>'
+  }
+ }
+ $('stage').innerHTML=s+'</svg>'+zoom(o)
+}
+function render(){
+ const o=item()
+ document.body.classList.toggle('en',en)
+ document.documentElement.lang=en?'en':'zh-CN'
+ $('lang').textContent=txt('English','中文')
+ $('num').max=db[L].length
+ $('num').value=idx+1
+ $('total').textContent='/ '+db[L].length
+ $('bar').textContent=txt('答对 ','Correct ')+hit+' / '+n
+ for(const k of ['left','right','show'])$(k).disabled=reveal
+ $('left').classList.toggle('mark',reveal&&o.answer==='A')
+ $('right').classList.toggle('mark',reveal&&o.answer==='B')
+ $('truth').textContent=reveal?(guess?guess===o.answer?txt('答对了。','Correct. '):txt('这次没猜中。','Try another. '):'')+txt('第一张对应 ','Record 1 was ')+o.answer+txt('，第二张对应 ','. Record 2 was ')+(o.answer==='A'?'B':'A'):''
+ const pick=o.v>0?'A':o.v<0?'B':txt('平局','tie')
+ $('hint').textContent=reveal?txt('程序对第一张的判断为 ','Rule for record 1 — ')+pick+txt('。两种配法相差 ',' · Score difference ')+Math.abs(o.v).toFixed(2)+txt('。绿色圆环是程序用到的位点。',' · Green rings show the evidence.') :txt('提示　留意 A 和 B 两边的第二格、第三格。','Hint — look two and three steps away from A and B.')
+ $('source').textContent=reveal?o.run+'   /   '+o.ids.join(' , '):''
+ plot(o)
+}
+function choose(v){if(reveal)return;guess=v;if(v){n++;if(v===item().answer)hit++}reveal=true;render()}
+function change(j){idx=Math.max(0,Math.min(db[L].length-1,Math.floor(j)||0));reveal=false;guess='';flip=Math.random()<.5;render()}
+$('left').onclick=()=>choose('A')
+$('right').onclick=()=>choose('B')
+$('show').onclick=()=>choose('')
+$('next').onclick=()=>change((idx+1)%db[L].length)
+$('lang').onclick=()=>{en=!en;render()}
+$('len').onchange=()=>{L=+$('len').value;change(0)}
+$('num').onchange=()=>change(+$('num').value-1)
+$('shuffle').onclick=()=>change((idx+1+Math.floor(Math.random()*(db[L].length-1)))%db[L].length)
+$('reset').onclick=()=>{n=hit=0;change((idx+1)%db[L].length)}
+for(const l of [23,31]){
+ let ok=0,tie=0
+ for(const [r,x,y,j,k,a,b,w] of db[l]){
+  const v=rule(a,j)+rule(b,k)-rule(a,k)-rule(b,j)
+  if(v!==w||a.length!==l||b.length!==l||Math.abs(j-k)<6)throw Error('invalid pair')
+  ok+=Number(v>0);tie+=Number(v===0)
+ }
+ if((l===23&&(ok!==323||tie!==84))||(l===31&&(ok!==479||tie!==94)))throw Error('invalid data')
+}
+render()
+</script>
+</body>
+</html>
