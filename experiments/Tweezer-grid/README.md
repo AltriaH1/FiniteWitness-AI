@@ -130,6 +130,35 @@ python tw_replay.py Figure3_and_S15.zip
 python tw_stress_score.py Figure3_and_S15.zip Tweezer-unlabelled.csv Tweezer-replay.csv Tweezer-relabel.csv
 ```
 
+### What changes if we train on shorter records?
+
+**The same 1,000 observations gave 1,320 or 8,858 correct sites out of 10,230.** We changed how many observations each training example contained. The two fits use the same 67 development records, the same orderings and the same training routine. All four rows below use exactly the same 1,000 test columns per file. This revisits a known failure after scoring. It adds no new experimental samples.
+
+| Training shots for initial placement | Training shots for later steps | Correct sites | Perfect layouts | Mean link F1 |
+|---:|---:|---:|---:|---:|
+| 2,000 | 2,000 | 1,320 | 3/50 | 0.7752 |
+| 1,000 | 2,000 | 1,713 | 5/50 | 0.8064 |
+| 2,000 | 1,000 | 4,589 | 10/50 | 0.9058 |
+| 1,000 | 1,000 | **8,858** | **21/50** | **0.9825** |
+
+In the matched run 46 layouts improved, four tied and none worsened. The [follow-up plan](Tweezer-budget-plan.md) used mean accuracy across layouts. The matched fit scored 89.11% on that measure and 86.59% when weighting each atom equally. With only **500** observations for both fitting and testing, 5,632 sites and 1/50 layouts were right.
+
+In an exploratory diagnostic we counted selected short links spanning at least four lattice spacings. At the default initialization setting, the mismatched fit admitted 524 in the first mask and 2,393 in the second. The matched fit admitted 16 and 35. The masks are disjoint and exclude extra links used only for connectivity. A better start alone gave little benefit. The two crossed rows swap the source of both the initial coordinates and path distances. Every subsequent step, starting with the continuous adjustment, uses the other fit. This test cannot isolate the effect of a particular spurious link. Training on shorter records reduced a mismatch in the estimator. The shot requirement for other devices or estimators remains open.
+
+[Predictions at 1,000](Tweezer-match1000.csv) · [At 500](Tweezer-match500.csv) · [Crossed](Tweezer-cross.csv) · [Per-file diagnostics](Tweezer-shot-table.csv) · [Receipt](Tweezer-budget-receipt.json)
+
+To check all five sets of placements, put the original data archive in this GitHub directory and run the first command. The remaining commands refit and regenerate predictions. Use a working copy with fresh paths for the two match files. The check program regenerating pair diagnostics expects those files and the existing `Tweezer-relabel.csv`. The original locked archive predates these follow-ups.
+
+```sh
+python tw_budget_audit.py Figure3_and_S15.zip
+python tw_budget.py Figure3_and_S15.zip 1000 Tweezer-match1000.csv cache
+python tw_budget.py Figure3_and_S15.zip 500 Tweezer-match500.csv cache
+python tw_budget_check.py Figure3_and_S15.zip cache diagnostic.csv
+python tw_budget_cross.py Figure3_and_S15.zip cache crossed.csv
+```
+
+The [receipt](Tweezer-budget-receipt.json) binds the plan and fitting program at 18:58:43 UTC on 31 December 2026. It predates the matched runs. It does not cover the crossed fits or establish a new blind test. [Verify locally](tw_budget_stamp.py) with Python and OpenSSL using the CA certificate and TSA certificate in the existing locked archive.
+
 ## 中文导读
 
 **把坐标全部拿走，只凭亮暗记录能把原子排回原位吗？** 在 50 个留出阵列中，47 个完全正确，10,230 个位置只错了 5 个。最大的十张图各有 289 个原子，全部复原。整幅图允许旋转或镜像。保留每个点变暗的次数，把发生的时刻各自打乱，只剩 121 个位置正确。这里恢复的是实验设定的格点位置。
@@ -143,6 +172,8 @@ python tw_stress_score.py Figure3_and_S15.zip Tweezer-unlabelled.csv Tweezer-rep
 揭盲后用 1,000 次快照另做压力测试时，程序的自检发现条带搜索的临时数组没有及时刷新。修复后重新训练，复跑全部 50 张图和 50 份时间打乱对照，预测文件 44,291 字节与提前公开的版本完全相同。锁定包仍保存原始程序。
 
 同一批数据另做敏感性检查。给训练和留出记录重新打乱行号，每份记录内所有行按同一置换重排快照，保留同时性。再训练后，10,230 个点对了 10222 个，整图全对 47/50。只保留重新排列后的 1,000 次快照，沿用这次拟合，放对 1320 个点，整图全对 3/50。短记录复测没有针对 1,000 次重新训练，不能据此断定所需快照数的理论下限。此项在揭盲后进行，未增加独立样本。
+
+**更新　同一批 1,000 次快照，训练长度匹配后，正确数从 1,320 升到 8,858。** 总共 10,230 个点。按图平均，放对率从 17.88% 升到 89.11%，46 张改善，4 张持平，整图全对从 3 张升至 21 张。初始排图和后续优化都需要匹配。只换初始步骤放对 1,713 个点，只换后续步骤放对 4,589 个点。若训练和测试都缩到 500 次，只放对 5,632 个点，1 张图全对。原先的短记录结果混合了观测不足和训练条件改变两种影响。[换用两套训练结果的对照和复算方法](#what-changes-if-we-train-on-shorter-records)
 
 原始数据来自 [Ebadi 等人 2022 年的实验](https://doi.org/10.5281/zenodo.6462687)。同一套实验装置，留出不同大小的图，由本项目自行遮挡和评分。两套程序复算一致。读数变暗也可能是丢失原子。结果支持从共同涨落间接推断布局，尚不足以区分具体物理机制。
 
