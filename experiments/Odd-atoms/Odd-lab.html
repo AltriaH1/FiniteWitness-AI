@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Odd atom counts · FiniteWitness-AI</title>
+<style>
+:root{--page:#edf3f4;--fg:#11344a;--mut:#476579;--line:#c0d1da;--a:#036e93;--b:#aa462b;--c:#016858;--bg:white;--tint:#eaf6ef;--lite:#faf2e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:24px 28px}
+header,.between,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between,header{justify-content:space-between}
+header{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c)}
+h1{letter-spacing:-.034em;font-size:clamp(25px,3.6vw,42px);line-height:1.22;margin:18px 0 10px}
+h2{font-size:18px;line-height:1.36;margin:0 0 12px}
+h3{font-size:15px;margin:16px 0 5px}
+p{margin:0 0 12px}p.small,small,footer{color:var(--mut);font-size:13px}
+.lead{max-width:880px;color:var(--mut);margin-bottom:20px}
+button{min-height:38px;min-width:42px;cursor:pointer;color:var(--fg);font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 13px;font-weight:600}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:hover{border-color:var(--c)}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,57fr) minmax(285px,43fr);gap:14px;align-items:stretch}
+section{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+input[type=range]{display:block;width:100%;margin:10px 0;accent-color:var(--c);height:28px}
+#hval{font-size:22px;line-height:1.1;color:var(--c)}
+#tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:16px 0 6px}
+#tiles i{aspect-ratio:1;border-radius:35%;background:var(--line)}
+#tiles i.on{background:var(--c)}
+.answer{padding:12px 15px;margin-top:16px;border-radius:10px;background:var(--tint);border-left:4px solid var(--c)}
+.answer.center{background:var(--lite);border-color:var(--b)}
+#choice{font-size:17px;display:block}
+#score{font-size:29px;line-height:1.45;font-weight:700;display:block;letter-spacing:-.015em}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:13px;color:var(--mut)}
+#plot{width:100%;overflow:visible;display:block;touch-action:pan-y;margin:8px 0 0}
+#plot text{font-family:inherit}
+#lab table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 3px;text-align:right}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+#rows{min-height:46px}
+#selectbar button{flex:1}
+.detail{margin-top:14px}
+details summary{cursor:pointer;font-weight:650}
+details p{font-size:14px;color:var(--mut);margin:9px 0}
+footer{padding:14px 0}
+@media(max-width:765px){main{padding:16px}.layout{grid-template-columns:1fr}section{padding:15px}.lead{font-size:15px}#tiles{max-width:310px}#score{font-size:24px}.answer{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center}.answer small{width:100%}}
+@media(max-width:400px){main{padding:12px}section{padding:12px}button{padding:5px 10px;min-width:36px}#lab table{font-size:12px}.buttons{gap:6px}}
+@media(prefers-color-scheme:dark){:root{--page:#0e2128;--fg:#e5f2f2;--mut:#adcad3;--line:#3b5861;--a:#78ccff;--b:#ffab83;--c:#60dbb4;--bg:#142e39;--tint:#123e3c;--lite:#463331}}
+
+
+#trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;gap:7px}
+#trip div{background:var(--page);border-radius:8px;padding:9px;overflow-wrap:anywhere}
+#trip strong{font-size:clamp(17px,2.5vw,23px);display:block}
+#trip small{display:block;line-height:1.35}
+#plot,#meter{width:100%;display:block}
+#detail{display:flex;align-items:center;border-top:1px solid var(--line);gap:18px;margin:6px 0 10px;padding-top:12px}
+#balls{flex:1;display:flex;align-items:center;justify-content:center;gap:16px}
+.well{text-align:center;flex:1;color:var(--a);font-weight:750}
+.well:last-child{color:var(--b)}
+.dots{border:1px solid var(--line);padding:6px;border-radius:12px;display:grid;min-height:46px;gap:3px;grid-template-columns:repeat(5,11px);align-content:center;justify-content:center;margin:4px auto 0;max-width:88px}
+.dots i{background:currentColor;border-radius:50%;width:11px;height:11px}
+#unit{width:51%;font-size:14px}
+#unit strong{font-size:22px}
+.inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+label{font-weight:650;font-size:14px}
+select{background:var(--bg);color:var(--fg);padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;max-width:100%}
+#margin{font-size:14px;line-height:1.5;margin-top:5px}
+output{font-weight:bold;letter-spacing:.005em;color:var(--c)}
+#statusline{display:flex;gap:9px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+#statusline strong{font-size:26px;font-weight:700;line-height:1.25}
+#statusline span{font-size:14px;font-weight:650}
+#raw{font-size:13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(63px,1fr));gap:4px}
+#raw button{font-size:12px;padding:3px}
+#fail{border-left:4px solid var(--b)}
+#fail p:last-child{margin-bottom:0}
+.tiny{font-size:13px}
+@media(max-width:500px){#detail{flex-wrap:wrap;gap:8px}#unit{width:100%}.dots{max-width:84px}#trip div{padding:7px}#trip small{font-size:11.5px}#with {gap:2px}}
+</style></head>
+<body><main><header><span>FINITEWITNESS-AI　 /　 247　 ·　 ODD TOTALS</span><button id="language" type="button">English</button></header>
+<h1 data-t="title"></h1><p class="lead" data-t="lead"></p>
+<div class="layout">
+<section>
+<h2 data-t="h1"></h2>
+<div id="selectbar" class="buttons"></div>
+<p class="small" id="chartcap" style="margin:10px 0 0"></p>
+<svg role="img" id="plot" viewBox="0 0 530 182"></svg>
+<div id="detail"><div id="balls"></div><div id="unit" aria-live="polite"></div></div>
+<div class="inline"><label for="port" data-t="x"></label><output id="pv" for="port"></output><button type="button" id="swap" data-t="swap"></button></div>
+<input id="port" type="range" min="0" max="13" value="2" step="1">
+<p class="small" data-t="sym"></p>
+<details><summary class="tiny" data-t="raw"></summary><p data-t="raw2"></p><div id="raw"></div></details>
+</section>
+<section>
+<h2 data-t="h2"></h2>
+<p class="small" data-t="test"></p>
+<div class="between"><label for="bias" data-t="bias"></label><output for="bias" id="range"></output></div>
+<input id="bias" type="range" min="0" max="60" step="1" value="0">
+<div class="inline"><label for="skip" data-t="skip"></label><select id="skip"></select></div>
+<div id="trip"></div>
+<div class="answer"><small data-t="elabel"></small><div id="statusline" aria-live="polite"></div>
+<svg role="img" id="meter" viewBox="0 0 360 69"></svg>
+<p id="margin"></p></div>
+<div class="between" style="margin-top:14px"><button type="button" id="reset" data-t="reset"></button><span class="tiny" id="what"></span></div>
+<details style="margin-top:10px"><summary data-t="math"></summary><p data-t="explain"></p><p data-t="caveat"></p></details>
+</section></div>
+<section class="detail" id="fail"><h2 data-t="fh"></h2><p data-t="fine"></p><p data-t="edge"></p><p data-t="high"></p></section>
+<footer><div data-t="credit"></div>Quensen et al.　 ·　 doi.org/10.25835/b77m3ufp　 ·　 CC0　 ·　 FiniteWitness-AI</footer>
+</main>
+<script>
+'use strict';
+const rows=[[5,3,0],[9,3,0],[5,5,0],[13,11,0],[11,9,0],[7,5,0],[7,5,0],[7,2,0],[13,13,0],[13,7,0],[11,5,0],[5,3,0],[3,3,0],[7,4,0],[11,11,0],[5,3,0],[11,1,0],[5,5,0],[9,7,0],[11,11,0],[7,0,0],[5,5,0],[3,0,0],[3,0,0],[9,0,0],[3,3,0],[9,1,0],[5,4,1],[3,0,1],[5,0,1],[11,2,1],[13,13,1],[7,3,1],[7,7,1],[9,4,1],[5,2,1],[13,13,1],[5,0,1],[13,13,1],[3,3,1],[9,5,1],[3,0,1],[9,7,1],[3,1,1],[11,11,1],[11,0,1],[5,4,1],[9,1,1],[5,5,1],[9,9,1],[3,1,1],[9,8,1],[11,9,1],[11,9,1],[5,5,2],[9,4,2],[13,12,2],[7,1,2],[3,1,2],[3,0,2],[5,5,2],[5,3,2],[13,7,2],[3,3,2],[5,4,2],[9,7,2],[9,0,2],[5,5,2],[13,11,2],[5,5,2],[7,7,2],[3,2,2],[11,3,2],[3,3,2],[5,1,2],[3,0,2],[11,11,2],[13,0,2],[9,0,2],[3,3,2],[3,0,2],[5,3,2],[3,1,2],[7,6,2],[5,3,2],[11,1,2],[13,5,2],[7,0,3],[13,10,3],[7,1,3],[7,7,3],[13,11,3],[11,11,3],[7,3,3],[13,2,3],[9,9,3],[13,6,3],[3,0,3],[13,9,3],[7,7,3],[3,3,3],[5,5,3],[3,3,3],[11,4,3],[7,7,3],[5,5,3],[5,1,3],[9,4,3],[3,3,3],[11,5,3],[13,9,3],[7,7,3],[11,7,3],[3,2,3],[11,11,3],[11,2,3],[13,0,3],[3,0,3],[9,4,3],[5,5,3],[3,1,3],[3,2,3],[9,7,4],[5,0,4],[7,7,4],[11,9,4],[3,3,4],[13,6,4],[11,7,4],[13,13,4],[3,0,4],[5,5,4],[7,2,4],[7,5,4],[5,5,4],[9,1,4],[3,0,4],[3,0,4],[3,2,4],[13,2,4],[3,0,4],[7,5,4],[3,3,4],[11,11,4],[3,3,4],[13,11,4],[7,4,4],[13,7,4],[5,0,4],[5,3,4],[3,1,4],[5,5,4],[9,4,4],[3,1,4],[3,1,5],[3,0,5],[7,7,5],[9,7,5],[5,2,5],[7,6,5],[3,1,5],[9,7,5],[3,1,5],[3,2,5],[5,5,5],[3,3,5],[3,3,5],[11,3,5],[5,1,5],[5,3,5],[5,5,5],[7,7,5],[7,7,5],[7,4,5],[5,5,5],[5,3,5],[5,2,5],[7,2,5],[9,9,5],[11,2,5],[3,3,5],[9,0,5],[5,5,5],[9,1,5],[7,5,5],[5,0,5],[5,5,5],[7,1,5],[7,3,5],[11,4,5],[3,1,5],[5,5,5],[5,3,5],[9,9,5],[11,5,6],[9,7,6],[7,3,6],[7,1,6],[7,7,6],[13,13,6],[3,1,6],[5,2,6],[9,0,6],[5,5,6],[3,1,6],[5,3,6],[5,3,6],[13,0,6],[5,0,6],[5,5,6],[13,13,6],[9,2,6],[3,2,6],[9,9,6],[3,3,6],[7,3,6],[3,3,6],[3,3,6],[3,1,6],[3,0,6],[7,0,7],[9,3,7],[3,2,7],[9,3,7],[9,9,7],[13,13,7],[11,9,7],[9,8,7],[5,5,7],[3,3,7],[3,1,7],[5,3,7],[9,7,7],[7,5,7],[3,0,7],[5,1,7],[5,3,7],[5,0,7],[5,5,7],[11,8,7],[13,13,7],[13,11,7],[13,13,7],[5,1,7],[3,0,7],[7,5,7],[3,3,7]];
+const words={
+zh:{
+title:'总数为奇数时，两个端口还能告诉我们什么？',
+lead:'在一次原子干涉实验中，两端读数相加是奇数时，一边必为奇数，另一边必为偶数。把奇偶符号乘上两端的数量差，换一边看就能得到同一个分数。这里可以逐格查看那 247 次记录。',
+h1:'选一个总数，看两端怎样分配',x:'A 端原子数',swap:'交换端口',sym:'奇数端记 −1，偶数端记 +1。分数 W 等于 A 端符号 ×（B − A）× 2 ÷（总数 + 1）。交换端口后分数不变，直方图仍显示原来的记录。',raw:'展开每一格的数字',raw2:'上方是 A 端读数，下方是出现次数。按一下就能切换到那一格。',
+h2:'最后一粒能独立选边吗？',test:'让其他原子以任意方式分布，只约束最后一粒。这项检验始终合并六个总数。试试允许它偏向某一端，或去掉某个时间段。',bias:'允许它选择 A 端的概率',skip:'舍去时段',none:'全部保留',block:'第 # 段',elabel:'统计检验值 E  ·  门槛 200',reset:'恢复原检验',math:'怎样判断？',
+explain:'每条记录的模型上限是 C = [2 + 4ε(N − 1)] ÷ (N + 1)，ε 是允许偏离 50% 的最大幅度。所有保留记录的 1 + (W − C)/4 相乘得到 E。图上用十进对数刻度。若每次都满足模型的条件均值约束，预先指定的检验达到 200 的概率至多为 0.5%。',
+caveat:'只有公平选边、全部时段的组合是原定主检验。调节偏好是看到数据后的敏感性分析。模型针对已经记录的数目。读数误差、损失或筛选都可能改变它，并不能据此单独认证量子纠缠。',
+fh:'哪些预言没有通过？',fine:'无耦合时恰好差一个原子的比例预言平衡旋转后的均值为 0.989，实测为 0.764。偏差 0.224 超过预定容差 0.15。',edge:'只拿所有原子落在同一端的 114 次和只有一粒落在较少一端的 45 次比较，检验值为 4.97，没达到 200。',high:'后来另选总数至少 21 的记录，检验读数 2 是否比相邻 1 和 3 更突出。两项统计检验值分别为 1.41 和 0.083，都未过关。',
+credit:'测量由汉诺威团队提供。该页在本地重算主检验，模拟的只是对模型限制的改变。',n:'记录数',observed:'实测 W 均值',bound:'模型均值上限',locked:'原定条件',post:'诊断条件',beat:'达到门槛',miss:'未达门槛',margin:'实测均值减去上限为 #。',when:'出现 @ 次',sc:'分数',chart:'A 端读数与出现次数 · 共 # 条 · 颜色标出当前读数',meter:'检验值和门槛的位置',th:'门槛',at:'此处'},
+en:{
+title:'What can an odd total tell us about two ports?',
+lead:'When the recorded total is odd, one output count is odd and the other even. Multiply a parity sign by the difference between ports. The answer survives a switch of labels. Explore all 247 records from this atomic interference experiment.',
+h1:'Choose a total and inspect its split',x:'Atoms in A',swap:'Swap ports',sym:'Odd gives −1 and even gives +1. Score W is the sign of A times (B − A) times 2/(total + 1). Swapping the ports keeps W fixed. The chart retains the original labels.',raw:'Show counts for each split',raw2:'The top number gives A and the lower number its frequency. Select a cell to inspect it.',
+h2:'Could the last atom choose independently?',test:'Allow any distribution of the other atoms. This test pools all six totals. Relax the last choice or remove one time block.',bias:'Allowed probability of A',skip:'Omit',none:'Keep all',block:'Block #',elabel:'Test value E  ·  threshold 200',reset:'Reset test',math:'How is the decision made?',
+explain:'For each record, C = [2 + 4ε(N − 1)]/(N + 1), where ε is the maximum departure from 50%. E multiplies 1 + (W − C)/4 across the retained records. The scale is logarithmic. If the conditional mean bound holds each time, the specified test reaches 200 with probability at most 0.5%.',
+caveat:'The original main test uses a fair choice and all times. Varying the bias is a sensitivity analysis after seeing the data. The model concerns recorded counts. Detection, loss or selection can change the result. This test alone cannot certify entanglement.',
+fh:'Which other predictions failed?',fine:'The one-atom imbalance before rotation predicted 0.989 for the mean after the balanced pulse. The observed mean was 0.764. The gap of 0.224 exceeded the specified tolerance of 0.15.',edge:'The test using only 114 extreme and 45 neighboring outcomes gave 4.97, below 200.',high:'Two later tests looked for an excess of 2 over the neighboring 1 and 3 at totals of at least 21. Both missed, with values 1.41 and 0.083.',
+credit:'Measurements by the Hannover group. This page recomputes the primary test locally. The controls change model assumptions.',n:'Records',observed:'Mean W',bound:'Mean bound',locked:'Original setting',post:'Diagnostic setting',beat:'Above threshold',miss:'Below threshold',margin:'The mean exceeds the bound by #.',when:'@ records',sc:'Score',chart:'Count in A vs frequency · # records · selected bar in rust',meter:'Test value and threshold',th:'Cutoff',at:'Here'}
+};
+const $=id=>document.getElementById(id);
+let n=13,lang='zh',t=words.zh;
+const w=(N,r)=>(r%2?-1:1)*(N-2*r)*2/(N+1);
+const dec=x=>x.toFixed(3);
+const fmt=x=>x.toLocaleString(lang==='en'?'en-US':'zh-CN',{maximumFractionDigits:x>=1000?0:x>1?2:5});
+const label=(x,y,s,cl='var(--fg)',anchor='middle',size=16)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+cl+'" font-size="'+size+'">'+s+'</text>';
+function button(x,press,fn) {
+ const b=document.createElement('button');b.type='button';b.innerHTML=x;
+ b.setAttribute('aria-pressed',String(press));b.onclick=fn;return b
+}
+function pick(N,r) {
+ n=N;$('port').max=n;$('port').value=r;bars();
+}
+function bars() {
+ const r=Number($('port').value);
+ for(const b of $('selectbar').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.textContent===n));
+ const ar=rows.filter(d=>d[0]===n);
+ const z=Array(n+1).fill(0);ar.forEach(d=>z[d[1]]++);
+ const m=Math.max(...z);const pitch=526/(1+n);let s='';
+ $('chartcap').textContent=t.chart.replace('#',ar.length);
+ $('plot').setAttribute('aria-label',$('chartcap').textContent);
+ z.forEach((v,j)=>{
+   const x=2+(j+.5)*pitch,h=116*v/m,width=Math.min(pitch*.72,55);
+   const c=j===r?'var(--b)':'var(--a)';
+   s+='<g data-k="'+j+'" style="cursor:pointer"><rect x="'+(x-pitch*.49)+'" width="'+(pitch*.98)+'" y="0" height="178" fill="transparent"/><rect rx="3" x="'+(x-width/2)+'" y="'+(144-h)+'" width="'+width+'" height="'+Math.max(1,h)+'" fill="'+c+'"/>'+label(x,137-h,v,c,'middle',18)+label(x,171,j,c,'middle',17)+'</g>';
+ })
+ $('plot').innerHTML=s;
+ $('plot').querySelectorAll('g').forEach(g=>g.onclick=()=>pick(n,+g.dataset.k));
+ $('raw').replaceChildren(...z.map((v,k)=>button('A = '+k+'<br><b>'+v+'</b>',k===r,()=>pick(n,k))));
+ $('balls').innerHTML=[r,n-r].map((u,k)=>'<div class="well">'+(k?'B':'A')+' = '+u+'<div class="dots">'+'<i></i>'.repeat(u)+'</div></div>').join('');
+ $('unit').innerHTML=t.when.replace('@',z[r])+'<br><strong>'+t.sc+' '+dec(w(n,r))+'</strong>';
+ $('pv').textContent=r;
+}
+function compute(b,drop) {
+ let s=0,c=0,l=0,k=0;
+ for(const [n,r,g]of rows) {
+    if(g===drop)continue;
+    const z=w(n,r);const lim=(2+4*b*(n-1))/(n+1);
+    s+=z;c+=lim;k++;l+=Math.log1p((z-lim)/4);
+ }
+ return {k,W:s/k,C:c/k,log:l,e:Math.exp(l)}
+}
+function renderTest() {
+ const b=+$('bias').value/400,g=+$('skip').value;
+ const {W,C,k,log,e}=compute(b,g);
+ const pc=x=>Number((100*x).toFixed(2))+'%';
+ $('range').textContent=b?pc(.5-b)+' – '+pc(.5+b):'50%';
+ $('trip').innerHTML=[[k,t.n],[dec(W),t.observed],[dec(C),t.bound]].map(([v,l])=>'<div><strong>'+v+'</strong><small>'+l+'</small></div>').join('');
+ const ok=e>=200;const c=ok?'var(--c)':'var(--b)';
+ $('statusline').parentElement.classList.toggle('center',!ok);
+ $('statusline').innerHTML='<strong>'+fmt(e)+'</strong><span style="color:'+c+'">'+(ok?t.beat:t.miss)+'</span>';
+ $('margin').textContent=t.margin.replace('#',dec(W-C));
+ $('what').textContent=b===0&&g===-1?t.locked:t.post;
+ const sx=l=>18+324*(l+5)/15;const cut=sx(Math.log10(200)),pt=sx(log/Math.LN10);
+ $('meter').setAttribute('aria-label',t.meter);
+ $('meter').innerHTML='<path d="M18 32H342" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>'+
+ '<path d="M'+cut+' 18V46" stroke="var(--fg)" stroke-width="2"/>'+
+ '<circle cx="'+pt+'" cy="32" r="7" fill="'+c+'" stroke="var(--bg)" stroke-width="1.5"/>'+
+ label(cut,14,t.th+' 200','var(--fg)','middle',13)+[-5,0,5,10].map(l=>label(sx(l),60,({'-5':'10⁻⁵',0:'1',5:'10⁵',10:'10¹⁰'})[l],'var(--mut)','middle',13)).join('');
+}
+function paint() {
+ t=words[lang];document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=t.title;
+ $('language').textContent=lang==='zh'?'English':'中文';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ const old=$('skip').value||'-1';$('skip').replaceChildren();
+ for(let i=-1;i<8;i++)$('skip').add(new Option(i===-1?t.none:t.block.replace('#',i+1),i));
+ $('skip').value=old;bars();renderTest()
+}
+$('selectbar').replaceChildren(...[3,5,7,9,11,13].map(k=>button(k,k===n,()=>pick(k,Math.min(k,Number($('port').value))))));
+$('port').oninput=bars;$('swap').onclick=()=>pick(n,n-Number($('port').value));
+$('language').onclick=()=>{lang=lang==='zh'?'en':'zh';paint()};
+$('bias').oninput=renderTest;$('skip').onchange=renderTest;
+$('reset').onclick=()=>{$('bias').value=0;$('skip').value='-1';renderTest()};
+paint();
+</script>
+</body></html>
