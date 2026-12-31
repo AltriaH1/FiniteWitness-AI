@@ -107,6 +107,29 @@ To reproduce this check from the working directory, use
 files. Use a fresh output path. Other floating-point libraries or processor
 architectures can change heuristic optimization trajectories.
 
+### A fresh permutation and a shorter observation
+
+As a sensitivity check after evaluation we changed the row order in **both**
+development and test data, retrained the classifiers and also permuted
+columns jointly within each file. The common permutation preserves
+simultaneous fluctuations. We then used the same new fit on the first
+1,000 shots of the rearranged columns. Site placement still used one
+rigid square symmetry for scoring.
+
+| Replay on the same 50 files | Correct sites out of 10,230 | Perfect layouts out of 50 | Mean close-link F1 |
+|---|---:|---:|---:|
+| New row and column order, all shots | 10222 | 47 | 0.999668 |
+| New order, 1,000 shots | 1320 | 3 | 0.775222 |
+
+[Reordered predictions](Tweezer-relabel.csv) · [Fit and relabel](tw_repeat.py) · [Scoring](tw_stress_score.py)
+
+These are follow-up checks using previously scored geometries. They add no new independent layouts. The poor short run tests transfer of a full-shot fit. It does not establish a minimum number of observations for a separately trained estimator. To reproduce both the buffer check and these results from this directory with the data file present, use fresh outputs.
+
+```sh
+python tw_replay.py Figure3_and_S15.zip
+python tw_stress_score.py Figure3_and_S15.zip Tweezer-unlabelled.csv Tweezer-replay.csv Tweezer-relabel.csv
+```
+
 ## 中文导读
 
 **把坐标全部拿走，只凭亮暗记录能把原子排回原位吗？** 在 50 个留出阵列中，47 个完全正确，10,230 个位置只错了 5 个。最大的十张图各有 289 个原子，全部复原。整幅图允许旋转或镜像。保留每个点变暗的次数，把发生的时刻各自打乱，只剩 121 个位置正确。这里恢复的是实验设定的格点位置。
@@ -118,6 +141,8 @@ architectures can change heuristic optimization trajectories.
 在一个可精确分析的理想排斥模型里，我们还证明了一个相关结论。即便每个探测器的误报与漏报率都未知，只要给定真实状态后各点独立读出，且每个探测器对有信号的点更容易报出信号，两点与三点的精确联合涨落就足以确定每条边。[模型、推导和 Lean 证明范围](Tweezer-ideal.md#中文)
 
 揭盲后用 1,000 次快照另做压力测试时，程序的自检发现条带搜索的临时数组没有及时刷新。修复后重新训练，复跑全部 50 张图和 50 份时间打乱对照，预测文件 44,291 字节与提前公开的版本完全相同。锁定包仍保存原始程序。
+
+同一批数据另做敏感性检查。给训练和留出记录重新打乱行号，每份记录内所有行按同一置换重排快照，保留同时性。再训练后，10,230 个点对了 10222 个，整图全对 47/50。只保留重新排列后的 1,000 次快照，沿用这次拟合，放对 1320 个点，整图全对 3/50。短记录复测没有针对 1,000 次重新训练，不能据此断定所需快照数的理论下限。此项在揭盲后进行，未增加独立样本。
 
 原始数据来自 [Ebadi 等人 2022 年的实验](https://doi.org/10.5281/zenodo.6462687)。同一套实验装置，留出不同大小的图，由本项目自行遮挡和评分。两套程序复算一致。读数变暗也可能是丢失原子。结果支持从共同涨落间接推断布局，尚不足以区分具体物理机制。
 
