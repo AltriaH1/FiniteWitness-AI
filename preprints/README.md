@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## The range of clique counts and sharp bounds for independent-set spectra
+
+[Read the guide](Cliques-guide.md) · [中文导读](Cliques-guide.md#中文导读) · [Paper](Cliques-range.pdf) · [Text](Cliques-range.md) · [Complete archive](Cliques-range.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Cliques-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03050)
+
+The deficit for graph clique counts is asymptotic to the square of log₂ n divided by twice log₂ log₂ n. Every thousand-bit target has a [formal construction](FWCliqueGraph.lean) on 1,071 vertices. [Inspect the count for √2](clique_audit.py) or [compare two sets of nine traps](Cliques-line.png).
+
 ## Almost all cube intersection sizes are missing (Groenland–Johnston Conjecture C)
 
 [Read the guide](Slices-guide.md) · [中文导读](Slices-guide.md#中文导读) · [Paper](Slices-conjecture.pdf) · [Text](Slices-conjecture.md) · [Complete archive](Slices-conjecture.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Slices-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03049)

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Clique counts and the physics of exclusion · FiniteWitness-AI</title>
+<style>
+:root{--ink:#102c43;--soft:#4d6476;--hair:#cbd9e1;--teal:#006f64;--gold:#b74921;--pale:#def2ec;--wash:#edf4f6}
+*{box-sizing:border-box}body{margin:0;background:#fbfcfd;color:var(--ink);font:16px/1.6 system-ui,"Segoe UI","Microsoft Yahei",sans-serif}
+body>header,main,footer{margin:auto;max-width:1050px;padding:0 24px}header{display:flex;align-items:center;justify-content:space-between;height:75px;border-bottom:1px solid var(--hair)}header span{letter-spacing:.15em;text-transform:uppercase;font-weight:760;color:var(--teal);font-size:.78rem}
+h1,h2,p{margin:0 0 .6em}h1,h2{text-wrap:balance}h1{font-size:clamp(2.02rem,4.9vw,3.25rem);font-family:Cambria,Georgia,serif;letter-spacing:-.025em;line-height:1.1;margin-top:.75em}
+h2{font-size:1.32rem;line-height:1.35}p{color:var(--soft);max-width:78ch}strong{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:25px 0 18px;border-bottom:2px solid var(--hair)}
+button,select{font:inherit;color:var(--ink);border:1px solid #b5c6cf;border-radius:6px;background:white;min-height:38px;padding:5px 13px;cursor:pointer}
+button:hover,select:hover{background:var(--wash)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav button{border:0;border-radius:7px 7px 0 0;padding:10px 18px;font-weight:bold;background:var(--wash)}
+:focus-visible{outline:3px solid #d56d33;outline-offset:2px}
+section{padding:22px 24px;background:white;border:1px solid var(--hair);border-radius:12px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:1em 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px 22px;margin:20px 0;align-items:start}input[type=range]{display:block;width:100%;accent-color:var(--teal);margin:8px 0}
+label{font-weight:620;font-size:.94em}output{float:right;font-variant-numeric:tabular-nums;color:var(--teal);font-weight:800}
+aside{background:var(--wash);padding:14px 20px;border-radius:9px;margin:18px 0 12px}
+.big{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:1.13rem;font-weight:650}
+.big strong{font-size:1.9rem;line-height:1.36;color:var(--teal)}.caption{font-size:.91rem;color:var(--soft);margin-top:.65em;line-height:1.55}.formula{font:1.12rem/1.55 Cambria,Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+h2{font-family:Cambria,Georgia,serif;font-size:1.65rem}.a{color:var(--teal)}.b{color:var(--gold)}
+#layout{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+#pad{min-width:0}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0 20px}
+.stats span{background:var(--wash);padding:9px;border-radius:5px;line-height:1.4;font-size:.88rem}
+.stats b{font-size:1.23rem;display:block;line-height:1.5;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem}
+th,td{padding:5px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+th{color:var(--soft);font-size:.89rem}
+.bar{display:inline-block;vertical-align:middle;height:10px;background:currentColor;min-width:0;border-radius:2px}
+#chosen{font:1.14rem Cambria,Georgia,serif;overflow-wrap:anywhere}#dots svg{display:block;width:100%;margin-bottom:.45em}
+#sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));align-items:center;gap:9px;margin:1em 0}
+#outcome{font-size:1rem}.big{font-size:1rem}
+#links{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#links button{padding:8px 1px;height:45px;font-weight:650;font-size:.94rem}
+#net{width:100%;max-height:246px}
+#cells{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+#cells span{padding:3px 0;display:grid;place-items:center;font-size:.77rem;border-radius:3px;background:var(--wash);color:var(--soft)}
+#cells .on{background:#dbe8ec;color:var(--ink);font-weight:660}
+#cells .gap{border:2px solid var(--gold);color:var(--gold)}
+#cells .hit{background:var(--teal);color:white;outline:2px solid var(--ink)}
+textarea{width:100%;max-width:100%;padding:12px;color:var(--ink);font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;border:1px solid var(--hair);border-radius:6px;resize:vertical}
+#raster{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;max-width:575px;background:white;margin:10px auto 15px}
+#raster i{background:#e2eeef;aspect-ratio:1}#raster i.on{background:var(--teal)}
+button.primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:680}
+button:disabled{opacity:.4;cursor:default}
+footer{padding-top:18px;padding-bottom:28px;font-size:.9rem;color:var(--soft)}
+@media(max-width:730px){body>header,main,footer{padding-left:13px;padding-right:13px}header span{letter-spacing:.06em;font-size:.69rem}
+nav button{flex:1;padding:7px 4px;font-size:.87rem}section{padding:15px 12px}#layout{grid-template-columns:1fr}
+#links{grid-template-columns:repeat(7,1fr);gap:4px}#links button{font-size:.8rem}
+#cells{grid-template-columns:repeat(8,1fr)}.stats span{font-size:.76rem}.stats b{font-size:1.15rem}#raster{gap:1px}}
+</style></head>
+<body><header><span>FiniteWitness-AI &nbsp; / &nbsp; 75</span><button id="language">中文</button></header>
+<main><h1 id="heading"></h1><p id="intro"></p>
+<nav aria-label="Experiments"><button id="t0"></button><button id="t1"></button><button id="t2"></button></nav>
+<section id="lab"></section></main><footer id="credit"></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id)
+let zh=false, tab=0, trial=0, z=1, edges=0, lastTarget='', built=null
+const L=(en,cn)=>zh?cn:en
+const range=n=>Array.from({length:n},(_,i)=>i)
+const button=(id,en,cn,cls='')=>'<button id="'+id+'" class="'+cls+'">'+L(en,cn)+'</button>'
+const cases=[
+ {n:9,z:1,r:6,X:[[0,2,7,9,10,12,14,17,19],[0,4,5,7,9,14,16,17,21]]},
+ {n:11,z:2,r:24,X:[[0,6,27,33,36,39,45,48,54,66,75],[0,8,12,16,20,28,48,56,64,68,84]]},
+ {n:9,z:2,G:[[390,389,507,404,396,452,420,383,255],[150,301,171,278,457,390,400,117,122]]}]
+function pop(x){let c=0;while(x){x&=x-1;c++}return c}
+function stats(P){
+ const w=P.map((p,i)=>p*z**i),Z=w.reduce((a,b)=>a+b),prob=w.map(v=>v/Z)
+ const mean=prob.reduce((a,p,i)=>a+p*i,0)
+ return {Z,prob,mean,V:prob.reduce((a,p,i)=>a+p*(i-mean)**2,0)}
+}
+function count(g){
+ const p=Array(g.length+1).fill(0)
+ for(let s=0;s<(1<<g.length);s++)if(g.every((r,j)=>!(s>>j&1)||!(s&r)))p[pop(s)]++
+ return p.slice(0,5)
+}
+function makeGas(){
+ const C=cases[trial],gs=C.G||C.X.map(X=>X.map((x,i)=>X.reduce((a,y,j)=>a+(i!==j&&Math.abs(x-y)<=C.r?1<<j:0),0)))
+ const polys=gs.map(count)
+ const title=(c,i)=>L('System ','系统 ')+(i?'B':'A')
+ $('lab').innerHTML='<h2>'+L('The mean agrees. What about the spread?','平均数一样，波动也一样吗？')+'</h2><p>'+
+ L('On a line, each site can hold one particle. Two filled sites must be farther apart than the exclusion distance. Every allowed arrangement with k particles has weight zᵏ.',
+ '直线上每个位置最多容纳一个粒子，任意两个粒子的距离必须大于排斥距离。含 k 个粒子的每种合法排布，权重都是 zᵏ。')+
+ '</p><div id="sites">'+[L('9 sites on a line','9 个位置 · 直线'),L('11 sites on a line','11 个位置 · 直线'),L('9 sites on a graph','9 个位置 · 一般图')].map((s,i)=>'<button aria-pressed="'+(i===trial)+'">'+s+'</button>').join('')+'</div><div id="layout"><div id="pad"><label for="activity">'+L('Activity','活度')+' z<output id="az"></output></label><input type="range" min="0.1" max="5" step="0.01" id="activity" value="'+z+'">'+
+ button("equal","Match the means","回到均值重合点")+'<div id="dots"></div><div id="chosen"></div><p class="caption" id="cap"></p></div><div><div id="sums"></div><div id="probs"></div></div></div><aside id="outcome" aria-live="polite"></aside><p class="caption">'+
+ L('These are exact finite models. Probabilities assume perfect independent equilibrium draws and ideal detection. The slider recomputes the distribution from all allowed subsets.',
+ '这里展示有限排斥模型。概率假设各次抽样独立、系统处于平衡、检测完全准确。移动滑块时，根据全部合法子集重算分布。')+'</p>'
+ Array.from($('sites').children).forEach((el,i)=>el.onclick=()=>{trial=i;z=cases[i].z;makeGas()})
+ $('equal').onclick=()=>{z=C.z;$('activity').value=z;show()}
+ $('activity').oninput=()=>{z=+$('activity').value;show()}
+ if(C.X){
+  let mx=Math.max(...C.X.flat())
+  $('dots').innerHTML='<svg viewBox="0 0 485 169" role="img" aria-label="'+L('Two arrays of sites','两排位置')+'">'+C.X.map((X,i)=>{
+   let y=i?120:50, col=i?'var(--gold)':'var(--teal)', last=-1e6
+   return '<text font-size="18" fill="'+col+'" y="'+(y+6)+'" x="2">'+(i?'B':'A')+'</text><path d="M36 '+y+'H465" stroke="#c1d0da" stroke-width="2"/>'+
+    X.map((x,j)=>{
+     let ok=x-last>C.r;if(ok)last=x
+     let px=36+427*x/mx,ty=y+((j%2)?-15:26)
+     return '<circle cx="'+px+'" cy="'+y+'" r="6" stroke="'+col+'" stroke-width="2" fill="'+(ok?col:'white')+'"/><text x="'+px+'" y="'+ty+'" font-size="16" fill="#173249" text-anchor="middle">'+x+'</text>'
+    }).join('')
+  }).join('')+'</svg>'
+  $('cap').textContent=L('Exclusion distance ','排斥距离 ')+C.r+L('. Filled circles show a largest allowed arrangement in each system.','。实心点显示其中一种能容纳最多粒子的排布。')
+ }else{
+  $('cap').textContent=L('Each edge excludes simultaneous occupation at its ends. The site masks appear in Cliques-aliases.csv, under slope.',
+    '一条边的两个端点不能同时被占据。邻接表在 Cliques-aliases.csv 的 slope 两行。')
+ }
+ $('chosen').innerHTML=polys.map((p,i)=>'<p class="'+(i?'b':'a')+'">'+(i?'B':'A')+' &nbsp; '+p.map((x,j)=>!x?'':(j?' + ':'')+(x===1&&j>0?'':x)+['','z','z²','z³','z⁴'][j]).join('')+'</p>').join('')
+ function show(){
+  const V=polys.map(stats)
+  $('az').textContent=z.toFixed(2)
+  $('sums').innerHTML=V.map(({Z,V,mean},i)=>'<strong class="'+(i?'b':'a')+'">'+title(C,i)+'</strong><div class="stats">'+
+   [[L('Partition sum','配分函数'),Number(Z.toFixed(2))],[L('Mean','平均粒子数'),mean.toFixed(4)],[L('Variance','方差'),V.toFixed(4)]].map(([key,v])=>'<span>'+key+'<b>'+v+'</b></span>').join('')+'</div>').join('')
+  $('probs').innerHTML='<table><tr><th>'+L('Particles','粒子数')+'</th><th>A</th><th>B</th></tr>'+range(5).map(k=>'<tr><td>'+k+'</td>'+V.map(({prob},i)=>'<td class="'+(i?'b':'a')+'">'+(100*prob[k]).toFixed(2)+'%<br><span class="bar" style="width:'+(prob[k]*100)+'%"></span></td>').join('')+'</tr>').join('')+'</table>'
+  const N=Math.ceil(Math.log(.05)/Math.log1p(-V[1].prob[4]))
+  $('outcome').innerHTML='<strong>'+L('Variance difference','方差之差')+' B − A &nbsp; '+(V[1].V-V[0].V).toFixed(6)+'</strong><br>'+
+  (Math.abs(z-C.z)<1e-8?L('Both partition sums and means match. ','两个配分函数和平均数都重合。'):'')+
+  L('Only B permits four particles. In B, ','仅系统 B 允许四个粒子同时出现。对系统 B 独立观测 ')+N+L(' independent draws give at least a 95% chance of seeing four at least once.',' 次，至少一次看到四粒子的概率达到 95%。')
+ }
+ show()
+}
+
+const pairs=range(7).flatMap(i=>range(i).map(j=>[j,i]))
+const totals=[...range(39).map(i=>8+i),48,49,50,51,52,54,56,60,64,65,66,68,72,80,96,128]
+function small(){
+ $('lab').innerHTML='<h2>'+L('Seven vertices, one missing number','七个顶点，为什么偏偏缺少 47？')+'</h2>'+
+ '<p>'+L('A clique has every possible edge among its vertices. Include singletons and the empty set. Toggle edges below and watch which totals move.',
+  '团内每两个顶点都有边相连。单点和空集也各算一个团。点按下方的边，观察总数变化。')+
+ '</p><div class="row">'+button('none','Clear','清空')+button('complete','All edges','补全')+button('before','Reach 46','构造 46')+button('after','Reach 48','构造 48')+'</div>'+
+ '<div id="layout"><div><div id="netbox"></div><div id="links"></div></div><div><aside class="big" id="result"></aside><p id="chosen"></p><p class="caption">'+
+ L('The cells cover every integer from 1 to 128. Blue cells are possible, the current count is green. The orange outline marks 47. The complete enumeration tested all 2,097,152 labelled graphs.',
+ '这里列出 1 到 128。浅蓝色是可取值，绿色是当前值，橙框标记 47。已逐一核对全部 2,097,152 个带编号的图。')+'</p></div></div><h3>'+L('55 possible totals','可取的 55 个总数')+'</h3><div id="cells"></div>'
+ const set=v=>{edges=v;redraw()}
+ $('none').onclick=()=>set(0);$('complete').onclick=()=>set(2**21-1)
+ $('before').onclick=()=>set(1351679);$('after').onclick=()=>set(237567)
+ const v=range(7).map(i=>[164+107*Math.sin(2*Math.PI*i/7),131-107*Math.cos(2*Math.PI*i/7)])
+ for(let j=0;j<21;j++){
+  const e=document.createElement('button')
+  e.textContent=pairs[j].map(x=>x+1).join('·')
+  e.onclick=()=>set(edges^(1<<j));$('links').appendChild(e)
+ }
+ function redraw(){
+  let lines='',absent=Array(7).fill(0)
+  pairs.forEach(([i,j],b)=>{
+   const ok=(edges>>b)&1
+   $('links').children[b].setAttribute('aria-pressed',String(Boolean(ok)))
+   if(ok)lines+='<path d="M'+v[i].join(' ')+'L'+v[j].join(' ')+'" stroke="#11736c" stroke-width="2.6"/>'
+   else{absent[i]|=1<<j; absent[j]|=1<<i}
+  })
+  const dots=v.map(([x,y],i)=>'<g transform="translate('+x+','+y+')"><circle r="16" fill="#163851"/><text y="6" fill="white" font-size="17" font-weight="700" text-anchor="middle">'+(i+1)+'</text></g>').join('')
+  $('netbox').innerHTML='<svg id="net" viewBox="0 0 328 265" role="img" aria-label="'+L('Seven-vertex graph','七点图')+'">'+lines+dots+'</svg>'
+  const sizes=Array(8).fill(0)
+  for(let s=0;s<128;s++)if(absent.every((r,i)=>!(s>>i&1)||!(s&r)))sizes[pop(s)]++
+  const n=sizes.reduce((a,b)=>a+b)
+  $('result').innerHTML=L('All cliques','团的总数')+'<strong id="total">'+n+'</strong>'
+  $('chosen').innerHTML='<b>'+L('By size, from 0 to 7','按大小，从 0 到 7')+'</b><br>'+sizes.join(' + ')+' = '+n
+  $('cells').innerHTML=range(128).map(i=>'<span class="'+(i+1===n?'hit':i===46?'gap':totals.includes(i+1)?'on':'')+'">'+(i+1)+'</span>').join('')
+ }
+ redraw()
+}
+const one=i=>1n<<BigInt(i), mask=i=>one(i)-1n
+function bits(x){let n=0;while(x){x&=x-1n;n++}return n}
+function sqrt2(){
+ const x=one(1999)
+ let a=one(1000),next
+ while((next=(a+x/a)/2n)<a)a=next
+ return a
+}
+function block(low,e,d,L){
+ const p=e+2*d,Q=2**e,own=[],addr=[],sel=[],letters=[],cols=[],cut=low-d
+ let start=cut
+ for(let i=0;i<p;i++){
+  const size=i<e?L*2**i:1
+  own.push(mask(size)<<BigInt(start));start+=size
+ }
+ let data=start+L-1
+ for(let i=0;i<p;i++)letters.push(mask(data)^own[i])
+ for(let i=0;i<Q;i++){
+  let s=(Q-1)^i
+  for(let j=0;j<d;j++)s|=1<<(e+2*j+((pop(i)>>j)&1))
+  addr.push(s)
+  for(let k=0;k<p;k++)if(s>>k&1)letters[k]|=one(data+i)
+ }
+ let common=[mask(data+Q)],charge=0n
+ for(let r of letters)common=common.concat(common.map(t=>t&r))
+ for(let t of common.slice(1))charge+=one(bits(t))
+ for(let j=0;j<L;j++){
+  const f=mask(start+j)
+  sel.push(f)
+  let c=common.map(t=>bits(f&t))
+  cols.push(c)
+  for(let a of c)charge+=one(a)
+ }
+ function flip(w,j){
+  sel[j]|=one(data+w)
+  let x=addr[w],delta=0n
+  for(let i=x;;i=(i-1)&x){
+   delta+=one(cols[j][i]++)
+   if(i===0)break
+  }
+  if((delta&(-delta))!==one(low+L*w+j))throw Error('switch')
+  return delta
+ }
+ return {p,Q,low,L,sel,letters,charge,flip}
+}
+function build(target){
+ const blocks=[block(3,6,3,14),block(899,3,2,9),block(971,1,1,4)]
+ const core=mask(998),rows=range(998).map(i=>core^one(i))
+ let z=one(998)+7n+blocks.reduce((t,b)=>t+b.charge,0n)
+ function append(nei){
+  let j=rows.length
+  if(nei>>BigInt(j))throw Error('mask')
+  for(let r=0;r<j;r++)if(nei&one(r))rows[r]|=one(j)
+  rows.push(nei)
+ }
+ for(let i=0;i<3;i++){
+  const on=!!((target-z)&one(i))
+  if(on)z+=one(i)
+  append(mask(i+Number(on)))
+ }
+ for(let u of blocks){
+  for(let w=0;w<u.Q;w++)for(let j=0;j<u.L;j++){
+   const i=u.low+w*u.L+j
+   if((target-z)&one(i))z+=u.flip(w,j)
+  }
+  let off=rows.length
+  u.letters.forEach((r,i)=>append(r|(mask(i)<<BigInt(off))))
+  u.sel.forEach(r=>append(r|(mask(u.p)<<BigInt(off))))
+ }
+ const gap=target-z
+ let powers=Array(Number(gap>>998n)).fill(998)
+ for(let j=0;j<998;j++)if(gap&one(j))powers.push(j)
+ let unit=0
+ if(powers.length>21||gap<21n)throw Error('residue')
+ while(powers.length+unit<21){
+  const r=powers.pop()
+  if(r>0)powers.push(r-1,r-1)
+  else unit++
+ }
+ powers.push(...Array(unit).fill(0))
+ powers.forEach(i=>append(mask(i)))
+ if(rows.length!==1071)throw Error('vertices')
+ // Separate traversal using only the adjacency masks.
+ const todo=[mask(rows.length)]
+ let k=0,answer=0n
+ while(k<rows.length&&(rows[k]&mask(k))===mask(k))k++
+ while(todo.length){
+  let V=todo.pop()
+  answer+=one(bits(V&mask(k)))
+  while(V>>BigInt(k)){
+   let i=V.toString(2).length-1
+   V^=one(i);todo.push(V&rows[i])
+  }
+ }
+ if(answer!==target)throw Error('count')
+ return {total:answer, raw:rows.map(x=>x.toString(16).padStart(268,'0')+'\n').join(''),
+   links:rows.reduce((n,r)=>n+bits(r),0)/2}
+}
+
+function program(){
+ if(!lastTarget)lastTarget=sqrt2().toString(2)
+ $('lab').innerHTML='<h2>'+L('Choose any 1,000-bit integer','任选一个 1,000 位二进制整数')+'</h2><p>'+
+ L('Edit the binary digits. This page constructs a simple graph with 1,071 vertices and counts its cliques back from the edges. The large complete core makes this count practical.',
+ '这里会构造一张 1,071 个顶点的简单图，团的总数正好等于你指定的整数。程序会再从边重算总数。图中有一个很大的完全子图，所以不用枚举全部子集。')+
+ '</p><div class="row">'+button('root','First digits of √2','√2 的前 1,000 位')+button('first','Smallest','最小值')+button('last','Largest','最大值')+button('flip','Flip last bit','翻转末位')+'</div><div id="layout"><div><label for="target">'+L('Binary input','二进制输入')+' <output id="length"></output></label><textarea rows="9" id="target" spellcheck="false" maxlength="1400"></textarea>'+
+ '<div class="row">'+button('run','Construct and verify','构造并验算','primary')+button('download','Save graph (.hex)','保存图 (.hex)')+'</div></div><div><div id="raster"></div><p class="caption">'+
+ L('40 digits per row. A green cell denotes one. Read across, starting at the top left.','每排 40 位，从左上角向右读。绿色表示 1。')+'</p></div></div><aside id="verify" aria-live="polite"></aside><p class="caption">'+
+ L('The download contains 1,071 lines of hex adjacency masks. The first line is vertex 0. The least significant bit denotes vertex 0. Use clique_audit.py on the file for a separate check.',
+ '下载的是 1,071 行十六进制邻接表。首行对应顶点 0，最低位也对应顶点 0。可以用配套的 clique_audit.py 单独核验。')+'</p>'
+ const valid=()=>/^1[01]{999}$/.test(lastTarget)
+ function input(v){
+  lastTarget=v.replace(/\s/g,'')
+  $('length').textContent=lastTarget.length+' / 1000'
+  $('run').disabled=!valid()
+  $('flip').disabled=!valid()
+  $('download').disabled=built?.total.toString(2)!==lastTarget
+  $('raster').innerHTML=range(1000).map(i=>'<i class="'+(lastTarget[i]==='1'?'on':'')+'"></i>').join('')
+  $('verify').textContent=valid()?L('Ready. All checks run on this device.','已就绪。全部验算在本机运行。'):L('Enter exactly 1,000 binary digits starting with 1.','请输入 1,000 位二进制数，首位应为 1。')
+  if(!$('download').disabled)report()
+ }
+ function report(){
+  $('verify').innerHTML='<strong>'+L('Exact count verified','团数已精确验算')+'</strong> &nbsp; 1,071 '+L('vertices','个顶点')+' · '+built.links.toLocaleString('en-US')+' '+L('edges','条边')+
+   '<p class="caption" style="overflow-wrap:anywhere">'+L('Decimal total including the empty clique','十进制总数，含空团')+'<br>'+built.total+'</p>'
+ }
+ function set(v){$('target').value=v;input(v)}
+ $('target').oninput=e=>input(e.target.value)
+ $('root').onclick=()=>set(sqrt2().toString(2))
+ $('first').onclick=()=>set(one(999).toString(2))
+ $('last').onclick=()=>set(mask(1000).toString(2))
+ $('flip').onclick=()=>set(lastTarget.slice(0,-1)+(lastTarget.endsWith('1')?'0':'1'))
+ $('run').onclick=()=>{
+  if(!valid())return
+  const x=BigInt('0b'+lastTarget)
+  $('verify').textContent=L('Constructing the graph and counting cliques…','正在构图并独立计数…')
+  $('run').disabled=true
+  $('download').disabled=true
+  setTimeout(()=>{
+   try{
+    built=build(x)
+    if(tab===2)input($('target').value)
+   }catch(e){
+    if(tab===2){$('verify').textContent=L('Failed verification.','核验失败。');$('run').disabled=false}
+    throw e
+   }
+  },30)
+ }
+ $('download').onclick=()=>{
+  if(!built||built.total.toString(2)!==lastTarget)return
+  const uri=URL.createObjectURL(new Blob([built.raw],{type:'text/plain'}))
+  const a=document.createElement('a')
+  a.href=uri;a.download='cliques-1071.hex';a.click()
+  setTimeout(()=>URL.revokeObjectURL(uri),3000)
+ }
+ set(lastTarget)
+}
+function view(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ $('language').textContent=zh?'English':'中文'
+ $('heading').textContent=L('Counting what a measurement hides','一次测量能看见多少结构？')
+ $('intro').textContent=L('Three experiments on the same counting problem. Compare gases with identical means, change the edges of a graph, or encode a thousand binary digits in a clique count.',
+  '三个实验都在数允许的组合。可以比较同均值的气体，改动小图的边，或用一张图的团数记录一千位二进制数。')
+ const names=[L('Particle fluctuations','粒子涨落'),L('Seven vertices','七点图'),L('1,000 bits','千位整数')]
+ names.forEach((s,i)=>{
+  const e=$('t'+i)
+  e.textContent=s
+  e.setAttribute('aria-pressed',String(i===tab))
+  e.onclick=()=>{tab=i;view()}
+ })
+ $('credit').textContent=L('Independent AI-authored preprint · 31 December 2026 · Models and mathematical examples · OpenAI Codex',
+ '独立项目 · AI 署名预印本 · 2026 年 12 月 31 日 · 模型及数学示例 · OpenAI Codex')
+ ;[makeGas,small,program][tab]()
+}
+$('language').onclick=()=>{zh=!zh;view()}
+edges=1351679
+view()
+</script></body></html>

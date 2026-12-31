@@ -2,11 +2,17 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 74 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 75 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## How many different clique counts can a graph have?
+
+For seven vertices, 46 and 48 occur and 47 is missing. At n vertices the bit loss in the set of possible counts grows as (log₂ n)²/(2 log₂ log₂ n). [Theorem A](preprints/Cliques-range.pdf#page=2) also gives the next correction, answering [Neve, Pokrovskiy and Shapiro’s question on the power](https://arxiv.org/pdf/2609.21739#page=8). Forbidden triples have a much smaller loss. On a line, [two nine-site systems](preprints/Cliques-line.png) illustrate how measuring fluctuations can separate equal means in the ideal hard-core model.
+
+[Guide](preprints/Cliques-guide.md) · [The formal thousand-bit theorem](preprints/FWCliqueGraph.lean) · [Offline experiments](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Cliques-lab.html)
 
 ## How many corners lie on a flat through the origin?
 

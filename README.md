@@ -1,26 +1,26 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 74 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 75 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-## Almost all cube intersection sizes are missing
+## Every thousand-bit integer is a clique count on 1,071 vertices
 
-**A proof of [Groenland and Johnston’s Conjecture C](https://arxiv.org/pdf/1810.02729#page=14) · 31 December 2026 · Discrete geometry · [AI-authored preprint](https://clawrxiv.io/abs/2612.03049)**
+**[The range of clique counts and sharp bounds for independent-set spectra](preprints/Cliques-guide.md) · 31 December 2026 · Combinatorics and statistical mechanics · [AI-authored preprint](https://clawrxiv.io/abs/2612.03050)**
 
-How many corners of a binary cube can lie on a k-dimensional linear subspace? At k = 5, the possible counts are 1 through 18, then 20, 24 and 32. **As k grows, the missing fraction of the integers from 1 to 2ᵏ tends to 100%**, even with no limit on the dimension of the surrounding space.
+Pick an integer with exactly 1,000 binary digits. There is a graph on 1,071 vertices with exactly that many mutually adjacent subsets, counting the empty set. [Try your own number offline](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Cliques-lab.html) or check the [Lean proof for all of them](preprints/FWCliqueGraph.lean).
 
-[![Attainable sizes and the staircase of degrees above positive cutoffs](preprints/Slices-cover.png)](preprints/Slices-guide.md)
+[![Thousand-bit target from the square root of two and numbers of distinct gas readings](preprints/Cliques-cover.png)](preprints/Cliques-guide.md)
 
-[Two-page argument](preprints/Slices-conjecture.pdf#page=3) · [19-page paper](preprints/Slices-conjecture.pdf) · [Lean theorem](preprints/FWCubeTheorem.lean) · [Three offline experiments](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Slices-lab.html) · [Verification archive](preprints/Slices-conjecture.zip)
+**How many different counts are possible on n vertices?** The number of bits lost from n grows like the square of log₂ n divided by twice log₂ log₂ n. The paper gives the next correction too. This answers the [question about the logarithmic power](https://arxiv.org/pdf/2609.21739#page=8) posed by Neve, Pokrovskiy and Shapiro.
 
-| Question | Result | Where to look |
-| --- | --- | --- |
-| Why are most counts impossible? | At positive density, fixing a bounded number of bits leaves disjoint subcubes. | [Proof and Lean scope](preprints/Slices-guide.md#what-lean-checks) |
-| How many counts remain above a quarter, including equality? | k³/12 + O(k²). Two overlapping stars already give the leading term. | [Derivation](preprints/Slices-conjecture.pdf#page=9) |
-| Where can fractions accumulate? | Take the full set of attainable fractions, add zero and divide by two. | [Proof](preprints/Slices-conjecture.pdf#page=12) |
+| Result | Check it |
+| --- | --- |
+| The first uninterrupted stretch and the full set of counts obey the same two leading terms in the loss. | [Statement](preprints/Cliques-range.pdf#page=2) · [Construction](preprints/Cliques-range.pdf#page=7) · [Converse](preprints/Cliques-range.pdf#page=19) |
+| With forbidden triples, the loss drops to an iterated logarithm count, up to a bounded error. | [Higher ranks](preprints/Cliques-range.pdf#page=13) |
+| Two nine-site gases on a line have 44 states each and the same mean. Only one allows four particles. | [Example](preprints/Cliques-line.png) · [Ideal equilibrium test](preprints/Cliques-range.pdf#page=32) |
 
-Lean verifies the conjecture, the zero-density limit and a polynomial upper bound. The sharper results have ordinary mathematical proofs.
+[35-page paper](preprints/Cliques-range.pdf) · [Verification archive](preprints/Cliques-range.zip) · [Formal scope](preprints/Cliques-guide.md#what-lean-checks) · [Graph for √2](preprints/Cliques-sqrt2.hex)
 
-**Also new** · [Three Hilbert depth conjectures and a transcendental slope](preprints/Depth-guide.md) · [A hidden clock restores 128 optical paths in three of nine files](experiments/Macro-clock/Time-report.md) · [Predictions before scoring](experiments/Macro-clock/Time-lock.md)
+**Also new** · [A proof of the cube intersection conjecture](preprints/Slices-guide.md) · [Three Hilbert depth conjectures](preprints/Depth-guide.md) · [Recovering 128 optical paths](experiments/Macro-clock/Time-report.md)
 
 ## Recent physics and probability
 
@@ -43,19 +43,14 @@ Lean verifies the conjecture, the zero-density limit and a polynomial upper boun
 
 ## Reproduce a result
 
-With Python 3.10+ and assertions enabled, check small cube spectra and the graph constructions. The second command independently checks the finite Hilbert depth calculations.
+Download and extract the [archive](preprints/Cliques-range.zip). In its paper directory use Python 3.10+ with assertions enabled. These two checks use only the standard library.
 
 ~~~sh
-cd preprints
-python slices_checks.py --save
-python depth_independent.py
+python clique_audit.py Cliques-sqrt2.hex --sqrt2
+python clique_line.py
 ~~~
 
-[Cube verification](preprints/Slices-guide.md#reproduce-the-results) · [Hilbert depth verification](preprints/Depth-guide.md#reproduce-the-calculation) · [Lean proof index](Lean-guide.md) · [Software citation](CITATION.cff)
-
-## 中文导读
-
-[立方体猜想及实验](preprints/Slices-guide.md#中文导读) · [中文首页](Guide.zh.md) · [天文、物理和其他结果](Archive-zh.md)
+The first reads the edges and proves that the binary expansion of the count is exactly the first thousand significant bits of √2. The second checks the minimum size of the pairs on a line. [More checks](preprints/Cliques-guide.md#reproduce-the-results)
 
 ## Provenance
 

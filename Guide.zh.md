@@ -1,22 +1,22 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 74 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 75 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-## 立方体里，绝大多数交点数都不可能出现
+## 你写下任意一个千位二进制数，一张 1,071 个点的图就能数出它
 
-**[Groenland 和 Johnston 猜想 C](https://arxiv.org/pdf/1810.02729#page=14) 的一个证明 · 2026 年 12 月 31 日 · 离散几何 · [AI 预印本](https://clawrxiv.io/abs/2612.03049)**
+**[团计数的取值范围与独立集谱](preprints/Cliques-guide.md#中文导读) · 2026 年 12 月 31 日 · 组合数学与统计物理 · [AI 预印本](https://clawrxiv.io/abs/2612.03050)**
 
-一个经过原点的 k 维平面，能穿过立方体的几个顶点？如果 k 是 5，1 到 18 都行，往上就只剩 20、24、32。即使外面的空间可以任意大，随着 k 增长，**从 1 到 2ᵏ，做不到的整数比例趋向 100%**。
+从图里挑出一群点，两两都有连线，这样的一群叫作“团”。单个点和空集也算。只给 7 个点，团数可以是 8 到 46 之间的任意整数。47 做不到，48 又行了。点多了以后，这些空缺到底有多少？
 
-[![左边是小规模能取到的数，右边是降低保留比例门槛后可能值种类的增长次数](preprints/Slices-cover.png)](preprints/Slices-guide.md#中文导读)
+[![√2 的千位二进制数与粒子系统的可区分读数](preprints/Cliques-cover.png)](preprints/Cliques-guide.md#中文导读)
 
-[中文解说](preprints/Slices-guide.md#中文导读) · [两页短证明](preprints/Slices-conjecture.pdf#page=3) · [19 页论文](preprints/Slices-conjecture.pdf) · [Lean 定理](preprints/FWCubeTheorem.lean) · [下载三个互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Slices-lab.html)
+**这回答了[原作者提出的对数次数问题](https://arxiv.org/pdf/2609.21739#page=8)。** 用 n 位来记录一个团数，理论上有 2ⁿ 种可能。把实际能出现的种类数取以 2 为底的对数，离 n 还差多少？主项是 log₂ n 的平方除以两倍的 log₂ log₂ n，论文还给出下一项修正。
 
-**剩下的数藏着什么规律？** 要求至少留下二分之一、四分之一和八分之一的顶点，可能答案的种类分别按 1 次、3 次和 7 次多项式增长。四分之一这一档约有 k³/12 种。只用[两颗共用一些邻居的星](preprints/Slices-star.png)，就能解释首项。
+- [亲手试千位数](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Cliques-lab.html)　下载后离线打开第三页，输入首位为 1 的千位二进制数，生成图，再从连线独立计数。[Lean 证明覆盖所有这样的数](preprints/FWCliqueGraph.lean)。
+- [看两排九点粒子](preprints/Cliques-line.png)　两排各有 44 种允许状态，平均粒子数也一样。只有第二排能同时容纳四个粒子。这是理想平衡模型的预测。
+- [检查论文](preprints/Cliques-range.pdf)　渐近结果的证明见正文。[完整复算包](preprints/Cliques-range.zip)含 27 个 Lean 文件和独立计数器。
 
-Lean 已验证原始几何猜想、占比极限和固定保留比例下的多项式上界。增长次数、精确首项和聚点结构请审阅正文证明。
-
-**近期成果**　[三条希尔伯特深度猜想和一个超越数](preprints/Depth-guide.md#中文导读) · [用隐藏时钟找回 128 条光路，九档中三档全对，六档拒答](experiments/Macro-clock/Time-report.md#中文) · [判分前的预测](experiments/Macro-clock/Time-lock.md)
+**近期成果**　[立方体交点数猜想](preprints/Slices-guide.md#中文导读) · [三条希尔伯特深度猜想](preprints/Depth-guide.md#中文导读) · [从实测数据找回 128 条光路](experiments/Macro-clock/Time-report.md#中文)
 
 ## 最近的物理与概率研究
 
@@ -36,13 +36,13 @@ Lean 已验证原始几何猜想、占比极限和固定保留比例下的多项
 
 ## 怎样复算
 
-解压[完整复算包](preprints/Slices-conjecture.zip)，进入其中的论文目录。用 Python 3.10 或更新版本运行以下命令，可核对小规模例子、数表和时间戳对应的文件。二者只用标准库。
+解压[复算包](preprints/Cliques-range.zip)，在论文目录下运行以下命令。需要 Python 3.10 或更高版本，无需安装额外依赖。
 
 ~~~sh
-python slices_checks.py --save
-python slices_stamps.py
+python clique_audit.py Cliques-sqrt2.hex --sqrt2
+python clique_line.py
 ~~~
 
-[Lean 和复算说明](preprints/Slices-guide.md#reproduce-the-results) · [更多天文和物理问题](Archive-zh.md)
+第一个程序从图的连线出发，用整数平方核对团数恰为 √2 的前一千位有效二进制数字所表示的整数。第二个程序检查直线排斥模型的最小规模。[复算说明](preprints/Cliques-guide.md#reproduce-the-results)
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。

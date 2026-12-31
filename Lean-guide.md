@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## A thousand-bit clique count on 1,071 vertices
+
+[Full graph statement](preprints/FWCliqueGraph.lean) · [Schedule](preprints/FWCliqueThousand.lean) · [Window cost](preprints/FWCliqueBill.lean) · [Uniform construction](preprints/FWCliqueExtend.lean) · [Driver](preprints/clique_lean.py) · [Files](preprints/Cliques-range.zip)
+
+For each integer from 2⁹⁹⁹ through 2¹⁰⁰⁰ − 1, **every_thousand_bit_count** supplies a finite vertex set of cardinality 1,071 with a symmetric, irreflexive relation whose family of cliques has the specified cardinality. Empty and singleton sets count.
+
+The clean build checks 116 named results across 27 Lean files. Separate results prove finite ingredients of the multiscale upper bound and the weighted uniform flag identity. For the asymptotic theorems see the [proof in the paper](preprints/Cliques-range.pdf) and [scope on p. 33](preprints/Cliques-range.pdf#page=33).
+
 ## A real subspace and the Boolean cube
 
 [Original question](https://arxiv.org/pdf/1810.02729#page=14) · [Statement](preprints/FWCubeTheorem.lean) · [Interface on p. 17](preprints/Slices-conjecture.pdf#page=17) · [Driver](preprints/slices_lean.py) · [Archive](preprints/Slices-conjecture.zip) · [Verification](preprints/Slices-guide.md#reproduce-the-results)
