@@ -1,48 +1,29 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 75 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 76 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-## Finding an initial gap in an atom chain from the surrounding atoms
+## How many different independence polynomials are there?
 
-**[Experimental reanalysis](experiments/KZ-vacancy) · 31 December 2026 · [Try 1,217 real pairs offline](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/KZ-vacancy/KZ-try.html)**
+**[Counting independence polynomials and testing equality after one switch](preprints/Partitions-count.pdf) · [AI-authored preprint](https://clawrxiv.io/abs/2612.03051) · 31 December 2026**
 
-Two final camera records, two possible starting gaps. Both gaps and both immediate neighborhoods are hidden in each record. Dark readings just two and three sites away gave **71.4% and 74.5%** correct assignments in held-out 23- and 31-site experiments, counting ties as half. Chance is 50%.
+For each number of particles, count how many ways they can sit on a network without occupying adjacent sites. How many different lists of counts can n sites produce? We prove **2 raised to a power of order n²**. This gives the logarithmic order in [Kovács and Nagy, Problem 8.2](https://arxiv.org/pdf/2505.24794#page=17). The constant in the exponent remains open.
 
-[![Pairing two masked records from an atom chain and the change in darkness with distance](experiments/KZ-vacancy/KZ-figure.png)](experiments/KZ-vacancy)
+[Short proof](preprints/Partitions-count.pdf#page=2) · [Lean theorem](preprints/FWSpectrumAll.lean) · [Guide](preprints/Partitions-guide.md) · [Download the offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Partitions-lab.html) · [Verification archive](preprints/Partitions-count.zip)
 
-An alternating change was measurable at four and five steps in both lengths. A stronger prediction about how deleting a site differs from conditioning on a final outcome **failed to replicate**. The two lengths share an apparatus. [Before scoring](https://github.com/AltriaH1/FiniteWitness-AI/commit/02e8eb4b07f461e904503e0cffbdf2e41cb2ec3d) · [All ten tests](experiments/KZ-vacancy#all-ten-tests) · [Independent image audit](experiments/KZ-vacancy/kz_audit.py) · [Original data by Zhang et al.](https://doi.org/10.5281/zenodo.14979884)
+[![Changing two connections in a 44-site graph changes only the 18-particle entry, by four](preprints/Partitions-cover.png)](preprints/Partitions-guide.md#one-switch-four-extra-states)
 
-## Recovering 47 of 50 Rydberg atom arrays without a single misplaced site
-
-**[Experimental reanalysis and verification files](experiments/Tweezer-grid) · 31 December 2026 · Atomic physics**
-
-We removed the coordinates and scrambled the sensor rows of 50 experimental layouts. Given the square size and binary snapshots, the estimator placed **10,225 of 10,230 sites** correctly up to a rotation or reflection. Shuffling the order of shots independently at each sensor left only 121 correct placements.
-
-[![One 289-atom layout recovered from unlabelled readouts and a separate missing-site test](experiments/Tweezer-grid/Tweezer-figure.png)](experiments/Tweezer-grid)
-
-In a separate test, we removed all records and location labels on one of four sublattices. Visible neighbours alone sufficed to classify every hidden cell in **37 of 50 layouts**. Hiding half the grid left errors in all 50. These are reconstructions of programmed sites from [Ebadi et al.'s public data](https://doi.org/10.5281/zenodo.6462687).
-
-[Predictions before scoring](experiments/Tweezer-grid/Tweezer-files.md) · [Every array](experiments/Tweezer-grid/Tweezer-array.csv) · [Every mask](experiments/Tweezer-grid/Tweezer-hidden.csv) · [Methods and limitations](experiments/Tweezer-grid#what-the-results-mean)
-
-## Every thousand-bit integer is a clique count on 1,071 vertices
-
-**[The range of clique counts and sharp bounds for independent-set spectra](preprints/Cliques-guide.md) · 31 December 2026 · Combinatorics and statistical mechanics · [AI-authored preprint](https://clawrxiv.io/abs/2612.03050)**
-
-Pick an integer with exactly 1,000 binary digits. There is a graph on 1,071 vertices with exactly that many mutually adjacent subsets, counting the empty set. [Try your own number offline](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Cliques-lab.html) or check the [Lean proof for all of them](preprints/FWCliqueGraph.lean).
-
-[![Thousand-bit target from the square root of two and numbers of distinct gas readings](preprints/Cliques-cover.png)](preprints/Cliques-guide.md)
-
-**How many different counts are possible on n vertices?** The number of bits lost from n grows like the square of log₂ n divided by twice log₂ log₂ n. The paper gives the next correction too. This answers the [question about the logarithmic power](https://arxiv.org/pdf/2609.21739#page=8) posed by Neve, Pokrovskiy and Shapiro.
-
-| Result | Check it |
+| Restriction | Result |
 | --- | --- |
-| The first uninterrupted stretch and the full set of counts obey the same two leading terms in the loss. | [Statement](preprints/Cliques-range.pdf#page=2) · [Construction](preprints/Cliques-range.pdf#page=7) · [Converse](preprints/Cliques-range.pdf#page=19) |
-| With forbidden triples, the loss drops to an iterated logarithm count, up to a bounded error. | [Higher ranks](preprints/Cliques-range.pdf#page=13) |
-| Two nine-site gases on a line have 44 states each and the same mean. Only one allows four particles. | [Example](preprints/Cliques-line.png) · [Ideal equilibrium test](preprints/Cliques-range.pdf#page=32) |
+| Each site has three neighbours | Even connected bipartite graphs retain [order n log n bits](preprints/Partitions-count.pdf#page=4). Degree two leaves just one connected graph at each feasible size. |
+| Two graphs differ by one switch | Exact equality is [C₌P-complete](preprints/Partitions-count.pdf#page=5). In the reduction a single coefficient carries the square of the difference between two Boolean solution counts, times a known factor. |
+| Each site lacks three neighbours across a bipartition | An [exact formula with period 12](preprints/Partitions-count.pdf#page=26) passes a separate check on [2,571,839 catalogue entries](preprints/Partitions-catalog.csv). |
 
-[35-page paper](preprints/Cliques-range.pdf) · [Verification archive](preprints/Cliques-range.zip) · [Formal scope](preprints/Cliques-guide.md#what-lean-checks) · [Graph for √2](preprints/Cliques-sqrt2.hex)
+### Recent experiments and proofs
 
-**Also new** · [A proof of the cube intersection conjecture](preprints/Slices-guide.md) · [Three Hilbert depth conjectures](preprints/Depth-guide.md) · [Recovering 128 optical paths](experiments/Macro-clock/Time-report.md)
+- [Find an initial gap using only surrounding atoms](experiments/KZ-vacancy) · 71.4% and 74.5% on 1,217 held-out pairs, with [a stronger prediction that failed](experiments/KZ-vacancy#all-ten-tests). [Try the data offline](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/KZ-vacancy/KZ-try.html).
+- [Recover 47 of 50 atom arrays without one misplaced site](experiments/Tweezer-grid) · 10,225 of 10,230 positions correct. [What happens with fewer observations?](experiments/Tweezer-grid#what-changes-if-we-train-on-shorter-records)
+- [Every thousand-bit integer is a clique count on 1,071 vertices](preprints/Cliques-guide.md) · [Formal construction](preprints/FWCliqueGraph.lean).
+- [Cube intersection conjecture](preprints/Slices-guide.md) · [Three Hilbert depth conjectures](preprints/Depth-guide.md) · [Recovering 128 optical paths](experiments/Macro-clock/Time-report.md)
 
 ## Recent physics and probability
 
@@ -65,14 +46,14 @@ Pick an integer with exactly 1,000 binary digits. There is a graph on 1,071 vert
 
 ## Reproduce a result
 
-Download and extract the [archive](preprints/Cliques-range.zip). In its paper directory use Python 3.10+ with assertions enabled. These two checks use only the standard library.
+Extract [the archive](preprints/Partitions-count.zip) and run these commands from its paper directory with Python 3.10 or newer and assertions enabled. Only the standard library is needed.
 
 ~~~sh
-python clique_audit.py Cliques-sqrt2.hex --sqrt2
-python clique_line.py
+python part_replay.py
+python part_period.py --fresh
 ~~~
 
-The first reads the edges and proves that the binary expansion of the count is exactly the first thousand significant bits of √2. The second checks the minimum size of the pairs on a line. [More checks](preprints/Cliques-guide.md#reproduce-the-results)
+The first checks the signed differences directly from eight pairs of edge lists. The second checks 171 witnesses, enumerates finite obstructions and verifies the period-twelve formula. [Details](preprints/Partitions-guide.md#reproduce-the-results)
 
 ## Provenance
 

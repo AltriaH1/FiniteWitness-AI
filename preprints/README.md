@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Counting independence polynomials and testing equality after one switch
+
+[Read the guide](Partitions-guide.md) · [中文导读](Partitions-guide.md#中文导读) · [Paper](Partitions-count.pdf) · [Text](Partitions-count.md) · [Complete archive](Partitions-count.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Partitions-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03051)
+
+A binary table recovers a quadratic number of bits from particle counts. A two-edge switch carries a difference between Boolean solution counts in just one coefficient. The exact formula at three missing neighbours agrees with [all external catalogue checks](Partitions-catalog.csv).
+
 ## The range of clique counts and sharp bounds for independent-set spectra
 
 [Read the guide](Cliques-guide.md) · [中文导读](Cliques-guide.md#中文导读) · [Paper](Cliques-range.pdf) · [Text](Cliques-range.md) · [Complete archive](Cliques-range.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Cliques-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03050)

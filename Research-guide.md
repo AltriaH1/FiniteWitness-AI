@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 75 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 76 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Independence polynomials and one changed particle number
+
+[Short proof](preprints/Partitions-count.pdf#page=2) · [Reader guide](preprints/Partitions-guide.md) · [Bilingual offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Partitions-lab.html) · [All sources](preprints/Partitions-count.zip)
+
+A table of binary digits can be read from the independence polynomial of a graph with only linearly many sites in the sum of its two dimensions. This gives the logarithmic order in [Kovács and Nagy's Problem 8.2](https://arxiv.org/pdf/2505.24794#page=17). With three neighbours per site, the proof instead uses an exchange of two connections. Only one boundary mode survives subtraction. It can carry logical constraints even when the networks are connected and bipartite.
+
+Read [§§8–13](preprints/Partitions-count.pdf#page=8) for counting equality, [§§18–23](preprints/Partitions-count.pdf#page=18) for volume and [§§24–33](preprints/Partitions-count.pdf#page=24) for the exact period-twelve law. [The catalogue check](preprints/Partitions-catalog.csv) uses a separate set of 2,571,839 connected graphs. The computational complexity result concerns exact equality. No thermodynamic measurement precision is assumed.
 
 ## How many different clique counts can a graph have?
 

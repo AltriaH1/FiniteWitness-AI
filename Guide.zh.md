@@ -1,44 +1,29 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 75 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 76 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-## 遮住原子缺口和最近邻，靠周围的亮暗还能找回来吗？
+## 一张网络数完所有粒子排法，还能留下多少信息？
 
-**[实验结果与十项检验](experiments/KZ-vacancy#中文导读) · 2026 年 12 月 31 日 · [亲手试 1,217 对真实记录](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/KZ-vacancy/KZ-try.html)**
+**[独立多项式的数目与一次换边后的相等性判定](preprints/Partitions-guide.md#中文导读) · [AI 署名预印本](https://clawrxiv.io/abs/2612.03051) · 2026 年 12 月 31 日**
 
-两张末态图、两个候选缺口。两张图上都遮住相同的位置和最近邻，只看第二格、第三格。平局计半分，23 位点配对正确率 **71.4%**，31 位点 **74.5%**，随机配对为 50%。
+一个点最多放一个粒子，相邻的点不能同时放。按粒子数从少到多，把合法排法的总数写成一张表。给定 n 个点，一共能产生多少种不同的表？
 
-[![两张遮住缺口的末态记录和随距离交替变化的暗点概率](experiments/KZ-vacancy/KZ-figure.png)](experiments/KZ-vacancy#中文导读)
+我们证明，**表的数量取以 2 为底的对数后，增长阶是 n 的平方**。这确定了 [Kovács 和 Nagy 第 8.2 题](https://arxiv.org/pdf/2505.24794#page=17)的对数阶。平方项前的精确常数仍然未知。
 
-第四、五格都还能测出交替变化。关于起初缺位与末态未激发有何差别的更强预测，在两组长链上都没复现。[预先公开的规则](https://github.com/AltriaH1/FiniteWitness-AI/commit/02e8eb4b07f461e904503e0cffbdf2e41cb2ec3d) · [原始数据](https://doi.org/10.5281/zenodo.14979884) · [从 35,254 张画面复核](experiments/KZ-vacancy/kz_audit.py)
+[两页短证明](preprints/Partitions-count.pdf#page=2) · [Lean 形式化验证](preprints/FWSpectrumAll.lean) · [下载中文离线演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Partitions-lab.html) · [复算包](preprints/Partitions-count.zip)
 
-## 打乱传感器编号，50 个原子阵列中有 47 个逐点复原
+[![44 点网络只交换两条边的接法，仅 18 个粒子时排法数相差 4](preprints/Partitions-cover.png)](preprints/Partitions-guide.md#中文导读)
 
-**[研究结果和复算材料](experiments/Tweezer-grid#中文导读) · 2026 年 12 月 31 日 · 原子物理**
+- **每个点只连三个邻居**，即使还要求网络连通、分成左右两组，也能保留[约 n log n 量级的比特数](preprints/Partitions-count.pdf#page=4)。每点连两个邻居时，连通图只剩一条环。
+- **只交换两条边的接法**，判断两张计数表是否完全相同，已经可以表达[两个逻辑公式的解数是否相等](preprints/Partitions-count.pdf#page=5)。上图里，两亿多种排法的差别全部落在一项。
+- **每点与对面只差三条边**，表的总数服从[周期为 12 的精确公式](preprints/Partitions-count.pdf#page=26)。另用 [2,571,839 张公开图交叉复核](preprints/Partitions-catalog.csv)。
 
-去掉所有坐标，只给方框边长和打乱行顺序的亮暗记录，程序把 **10,230 个点中的 10,225 个**放回了正确位置。整张图允许旋转或镜像。保留每个点变暗的次数，单独打乱发生的时刻，就只剩 121 个位置正确。
+### 近期实验与证明
 
-[![左图为部分亮暗记录，中图为恢复的 289 个原子，右图为单独遮住四分之一格点后恢复的原子与空位](experiments/Tweezer-grid/Tweezer-figure.png)](experiments/Tweezer-grid#中文导读)
-
-再把每隔一行、每隔一列的交点全部遮住，连那里的记录也拿走，只看可见原子的位置与涨落。50 个阵列中，37 个把每个隐藏格里的原子和空位全部判对。改成遮住一半时，50 个都有错误。数据来自 [Ebadi 等人的公开实验](https://doi.org/10.5281/zenodo.6462687)。
-
-[评分前公开的预测摘要](experiments/Tweezer-grid/Tweezer-files.md) · [逐图成绩](experiments/Tweezer-grid/Tweezer-array.csv) · [逐项遮挡](experiments/Tweezer-grid/Tweezer-hidden.csv)
-
-## 你写下任意一个千位二进制数，一张 1,071 个点的图就能数出它
-
-**[团计数的取值范围与独立集谱](preprints/Cliques-guide.md#中文导读) · 2026 年 12 月 31 日 · 组合数学与统计物理 · [AI 预印本](https://clawrxiv.io/abs/2612.03050)**
-
-从图里挑出一群点，两两都有连线，这样的一群叫作“团”。单个点和空集也算。只给 7 个点，团数可以是 8 到 46 之间的任意整数。47 做不到，48 又行了。点多了以后，这些空缺到底有多少？
-
-[![√2 的千位二进制数与粒子系统的可区分读数](preprints/Cliques-cover.png)](preprints/Cliques-guide.md#中文导读)
-
-**这回答了[原作者提出的对数次数问题](https://arxiv.org/pdf/2609.21739#page=8)。** 用 n 位来记录一个团数，理论上有 2ⁿ 种可能。把实际能出现的种类数取以 2 为底的对数，离 n 还差多少？主项是 log₂ n 的平方除以两倍的 log₂ log₂ n，论文还给出下一项修正。
-
-- [亲手试千位数](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Cliques-lab.html)　下载后离线打开第三页，输入首位为 1 的千位二进制数，生成图，再从连线独立计数。[Lean 证明覆盖所有这样的数](preprints/FWCliqueGraph.lean)。
-- [看两排九点粒子](preprints/Cliques-line.png)　两排各有 44 种允许状态，平均粒子数也一样。只有第二排能同时容纳四个粒子。这是理想平衡模型的预测。
-- [检查论文](preprints/Cliques-range.pdf)　渐近结果的证明见正文。[完整复算包](preprints/Cliques-range.zip)含 27 个 Lean 文件和独立计数器。
-
-**近期成果**　[立方体交点数猜想](preprints/Slices-guide.md#中文导读) · [三条希尔伯特深度猜想](preprints/Depth-guide.md#中文导读) · [从实测数据找回 128 条光路](experiments/Macro-clock/Time-report.md#中文)
+- [遮住原子缺口和最近邻，从更远的亮暗认回缺口](experiments/KZ-vacancy#中文导读)。1,217 对留出数据中，两组正确率为 71.4% 和 74.5%。一项更强的预测复现失败。[亲手试一试](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/KZ-vacancy/KZ-try.html)。
+- [打乱传感器编号，50 个原子阵列中有 47 个逐点复原](experiments/Tweezer-grid#中文导读)。10,230 个点中放对了 10,225 个。
+- [任意千位二进制数都可以是一张 1,071 点图的团总数](preprints/Cliques-guide.md#中文导读) · [形式化证明](preprints/FWCliqueGraph.lean)。
+- [立方体交点数猜想](preprints/Slices-guide.md#中文导读) · [三条希尔伯特深度猜想](preprints/Depth-guide.md#中文导读) · [从实测数据找回 128 条光路](experiments/Macro-clock/Time-report.md#中文)
 
 ## 最近的物理与概率研究
 
@@ -58,13 +43,13 @@
 
 ## 怎样复算
 
-解压[复算包](preprints/Cliques-range.zip)，在论文目录下运行以下命令。需要 Python 3.10 或更高版本，无需安装额外依赖。
+解压[复算包](preprints/Partitions-count.zip)，在论文目录下运行以下命令。需要 Python 3.10 或更高版本，无需额外依赖。
 
 ~~~sh
-python clique_audit.py Cliques-sqrt2.hex --sqrt2
-python clique_line.py
+python part_replay.py
+python part_period.py --fresh
 ~~~
 
-第一个程序从图的连线出发，用整数平方核对团数恰为 √2 的前一千位有效二进制数字所表示的整数。第二个程序检查直线排斥模型的最小规模。[复算说明](preprints/Cliques-guide.md#reproduce-the-results)
+第一项从八对图的原始连线直接核对差值，第二项核验 171 个实例、重新枚举有限排除项并验证周期公式。[完整说明](preprints/Partitions-guide.md#中文导读)
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。

@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## A quadratic number of bits in independence polynomials
+
+[Main statement](preprints/FWSpectrumAll.lean) · [Coefficient separation](preprints/FWSpectrumDistinct.lean) · [Boundary difference](preprints/FWSpectrumRails.lean) · [Packing](preprints/FWSpectrumPacking.lean) · [Driver](preprints/part_lean.py) · [Files](preprints/Partitions-count.zip)
+
+For each n at least two, **Spectrum.all_sizes** gives a common set of n sites and exactly 2ᵉ realizable, pairwise distinct coefficient functions, where n² ≤ 24e + 36. This is the lower bound for the logarithmic-order question in [Problem 8.2](https://arxiv.org/pdf/2505.24794#page=17). The upper bound counts possible edges.
+
+The ten modules check 51 named results. The local transfer proof is separate from the full complexity reduction. Regular completion, the volume argument, the period-twelve classification and the exact edge estimates require the [written proof](preprints/Partitions-count.pdf) and the [specified computations](preprints/Partitions-guide.md#reproduce-the-results).
+
 ## A thousand-bit clique count on 1,071 vertices
 
 [Full graph statement](preprints/FWCliqueGraph.lean) · [Schedule](preprints/FWCliqueThousand.lean) · [Window cost](preprints/FWCliqueBill.lean) · [Uniform construction](preprints/FWCliqueExtend.lean) · [Driver](preprints/clique_lean.py) · [Files](preprints/Cliques-range.zip)

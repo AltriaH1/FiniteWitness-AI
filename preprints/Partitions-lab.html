@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Counting particle configurations · FiniteWitness-AI</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f6;--surface:white;--ink:#102d48;--mid:#48647b;--thin:#d1dee2;--sea:#00695d;--green:#dcf2eb;--rust:#a33d16;--tan:#fce9dc;--bar:#84a6ba;--light:#edf3f7;--main:#173654;--inverse:white;--touch:#245dc1}
+@media(prefers-color-scheme:dark){:root{--bg:#0a141d;--surface:#101f2c;--ink:#edf5fe;--mid:#b6cadb;--thin:#304553;--sea:#7fe2c9;--green:#153d3b;--rust:#ffb18b;--tan:#512f21;--bar:#7195aa;--light:#233544;--main:#d8e8f6;--inverse:#102335;--touch:#9ebfff}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1020px,100%);margin:0 auto;padding:16px 24px 32px}header,nav,footer,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header,footer,.spread{justify-content:space-between}
+header{border-bottom:1px solid var(--thin);padding:3px 0 14px}.brand,.kicker{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.09em;color:var(--sea)}.brand{letter-spacing:.15em}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.025em;line-height:1.14;font-family:Georgia,"Noto Serif SC",serif}h1{font-size:clamp(30px,4vw,46px);padding:24px 0 21px}h2{font-size:clamp(25px,3.1vw,34px);margin:9px 0 12px}
+h3,summary{font-weight:640;font-size:16px}summary{cursor:pointer;color:var(--sea);padding:9px 0}p{color:var(--mid)}p+p{margin-top:8px}
+section{padding:clamp(16px,3vw,34px);border:1px solid var(--thin);background:var(--surface);border-radius:14px;margin-top:14px}
+section>p{max-width:80ch}button,select,input{font:inherit;accent-color:var(--sea);color:var(--ink)}
+button,select,input[type=text]{border:1px solid var(--thin);background:var(--surface);padding:8px 14px;border-radius:8px;min-height:42px;max-width:100%;font-weight:530}button,select{cursor:pointer}button:not([aria-pressed=true]):hover{border-color:var(--sea)}button[aria-pressed=true],.primary{background:var(--main);color:var(--inverse);border-color:var(--main)}
+:focus-visible{outline:3px solid var(--touch);outline-offset:3px}nav{gap:7px}nav button{background:none;font-size:15px}
+.sea{color:var(--sea)}.rust{color:var(--rust)}.muted,small,footer{color:var(--mid);font-size:14px}footer{margin-top:16px}.setup{display:flex;gap:clamp(14px,3vw,34px);align-items:center;margin:22px 0 16px}.setup>*{flex:1;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}.pair>div{padding:13px 15px 14px;border-radius:10px;min-width:0}.pair>div:first-child{background:var(--green)}.pair>div+div{background:var(--tan)}
+svg{width:100%;vertical-align:middle}svg text{font:600 13px system-ui,"Microsoft YaHei",sans-serif;fill:currentColor}
+.count{font-size:clamp(19px,2.5vw,30px);font-weight:650;overflow-wrap:anywhere;line-height:1.25}.long .count{font-size:clamp(14px,1.5vw,18px);word-break:normal}
+.summary{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding-top:8px}
+#gap{font-size:24px;font-weight:700}.chart{position:relative;height:198px;display:flex;flex:1;align-items:flex-end;min-width:0;touch-action:pan-y;cursor:crosshair}
+.bar{flex:1;position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.bar i{display:block;background:var(--bar);width:76%;min-height:2px;border-radius:2px 2px 0 0}
+.bar.diff i{background:var(--rust)}.bar.sel{background:var(--green)}.bar.sel i{background:var(--sea)}
+.bar.diff:before{content:"•";position:absolute;top:-17px;color:var(--rust);font-size:17px;line-height:1}
+.ticks,.ticks span{position:absolute;left:0;right:0;pointer-events:none}.ticks{inset:0}.ticks span{border-top:1px solid var(--thin);height:0}
+.ticks label{position:absolute;right:calc(100% + 8px);transform:translateY(-55%);font-size:12px;color:var(--mid);white-space:nowrap}
+.track{margin:25px 0 18px 42px}#scale{position:relative;height:19px}#scale span{position:absolute;transform:translateX(-50%)}.count{font-variant-numeric:tabular-nums}.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mid)}
+input[type=range]{margin:4px 0 0;width:100%;height:26px;cursor:pointer}
+.foot{border-top:1px solid var(--thin);padding-top:14px;margin-top:17px}
+#proof{margin:6px 0 8px;color:var(--sea);font-size:14px}code,pre,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere}pre{line-height:1.7;font-size:14px;white-space:pre-wrap;margin:6px 0 0;background:var(--light);border-radius:8px;padding:12px}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 12px}
+#grid button{padding:0;font-size:20px;font-family:Consolas,monospace;min-height:48px}
+#grid button[aria-pressed=true]{background:var(--sea);color:var(--surface);border-color:var(--sea)}
+.num{font-weight:650;overflow-wrap:anywhere;letter-spacing:-.02em;line-height:1.2;color:var(--sea);font-size:clamp(24px,3vw,34px);margin:9px 0 16px}
+.read{border-left:3px solid var(--sea);padding:14px 16px;background:var(--light);border-radius:0 8px 8px 0;margin:12px 0}
+#orderN{font-size:19px;width:13rem}#nResult{font-size:clamp(26px,4vw,42px)}#issue{color:var(--rust)}
+table{border-collapse:collapse;text-align:right;width:100%;margin-top:10px;font-size:14px}
+td,th{border-bottom:1px solid var(--thin);padding:.5em}th{color:var(--mid);font-weight:560;vertical-align:bottom}
+.active{color:var(--sea);background:var(--green);font-weight:600}#matrix .setup>*:first-child{max-width:335px}
+@media(max-width:740px){main{padding:12px 14px 24px}.setup{flex-direction:column;align-items:stretch}.pair>div{padding:12px}nav button{padding:9px 10px;flex:1;font-size:14px}h1{padding:17px 0 15px}.brand{font-size:11px}section{padding:16px}.chart{height:154px}.long .count{font-size:16px}#matrix .setup>*:first-child{max-width:none}th,td{font-size:13px;padding:5px 3px}th{overflow-wrap:anywhere}.setup{margin-top:17px}button{min-height:44px}}
+@media(max-width:410px){.pair>div{padding:9px}.long .count{font-size:14px}.pair{gap:5px}header{gap:6px}nav button{padding:7px 4px}.brand{letter-spacing:.05em}h3{font-size:15px}td,th{font-size:12px}#grid{gap:5px}.row{gap:8px}.count{font-size:19px} .muted,footer{font-size:13px}main{padding:9px}section{padding:14px}}
+</style></head>
+<body><main>
+<header><span class="brand">FINITEWITNESS-AI &nbsp; / &nbsp; 76</span><button id="lang" lang="zh-Hans">中文</button></header>
+<h1 data-t="Counting particle configurations|数一数粒子的排法"></h1>
+<nav>
+<button id="s0" aria-controls="compare" aria-pressed="true" data-t="One switch|一次换边"></button>
+<button id="s1" aria-controls="matrix" aria-pressed="false" data-t="Encode 20 bits|写入 20 位"></button>
+<button id="s2" aria-controls="dense" aria-pressed="false" data-t="Three missing|每点缺三边"></button>
+</nav>
+<noscript>Enable JavaScript to recalculate the counts offline. 请启用 JavaScript 离线复算。</noscript>
+<section id="compare">
+<div class="row spread"><span class="kicker" data-t="01   /   EXCLUSION RULE|01   /   相邻互斥"></span>
+<label><span class="muted" data-t="Network |网络 "></span><select id="size"><option value="0" data-t="44 sites|44 个点"></option><option value="1" data-t="94 sites|94 个点"></option></select></label></div>
+<h2 id="heading"></h2>
+<p data-t="Put at most one particle on a site and keep its three neighbours empty. The networks differ only at the two links shown here. Each count includes all arrangements with the selected number of particles.|每个点最多放一个粒子，放了粒子以后，三个相邻点必须空着。两张网络只差下图中的两条边。每个数字都是指定粒子数下所有合法排法的总数。"></p>
+<div class="setup">
+<div class="pair" id="pair" aria-live="polite">
+<div class="sea"><h3 data-t="Parallel|平行连接"></h3><div id="parallel"></div><div id="left" class="count"></div></div>
+<div class="rust"><h3 data-t="Crossed|交叉连接"></h3><div id="crossed"></div><div id="right" class="count"></div></div>
+</div>
+<div>
+<div class="row spread"><label for="pos"><span data-t="Particles|粒子数"></span> <strong id="j"></strong></label>
+<button id="jump" data-t="Go to a difference|跳到不同项"></button></div>
+<input type="range" id="pos" min="0" max="22" value="18" step="1">
+<div class="scale"><span>0</span><span id="mx">22</span></div>
+<div class="summary" aria-live="polite"><span data-t="Parallel minus crossed|平行减交叉"></span><strong id="gap"></strong></div>
+</div></div>
+<div class="row spread"><h3 data-t="Parallel counts by particle number|平行连接下各粒子数的排法总数"></h3><small data-t="Log scale · dots indicate a difference|对数刻度 · 圆点标出差异项"></small></div>
+<div class="track"><div class="chart" id="bars" aria-hidden="true"></div><div class="scale" id="scale"></div></div>
+<div class="row spread"><button id="verify" class="primary" data-t="Recount both graphs|从边表重新计数"></button><span id="where" class="muted"></span></div>
+<p id="proof" role="status"></p>
+<details class="foot"><summary data-t="Inspect the edge lists and the algorithm|检查边表和算法"></summary>
+<p data-t="At each step, leave the next site empty or occupy it if unblocked. Merge partial configurations that block exactly the same future sites. Each state carries all particle counts packed into one integer with n + 1 bits per coefficient. No coefficient can reach the base. The axis alone uses rounded values.|依次考察每个点。可以留空，也可以在未被阻挡时放一个粒子。若两种摆法阻挡的后续点完全相同，便把它们合并。每个状态用一个大整数保存各项，每项占 n + 1 位，计数不会进位。只有图表刻度用近似值。"></p>
+<pre id="edges"></pre></details></section>
+<section id="matrix" hidden>
+<span class="kicker" data-t="02   /   THEOREM 1|02   /   定理 1"></span>
+<h2 data-t="One number remembers every bit|用一个数记住整张表"></h2>
+<p data-t="Change any bit. A one lets a row site and a column site be occupied together. A zero adds an edge that forbids it. All 1,048,576 tables give different independence polynomials on just 22 sites.|试着改动一个数字。1 允许对应行和列上的两个点同时放粒子，0 在两点间加一条边，禁止它们同时占据。只用 22 个点，全部 1,048,576 张表就能给出互不相同的独立多项式。"></p>
+<div class="setup">
+<div><h3 data-t="Allowed pairs|可同时占据的组合"></h3>
+<div id="grid"></div><div class="row"><button id="flip" data-t="Invert bits|全部翻转"></button><button id="start" data-t="Restore example|恢复示例"></button></div></div>
+<div><span data-t="Weighted count at activity 32|活度为 32 时的带权总数"></span><div id="weighted" class="num" aria-live="polite"></div>
+<p data-t="Each configuration of j particles gets weight 32ʲ. The decoder receives only the integer above. It knows the fixed graph construction.|每种有 j 个粒子的排法权重都是 32ʲ。解码器知道固定的构造，只接收上面这个整数。"></p>
+<div class="read"><h3 data-t="Decoded rows, top to bottom|反推出的四行，自上而下"></h3><div id="decoded" class="mono"></div></div>
+<p class="sea" id="match" role="status"></p></div></div>
+<details class="foot"><summary data-t="How one reading can carry all 20 bits|一次读数为什么能保存 20 位"></summary>
+<p data-t="The four row sites form a clique, as do the five column sites. The other sites are four disjoint edges and five isolated tags. Row i leaves i edges free and column j leaves j single tags free, starting at zero. The counter builds the graph and sums over its states.|四个行点彼此相连，五个列点也彼此相连。其余的点组成四条分离的边和五个单点标签。行 i 留出 i 条自由边，列 j 留出 j 个自由单点，编号从零开始。程序建出整张图并求和。"></p>
+<p data-t="Subtract the all-zero count and divide by 32². The remainder has terms 65ⁱ × 33ʲ. Since 2 × 33 is 1 modulo 65, multiplying by 16 modulo 65 reveals the five bits of the first row. Subtract the row, divide by 65 and repeat.|减去全零表对应的总数，再除以 32²。留下的每项形如 65ⁱ × 33ʲ。因为 2 × 33 除以 65 余 1，乘以 16 再对 65 取余就得到第一行的五位数。扣掉这一行，除以 65，重复即可。"></p>
+</details></section>
+<section id="dense" hidden>
+<span class="kicker" data-t="03   /   THEOREM 6|03   /   定理 6"></span>
+<h2 data-t="How many different counting tables?|能产生多少张不同的计数表？"></h2>
+<p data-t="Split the sites into two equal parts. Only sites in opposite parts may be linked. Each site connects to all but three sites across the divide. Two networks count as one result if they give the same counts for every particle number.|把所有点分成等大的两组，只在两组之间连边。每个点都与对面除三个点之外的所有点相连。如果每个粒子数下的排法总数都相同，两张网络只算一种结果。"></p>
+<div class="row" style="margin:21px 0 10px"><label for="orderN" data-t="Sites per part|每组点数"></label><input type="text" inputmode="numeric" id="orderN" value="1000" maxlength="18" spellcheck="false" autocomplete="off">
+<div class="row"><button data-size="8">8</button><button data-size="14">14</button><button data-size="1000">1,000</button><button data-size="1000000">10⁶</button></div></div>
+<p id="issue" role="alert"></p>
+<div class="read" id="nRead" aria-live="polite"><div data-t="Distinct independence polynomials|不同的独立多项式数"></div><div id="nResult" class="num"></div><p id="nExplain"></p></div>
+<p id="formula"></p>
+<details class="foot" open><summary data-t="Check against 2,571,839 catalogue entries|用 2,571,839 张公开图复核"></summary>
+<p data-t="The House of Graphs catalogue lists connected cubic bipartite graphs. We use them as graphs of missing links. We count distinct triples of squares, twin pairs and complete 3 by 3 components, also combining disconnected examples by addition. Select a row to compare.|House of Graphs 收录了连通的三正则二部图。我们把它们当作缺掉的边，分别数四边形、邻居完全相同的点对及完整的三对三分量。把小图的三元组相加还可补入不连通的情况。点选行首数字即可比较。"></p>
+<table><thead><tr><th>N</th><th data-t="Graphs|图数"></th><th data-t="Connected only|仅连通图"></th><th data-t="All triples|全部三元组"></th><th data-t="Theory|理论值"></th></tr></thead>
+<tbody id="data"></tbody></table></details></section>
+<footer><span data-t="FiniteWitness-AI · AI-authored research preprint|FiniteWitness-AI · AI 独立署名的研究预印本"></span><span data-t="Exact integers · works offline|整数精确复算 · 离线运行"></span></footer>
+</main><script>
+'use strict'
+const [pairs,archive]=[[{"add":[[4,37],[5,36]],"color":[0,0,1,1,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,0,0,0,1,1,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,0,0,0,1,1],"edges":[[0,2],[0,22],[0,43],[1,3],[1,23],[1,42],[2,12],[2,33],[3,13],[3,32],[4,8],[4,10],[4,36],[5,9],[5,11],[5,37],[6,8],[6,11],[6,14],[7,9],[7,10],[7,15],[8,12],[9,12],[10,13],[11,13],[14,18],[14,20],[15,19],[15,21],[16,18],[16,21],[16,24],[17,19],[17,20],[17,25],[18,22],[19,22],[20,23],[21,23],[24,28],[24,30],[25,29],[25,31],[26,28],[26,31],[26,34],[27,29],[27,30],[27,35],[28,32],[29,32],[30,33],[31,33],[34,38],[34,40],[35,39],[35,41],[36,38],[36,41],[37,39],[37,40],[38,42],[39,42],[40,43],[41,43]],"left":["1","44","880","10604","86042","497772","2121036","6782840","16441399","30318472","42479180","44991248","35741522","21117860","9236456","3012488","755939","154772","27352","4168","510","44","2"],"n":44,"order":[4,5,2,3,12,13,8,9,10,11,6,7,0,1,14,15,22,23,18,19,20,21,16,17,24,25,32,33,28,29,30,31,26,27,34,35,42,43,38,39,40,41,36,37],"remove":[[4,36],[5,37]],"right":["1","44","880","10604","86042","497772","2121036","6782840","16441399","30318472","42479180","44991248","35741522","21117860","9236456","3012488","755939","154772","27348","4168","510","44","2"]},{"add":[[14,87],[15,86]],"color":[0,1,0,0,1,0,0,1,1,1,0,1,1,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,0,0,0,1,1,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,0,0,0,1,1,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,0,0,0,1,1,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,0,0,0,1,1],"edges":[[0,1],[0,4],[0,7],[1,10],[1,13],[2,4],[2,32],[2,52],[3,4],[3,33],[3,53],[5,7],[5,72],[5,92],[6,7],[6,73],[6,93],[8,10],[8,22],[8,42],[9,10],[9,23],[9,43],[11,13],[11,62],[11,82],[12,13],[12,63],[12,83],[14,18],[14,20],[14,86],[15,19],[15,21],[15,87],[16,18],[16,21],[16,24],[17,19],[17,20],[17,25],[18,22],[19,22],[20,23],[21,23],[24,28],[24,30],[25,29],[25,31],[26,28],[26,31],[26,34],[27,29],[27,30],[27,35],[28,32],[29,32],[30,33],[31,33],[34,38],[34,40],[35,39],[35,41],[36,38],[36,41],[36,44],[37,39],[37,40],[37,45],[38,42],[39,42],[40,43],[41,43],[44,48],[44,50],[45,49],[45,51],[46,48],[46,51],[46,54],[47,49],[47,50],[47,55],[48,52],[49,52],[50,53],[51,53],[54,58],[54,60],[55,59],[55,61],[56,58],[56,61],[56,64],[57,59],[57,60],[57,65],[58,62],[59,62],[60,63],[61,63],[64,68],[64,70],[65,69],[65,71],[66,68],[66,71],[66,74],[67,69],[67,70],[67,75],[68,72],[69,72],[70,73],[71,73],[74,78],[74,80],[75,79],[75,81],[76,78],[76,81],[76,84],[77,79],[77,80],[77,85],[78,82],[79,82],[80,83],[81,83],[84,88],[84,90],[85,89],[85,91],[86,88],[86,91],[87,89],[87,90],[88,92],[89,92],[90,93],[91,93]],"left":["1","94","4230","121354","2493867","39106632","486752242","4939032306","41642217287","295878239278","1790705844128","9307635470168","41814194560172","163160916577208","555078289190914","1651066667102378","4302578922522015","9836338441688242","19742793827170142","34798407489474490","53850852753390711","73120940111984504","87034722835622236","90700850510801468","82638085015651500","65726632656504120","45567495587862396","27502740944398828","14439404604828620","6593726037046844","2621342786402062","909319955519138","276306993285483","73952660901426","17556179265874","3725906744026","712583150751","123731047832","19628528976","2856576950","381356779","46366638","5044934","476612","37348","2264","94","2"],"n":94,"order":[14,15,8,10,9,22,23,18,19,20,21,16,17,2,4,3,24,25,32,33,28,29,30,31,26,27,34,35,42,43,38,39,40,41,36,37,44,45,52,53,48,49,50,51,46,47,11,13,12,54,55,62,63,58,59,60,61,56,57,5,7,6,64,65,72,73,68,69,70,71,66,67,74,75,82,83,78,79,80,81,76,77,84,85,92,93,88,89,90,91,86,87,0,1],"remove":[[14,86],[15,87]],"right":["1","94","4230","121354","2493867","39106632","486752242","4939032306","41642217287","295878239278","1790705844128","9307635470168","41814194560172","163160916577208","555078289190914","1651066667102378","4302578922522015","9836338441688242","19742793827170142","34798407489474490","53850852753390711","73120940111984504","87034722835622236","90700850510801468","82638085015651500","65726632656504120","45567495587862396","27502740944398828","14439404604828620","6593726037046844","2621342786402062","909319955519138","276306993285483","73952660901426","17556179265874","3725906744026","712583150719","123731047768","19628528976","2856576950","381356779","46366638","5044934","476612","37348","2264","94","2"]}],[[3,1,1,1],[4,1,1,1],[5,2,2,2],[6,5,5,6],[7,13,12,13],[8,38,17,20],[9,149,28,36],[10,703,36,52],[11,4132,43,69],[12,29579,52,97],[13,245627,61,127],[14,2291589,70,156]]]
+const el=id=>document.getElementById(id)
+const txt=(id,s)=>{el(id).textContent=s}
+const fmt=x=>BigInt(x).toLocaleString('en-US')
+const verify=(x)=>{if(!x)throw Error('Verification failed')}
+let zh=false
+const tr=(en,cn)=>zh?cn:en
+const selected=()=>pairs[Number(el('size').value)]
+const same=(a,b)=>a.length===b.length && a.every((x,i)=>String(x)===String(b[i]))
+const numbers=a=>a.map(x=>x.join('–')).join('   ')
+function edited(g){
+ const un=g.remove.map(p=>p.join())
+ const e=g.edges.filter(p=>!un.includes(p.join())).concat(g.add)
+ verify(e.length===g.edges.length)
+ return e
+}
+function count(n,edges,order,z,colour){
+ const mask=Array(n).fill(0n), idx=[],adj=mask.map(()=>[])
+ order.forEach((v,i)=>idx[v]=i)
+ verify(order.length===n && new Set(order).size===n)
+ for(const [v,w] of edges){
+   const i=Math.min(idx[v],idx[w]),j=Math.max(idx[v],idx[w])
+   const b=1n<<BigInt(j)
+   verify(v!==w && !(mask[i]&b))
+   mask[i]|=b
+   adj[v].push(w); adj[w].push(v)
+   if(colour) verify(colour[v]!==colour[w])
+ }
+ if(colour){
+   const seen=new Set([0]); for(const i of seen)for(const j of adj[i])seen.add(j)
+   verify(seen.size===n&&adj.every(a=>a.length===3))
+ }
+ let start=new Map([[0n,1n]])
+ for(let i=0;i<n;i++){
+   const bit=1n<<BigInt(i), next=new Map()
+   const add=(k,p)=>next.set(k,(next.get(k)||0n)+p)
+   for(const [k,p] of start){
+     add(k&~bit,p)
+     if(!(k&bit))add(k|mask[i],p*z)
+   }
+   start=next
+ }
+ verify(start.size===1&&start.has(0n))
+ return start.get(0n)
+}
+function unpack(g,e){
+ const z=1n<<BigInt(g.n+1)
+ let total=count(g.n,e,g.order,z,g.color)
+ const out=[]
+ while(total){out.push(String(total%z));total/=z}
+ return out
+}
+function link(g,cross){
+ const list=cross?g.add:g.remove
+ const [[a,b],[c,d]]=g.remove
+ const pts=[[a,28,24],[b,132,24],[c,28,72],[d,132,72]]
+ let html='<svg viewBox="0 0 160 96" role="img" aria-label="'+numbers(list)+'">'
+ for(const [u,x,y] of pts){
+  if(x===28){
+   const end=pts.find(s=>s[0]===list.find(p=>p[0]===u)[1])
+   html+='<line x1="'+x+'" y1="'+y+'" x2="132" y2="'+end[2]+'" stroke="currentColor" stroke-width="3"/>'
+  }
+ }
+ for(const [u,x,y] of pts)html+='<circle cx="'+x+'" cy="'+y+'" r="16" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle">'+u+'</text>'
+ return html+'</svg>'
+}
+const diff=g=>g.left.map((a,i)=>a!==g.right[i]?i:-1).filter(i=>i>=0)
+const checked=new Set()
+function showProof(){
+ const g=selected()
+ txt('proof',checked.has(g.n)?tr('Verified from both edge lists. All '+g.left.length+' entries per graph agree with the archived counts.','已从两份边表复算，每张图的 '+g.left.length+' 项都与归档结果一致。'):'')
+}
+function at(i){
+ const g=selected()
+ i=Math.max(0,Math.min(g.n/2,Math.round(i)))
+ el('pos').value=i
+ txt('j',i)
+ txt('left',fmt(g.left[i]).replaceAll(',',',\u200b'));txt('right',fmt(g.right[i]).replaceAll(',',',\u200b'))
+ const d=BigInt(g.left[i])-BigInt(g.right[i])
+ txt('gap',(d>0n?'+':'')+d)
+ el('gap').className=d?'rust':'sea'
+ el('pair').classList.toggle('long',g.left[i].length>=10)
+ el('bars').querySelectorAll('.bar').forEach((b,k)=>b.classList.toggle('sel',k===i))
+}
+function render(reset){
+ const g=selected(), ds=diff(g), k=g.n/2
+ txt('heading',g.n===44?tr('Only the 18-particle count changes.','只有放 18 个粒子时，排法总数才会改变。'):tr('Two counts change, at 36 and 37 particles.','放 36 或 37 个粒子时，排法总数才会改变。'))
+ el('parallel').innerHTML=link(g,false)
+ el('crossed').innerHTML=link(g,true)
+ el('pos').max=k;txt('mx',k)
+ const ymax=g.n===44?8:18
+ const step=ymax===8?2:6
+ let bars='<div class="ticks">'
+ for(let y=0;y<=ymax;y+=step)bars+='<span style="bottom:'+100*y/ymax+'%"><label>'+(y===0?'1':'10<sup>'+y+'</sup>')+'</label></span>'
+ bars+='</div>'
+ g.left.forEach((a,i)=>bars+='<div class="bar'+(ds.includes(i)?' diff':'')+'"><i style="height:'+100*Math.log10(Number(a))/ymax+'%"></i></div>')
+ el('bars').innerHTML=bars
+ const w=[0,Math.round(k/4),Math.round(k/2),Math.round(3*k/4),k]
+ el('scale').innerHTML=w.map(i=>'<span style="left:'+100*(i+.5)/(k+1)+'%">'+i+'</span>').join('')
+ txt('where',tr('Exact matches','完全相同')+'   '+(g.left.length-ds.length)+' / '+g.left.length)
+ txt('edges',tr('Parallel','平行连接')+'   ·   '+g.edges.length+tr(' edges',' 条边')+'\n'+numbers(g.edges)+'\n\n'+tr('Remove','去掉')+'    '+numbers(g.remove)+'\n'+tr('Add','换成')+'    '+numbers(g.add))
+ at(reset?ds[0]:Number(el('pos').value));showProof()
+}
+el('size').onchange=()=>render(true)
+el('pos').oninput=e=>at(Number(e.target.value))
+el('jump').onclick=()=>{const d=diff(selected());at(d.find(x=>x>Number(el('pos').value))??d[0])}
+el('bars').onclick=e=>{const r=el('bars').getBoundingClientRect();at(Math.floor((e.clientX-r.left)/r.width*selected().left.length))}
+el('verify').onclick=()=>{
+ const g=selected()
+ try{
+   verify(same(unpack(g,g.edges),g.left));verify(same(unpack(g,edited(g)),g.right))
+   checked.add(g.n);showProof()
+ }catch(ex){txt('proof',tr('Verification failed.','复算未通过。'));throw ex}
+}
+const initial='01101100111010100101'.split('').map(Number)
+let bits=initial.slice()
+function encode(t){
+ const e=[]
+ for(let i=0;i<4;i++){
+  for(let j=i+1;j<4;j++)e.push([i,j])
+  for(let j=0;j<5;j++)if(!t[5*i+j])e.push([i,4+j])
+  e.push([9+2*i,10+2*i])
+  for(let h=i;h<4;h++)e.push([i,9+2*h],[i,10+2*h])
+ }
+ for(let j=0;j<5;j++){
+  for(let k=j+1;k<5;k++)e.push([4+j,4+k])
+  for(let k=j;k<5;k++)e.push([4+j,17+k])
+ }
+ return count(22,e,Array.from({length:22},(_,i)=>i),32n)
+}
+const offset=encode(Array(20).fill(0))
+function decode(y){
+ verify((y-offset)%1024n===0n)
+ let x=(y-offset)/1024n
+ const result=[]
+ for(let i=0;i<4;i++){
+  const v=16n*x%65n
+  verify(v<32n)
+  for(let j=0;j<5;j++){
+   const t=(v>>BigInt(4-j))&1n
+   result.push(Number(t))
+   x-=t*33n**BigInt(j)
+  }
+  verify(x%65n===0n);x/=65n
+ }
+ verify(x===0n)
+ return result
+}
+for(let i=0;i<20;i++){
+ const b=document.createElement('button')
+ b.onclick=()=>{bits[i]=1-bits[i];update()}
+ el('grid').append(b)
+}
+function update(){
+ const y=encode(bits),read=decode(y)
+ el('grid').querySelectorAll('button').forEach((b,i)=>{
+   b.textContent=bits[i];b.setAttribute('aria-pressed',!!bits[i])
+   b.setAttribute('aria-label',tr('Row ','行 ')+Math.floor(i/5)+tr(' column ',' 列 ')+(i%5)+', '+bits[i])
+ })
+ txt('weighted',fmt(y))
+ txt('decoded',read.join('').match(/.{5}/g).join('  ·  '))
+ verify(same(read,bits))
+ txt('match',tr('All 20 bits recovered from one integer.','从一个整数准确还原了全部 20 位。'))
+}
+el('flip').onclick=()=>{bits=bits.map(x=>1-x);update()}
+el('start').onclick=()=>{bits=initial.slice();update()}
+const C=[432n,255n,472n,459n,336n,391n,432n,363n,472n,351n,336n,499n]
+function poly(n){
+ if(n<9n)return [1n,1n,2n,6n,13n,20n][Number(n-3n)]
+ const t=4n*n**3n+13n*n**2n-(114n+8n*(n%3n))*n-C[Number(n%12n)]
+ verify(t%72n===0n)
+ return t/72n
+}
+function density(){
+ const s=el('orderN').value.trim()
+ const ok=/^[0-9]{1,18}$/.test(s)&&BigInt(s)>=3n
+ const n=ok?BigInt(s):0n
+ el('nRead').hidden=!ok
+ txt('issue',ok?'':tr('Enter an integer from 3 to 999,999,999,999,999,999.','请输入 3 到 999,999,999,999,999,999 之间的整数。'))
+ txt('nResult',ok?fmt(poly(n)):'')
+ txt('nExplain',ok?fmt(2n*n)+tr(' sites · ',' 个点 · ')+fmt(n-3n)+tr(' neighbours per site',' 个邻居／点'):'')
+ const r=n%3n, c=C[Number(n%12n)]
+ txt('formula',ok?(n<9n?tr('Small cases use the exact list in §26 for N from 3 through 8.','小规模情况使用正文第 26 节中 N 为 3 至 8 的精确列表。'):tr('For this residue class, ','在这个余数类，')+'N mod 12 = '+n%12n+'   ·   (4N³ + 13N² − '+(114n+8n*r)+'N − '+c+') / 72'):'')
+ el('data').querySelectorAll('tr').forEach((t,i)=>t.classList.toggle('active',n===BigInt(i+3)))
+}
+el('data').innerHTML=archive.map(([n,x,y,z])=>{
+ const p=poly(BigInt(n))
+ verify(p===BigInt(z))
+ return '<tr><td><button data-size="'+n+'">'+n+'</button></td><td>'+fmt(x)+'</td><td>'+y+'</td><td>'+z+'</td><td>'+p+'</td></tr>'
+}).join('')
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{el('orderN').value=b.dataset.size;density();if(b.closest('tr'))el('nRead').scrollIntoView({block:'nearest'})})
+el('orderN').oninput=density
+const tabs=['compare','matrix','dense']
+tabs.forEach((id,i)=>{el('s'+i).onclick=()=>tabs.forEach((k,j)=>{el(k).hidden=j!==i;el('s'+j).setAttribute('aria-pressed',j===i)})})
+function language(){
+ document.documentElement.lang=zh?'zh-Hans':'en'
+ document.querySelectorAll('[data-t]').forEach(b=>b.textContent=b.dataset.t.split('|')[Number(zh)])
+ txt('lang',tr('中文','English'));el('lang').lang=tr('zh-Hans','en')
+ render(false);update();density()
+}
+el('lang').onclick=()=>{zh=!zh;language()}
+language()
+</script></body></html>
