@@ -2,7 +2,7 @@
 
 [中文](Guide.zh.md) · [All 73 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-**[A clock ripple recovers 628 of 640 shuffled optical paths](experiments/Macro-clock/Path-report.md)** · Seven delays fitted to tiny timing fluctuations also predict the positions of 128 peaks in a published figure. Their RMS error is 33 times smaller than that of the best equally spaced train. [Quick check](experiments/Macro-clock/ma_minute.py) · [Before scoring](experiments/Macro-clock/Path-lock.md)
+**[A hidden clock restores all 128 optical paths on three files](experiments/Macro-clock/Time-report.md)** · No labelled template or supplied clock period. Six of nine files were rejected. A second test found 98.2% of the predicted width modulation. [Recheck the data](experiments/Macro-clock/ma_confirm.py) · [Predictions before scoring](experiments/Macro-clock/Time-lock.md)
 
 ## Three Hilbert depth conjectures and a transcendental slope
 

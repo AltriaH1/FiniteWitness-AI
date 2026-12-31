@@ -2,7 +2,7 @@
 
 [English](README.md) · [全部 73 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-**[用计时起伏给打乱的光路排序，五个亮档找回 628/640](experiments/Macro-clock/Path-report.md#中文)**　七个延迟还能预言原论文图中 128 个峰怎样偏离等间距。和原图的均方根差为 42.5 皮秒，约为最优等间距模型的 1/33。[快速复算](experiments/Macro-clock/ma_minute.py) · [揭晓前的预测记录](experiments/Macro-clock/Path-lock.md)
+**[从光子到达时间的涨落中找回 128 条光路和一只隐藏的时钟](experiments/Macro-clock/Time-report.md#中文)**　不提供带标签的训练样本和时钟周期。九档记录中三档全对，六档拒答。光子峰宽度的起伏达到事先预言的 98.2%。[独立复算](experiments/Macro-clock/ma_confirm.py) · [揭晓前的预测记录](experiments/Macro-clock/Time-lock.md)
 
 ## 三条希尔伯特深度猜想和一个超越数
 
