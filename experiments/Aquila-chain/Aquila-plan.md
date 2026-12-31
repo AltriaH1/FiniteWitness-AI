@@ -1,0 +1,12 @@
+# Ten Rydberg atoms as a test for hidden spatial memory
+
+FiniteWitness-AI · 31 December 2026 UTC · exploration and holdout split
+
+Source: [data](https://doi.org/10.5281/zenodo.15103785) and [paper](https://arxiv.org/abs/2404.09935). The device prepared a quantum state by a control sequence. No Gibbs assumption is built into these data.
+
+Before opening numerical results I inspected public metadata, the article (including published aggregate information at spacing ratio 1.5), the JSON schema and file lengths. I downloaded files and checked their structure and hashes. The split is by the archive's two runs. This is retrospective analysis of public data, never a claim that no one had seen them.
+
+1. Files run1s1 to run1s8 may be used to learn or reject any hypothesis and to design a statistic. Files run2s1 to run2s8 are reserved for evaluation after freezing the analysis. Treat run2s5 (published table at ratio 1.5) as a separate check outside the primary holdout. Retain each unaltered shot order. Use successful shots initialized at all ten sites for the main chain. A post bit zero on a loaded site is a dark event. It may indicate excitation or loss.
+2. Primary target at this stage is a classical one-bit separator between two blocks. A latent binary nearest-neighbour chain may have arbitrary site dependence and independent site-wise noisy readout. Across every cut the observed probability matrix then has rank at most two. The cross-covariance matrix of arbitrary left and right features has rank at most one. Also examine the covariance sign and magnitude inequalities of binary latent trees. A second possible test concerns which configurations are suppressed at fixed particle number, under blocking and uncertain readout.
+3. Seek a dimension or fluctuation test with finite-data control, using the training run for design. Do not combine physical settings by assuming a common nuisance parameter. Use a fixed holdout rule and a single global criterion or explicit multiplicity correction. Freeze the statistic and expected direction before inspecting individual reserved outcomes. If the exploratory signal looks too small, report the sensitivity or focus on an explicitly different question with a new lock.
+4. Distinguish failure of a restricted classical equilibrium or noise model from evidence of quantumness, entanglement, long-range forces or new physics. Drift, imperfect preparation, correlated detectors and accidental overlap of runs need checks. An absence of detectable failure does not certify the model.
