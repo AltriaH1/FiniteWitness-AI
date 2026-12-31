@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Noisy counts · FiniteWitness-AI</title>
+<style>
+:root{--page:#edf3f4;--fg:#11344a;--mut:#476579;--line:#c0d1da;--a:#036e93;--b:#aa462b;--c:#016858;--bg:white;--tint:#eaf6ef;--lite:#faf2e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:24px 28px}
+header,.between,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between,header{justify-content:space-between}
+header{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c)}
+h1{letter-spacing:-.034em;font-size:clamp(25px,3.6vw,42px);line-height:1.22;margin:18px 0 10px}
+h2{font-size:18px;line-height:1.36;margin:0 0 12px}
+h3{font-size:15px;margin:16px 0 5px}
+p{margin:0 0 12px}p.small,small,footer{color:var(--mut);font-size:13px}
+.lead{max-width:880px;color:var(--mut);margin-bottom:20px}
+button{min-height:38px;min-width:42px;cursor:pointer;color:var(--fg);font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 13px;font-weight:600}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:hover{border-color:var(--c)}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(280px,39fr) minmax(0,61fr);gap:14px;align-items:stretch}
+section{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+input[type=range]{display:block;width:100%;margin:10px 0;accent-color:var(--c);height:28px}
+#hval{font-size:22px;line-height:1.1;color:var(--c)}
+#tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:16px 0 6px}
+#tiles i{aspect-ratio:1;border-radius:35%;background:var(--line)}
+#tiles i.on{background:var(--c)}
+.answer{padding:12px 15px;margin-top:16px;border-radius:10px;background:var(--tint);border-left:4px solid var(--c)}
+.answer.center{background:var(--lite);border-color:var(--b)}
+#choice{font-size:17px;display:block}
+#score{font-size:29px;line-height:1.45;font-weight:700;display:block;letter-spacing:-.015em}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:13px;color:var(--mut)}
+#plot{width:100%;overflow:visible;display:block;touch-action:pan-y;margin:8px 0 0}
+#plot text{font-family:inherit}
+#lab table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 3px;text-align:right}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+#rows{min-height:46px}
+#selectbar button{flex:1}
+.detail{margin-top:14px}
+details summary{cursor:pointer;font-weight:650}
+details p{font-size:14px;color:var(--mut);margin:9px 0}
+footer{padding:14px 0}
+@media(max-width:765px){main{padding:16px}.layout{grid-template-columns:1fr}section{padding:15px}.lead{font-size:15px}#tiles{max-width:310px}#score{font-size:24px}.answer{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center}.answer small{width:100%}}
+@media(max-width:400px){main{padding:12px}section{padding:12px}button{padding:5px 10px;min-width:36px}#lab table{font-size:12px}.buttons{gap:6px}}
+@media(prefers-color-scheme:dark){:root{--page:#0e2128;--fg:#e5f2f2;--mut:#adcad3;--line:#3b5861;--a:#78ccff;--b:#ffab83;--c:#60dbb4;--bg:#142e39;--tint:#123e3c;--lite:#463331}}
+
+#curve{display:block;width:100%;min-height:178px}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pills div{background:var(--page);padding:6px 10px;border-radius:7px}
+.pills strong{font-size:20px;font-weight:700;display:block}
+.pills small{display:block;font-size:12px}
+#measure{display:flex;align-items:center;gap:5px;justify-content:center;overflow-x:auto;padding:5px 0 10px}
+#measure div{text-align:center;padding:4px 2px 6px;border-radius:8px;min-width:35px;flex:1}
+#measure strong{display:block;font-size:22px}
+#hval{font-size:19px}
+#rows .ratio{font-weight:750;color:var(--c)}
+input[type=range]{margin:8px 0}
+#warning{margin:12px 0 0;padding:12px 14px;border-radius:8px;background:var(--lite);font-size:14px}
+details{margin-top:10px}
+@media(max-width:360px){.pills div{padding:6px}.pills small{font-size:11px}button{min-width:33px}td,th{padding:5px 2px}}
+</style></head>
+<body>
+<main id="lab"><header><span>SYCAMORE &nbsp; · &nbsp; FINITEWITNESS-AI</span><button id="language">English</button></header>
+<h1 data-k="title"></h1><p class="lead" data-k="lead"></p>
+<div class="layout">
+<section>
+<h2 data-k="what"></h2>
+<p class="small" data-k="target"></p>
+<div class="buttons" id="selectbar"><button>0</button><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<div id="measure"></div>
+<hr>
+<div class="between"><label for="control"><strong data-k="param"></strong></label><strong id="hval"></strong></div>
+<input id="control" type="range" min="0" max="100" step="1" value="75">
+<div class="between"><small data-k="equal"></small><button id="reset" data-k="restore"></button></div>
+<div class="answer"><small data-k="pred"></small><span id="score"></span><small data-k="desc"></small></div>
+</section>
+<section>
+<h2 data-k="whatnoise"></h2>
+<div class="pills"><div><small data-k="mean"></small><strong>3.5</strong></div><div><small data-k="var"></small><strong>1.75</strong></div><div><small data-k="par"></small><strong>50%</strong></div></div>
+<svg id="curve" role="img"></svg>
+<p class="small" data-k="hist"></p>
+<h2 data-k="table"></h2>
+<div id="rows" aria-live="polite"></div>
+<div id="warning"></div>
+</section>
+</div>
+<section class="detail">
+<h2 data-k="why"></h2><p data-k="whytext"></p>
+<details><summary data-k="how"></summary><p data-k="method"></p><p data-k="interval"></p><p data-k="credit"></p></details>
+</section>
+<footer data-k="foot"></footer></main>
+<script>
+'use strict';
+const sample={"D":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,2,3,3,1,8,8,17,18,32,52,57,81,90,152,199,254,331,436,545,733,915,1176,1506,1823,2385,2879,3464,4070,5091,6093,7460,8643,10060,11976,13857,16033,18576,21340,24170,27360,30861,34510,38784,42396,46812,51418,56090,61325,65923,70654,75295,80755,85005,89701,93311,97205,100705,103606,106845,109910,111006,112572,112395,112798,112511,111748,110017,108462,105971,102974,98851,95476,91822,86978,82557,78307,73086,68490,63696,58808,54459,48996,45053,40778,36826,33028,29269,26238,22646,19911,17299,15396,13045,11119,9642,7803,6856,5667,4732,3838,3200,2544,2184,1717,1463,1086,846,685,504,398,318,236,190,122,112,67,54,34,28,23,9,15,13,2,3,1,3,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,2,0,6,0,27,0,83,0,176,0,412,0,914,0,1802,0,3202,0,5451,0,8739,0,13196,0,18433,0,24012,0,29684,0,34718,0,37928,0,38908,0,37819,0,34808,0,29704,0,24242,0,18255,0,13007,0,8649,0,5543,0,3147,0,1729,0,879,0,414,0,177,0,73,0,25,0,14,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,9,0,30,0,77,0,181,0,395,0,906,0,1740,0,3196,0,5298,0,8657,0,12744,0,17628,0,23340,0,28633,0,32882,0,35976,0,36734,0,35862,0,32260,0,27964,0,22213,0,16984,0,12054,0,7938,0,4954,0,2868,0,1667,0,789,0,369,0,156,0,62,0,25,0,10,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,29,0,77,0,183,0,388,0,815,0,1566,0,2914,0,4816,0,7866,0,11390,0,16088,0,20622,0,25318,0,29343,0,32199,0,32376,0,31495,0,28833,0,24449,0,19677,0,14969,0,10711,0,6947,0,4234,0,2362,0,1286,0,687,0,279,0,132,0,49,0,19,0,4,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,4,0,9,0,29,0,61,0,167,0,365,0,684,0,1391,0,2428,0,4097,0,6671,0,9765,0,13367,0,17617,0,21527,0,24692,0,26889,0,27278,0,26344,0,23752,0,20264,0,15996,0,12183,0,8674,0,5625,0,3435,0,1923,0,1032,0,466,0,236,0,109,0,38,0,16,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,12,0,49,0,122,0,290,0,593,0,1130,0,2013,0,3420,0,5326,0,7711,0,10682,0,14007,0,17063,0,19585,0,20996,0,21526,0,20840,0,18571,0,15668,0,12636,0,9209,0,6360,0,4167,0,2542,0,1449,0,743,0,412,0,163,0,75,0,27,0,9,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"E":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,2,0,3,3,5,10,11,20,25,38,60,82,101,125,195,264,301,416,521,683,912,1132,1369,1766,2153,2755,3404,3968,4809,5937,7208,8327,9990,11624,13622,15840,17972,20903,23595,26643,30092,33975,37657,41836,46209,50760,55373,60265,64985,70558,74507,79626,84390,88221,93336,96893,100743,103395,106700,109439,110822,111752,112398,112383,112830,112325,110601,108391,106301,103051,99764,96288,92011,88149,83405,79032,73828,69239,64068,59640,54733,50532,45655,41523,37449,33365,29993,26442,23288,20393,18052,15537,13106,11496,9648,8329,7067,5891,4922,4040,3400,2861,2163,1810,1457,1103,814,679,568,417,320,260,195,136,95,61,47,36,20,16,13,12,7,2,5,3,1,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,9,0,21,0,83,0,193,0,409,0,868,0,1739,0,3258,0,5653,0,8860,0,13242,0,18845,0,24398,0,30110,0,34964,0,37995,0,39142,0,37945,0,34713,0,29321,0,23920,0,18023,0,12936,0,8578,0,5389,0,3124,0,1709,0,864,0,413,0,176,0,61,0,21,0,4,0,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,4,0,10,0,23,0,80,0,163,0,418,0,826,0,1729,0,3334,0,5441,0,8725,0,12839,0,17572,0,23682,0,28503,0,32894,0,36250,0,36874,0,35713,0,32744,0,27774,0,22392,0,16809,0,11832,0,7956,0,4915,0,2914,0,1505,0,813,0,354,0,176,0,51,0,20,0,5,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,0,3,0,6,0,17,0,77,0,165,0,372,0,851,0,1608,0,2909,0,5068,0,8033,0,11552,0,16208,0,21002,0,25953,0,29845,0,32523,0,33212,0,31960,0,28811,0,24533,0,19478,0,14550,0,10534,0,6793,0,4473,0,2454,0,1259,0,625,0,299,0,111,0,53,0,17,0,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,6,0,29,0,76,0,151,0,327,0,744,0,1400,0,2502,0,4365,0,6977,0,10176,0,13719,0,18229,0,21715,0,25152,0,27318,0,28051,0,26846,0,24232,0,20441,0,16380,0,12377,0,8484,0,5594,0,3404,0,1976,0,1056,0,476,0,270,0,83,0,48,0,11,0,5,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,3,0,1,0,24,0,56,0,126,0,304,0,656,0,1145,0,2075,0,3483,0,5398,0,7916,0,10902,0,14333,0,17398,0,19816,0,21626,0,21888,0,20974,0,18900,0,15820,0,12666,0,9396,0,6482,0,4305,0,2520,0,1432,0,721,0,351,0,162,0,61,0,23,0,7,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"test":[[[0.3461969306012849,0.3445107318782237,1.0048944737189125,1.0049295490272447],[0.097283399844622,0.09100338990429938,1.0690085275606414,1.0667533741537494],[0.04752044086384394,0.024411581951816762,1.9466350422368823,1.964233409718428],[0.09777373782399032,0.01349272581961617,7.246403664546687,9.06257931441222],[0.31189731705904955,0.007126544026213591,43.76557780486539,54.57075824319656]],[[0.34762702438386417,0.34593754379724834,1.0048837734351437,1.0049295490272447],[0.10180272152028991,0.09551754484991795,1.0658012795476217,1.0667533741537494],[0.0470901180383571,0.023864075455847476,1.9732638763015011,1.964233409718428],[0.09316544028174241,0.00811141023016061,11.485726604644638,9.06257931441222],[0.31303008097217866,0.004717018390479877,66.36185298830966,54.57075824319656]]]};
+const $=id=>document.getElementById(id);
+const copy={
+zh:{
+ title:'两种噪声的前五阶矩一样，能看清的细节也一样吗？',
+ lead:'把 64 个实测位压成一个整数，再加上 0 到 7 之间的读数误差。两种误差的前五阶矩完全相同，连输出是奇数还是偶数都一样难猜。试着改变任务，看哪种读数更有用。',
+ what:'想区分多细的变化？',target:'先选差分阶数。下方 K 是 64 位里 1 的总数，大字是要预测的值。其他 K 的目标值都为零。',
+ param:'噪声形状参数',equal:'0 时两种噪声完全一样',restore:'回到原检验',pred:'理想模型的增益比',desc:'比较两种读数比各自基准减少的均方误差。倍数大于 1 表示 U 更有用。',
+ whatnoise:'这些数字始终相同',mean:'噪声均值',var:'噪声方差',par:'输出为偶数',hist:'横轴为加上的数。绿色是可调的 U，灰色是固定的 V。两者的奇数和偶数概率总是各占一半。',
+ table:'用相同的记录比较',name:'数据',model:'二项模型',result:'增益比',U:'U 增益',V:'V 增益',
+ frozen:'预先预测为 9.06 ± 2 倍。D 组在范围内，E 组超出范围。两组都通过了高于 4 倍的主检验。',
+ hard:'四阶是更难的次要检验。两组都在 54.57 倍上下 25% 以内。分母很小，倍数容易变动。',
+ free:'这个设置用来探索。正式主检验固定阶数 3、形状参数 0.75。',
+ why:'奇偶位是公平的，为什么还有差别？',whytext:'如果只看输出是奇是偶，两种噪声都不给线索。但观察者能看到整个整数。把输出的大小和奇偶一起看，就能对真实计数有多少作出不同的判断。目标在相邻几个总数之间正负交替时，差别尤其明显。',
+ how:'数据来源和复算方式',method:'每次测量取前 64 位。按顺序用 29 个 1、15 个 3、15 个 5、5 个 7 加权。所有权重都是奇数，所以加噪前的奇偶性与总数相同。预测表按 64 个独立公平比特计算。两组实测分数直接从记录的联合计数表重算，所有可能的附加噪声按概率平均。',
+ interval:'D 和 E 各有 400 万次测量，分别来自 12 周期和 30 周期档案。局部预测增益以中点二项概率的平方为单位。这里测试软件读数，不能把倍数解读为量子处理器的准确率或提速。',
+ credit:'原始测量由 Morvan 等人发布于 Zenodo，记录 11663206，CC BY 4.0。FiniteWitness-AI 对原始记录重新分组并计算预测得分。',foot:'离线计算。完整预测、检验结果和代码见 AltriaH1/FiniteWitness-AI 的 experiments/Matched-counts 目录。'
+},
+en:{
+ title:'Can noises with five matching moments reveal different details?',
+ lead:'Compress 64 measured bits to one integer. Add an error from 0 to 7. Both error laws have the same first five moments and give every input a fair output parity. Change the task and compare.',
+ what:'Which differences matter?',target:'Pick the difference order. K counts the ones in 64 bits. The large numbers below are target values. All other counts have target zero.',
+ param:'Noise shape',equal:'At zero the laws coincide',restore:'Reset to test',pred:'Model gain ratio',desc:'Compare reductions in squared prediction error over the baseline. Above 1, U gives a larger gain.',
+ whatnoise:'These numbers stay the same',mean:'Noise mean',var:'Noise variance',par:'Even output',hist:'Horizontal axis, amount added. Green shows adjustable U and grey shows fixed V. Under each law the error is equally likely to be even or odd.',
+ table:'Same shots, two readouts',name:'Source',model:'Model',result:'Ratio',U:'Gain U',V:'Gain V',
+ frozen:'The forecast was 9.06 ± 2. D was inside that range and E was outside. Both passed the main requirement of a ratio above 4.',
+ hard:'Fourth order was the harder secondary check. Both were within 25% of 54.57. A small denominator makes these ratios sensitive.',
+ free:'Explore this setting freely. The main noise comparison fixed order 3 and shape 0.75.',
+ why:'Why does a fair parity leave a difference?',whytext:'Knowing only whether the output is even gives no clue in either case. The observer sees the whole integer. Its size together with parity can still give different evidence about the hidden count. Alternating targets across neighbouring counts show this especially clearly.',
+ how:'Where the numbers come from',method:'Take the first 64 measured bits. Use 29 weights of 1, 15 of 3, 15 of 5 and 5 of 7 in that order. Every weight is odd, so the uncorrupted sum has the same parity as the population. Forecasts use 64 independent fair bits. The archive rows recompute scores from measured joint counts and average over all eight errors.',
+ interval:'D and E are four million shots each from 12-cycle and 30-cycle archives. Gains use the squared central binomial probability as a unit. They describe a software readout. They do not measure a speedup or an improvement to processor accuracy.',
+ credit:'A. Morvan et al. published the original measurements in Zenodo record 11663206 under CC BY 4.0. FiniteWitness-AI regrouped the records and computed the scores.',foot:'Offline calculation. See experiments/Matched-counts in AltriaH1/FiniteWitness-AI on GitHub for forecasts, decisions and code.'
+}};
+function binomialCoeffs(n){
+ const v=[1];for(let i=0;i<n;i++)v.push(v[i]*(n-i)/(i+1));return v
+}
+function ideal(){
+ const x=Array.from({length:65},()=>new Float64Array(185));x[0][0]=1;
+ let i=0;
+ for(const [j,n] of [[1,29],[3,15],[5,15],[7,5]]){
+   for(let l=0;l<n;l++){
+     for(let k=i;k>=0;k--)for(let y=0;y<=184-j;y++)x[k+1][y+j]+=x[k][y];
+     i++;
+   }
+ }
+ const sums=new Float64Array(185);
+ x.forEach(v=>v.forEach((q,k)=>sums[k]+=q/2**64));
+ return [sums,...x.slice(32,37).map(a=>a.map(p=>p/2**64))];
+}
+const fair=ideal();
+const pzero=binomialCoeffs(64)[32]/2**64;
+const kernel=val=>binomialCoeffs(7).map((a,i)=>a*(1+val*(-1)**i*(1-2*i/7))/128);
+const targets=d=>binomialCoeffs(d).map((a,i)=>a*(-1)**(d-i));
+const total=a=>a.reduce((p,x)=>p+x,0);
+function signed(v,d){
+ const w=targets(d);return v[0].map((_,i)=>total(w.map((k,j)=>k*v[j+1][i])))
+}
+function conv(a,t){
+ const out=new Float64Array(192);a.forEach((w,i)=>{
+   t.forEach((v,j)=>out[i+j]+=w*v)
+ });return out
+}
+function evaluate(d,level){
+ const f=kernel(level),base=signed(fair,d),prior=total(base);
+ const law=conv(fair[0],f),weighted=conv(base,f);
+ const post=weighted.map((x,i)=>law[i]?x/law[i]:0);
+ return [fair,sample.D,sample.E].map(v=>{
+  const p=conv(v[0],f),obs=conv(signed(v,d),f);
+  return total(post.map((q,i)=>(q-prior)*(2*obs[i]-p[i]*(q+prior))))/total(p)/pzero**2
+ });
+}
+let lang='zh',order=3;
+function paint(v){
+ const s=$('curve'),w=Math.max(210,s.getBoundingClientRect().width),h=197;
+ const ns='http://www.w3.org/2000/svg',C=v=>('var(--'+v+')');
+ const tag=(name,props,data)=>{
+   const q=document.createElementNS(ns,name);
+   for(const [k,a] of Object.entries(props))q.setAttribute(k,a);
+   if(data!==undefined)q.textContent=data;s.append(q);return q;
+ };
+ s.setAttribute('viewBox','0 0 '+w+' '+h);s.style.height=h+'px';
+ s.setAttribute('aria-label',copy[lang].hist);s.replaceChildren();
+ const x0=35,step=(w-x0-3)/8,y=p=>h-25-p*495;
+ for(let k=0;k<=3;k++){
+   tag('line',{x1:x0,x2:w-4,y1:y(k/10),y2:y(k/10),stroke:C('line')});
+   tag('text',{x:x0-5,y:y(k/10)+4,'text-anchor':'end','font-size':11,fill:C('mut')},(k*10)+'%')
+ }
+ for(const [a,c,off] of [[v,'c',.12],[0,'line',.50]]){
+   kernel(a).forEach((p,i)=>{
+    tag('rect',{x:x0+step*(i+off),y:y(p),width:.352*step,height:y(0)-y(p),fill:C(c),rx:1});
+    if(c==='c')tag('text',{x:x0+step*(i+.5),y:h-6,'text-anchor':'middle','font-size':12,fill:C('mut')},i)
+   })
+ }
+}
+function render(){
+ const v=+$('control').value/100,t=copy[lang],g=evaluate(order,v),b=evaluate(order,0);
+ $('hval').textContent=v.toFixed(2);
+ [...$('selectbar').children].forEach((n,i)=>n.setAttribute('aria-pressed',order===i));
+ $('measure').innerHTML=targets(order).map((x,j)=>'<div style="background:var(--'+(x>0?'tint':'lite')+')"><small>K='+String(j+32)+'</small><strong>'+(x>0?'+':'−')+Math.abs(x)+'</strong></div>').join('');
+ $('score').textContent=(g[0]/b[0]).toFixed(3)+' ×';
+ $('rows').innerHTML='<table><tr><th>'+t.name+'</th><th>'+t.U+'</th><th>'+t.V+'</th><th>'+t.result+'</th></tr>'+
+ [t.model,'D','E'].map((k,i)=>'<tr><td>'+k+'</td><td>'+g[i].toFixed(5)+'</td><td>'+b[i].toFixed(5)+'</td><td class="ratio">'+(g[i]/b[i]).toFixed(3)+'×</td></tr>').join('')+'</table>';
+ $('warning').textContent=v===.75&&(order===3||order===4)?(order===3?t.frozen:t.hard):t.free;
+ paint(v)
+}
+function translate(){
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+ for(const el of document.querySelectorAll('[data-k]'))el.textContent=copy[lang][el.dataset.k];
+ $('language').textContent=lang==='zh'?'English':'中文';render()
+}
+$('language').onclick=()=>{lang=lang==='zh'?'en':'zh';translate()};
+[...$('selectbar').children].forEach((b,i)=>b.onclick=()=>{order=i;render()});
+$('control').oninput=render;
+$('reset').onclick=()=>{$('control').value=75;order=3;render()};
+window.addEventListener('resize',render);translate();
+</script></body></html>

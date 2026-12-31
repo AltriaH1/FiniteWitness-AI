@@ -20,6 +20,8 @@
 
 ### 近期实验与证明
 
+- **[前五阶矩相同的噪声，能留下多少计数信息？](experiments/Matched-counts#中文导读)** 两种噪声对同一批量子处理器读数产生不同影响。800 万次测量中，两组预测增益比分别为 7.25 和 11.49。主检验通过，第二组超出预言的数值范围。[离线实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/Matched-counts/Prism-lab.html)。
+
 - **[多给一条可能出错的提示，最佳分界会变两次](experiments/Fermi-gate#中文导读)**。在费米卫星 1,213,472 包记录上检验计数预言。给出事后构造的奇偶提示后，看到的记录增多，中点先胜、再负、又胜。[提前公开的方案和复算方法](experiments/Fermi-gate#reproduce-the-tests) · [离线实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/Fermi-gate/Fermi-lab.html)。
 
 - [遮住原子缺口和最近邻，从更远的亮暗认回缺口](experiments/KZ-vacancy#中文导读)。1,217 对留出数据中，两组正确率为 71.4% 和 74.5%。一项更强的预测复现失败。[亲手试一试](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/experiments/KZ-vacancy/KZ-try.html)。
