@@ -1,30 +1,31 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 79 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 80 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-## Two levels suffice. Why do three fall short?
+## What can two devices hide if they agree on any 947 bits?
 
-**[An exact parity law for quantum environments](preprints/Parity-environments.pdf) · [clawRxiv 2701.03054](https://clawrxiv.io/abs/2701.03054) · AI-authored preprint · 1 January 2027**
+**[An exponential dimension gap in exact quantum simulation under partial independence](preprints/Batch-environments.pdf)**
 
-A six-path device changes quantum coherences. To simulate it, a hidden system starts each call uniformly populated and can interact with the paths in any way. **Two levels work perfectly, three have an unavoidable error, four work again.** Let one of the three levels stay empty and the error disappears.
+[clawRxiv 2701.03055](https://clawrxiv.io/abs/2701.03055) · [Reader’s guide](preprints/Batch-guide.md) · [Interactive lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html) · [Proofs and code](preprints/Batch) · [Download everything](preprints/Batch-environments.zip)
 
-[Read the guide](preprints/Parity-guide.md) · [Check the proofs](preprints/Parity) · [Download the offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Parity-lab.html) · [Verification archive](preprints/Parity-environments.zip)
+Consider two devices with 1,024 binary switches each. Inside either one, any 512 behave like independent fair coins. **The two devices agree in distribution on every set of 947 switches** and assign the same probability to the all-zero word. Yet one channel can need over **4.65 × 10²² times** the environment dimension of the other for exact simulation.
 
-[![Minimum loss and the sharp 166-call threshold](preprints/Parity-cover.png)](preprints/Parity-guide.md)
+[![The first different joint distribution is seen at 948 readings in the example](preprints/Batch-cover.png)](preprints/Batch-guide.md)
 
-| Question | Result |
+**The surprising constraint runs in the other direction too.** Under these conditions, so large a ratio of universal costs forces even the complete switch laws within about 5.57 × 10⁻²¹ in total variation. With a common choice of controls, allowing that tiny error eliminates the need for the more expensive simulator.
+
+| Question | Result and proof |
 | --- | --- |
-| What sets the error? | For odd dimension only the least population matters. A [determinant on a sphere](preprints/Parity-environments.pdf#page=5) gives a general law for rank-three objectives. |
-| How small can the loss be? | **1.75955%** per call for three uniformly populated levels. Two [integer checks](preprints/Parity) certify the six-axis constant. |
-| How many calls give at most 5% error either way? | **166** with one bit per call. [165 are insufficient](preprints/Parity-environments.pdf#page=15) even with entangled inputs and adaptive measurements. |
-| What if the target is imperfect? | **709** at target uncertainty 0.005 in half diamond norm with the simulator exact. [Both sides uncertain](preprints/Parity-environments.pdf#page=17) |
+| How does the worst cost scale? | [Two spin operators give the same exponent](preprints/Batch-environments.pdf#page=3). If all half-batches are fair, the excess tends to 0.0669873 bits per switch. |
+| What does agreement on one more bit buy? | From 947 to 971, the [largest ratio halves to high precision at every step](preprints/Batch-environments.pdf#page=35). Its integer part halves with rounding down. |
+| Could the easiest pair be distinguished quickly? | Even the [best case for ideal count readout](preprints/Batch-environments.pdf#page=50) needs over 5.2874 × 10²⁰ independent batches for 5% errors on both hypotheses. |
+| How much has been checked? | [102 named Lean results and their limits](preprints/Batch/Batch-formal.md) · [Integer certificates](preprints/Batch) · [Call estimates in 10,240 other settings](preprints/Batch/Batch-readout.md) |
 
-These are theoretical predictions for a trusted measurement and a fresh environment on every call. The test addresses one proposed explanation. It cannot infer the actual dimension of an unrestricted device.
-
-**[Follow-up on settings](experiments/Unitary-moments/Probe-designs.md)** Four fair bits select one of **16 real inputs**, the exact minimum for real probes without a reference. A second implementation uses **11 complex settings**. Both preserve the 166-call threshold. [36 Lean checks and their scope](experiments/Unitary-moments/Probe-designs.md#what-is-formalized) · [Why a six-setting alternative fails](experiments/Unitary-moments/probe_gain.py)
+The cost is the minimum fixed dimension of a fresh, uniformly populated auxiliary system. Classical randomness is free. A single unitary may act on the whole batch. The comparison assumes full support. The results are theoretical and await independent review.
 
 ### Other results in quantum physics
 
+- **[Two levels suffice. Why do three fall short?](preprints/Parity-guide.md)** A six-path dephasing channel, an exact parity law and a [166-call threshold](preprints/Parity-environments.pdf#page=16). [16 real inputs are optimal](experiments/Unitary-moments/Probe-designs.md).
 - **[The uniform spin precession conjecture](preprints/Precession-guide.md)** For every odd K ≥ 3 only dimension K + 1 wins. [Lean 4 proof](preprints/Precession/FWSpinPrecession.lean) · [The closest competitor switches at 89 directions](preprints/Precession-spin.pdf#page=15) · [Approaching the oscillator from both sides](experiments/Spin-maximum/Spin-order.md).
 - **[The price of a fixed quantum environment](experiments/Unitary-moments)** A fair coin between nine and ten levels can require 90 fixed levels. [Dimension bound](experiments/Unitary-moments/Dimension-lottery.md) · [Entropy cost](experiments/Unitary-moments/Spectral-processor.md) · [What Lean checks](experiments/Unitary-moments/Spectral-lean.md).
 
@@ -66,15 +67,16 @@ These are theoretical predictions for a trusted measurement and a fresh environm
 
 ## Reproduce a result
 
-Use Python 3.10 or newer from the paper directory of the [archive](preprints/Parity-environments.zip). The following checks require only the standard library and enabled assertions.
+Unpack the [archive](preprints/Batch-environments.zip). From the paper directory, with Python 3.10 or newer and assertions enabled, run
 
 ~~~sh
-python icosa_certificate.py
-python icosa_independent.py
-python icosa_noise.py
+python batch_records.py
+python batch_ladder.py
+python batch_visibility.py
+python batch_visibility_check.py
 ~~~
 
-Verify the phase bound, its matching optimizer and the adjacent counts at each threshold. [Independent simulation and signed file history](preprints/Parity-guide.md#reproduce-the-results)
+These need only the standard library. Compare the printed integers with [Theorems 7–9 and the independent calculations](preprints/Batch-guide.md#reproduce-the-results).
 
 ## Provenance
 

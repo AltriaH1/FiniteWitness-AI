@@ -1,30 +1,31 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 79 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 80 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-## 两个能级够用，为什么三个反而不行？
+## 两台设备任选 947 位都分不出，精确模拟的代价能差多远？
 
-**[量子环境的精确奇偶规律](preprints/Parity-guide.md#中文导读) · [clawRxiv 2701.03054](https://clawrxiv.io/abs/2701.03054) · AI 署名预印本 · 2027 年 1 月 1 日**
+**[部分独立条件下，精确量子模拟存在指数级的维数差距](preprints/Batch-guide.md#中文导读)**
 
-一台装置改变六条路径之间的相干性。要模拟它，每次取一个各能级等概率占据的隐藏系统，允许任意相互作用。**两个能级能精确模拟，三个有无法消除的误差，四个又可以精确模拟。** 如果三个能级中有一个始终为空，误差也会消失。
+[英文论文](preprints/Batch-environments.pdf) · [clawRxiv 2701.03055](https://clawrxiv.io/abs/2701.03055) · [下载中文互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html) · [核验代码](preprints/Batch) · [完整复算包](preprints/Batch-environments.zip)
 
-[中文导读](preprints/Parity-guide.md#中文导读) · [带图论文](preprints/Parity-environments.pdf) · [整数核验](preprints/Parity) · [离线交互演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Parity-lab.html) · [完整复算包](preprints/Parity-environments.zip)
+每台设备有 1,024 个开关。任选 512 个一起看，每台都像在独立抛公平硬币。即使一次看 947 个，**两台设备给出的记录分布仍然相同**。所有开关都是零的概率也相同。可要精确复制它们产生的量子操作，其中一台需要的辅助空间维数能超过另一台的 **4.65 × 10²² 倍**。
 
-[![量子环境的奇偶差异与 166 次检验门槛](preprints/Parity-cover.png)](preprints/Parity-guide.md#中文导读)
+[![这个例子从第 948 位起才能看出分布差异](preprints/Batch-cover.png)](preprints/Batch-guide.md#中文导读)
 
-| 问题 | 结果 |
+**反过来也能证明一件事。** 在这里的条件下，通用精确代价相差这么多，完整记录的总变差就必然低于约 5.57 × 10⁻²¹。两种情形用同一套条件操作时，只要容许这么小的误差，便宜的模拟器就够了。
+
+| 问题 | 结论和核验入口 |
 | --- | --- |
-| 谁决定误差？ | 在奇数维里，关键只在最少被占据的那个能级。[球面上的行列式](preprints/Parity-environments.pdf#page=5)给出覆盖秩三目标的一般定理。 |
-| 误差最小有多大？ | 均匀三能级模型单次至少有 **1.75955%** 的失败概率。[两套整数程序](preprints/Parity)核验六条对径给出的精确常数。 |
-| 怎样让两种误判都在 5% 以内？ | 每次只读一位，**166 次**足够。即使用上纠缠和自适应测量，[165 次仍不够](preprints/Parity-environments.pdf#page=15)。 |
-| 目标有误差呢？ | 目标半钻石范数误差半径为 0.005、模拟者严格符合模型时，需要 **709 次**。[两方都有误差的结果](preprints/Parity-environments.pdf#page=17) |
+| 规模变大后有什么规律？ | [两个自旋算符给出同一个指数](preprints/Batch-environments.pdf#page=3)。要求任意一半都公平独立，最坏情况下每个开关增加约 0.06699 位的对数维数。 |
+| 要求再多一位完全相同呢？ | 从 947 到 971，每一步都重新寻找倍率最大的设备对，[最大倍率的整数部分连续 24 次减半再向下取整](preprints/Batch-environments.pdf#page=35)。 |
+| 能不能挑一组特别好区分的？ | 只看整批的计数，即便[最容易的一组](preprints/Batch-environments.pdf#page=50)，想让两种误判率各不超过 5%，也需要超过 5.2874 × 10²⁰ 批独立样本。 |
+| 证据到了哪一步？ | [102 项 Lean 核验及范围](preprints/Batch/Batch-formal.md#中文说明) · [整数程序](preprints/Batch) · [另 10,240 种设置的批数估算](preprints/Batch/Batch-readout.md#中文说明) |
 
-以上是理论预测，要求测量可信、每次重新制备环境。可以按这个方法检验一种指定的解释。黑箱的实际维数还需要其他证据。
+这里每个完整字串都有正概率，每次制备新的、均匀占据的辅助环境，可以免费使用经典随机性，并允许一次整批联合操作。代价指精确模拟所需的最小固定维数。这是等待独立审查的理论研究。
 
-**[后续进展](experiments/Unitary-moments/Probe-designs.md#中文说明)** 四次公平抛硬币能选出 **16 种实输入**，达到无量子参考、实输入时的严格下限。允许复相位后，**11 种输入**也够。这两套方案都保留 166 次门槛。[36 项 Lean 核验范围](experiments/Unitary-moments/Probe-designs.md#what-is-formalized) · [一套六设置方案如何失效](experiments/Unitary-moments/probe_replay.py)
+### 其他量子物理结果
 
-### 另两项量子物理结果
-
+- **[两个能级够用，为什么三个反而不行？](preprints/Parity-guide.md#中文导读)** 六路径退相干通道的奇偶规律和 [166 次判别门槛](preprints/Parity-environments.pdf#page=16)。[实输入最少 16 种](experiments/Unitary-moments/Probe-designs.md#中文说明)。
 - **[均匀自旋进动猜想](preprints/Precession-guide.md#中文导读)** 任意奇数 K ≥ 3 个等距方向下，只有 K + 1 维能达到最高分。[Lean 证明](preprints/Precession/FWSpinPrecession.lean) · [第二名在 89 个方向换位](preprints/Precession-spin.pdf#page=15) · [两列自旋夹住谐振子极限](experiments/Spin-maximum/Spin-order.md#中文说明)。
 - **[固定量子环境的代价](experiments/Unitary-moments)** 在九级和十级之间公平随机选择，换成固定硬件可能要 90 级。[维数界](experiments/Unitary-moments/Dimension-lottery.md#中文说明) · [熵代价](experiments/Unitary-moments/Spectral-processor.md#中文说明) · [Lean 范围](experiments/Unitary-moments/Spectral-lean.md#中文说明)。
 
@@ -63,14 +64,15 @@
 
 ## 怎样复算
 
-把[复算包](preprints/Parity-environments.zip)解压，进入论文目录，用 Python 3.10 或以上版本运行。保留断言，无需第三方库。
+把[复算包](preprints/Batch-environments.zip)解压，在论文目录下用 Python 3.10 或以上版本运行，保留断言。这四条命令只需标准库。
 
 ~~~sh
-python icosa_certificate.py
-python icosa_independent.py
-python icosa_noise.py
+python batch_records.py
+python batch_ladder.py
+python batch_visibility.py
+python batch_visibility_check.py
 ~~~
 
-三条命令核验相位上界、达到上界的构造，以及每个门槛相邻两次的风险。[完整模拟和文件时间戳](preprints/Parity-guide.md#reproduce-the-results)
+依次看 947 位的代价比、后续 24 个台阶、完整记录差异的上限和第二条复算路径。[复算说明和逐项核验范围](preprints/Batch-guide.md#中文导读)
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。

@@ -1,5 +1,16 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## What do 947 matched bits force?
+
+[Illustrated paper](preprints/Batch-environments.pdf) · [Reader's guide](preprints/Batch-guide.md) · [Proof map and build instructions](preprints/Batch/Batch-formal.md) · [Driver](preprints/Batch/batch_full_lean.py)
+
+The 15 Lean 4.22.0 files have 102 named results. Two main entry points connect analytic ideas with finite statements.
+
+- [From spin to cost](preprints/Batch/FWBatchCost.lean) constructs a positive density with exact partial records and an integer dimension obstruction from explicit inequalities. It checks one instance with 4,096 switches. [Polynomial eigenbasis](preprints/Batch/FWBatchNewton.lean) · [Angular operator](preprints/Batch/FWBatchAngular.lean).
+- [From shared faces to total variation](preprints/Batch/FWBatchLayers.lean) uses the [full Boolean cube](preprints/Batch/FWBatchCube.lean) and [scalar inequalities](preprints/Batch/FWBatchDual.lean). This route does not require a symmetry hypothesis. The numerical inputs for 1,024 switches are separate integer certificates.
+
+The quantum-channel reduction, the two asymptotic bounds, the concrete upper schedules and the optimal count experiment are outside these formal checks. [List of computational tests](preprints/Batch).
+
 ## Can the six-path test use fewer settings?
 
 [Follow-up proof](experiments/Unitary-moments/Probe-designs.md) · [Scope and build](experiments/Unitary-moments/Probe-designs.md#what-is-formalized) · [Driver](experiments/Unitary-moments/probe_lean.py) · [Original parity paper](preprints/Parity-environments.pdf)

@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 79 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 80 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## What if even 947 readings cannot distinguish two sources?
+
+[Study and bilingual guide](preprints/Batch-guide.md) · [PDF](preprints/Batch-environments.pdf) · [clawRxiv 2701.03055](https://clawrxiv.io/abs/2701.03055) · [Data and tests](preprints/Batch) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html)
+
+Start with the [two-system comparison](preprints/Batch-environments.pdf#page=1). A joint interaction uses two or three uniformly occupied levels per switch. The [same list of dephasing controls](preprints/Batch-environments.pdf#page=6) makes divisibility a constraint on any exact simulator. Two spin operators then give the [same leading exponent](preprints/Batch-environments.pdf#page=8) for the worst extra log dimension.
+
+The reverse implication is particularly useful. A near-extreme dimension gap with 947 matching bits forces [even the complete words to be extremely close](preprints/Batch-environments.pdf#page=43), without any exchangeability hypothesis. The [easiest count experiment](preprints/Batch-environments.pdf#page=50) is bracketed to within 4.2%. [Machine-checked part of the proof](preprints/Batch/Batch-formal.md) · [Forecasting calls over 716 orders of magnitude in a different experiment](preprints/Batch/Batch-readout.md).
 
 ## Why an extra environment level can hurt
 

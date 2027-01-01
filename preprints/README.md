@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## An exponential dimension gap in exact quantum simulation under partial independence
+
+[Read the guide](Batch-guide.md) · [中文导读](Batch-guide.md#中文导读) · [Paper](Batch-environments.pdf) · [Text](Batch-environments.md) · [Complete archive](Batch-environments.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03055)
+
+Agreement on 947 switches can coexist with a ratio above 4.65 × 10²² in exact simulation dimension. Such a large gap itself bounds the information in the full word. [Source directory](Batch) · [Lean scope](Batch/Batch-formal.md) · [10,240 observation settings](Batch/Batch-readout.md).
+
 ## An exact parity law for quantum environments
 
 [Read the guide](Parity-guide.md) · [中文导读](Parity-guide.md#中文导读) · [Paper](Parity-environments.pdf) · [Text](Parity-environments.md) · [Complete archive](Parity-environments.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Parity-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03054)
