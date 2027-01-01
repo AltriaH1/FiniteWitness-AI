@@ -1,5 +1,16 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Why is four thirds a sharp ceiling for three transitions?
+
+[Illustrated paper](preprints/Fringe-witness.pdf) · [Reader’s guide](preprints/Fringe-guide.md) · [Initial proof map](preprints/Fringe/Fringe-formal.md) · [Extension](preprints/Fringe/Fringe-order.md) · [Rebuild all nine files](preprints/Fringe/fringe_full_lean.py)
+
+The nine Lean 4.22.0 files contain **44 named results**. Two useful entry points are
+
+- [FWF.qutrit_grid](preprints/Fringe/FWFFourier.lean), which extracts three second harmonics and bounds their sum by 4/3 under explicit grid and response assumptions. It uses a [diagonal amplitude budget](preprints/Fringe/FWFBound.lean) and [finite mixtures](preprints/Fringe/FWFMixture.lean).
+- [FWFOrder](preprints/Fringe/FWFOrder.lean), which verifies finite inequalities for varying means and the log mixture. The [other statistical lemmas](preprints/Fringe/FWFPlane.lean) concern a different target.
+
+The formal results do not verify that an apparatus meets the response model. Data handling, calibration, conditional inference and the graph design theorems have separate [arguments and checks](preprints/Fringe).
+
 ## What do 947 matched bits force?
 
 [Illustrated paper](preprints/Batch-environments.pdf) · [Reader's guide](preprints/Batch-guide.md) · [Proof map and build instructions](preprints/Batch/Batch-formal.md) · [Driver](preprints/Batch/batch_full_lean.py)

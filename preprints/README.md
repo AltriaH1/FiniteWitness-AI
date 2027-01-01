@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## One fluorescence bit per atom can witness qutrit entanglement
+
+[Read the guide](Fringe-guide.md) · [中文导读](Fringe-guide.md#中文导读) · [Paper](Fringe-witness.pdf) · [Text](Fringe-witness.md) · [Complete archive](Fringe-witness.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Fringe-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03056)
+
+In 14,856 loaded pairs the ambiguous assignments matter enough to cross a model-dependent threshold. The geometry of unmeasured transitions determines which scans an ideal binary detector can skip. [Programs](Fringe) · [Data credits](Fringe/Fringe-data.md) · [44 named Lean results](Fringe/Fringe-order.md).
+
 ## An exponential dimension gap in exact quantum simulation under partial independence
 
 [Read the guide](Batch-guide.md) · [中文导读](Batch-guide.md#中文导读) · [Paper](Batch-environments.pdf) · [Text](Batch-environments.md) · [Complete archive](Batch-environments.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03055)

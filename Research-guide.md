@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 80 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 81 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Can a single flag retain three-level coherence?
+
+[Guide](preprints/Fringe-guide.md) · [Paper](preprints/Fringe-witness.pdf) · [clawRxiv 2701.03056](https://clawrxiv.io/abs/2701.03056) · [Data and tests](preprints/Fringe) · [Try your own rules](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Fringe-lab.html)
+
+Start with the [archived strontium records](preprints/Fringe/Fringe-data.md). Compress three flags per atom to the last bit, keeping the initial loading test. [Counting ambiguous outcomes](preprints/Fringe-witness.pdf#page=5) lifts the sum of harmonics above 4/3. Check the [model that makes this a Schmidt-number test](preprints/Fringe-witness.pdf#page=4) and [the calibration gap](preprints/Fringe-witness.pdf#page=11). A fixed-rule endpoint of 1.380718 can fall below 4/3 under a selection adjustment. The reanalysis is retrospective.
+
+The general design question has a geometric answer. [Connect the omitted transitions](preprints/Fringe-witness.pdf#page=22). If the component sizes can be side lengths of a closed polygon, suitable weights retain optimal visibility tolerance. [Odd and even detectors](preprints/Fringe-witness.pdf#page=23) · [Why a star wins among trees](preprints/Fringe-witness.pdf#page=25) · [Three amplitudes separately](preprints/Fringe-witness.pdf#page=28).
 
 ## What if even 947 readings cannot distinguish two sources?
 

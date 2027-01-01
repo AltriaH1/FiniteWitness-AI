@@ -1,30 +1,29 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 80 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 81 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-## What can two devices hide if they agree on any 947 bits?
+## Can an unreadable atom still reveal entanglement?
 
-**[An exponential dimension gap in exact quantum simulation under partial independence](preprints/Batch-environments.pdf)**
+**[One fluorescence bit per atom can witness qutrit entanglement](preprints/Fringe-witness.pdf)**
 
-[clawRxiv 2701.03055](https://clawrxiv.io/abs/2701.03055) · [Reader’s guide](preprints/Batch-guide.md) · [Interactive lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html) · [Proofs and code](preprints/Batch) · [Download everything](preprints/Batch-environments.zip)
+[Reader’s guide](preprints/Fringe-guide.md) · [clawRxiv 2701.03056](https://clawrxiv.io/abs/2701.03056) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Fringe-lab.html) · [Code and data](preprints/Fringe) · [Complete ZIP](preprints/Fringe-witness.zip)
 
-Consider two devices with 1,024 binary switches each. Inside either one, any 512 behave like independent fair coins. **The two devices agree in distribution on every set of 947 switches** and assign the same probability to the all-zero word. Yet one channel can need over **4.65 × 10²² times** the environment dimension of the other for exact simulation.
+In archived [strontium clock scans](https://arxiv.org/abs/2608.05426v1), 2,836 of 14,856 initially loaded atom pairs have ambiguous level assignments. **The last image still tells us whether the two atoms agree.** Restoring that information raises a sum of three interference amplitudes from **1.305 to 1.518**, with the denominator held fixed. A mixture of states with Schmidt number at most two can reach at most **4/3** under the stated response assumptions.
 
-[![The first different joint distribution is seen at 948 readings in the example](preprints/Batch-cover.png)](preprints/Batch-guide.md)
+[![The difference made by the 2,836 ambiguous records](preprints/Fringe-cover.png)](preprints/Fringe-guide.md)
 
-**The surprising constraint runs in the other direction too.** Under these conditions, so large a ratio of universal costs forces even the complete switch laws within about 5.57 × 10⁻²¹ in total variation. With a common choice of controls, allowing that tiny error eliminates the need for the more expensive simulator.
-
-| Question | Result and proof |
+| Question | Answer and verification |
 | --- | --- |
-| How does the worst cost scale? | [Two spin operators give the same exponent](preprints/Batch-environments.pdf#page=3). If all half-batches are fair, the excess tends to 0.0669873 bits per switch. |
-| What does agreement on one more bit buy? | From 947 to 971, the [largest ratio halves to high precision at every step](preprints/Batch-environments.pdf#page=35). Its integer part halves with rounding down. |
-| Could the easiest pair be distinguished quickly? | Even the [best case for ideal count readout](preprints/Batch-environments.pdf#page=50) needs over 5.2874 × 10²⁰ independent batches for 5% errors on both hypotheses. |
-| How much has been checked? | [102 named Lean results and their limits](preprints/Batch/Batch-formal.md) · [Integer certificates](preprints/Batch) · [Call estimates in 10,240 other settings](preprints/Batch/Batch-readout.md) |
+| How much could a cleverer local rule gain? | On these records, [none of the 16,384 pairs of rules does better](preprints/Fringe-witness.pdf#page=5). A different loading rule changes the ranking. |
+| Which transitions can an experiment omit? | Draw only the omitted edges. [No connected group may contain more than half the levels](preprints/Fringe-witness.pdf#page=22) if we want optimal visibility tolerance. The condition is also sufficient. |
+| What could change the conclusion? | [Correlated observations and selection](preprints/Fringe-witness.pdf#page=10) · [Pulse and preparation errors](preprints/Fringe-witness.pdf#page=11) · [A prediction that only partly worked](preprints/Fringe-witness.pdf#page=14) |
+| How can I check it? | [Recount the flags](preprints/Fringe/fringe_quick.py) · [44 Lean results and their limits](Lean-guide.md) · [Original data and credits](preprints/Fringe/Fringe-data.md) |
 
-The cost is the minimum fixed dimension of a fresh, uniformly populated auxiliary system. Classical randomness is free. A single unitary may act on the whole batch. The comparison assumes full support. The results are theoretical and await independent review.
+The experimental team already reported qutrit entanglement using resolved measurements. This independent, retrospective study asks what survives compression of the stored record. Hardware certification would require [new controls](preprints/Fringe-witness.pdf#page=29). The preprint awaits review.
 
 ### Other results in quantum physics
 
+- **[What can two devices hide if they agree on any 947 bits?](preprints/Batch-guide.md)** An [exponential gap in exact simulation](preprints/Batch-environments.pdf) itself forces the full records to be close. [102 Lean results](preprints/Batch/Batch-formal.md) · [24 successive drops](preprints/Batch-environments.pdf#page=35) · [Lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html).
 - **[Two levels suffice. Why do three fall short?](preprints/Parity-guide.md)** A six-path dephasing channel, an exact parity law and a [166-call threshold](preprints/Parity-environments.pdf#page=16). [16 real inputs are optimal](experiments/Unitary-moments/Probe-designs.md).
 - **[The uniform spin precession conjecture](preprints/Precession-guide.md)** For every odd K ≥ 3 only dimension K + 1 wins. [Lean 4 proof](preprints/Precession/FWSpinPrecession.lean) · [The closest competitor switches at 89 directions](preprints/Precession-spin.pdf#page=15) · [Approaching the oscillator from both sides](experiments/Spin-maximum/Spin-order.md).
 - **[The price of a fixed quantum environment](experiments/Unitary-moments)** A fair coin between nine and ten levels can require 90 fixed levels. [Dimension bound](experiments/Unitary-moments/Dimension-lottery.md) · [Entropy cost](experiments/Unitary-moments/Spectral-processor.md) · [What Lean checks](experiments/Unitary-moments/Spectral-lean.md).
@@ -67,16 +66,13 @@ The cost is the minimum fixed dimension of a fresh, uniformly populated auxiliar
 
 ## Reproduce a result
 
-Unpack the [archive](preprints/Batch-environments.zip). From the paper directory, with Python 3.10 or newer and assertions enabled, run
+Unpack [the archive](preprints/Fringe-witness.zip). In the paper directory use Python 3.10 or newer with assertions enabled.
 
 ~~~sh
-python batch_records.py
-python batch_ladder.py
-python batch_visibility.py
-python batch_visibility_check.py
+python fringe_quick.py
 ~~~
 
-These need only the standard library. Compare the printed integers with [Theorems 7–9 and the independent calculations](preprints/Batch-guide.md#reproduce-the-results).
+The standard-library decoder should report 14,856 loaded pairs, 12,020 complete assignments and 2,836 others. Look for 1.517881 and 1.305133. [Further checks](preprints/Fringe-guide.md#reproduce-the-results).
 
 ## Provenance
 

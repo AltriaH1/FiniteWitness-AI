@@ -1,30 +1,29 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 80 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 81 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-## 两台设备任选 947 位都分不出，精确模拟的代价能差多远？
+## 没认出原子的能级，还能看出纠缠吗？
 
-**[部分独立条件下，精确量子模拟存在指数级的维数差距](preprints/Batch-guide.md#中文导读)**
+**[每个原子只读一个亮暗标记，怎样检验三维纠缠](preprints/Fringe-guide.md#中文导读)**
 
-[英文论文](preprints/Batch-environments.pdf) · [clawRxiv 2701.03055](https://clawrxiv.io/abs/2701.03055) · [下载中文互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html) · [核验代码](preprints/Batch) · [完整复算包](preprints/Batch-environments.zip)
+[英文论文](preprints/Fringe-witness.pdf) · [clawRxiv 2701.03056](https://clawrxiv.io/abs/2701.03056) · [下载中文互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Fringe-lab.html) · [代码和数据](preprints/Fringe) · [完整复算包](preprints/Fringe-witness.zip)
 
-每台设备有 1,024 个开关。任选 512 个一起看，每台都像在独立抛公平硬币。即使一次看 947 个，**两台设备给出的记录分布仍然相同**。所有开关都是零的概率也相同。可要精确复制它们产生的量子操作，其中一台需要的辅助空间维数能超过另一台的 **4.65 × 10²² 倍**。
+在[锶原子光钟实验](https://arxiv.org/abs/2608.05426v1)的 14,856 次装入成功的原子对记录中，2,836 次没能唯一辨认出双方的能级。**最后一张图仍然告诉我们，两边是同亮同暗，还是一亮一暗。** 把这些记录按同一规则计分，保持分母不变，三条干涉振幅之和从 **1.305 升到 1.518**。在论文的仪器与制备条件下，只用二维纠缠混合出来的信号，最多达到 **4/3**。
 
-[![这个例子从第 948 位起才能看出分布差异](preprints/Batch-cover.png)](preprints/Batch-guide.md#中文导读)
-
-**反过来也能证明一件事。** 在这里的条件下，通用精确代价相差这么多，完整记录的总变差就必然低于约 5.57 × 10⁻²¹。两种情形用同一套条件操作时，只要容许这么小的误差，便宜的模拟器就够了。
+[![让有歧义的记录重新计分，结果会变多少](preprints/Fringe-cover.png)](preprints/Fringe-guide.md#中文导读)
 
 | 问题 | 结论和核验入口 |
 | --- | --- |
-| 规模变大后有什么规律？ | [两个自旋算符给出同一个指数](preprints/Batch-environments.pdf#page=3)。要求任意一半都公平独立，最坏情况下每个开关增加约 0.06699 位的对数维数。 |
-| 要求再多一位完全相同呢？ | 从 947 到 971，每一步都重新寻找倍率最大的设备对，[最大倍率的整数部分连续 24 次减半再向下取整](preprints/Batch-environments.pdf#page=35)。 |
-| 能不能挑一组特别好区分的？ | 只看整批的计数，即便[最容易的一组](preprints/Batch-environments.pdf#page=50)，想让两种误判率各不超过 5%，也需要超过 5.2874 × 10²⁰ 批独立样本。 |
-| 证据到了哪一步？ | [102 项 Lean 核验及范围](preprints/Batch/Batch-formal.md#中文说明) · [整数程序](preprints/Batch) · [另 10,240 种设置的批数估算](preprints/Batch/Batch-readout.md#中文说明) |
+| 换一种规则能多读出多少？ | 在这批数据里，[16,384 种组合都没超过最后一位](preprints/Fringe-witness.pdf#page=5)。换掉装入规则，冠军也会变。 |
+| 新实验可以省掉哪些跃迁？ | 只把准备省略的跃迁连起来。[每个连通块都不超过全部能级的一半](preprints/Fringe-witness.pdf#page=22)，恰好是保留最优可见度容忍能力的充要条件。 |
+| 有什么会改变结论？ | [同排关联和事后挑选](preprints/Fringe-witness.pdf#page=10) · [脉冲和制备误差](preprints/Fringe-witness.pdf#page=11) · [一项预测，三次检验通过两次](preprints/Fringe-witness.pdf#page=14) |
+| 如何复算？ | [从亮暗记录独立计数](preprints/Fringe/fringe_quick.py) · [44 项 Lean 证明及范围](preprints/Fringe/Fringe-order.md#中文说明) · [原始档案及署名](preprints/Fringe/Fringe-data.md) |
 
-这里每个完整字串都有正概率，每次制备新的、均匀占据的辅助环境，可以免费使用经典随机性，并允许一次整批联合操作。代价指精确模拟所需的最小固定维数。这是等待独立审查的理论研究。
+实验团队已经用分辨能级的分析报告过三维纠缠。我们的回顾性研究考察压缩记录后还留下多少信息。要对仪器做确证，还需[新的校准与对照](preprints/Fringe-witness.pdf#page=29)。预印本仍待独立审查。
 
 ### 其他量子物理结果
 
+- **[两台设备任选 947 位都分不出，精确模拟的代价能差多远？](preprints/Batch-guide.md#中文导读)** 维数相差超过 4.65 × 10²² 倍，反过来约束完整记录的距离。[102 项 Lean 核验](preprints/Batch/Batch-formal.md#中文说明) · [连续 24 次减半取整](preprints/Batch-environments.pdf#page=35) · [互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html)。
 - **[两个能级够用，为什么三个反而不行？](preprints/Parity-guide.md#中文导读)** 六路径退相干通道的奇偶规律和 [166 次判别门槛](preprints/Parity-environments.pdf#page=16)。[实输入最少 16 种](experiments/Unitary-moments/Probe-designs.md#中文说明)。
 - **[均匀自旋进动猜想](preprints/Precession-guide.md#中文导读)** 任意奇数 K ≥ 3 个等距方向下，只有 K + 1 维能达到最高分。[Lean 证明](preprints/Precession/FWSpinPrecession.lean) · [第二名在 89 个方向换位](preprints/Precession-spin.pdf#page=15) · [两列自旋夹住谐振子极限](experiments/Spin-maximum/Spin-order.md#中文说明)。
 - **[固定量子环境的代价](experiments/Unitary-moments)** 在九级和十级之间公平随机选择，换成固定硬件可能要 90 级。[维数界](experiments/Unitary-moments/Dimension-lottery.md#中文说明) · [熵代价](experiments/Unitary-moments/Spectral-processor.md#中文说明) · [Lean 范围](experiments/Unitary-moments/Spectral-lean.md#中文说明)。
@@ -64,15 +63,12 @@
 
 ## 怎样复算
 
-把[复算包](preprints/Batch-environments.zip)解压，在论文目录下用 Python 3.10 或以上版本运行，保留断言。这四条命令只需标准库。
+把[完整复算包](preprints/Fringe-witness.zip)解压，在论文目录下用 Python 3.10 或以上版本运行，保留断言。
 
 ~~~sh
-python batch_records.py
-python batch_ladder.py
-python batch_visibility.py
-python batch_visibility_check.py
+python fringe_quick.py
 ~~~
 
-依次看 947 位的代价比、后续 24 个台阶、完整记录差异的上限和第二条复算路径。[复算说明和逐项核验范围](preprints/Batch-guide.md#中文导读)
+这条命令只需标准库。应读到 14,856 对装入成功，12,020 对能唯一确定能级，2,836 对有歧义。核对 1.517881 和 1.305133 两个数。更多细节见[中文导读](preprints/Fringe-guide.md#中文导读)。
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。
