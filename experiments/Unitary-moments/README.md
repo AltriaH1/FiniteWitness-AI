@@ -10,6 +10,8 @@ A fair coin between **9 and 10 levels can require 90 fixed levels**. For a size 
 
 [**Theorem and proof**](Spectral-processor.md) · [中文说明](Spectral-processor.md#中文说明) · [Matrix construction](face_processor.py) · [132 isometries](spectral_replay.py) · [22,919 exact entropy optimizations](Entropy-pairs.csv)
 
+The [Lean audit](Spectral-lean.md) rebuilds **54 named results** from the concrete complex matrix construction and the sharp mean-count argument. The [stability theorem](Rigidity-stability.md) gives a sharp Hilbert–Schmidt inequality and a two-setting test when the simulator must put a positive minimum probability on each level. [Direct test cases](Floor-test.csv) · [中文说明](Rigidity-stability.md#中文说明)
+
 ## Can a hidden fixed size be detected?
 
 For a fair coin on $p$ and $p+1$ levels, a simulator may secretly select any fixed size below $p(p+1)$. The optimal worst-case number of calls at constant error grows as **$p^2$**. A single score cannot beat both constituent channels. Four running products of the same measurements suffice over repeated calls, even when the interactions respond to past outcomes.
