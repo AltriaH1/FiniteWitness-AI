@@ -21,6 +21,8 @@ A six-path device changes quantum coherences. To simulate it, a hidden system st
 
 These are theoretical predictions for a trusted measurement and a fresh environment on every call. The test addresses one proposed explanation. It cannot infer the actual dimension of an unrestricted device.
 
+**[Follow-up on settings](experiments/Unitary-moments/Probe-designs.md)** Four fair bits select one of **16 real inputs**, the exact minimum for real probes without a reference. A second implementation uses **11 complex settings**. Both preserve the 166-call threshold. [36 Lean checks and their scope](experiments/Unitary-moments/Probe-designs.md#what-is-formalized) · [Why a six-setting alternative fails](experiments/Unitary-moments/probe_gain.py)
+
 ### Other results in quantum physics
 
 - **[The uniform spin precession conjecture](preprints/Precession-guide.md)** For every odd K ≥ 3 only dimension K + 1 wins. [Lean 4 proof](preprints/Precession/FWSpinPrecession.lean) · [The closest competitor switches at 89 directions](preprints/Precession-spin.pdf#page=15) · [Approaching the oscillator from both sides](experiments/Spin-maximum/Spin-order.md).

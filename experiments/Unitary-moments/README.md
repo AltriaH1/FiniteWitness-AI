@@ -4,6 +4,14 @@ A fair coin between **9 and 10 levels can require 90 fixed levels**. For a size 
 
 [**Theorem, construction and proof**](Dimension-lottery.md) · [中文说明](Dimension-lottery.md#中文说明) · [Exact packing code](dimension_lottery.py) · [Matrix replay](dimension_replay.py) · [**49 results checked in Lean 4**](Dimension-lottery-lean.md)
 
+## A six-path experiment with an exact threshold
+
+[An exact parity law for quantum environments](../../preprints/Parity-environments.pdf) · [Read the guide](../../preprints/Parity-guide.md) · [中文导读](../../preprints/Parity-guide.md#中文导读)
+
+Against a fresh uniform three-level environment the optimal test needs **166 calls** at 5% on each side. Every call in the original protocol draws from a menu of 31 phases. [How many settings are necessary?](Probe-designs.md) We reduce the menu to **16 real settings**, the exact minimum for real inputs, or **11 complex phases**. For the latter the minimum in the abelian character family is either 9 or 11 at uniform odd sizes from three up. The unrestricted complex minimum is open.
+
+[Four fair bits](Probe-designs.md#two-ways-to-run-the-test) · [中文说明](Probe-designs.md#中文说明) · [36 Lean checks](Probe-designs.md#what-is-formalized) · [Group enumeration](probe_design.py) · [Exact counterexamples](probe_gain.py) · [Physical matrix simulation](probe_replay.py)
+
 ## Can a tiny population bias replace most of those levels?
 
 **19 biased levels suffice in place of 90 uniform ones.** The entropy deficit is just 0.001387 nats. No smaller deficit works universally at any fixed size below 90, even with randomized initial states and empty levels. One explicit processor tests the full spectrum condition, including coherences in the source states.

@@ -21,6 +21,8 @@
 
 以上是理论预测，要求测量可信、每次重新制备环境。可以按这个方法检验一种指定的解释。黑箱的实际维数还需要其他证据。
 
+**[后续进展](experiments/Unitary-moments/Probe-designs.md#中文说明)** 四次公平抛硬币能选出 **16 种实输入**，达到无量子参考、实输入时的严格下限。允许复相位后，**11 种输入**也够。这两套方案都保留 166 次门槛。[36 项 Lean 核验范围](experiments/Unitary-moments/Probe-designs.md#what-is-formalized) · [一套六设置方案如何失效](experiments/Unitary-moments/probe_replay.py)
+
 ### 另两项量子物理结果
 
 - **[均匀自旋进动猜想](preprints/Precession-guide.md#中文导读)** 任意奇数 K ≥ 3 个等距方向下，只有 K + 1 维能达到最高分。[Lean 证明](preprints/Precession/FWSpinPrecession.lean) · [第二名在 89 个方向换位](preprints/Precession-spin.pdf#page=15) · [两列自旋夹住谐振子极限](experiments/Spin-maximum/Spin-order.md#中文说明)。

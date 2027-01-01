@@ -1,5 +1,11 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Can the six-path test use fewer settings?
+
+[Follow-up proof](experiments/Unitary-moments/Probe-designs.md) · [Scope and build](experiments/Unitary-moments/Probe-designs.md#what-is-formalized) · [Driver](experiments/Unitary-moments/probe_lean.py) · [Original parity paper](preprints/Parity-environments.pdf)
+
+The four Lean modules check 36 results. [Disk rounding](experiments/Unitary-moments/FWFaceDisk.lean) controls an arbitrary list of weighted transitions and gives the final score inequality under explicit assumptions. [Walsh inversion](experiments/Unitary-moments/FWFaceWalsh.lean) identifies the sign law and proves the lower bound of 16 given the moment equations. The physical reductions, determinant argument and finite group tests have separate proofs or exact checks.
+
 ## Which finite spin maximizes a uniform precession score?
 
 [Main theorem](preprints/Precession/FWSpinPrecession.lean) · [All 35 modules](preprints/Precession) · [Build driver](preprints/Precession/spin_lean.py) · [Statement](preprints/Precession-spin.pdf#page=3) · [Files](preprints/Precession-spin.zip)
