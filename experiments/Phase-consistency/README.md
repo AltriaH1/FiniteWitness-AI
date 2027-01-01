@@ -8,7 +8,7 @@ The distinction matters for dephasing. On every proper coordinate subspace the c
 
 ## The worst-case white fraction scales as one over the dimension
 
-How far can separate tests lead us astray? Let $R_n$ be the supremum, among these locally compatible matrices, of the minimum white fraction needed to obtain one global model. We propose a proof of $R_n=\Theta(1/n)$. [The sharp order](Phase-parity.md) follows from an odd number of signs encoded by continuous phases, [four rational probability tables](Phase-parity-atoms.csv) and [two integer matrices](FWPhaseParityGram.lean). The constants remain widely separated. [All 568 complete deletion matrices](Phase-parity-replay.csv) at orders 28 through 43 were also reconstructed directly.
+How far can separate tests lead us astray? Let $R_n$ be the supremum, among these locally compatible matrices, of the minimum white fraction needed to obtain one global model. We propose a proof of $R_n=\Theta(1/n)$. [The sharp order](Phase-parity.md) follows from an odd number of signs encoded by continuous phases, [four rational probability tables](Phase-parity-atoms.csv) and [two integer matrices](FWPhaseParityGram.lean). [Lean checks](Phase-parity-lean.md) cover the four integer tables, both rounding bounds and the finite-law contradiction given explicit moments. The constants remain widely separated. [All 568 complete deletion matrices](Phase-parity-replay.csv) at orders 28 through 43 were also reconstructed directly.
 
 ## Four ways to check the earlier examples
 
@@ -21,6 +21,6 @@ The question arose from [a reanalysis of a nuclear-spin drawing](../Spin-maximum
 
 ## 中文说明
 
-[最坏情形的噪声比例](Phase-parity.md#中文说明)为总维数的倒数这一量级。证明中的关键不等式有 [Lean 形式化](FWPhaseParityControl.lean)。
+[最坏情形的噪声比例](Phase-parity.md#中文说明)为总维数的倒数这一量级。[Lean 复核范围](Phase-parity-lean.md#中文说明)包括 44 行整数数据、两种连续相位的误差界，以及在文中二阶矩假设下排除整体相位分布。
 
 一张相关表有五个或更多的能级。每次删去任意一个，剩余部分都能找到一套共同的随机相位解释。所有能级放在一起，却不允许任何这样的分布。我们给出每个维数的[矩阵和概率模型](Phase-consistency.md#中文说明)、[整体不可能的 Lean 验证](FWPhaseEvery.lean)和[白噪声临界比例的极限](Phase-noise.md#中文说明)。[第二组例子](Phase-resilience.md#中文说明)把白噪声容限提高到平方倒数的量级。这是待独立复核的数学结果。[旧实验图上的例子](../Spin-maximum/Spin-phase.md#中文说明)受读图和层析误差限制。
