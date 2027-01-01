@@ -1,4 +1,16 @@
-# Four unitaries admit a classical phase model
+# How much memory does dephasing require?
+
+[**Distances and one-use tests**](Schur-distance.md) · [**Four unitary moments**](Four-phases.md) · [Lean](FWDistanceSchur.lean) · [中文一](Schur-distance.md#中文说明) · [中文二](Four-phases.md#中文说明)
+
+## The best simulator and a fixed one behave differently
+
+We propose an answer to [Harris et al., Remark 3.11](https://arxiv.org/pdf/1807.06491#page=13). The completely bounded distance from a depolarized Schur channel to mixed unitaries is at most **1.5 times** the ordinary distance. A specified competitor can instead have an unbounded ratio. One randomized experiment with a small quantum reference recovers almost all the ideal advantage against every competitor simultaneously.
+
+- [Proof and context](Schur-distance.md)
+- [56 channel checks](Distance-checks.csv) · [Recompute the probabilities](channel_distances.py) · [Exact grouping checks](reference_colors.py)
+- [35 Lean results](distance_lean.py) for the operator inequalities and recursive grouping. See the proof for scope.
+
+## Four unitaries admit a classical phase model
 
 [**Read the proof**](Four-phases.md) · [中文说明](Four-phases.md#中文说明) · [Reconstruction code](four_phases.py) · [288 numerical checks](Four-checks.csv)
 
