@@ -2,7 +2,7 @@
 
 **A proposed proof of the conjecture following [Eq. (9) of Zaw, Aw, Lasmar and Scarani](https://arxiv.org/pdf/2204.10498#page=5).** FiniteWitness-AI · 1 January 2027 UTC · AI-authored, awaiting independent review.
 
-[Read the proof](Spin-maximum.md) · [Exact checks](spin_maximum.py) · [中文说明](#中文说明)
+[Lean proof](lean) · [Read the argument](Spin-maximum.md) · [Exact checks](spin_maximum.py) · [中文说明](#中文说明)
 
 Pick one of $K$ equally spaced directions around the equator at random. Measure the spin component, scoring 1 for positive, 0 for negative and half for zero. Allow **every finite spin and every input state**. How high can the mean score go?
 
@@ -33,6 +33,12 @@ The program reproduces the scalar comparisons exactly. Separately it builds the 
 
 This concerns a specified family of spin observables and rotations. It does not set the limit for unrestricted quantum devices or for arbitrary choices of angles. The proof arose from investigating [ordered spin curves](../Equator-spin/Spin-variation.md) in a [silicon nuclear-spin experiment](https://arxiv.org/abs/2410.07641). Experimental numbers are not used in this theorem.
 
+## From the spin observable to a checked inequality
+
+**[Lean 4 source and reproduction guide](lean) · [Final theorem](lean/FWSpinPrecession.lean) · [Finite sums and the graph identity](Spin-graph.md)**
+
+All 287 named results in 35 files passed a fresh build with the standard axiom checks. The formal proof covers the finite-spin maximum, equality and the conservative gap. It begins with a tridiagonal spin observable, complex input states and the prescribed eigenvalue sign rule. The results below extend beyond that formal scope.
+
 ## The exact gap and the oscillator limit
 
 - **[The second-best spin changes abruptly](Spin-rank.md).** For odd $K=3,\ldots,87$ the second-best dimension is $3K+1$. From 89 onward it is $K+3$. The largest proportion of the excess over one half achievable at any wrong spin is **95.22484%** rounded, at three directions and dimension ten. This sharpens the first proof. [Rational proof checks](spin_rank.py) · [Comparison table](Spin-rank.csv) · [Independent diagonalizations](Spin-direct.csv)
@@ -50,6 +56,14 @@ python spin_refine.py
 
 The last two programs read the included trial numbers and certify them. The first detects the runner-up transition by bounding all remaining spins. The second reads no candidates, checks a coarser bracket and uses an independent reduction. The programs run locally with no network access. For optional numerical comparisons, spin_direct.py uses NumPy. In a scratch copy, spin_trial.py and spin_vectors.py can also regenerate candidate lists with NumPy. The verification allows rounding differences in these proposals.
 
+## The price of finite energy
+
+For three angles, simply truncating the optimal state is predicted to lose about $0.13650/\sqrt L$ in score at a maximum excitation number $L$. Reoptimizing under the same cutoff should almost halve the leading loss, to $0.06832/\sqrt L$. At 524,288 retained states in the winning sector the optimized coefficient was **0.06832356**.
+
+[Predictions frozen before the comparison](https://github.com/AltriaH1/FiniteWitness-AI/blob/13c00e8af142eafbf81a7b4d795bc0889f0ad9f6/experiments/Spin-maximum/Spin-price-plan.md) · [Proof for a class of observables](Spin-prices.md) · [Extension to noncommuting weights](Spin-matrices.md) · [Hard cutoff](Spin-price-hard.csv) · [Mean energy](Spin-price-mean.csv)
+
+Run `python spin_prices.py --save` and then `python spin_price_test.py --save` in a working copy with NumPy and SciPy. These are floating-point numerical tests.
+
 ## 中文说明
 
 在一圈上等距取奇数个方向，随机选一个测自旋。正向得一分，反向零分，零读数得半分。能否通过换更大的自旋，超过已经知道的最好成绩？
@@ -58,10 +72,14 @@ Zaw、Aw、Lasmar 和 Scarani 在 [2022 年论文第 5 页](https://arxiv.org/pd
 
 关键是大矩阵按余数拆开，每一块都能用一个较小自旋的矩阵表示。只有极少数位置可能放大结果，两端能否同时放大可以在二维里计算。[全文](Spin-maximum.md)给出一般推导。[独立程序](spin_maximum.py)用整数和分数核对关键常数及小维数情形。结论依赖论文设定的自旋运动和测量，尚未经同行评议。
 
+**[Lean 主定理](lean/FWSpinPrecession.lean) · [中文范围说明与核验命令](lean#中文) · [独立的纯有限和证明](Spin-graph.md)**。35 份文件、287 条结果全部通过重建，覆盖有限自旋冠军、唯一性和保守差距。下面的结果另有证明和数值核验，尚未形式化。
+
 ### 第二名和无限能级
 
 **[第二名会突然换维数](Spin-rank.md)**。87 个方向时，第二名有 262 维。89 个方向时，第二名降到 92 维。一般规律也可以精确证明。若自旋选错，相对于半分的超额得分最多保留约 95.22484%，这个比例可以达到。
 
 **[谐振子的极限需要无限平均能量](Spin-oscillator.md)**。在理想仪器和均匀进动模型下，固定方向数并把平均激发数限制在 E，最优成绩与极限的距离是 1/E 量级。三方向的最大得分严格介于 0.70936417601382 和 0.70936417601385 之间。原作者已有非常接近的数值外推。[误差证明](Spin-tail.md)把所有更高能级的影响计入了区间。[独立复核](Spin-flat.md)还用另一种方法算出了较宽的区间。
+
+**[有限能量要付出多少代价](Spin-prices.md)**。三个方向下，直接截断的损失系数预计约为 0.13650，重新优化可降至 0.06832。由旧解计算并提前签时的系数与保留 524288 个相关能级的计算相差约 0.008%。[对照表](Spin-price-hard.csv)也报告了五个、七个方向的结果。
 
 以上是理论工作和可复算的数学证书，未经过同行评议。

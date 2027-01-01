@@ -1,0 +1,48 @@
+name = "SpinPrecession"
+version = "1.0.0"
+defaultTargets = ["SpinProof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.22.0"
+
+[[lean_lib]]
+name = "SpinProof"
+roots = [
+  "FWSpinBinomial",
+  "FWSpinConstants",
+  "FWSpinStride",
+  "FWSpinEnvelopes",
+  "FWSpinContract",
+  "FWSpinScaled",
+  "FWSpinMoments",
+  "FWSpinShift",
+  "FWSpinKernel",
+  "FWSpinOrthogonal",
+  "FWSpinPadding",
+  "FWSpinOrdinary",
+  "FWSpinCenter",
+  "FWSpinSites",
+  "FWSpinPull",
+  "FWSpinFactor",
+  "FWSpinScores",
+  "FWSpinDelete",
+  "FWSpinMaximum",
+  "FWSpinRoot",
+  "FWSpinJacobi",
+  "FWSpinGraph",
+  "FWSpinSpectral",
+  "FWSpinChain",
+  "FWSpinArray",
+  "FWSpinChannels",
+  "FWSpinCompression",
+  "FWSpinInteger",
+  "FWSpinMeasurement",
+  "FWSpinLift",
+  "FWSpinComplete",
+  "FWSpinRotation",
+  "FWSpinAverage",
+  "FWSpinTest",
+  "FWSpinPrecession"
+]

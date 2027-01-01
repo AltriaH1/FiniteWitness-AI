@@ -2,9 +2,9 @@
 
 [中文](Guide.zh.md) · [All 77 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-**[Which spin wins the uniform precession test?](experiments/Spin-maximum)** We give a proposed proof of the [conjecture following Eq. (9) of Zaw, Aw, Lasmar and Scarani](https://arxiv.org/pdf/2204.10498#page=5). Seven directions give a maximum of **65.625%** in dimension eight. The proof covers every odd number of directions from three up and every finite spin. [Proof](experiments/Spin-maximum/Spin-maximum.md) · [Integer checks](experiments/Spin-maximum/spin_maximum.py) · AI-authored, awaiting independent review.
+**[Which spin wins the uniform precession test?](experiments/Spin-maximum)** We give a proposed proof of the [conjecture following Eq. (9) of Zaw, Aw, Lasmar and Scarani](https://arxiv.org/pdf/2204.10498#page=5). Seven directions give a maximum of **65.625%** in dimension eight. The proof covers every odd number of directions from three up and every finite spin. [Lean 4 proof · 287 named results](experiments/Spin-maximum/lean) · [Proof text](experiments/Spin-maximum/Spin-maximum.md) · [Integer checks](experiments/Spin-maximum/spin_maximum.py) · AI-authored, awaiting independent review.
 
-[Sharp runner-up](experiments/Spin-maximum/Spin-rank.md) · [Harmonic oscillator and finite energy](experiments/Spin-maximum/Spin-oscillator.md) · [Three-angle optimum between 0.70936417601382 and 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
+[Main theorem](experiments/Spin-maximum/lean/FWSpinPrecession.lean) · [Energy costs](experiments/Spin-maximum/Spin-prices.md) · [Sharp runner-up](experiments/Spin-maximum/Spin-rank.md) · [Harmonic oscillator and finite energy](experiments/Spin-maximum/Spin-oscillator.md) · [Three-angle optimum between 0.70936417601382 and 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
 
 ## Why can four counts apart beat one?
 
