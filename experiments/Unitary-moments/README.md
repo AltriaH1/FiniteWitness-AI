@@ -2,6 +2,12 @@
 
 [**Distances and one-use tests**](Schur-distance.md) · [**Four unitary moments**](Four-phases.md) · [Lean](FWDistanceSchur.lean) · [中文一](Schur-distance.md#中文说明) · [中文二](Four-phases.md#中文说明)
 
+## A qubit or a qutrit can beat either fixed choice
+
+At an eight-level target a lottery over maximally mixed environments of sizes 2 and 3 has diamond error **below 0.00112**. Every fixed size up to three has error **above 0.00115** even in the ordinary operator norm. Both models allow arbitrary classical randomization over the interactions. Three is the first possible size budget for such a separation.
+
+[**Argument and model**](First-budget.md) · [中文说明](First-budget.md#中文说明) · [Rational certificates](first_budget.py) · [Direct matrix replay](first_budget_replay.py)
+
 ## The best simulator and a fixed one behave differently
 
 We propose an answer to [Harris et al., Remark 3.11](https://arxiv.org/pdf/1807.06491#page=13). The completely bounded distance from a depolarized Schur channel to mixed unitaries is at most **1.5 times** the ordinary distance. A specified competitor can instead have an unbounded ratio. One randomized experiment with a small quantum reference recovers almost all the ideal advantage against every competitor simultaneously.
