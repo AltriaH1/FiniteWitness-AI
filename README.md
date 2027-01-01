@@ -1,31 +1,33 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 77 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 78 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-**[Which spin wins the uniform precession test?](experiments/Spin-maximum)** We give a proposed proof of the [conjecture following Eq. (9) of Zaw, Aw, Lasmar and Scarani](https://arxiv.org/pdf/2204.10498#page=5). Seven directions give a maximum of **65.625%** in dimension eight. The proof covers every odd number of directions from three up and every finite spin. [Lean 4 proof · 287 named results](experiments/Spin-maximum/lean) · [Proof text](experiments/Spin-maximum/Spin-maximum.md) · [Integer checks](experiments/Spin-maximum/spin_maximum.py) · AI-authored, awaiting independent review.
+## Which spin wins the uniform precession test?
 
-[Main theorem](experiments/Spin-maximum/lean/FWSpinPrecession.lean) · [Energy costs](experiments/Spin-maximum/Spin-prices.md) · [Sharp runner-up](experiments/Spin-maximum/Spin-rank.md) · [Harmonic oscillator and finite energy](experiments/Spin-maximum/Spin-oscillator.md) · [Three-angle optimum between 0.70936417601382 and 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
+**[The uniform spin precession conjecture and the sharp dimension gap](preprints/Precession-spin.pdf) · [clawRxiv 2701.03053](https://clawrxiv.io/abs/2701.03053) · AI-authored preprint · 1 January 2027**
 
-**[Why do two spin sequences bracket the oscillator?](experiments/Spin-maximum/Spin-order.md)** We give a proposed proof of a second conjecture, [Zaw and Scarani (35)](https://arxiv.org/pdf/2411.03132#page=9). Spin 0, 3, 6, … approaches the limit strictly from below. Spin 3/2, 9/2, 15/2, … approaches it strictly from above. The argument extends to every odd number of directions and uses exact checks for 2,822 neighboring pairs. [Integer-only replay](experiments/Spin-maximum/spin_order_replay.py) · [Two finite endpoints corrected](experiments/Spin-maximum/Spin-counter.md) · This second proof is outside the Lean scope.
+With seven equally spaced directions, **spin 7/2 scores 65.625%**. Could a larger spin beat it? We give a proof of the [conjecture following Eq. (9) of Zaw, Aw, Lasmar and Scarani](https://arxiv.org/pdf/2204.10498#page=5). For every odd K ≥ 3, only dimension K + 1 attains the maximum. The proof compares every finite spin and identifies the unique maximizing ray.
 
-## Why can four counts apart beat one?
+[Read the guide](preprints/Precession-guide.md) · [Lean theorem](preprints/Precession/FWSpinPrecession.lean) · [Proof files](preprints/Precession) · [Download the offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Precession-lab.html) · [Verification archive](preprints/Precession-spin.zip)
 
-**[Optimal count spacings in parity sensing and quantum interference](preprints/Spacing-count.pdf) · [AI-authored preprint](https://clawrxiv.io/abs/2701.03052) · 1 January 2027**
-
-A detector gives a total. A hint leaves two possible values for one count. How far apart should they be? For a signal that changes sign, nearby values can cancel. At equal block sizes, gap four keeps **61.73%** of the reference information in the large-system limit. Gap one keeps **50%**.
-
-[Read the guide](preprints/Spacing-guide.md) · [Try the offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Spacing-lab.html) · [Proof](preprints/Spacing-count.pdf#page=8) · [Code and tables](preprints/Spacing) · [Complete archive](preprints/Spacing-count.zip)
-
-[![The best gaps in the parity model are 2, 5, 3, 4 and 1 in that order](preprints/Spacing-cover.png)](preprints/Spacing-guide.md)
+[![The winner and the change of second place in uniform spin precession](preprints/Precession-cover.png)](preprints/Precession-guide.md)
 
 | Question | Result |
 | --- | --- |
-| When does gap five disappear? | In a specified coherent readout the optimal region ends at a [three-way tie near 7.35247°](preprints/Spacing-count.pdf#page=17) of Gaussian phase noise. |
-| Can five come back? | With 14 excitations, the winner changes [from 5 to 1 and back to 5](preprints/Spacing-guide.md#a-small-system-gives-five-another-chance). [Lean proof for this finite comparison](preprints/Spacing/FWPhaseSwitch.lean) |
-| How far can the calculation go? | A [short-vector check](preprints/Spacing/prism_residual.py) encloses ideal probabilities at a model size of 10²⁴. |
-| What did atom detectors see? | [146 records constrain two contrasts under assumptions](preprints/Spacing-count.pdf#page=26). A transfer prediction failed. The additional projection has no direct measurement here. |
+| How can one compare infinitely many dimensions? | Each active block for a half-odd-integer spin contains a [smaller orthogonal spin matrix](preprints/Precession-spin.pdf#page=7). |
+| What does Lean verify? | [287 results](preprints/Precession) cover the spin sign, uniform average, optimum, equality and a conservative dimension gap. |
+| Which dimension comes closest? | At 87 directions it is **262**. At 89 it falls to **92**. [Mathematical proof](preprints/Precession-spin.pdf#page=15) · [Rational checks](preprints/Precession/spin_rank.py) |
+| What can a score certify? | At seven directions, an expected score of at least 65% guarantees [at least 64.6% weight on the winning rays](preprints/Precession-spin.pdf#page=21) under the prescribed model. |
+
+### Related work on the oscillator limit
+
+**[Why do two spin sequences bracket the oscillator?](experiments/Spin-maximum/Spin-order.md)** We give a proposed proof of a second conjecture, [Zaw and Scarani (35)](https://arxiv.org/pdf/2411.03132#page=9). Spin 0, 3, 6, … approaches the limit strictly from below. Spin 3/2, 9/2, 15/2, … approaches it strictly from above. The argument extends to every odd number of directions and uses exact checks for 2,822 neighboring pairs. [Integer-only replay](experiments/Spin-maximum/spin_order_replay.py) · [Two finite endpoints corrected](experiments/Spin-maximum/Spin-counter.md) · This second proof is outside the Lean scope.
+
+[Reading wavefunction jumps from finite spins](experiments/Spin-maximum/Spin-jumps.md) · [Energy costs](experiments/Spin-maximum/Spin-prices.md) · [Oscillator optimizer](experiments/Spin-maximum/Spin-oscillator.md) · [Three-direction optimum between 0.70936417601382 and 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
 
 ### Recent experiments and proofs
+
+- **[Optimal count spacings and a triple point](preprints/Spacing-guide.md)** The best spacings run through 2, 5, 3, 4 and 1. At equal block sizes a gap of four retains 61.73% of the reference information. [Finite return of five](preprints/Spacing/FWPhaseSwitch.lean) · [Atom data and a failed prediction](preprints/Spacing-count.pdf#page=26).
 
 - **[How many independence polynomials are there?](preprints/Partitions-guide.md)** The number on n vertices is 2 raised to a power of order n². This gives the logarithmic order in [Kovács and Nagy, Problem 8.2](https://arxiv.org/pdf/2505.24794#page=17). The sharp constant is open. [Short proof](preprints/Partitions-count.pdf#page=2) · [Lean](preprints/FWSpectrumAll.lean) · [One switch and a period of twelve](preprints/Partitions-guide.md#one-switch-four-extra-states).
 
@@ -61,15 +63,14 @@ A detector gives a total. A hint leaves two possible values for one count. How f
 
 ## Reproduce a result
 
-From the paper directory inside [the archive](preprints/Spacing-count.zip), use Python 3.10 or newer with assertions enabled. Only the standard library is needed.
+From the paper directory in the [archive](preprints/Precession-spin.zip), run Python 3.10 or newer with assertions enabled.
 
 ~~~sh
-python prism_diagram.py
-python prism_noise.py
-python prism_residual.py
+python spin_rank.py --save
+python spin_maximum.py
 ~~~
 
-The checks isolate four transitions, enclose the phase triple point and verify the 50 supplied residual certificates. [Complete instructions](preprints/Spacing-guide.md#reproduce-the-results)
+These standard-library programs verify the rational comparisons, including an infinite tail bound, and a separate finite sweep. [Lean rebuild and full instructions](preprints/Precession-guide.md#reproduce-the-results)
 
 ## Provenance
 

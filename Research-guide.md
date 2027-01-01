@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 77 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 78 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## The dimension question in precession measurements
+
+[Original conjecture](https://arxiv.org/pdf/2204.10498#page=5) · [Guide](preprints/Precession-guide.md) · [Paper](preprints/Precession-spin.pdf) · [Lean](preprints/Precession) · [Replication kit](preprints/Precession-spin.zip)
+
+For seven directions, the two strongest dimensions are eight and 22. At 87 the second is 262, at 89 it is 92. The gap between the two best scores gives a sharp lower bound on the weight of the best spin state under known rotations and measurements. The central simplification is a [smaller spin inside the averaged sign matrix](preprints/Precession-spin.pdf#page=7).
+
+For the related oscillator limit see [opposite monotonicity](experiments/Spin-maximum/Spin-order.md) and [jumps in the reduced wavefunction](experiments/Spin-maximum/Spin-jumps.md).
 
 ## Which two counts should share a label?
 

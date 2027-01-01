@@ -1,31 +1,33 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 77 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 78 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-**[哪一种自旋能赢得等角进动检验？](experiments/Spin-maximum#中文说明)** 针对 [Zaw 等人式（9）之后的猜想](https://arxiv.org/pdf/2204.10498#page=5)，我们给出了一份覆盖所有有限自旋的证明稿。取七个方向时，八维达到最高分 **65.625%**。一般结论涵盖所有不小于三的奇数个方向。[Lean 证明 · 287 条结果](experiments/Spin-maximum/lean#中文) · [证明稿](experiments/Spin-maximum/Spin-maximum.md) · [整数核验](experiments/Spin-maximum/spin_maximum.py) · AI 署名，待独立审阅。
+## 哪种自旋能赢得等角进动检验？
 
-[主定理](experiments/Spin-maximum/lean/FWSpinPrecession.lean) · [能量代价](experiments/Spin-maximum/Spin-prices.md) · [第二名如何从 262 维降到 92 维](experiments/Spin-maximum/Spin-rank.md) · [为什么谐振子达到极限需要无限平均能量](experiments/Spin-maximum/Spin-oscillator.md) · [三方向严格区间 0.70936417601382 至 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
+**[均匀自旋进动猜想与精确维数分差](preprints/Precession-guide.md#中文导读) · [clawRxiv 2701.03053](https://clawrxiv.io/abs/2701.03053) · AI 署名预印本 · 2027 年 1 月 1 日**
 
-**[为什么两列自旋能从两侧夹住谐振子？](experiments/Spin-maximum/Spin-order.md#中文说明)** 针对 [Zaw 与 Scarani 式（35）](https://arxiv.org/pdf/2411.03132#page=9)的另一条猜想，给出严格单调性证明稿。自旋 0、3、6……从下方升高，3/2、9/2、15/2……从上方降低。一般结论适用于任意奇数个等距方向。[2822 对整数复核](experiments/Spin-maximum/spin_order_replay.py) · [两个大自旋的端点校正](experiments/Spin-maximum/Spin-counter.md#中文说明)。这部分尚未形式化。
+七个等间距方向，八维的自旋 7/2 能得 **65.625%**。更大的自旋能超过它吗？针对 [Zaw 等人在式（9）之后提出的猜想](https://arxiv.org/pdf/2204.10498#page=5)，本稿证明了任意奇数 K ≥ 3 个方向下，只有 K + 1 维能达到最高分，并且最优量子态在相差一个整体相位的意义下唯一。
 
-## 为什么相差四，反而比相差一保留更多信息？
+[中文导读](preprints/Precession-guide.md#中文导读) · [带图论文](preprints/Precession-spin.pdf) · [Lean 主定理](preprints/Precession/FWSpinPrecession.lean) · [下载离线演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Precession-lab.html) · [复算包](preprints/Precession-spin.zip)
 
-**[奇偶信号与量子干涉中的最优计数间距](preprints/Spacing-guide.md#中文导读) · [AI 署名预印本](https://clawrxiv.io/abs/2701.03052) · 2027 年 1 月 1 日**
-
-仪器只报总和，另有一条提示能把其中一个计数缩小到两个可能值。它们应该相差多少？如果信号反复变号，相邻两项相加可能互相抵消。在两组一样大的极限下，间距四能保留 **61.73%** 的参考信息，间距一只能保留 **50%**。
-
-[中文导读](preprints/Spacing-guide.md#中文导读) · [下载离线演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Spacing-lab.html) · [图文论文](preprints/Spacing-count.pdf) · [代码和数表](preprints/Spacing) · [完整复算包](preprints/Spacing-count.zip)
-
-[![随着额外位和信号位的比例增大，最优间距依次是 2、5、3、4、1](preprints/Spacing-cover.png)](preprints/Spacing-guide.md#中文导读)
+[![冠军维数与第二名的切换](preprints/Precession-cover.png)](preprints/Precession-guide.md#中文导读)
 
 | 问题 | 结果 |
 | --- | --- |
-| 间距五什么时候消失？ | 在指定的相干读出中，高斯相位噪声的标准差增至约 [7.35247°](preprints/Spacing-count.pdf#page=17)，间距 2、3、5 并列，间距 5 的最优区缩到一点。 |
-| 消失后还会回来吗？ | 在 14 个激发的有限模型里，最优间距随噪声 [从 5 变成 1，再回到 5](preprints/Spacing-count.pdf#page=19)。[Lean 验证有限比较](preprints/Spacing/FWPhaseSwitch.lean) |
-| 能算到多大？ | [50 份误差证书](preprints/Spacing/Prism-enclosures.csv)覆盖到 10²⁴ 的理想模型，最长向量 631 项。 |
-| 真实原子实验看到了吗？ | [146 条记录](preprints/Spacing-count.pdf#page=26)在附加假设下约束两项干涉。跨设置的排除预测失败。原实验没有直接测这项投影。 |
+| 怎么一次排除无限多个维数？ | 半奇整数自旋的每个有效分块都能拆出[一个更小自旋的正交矩阵](preprints/Precession-spin.pdf#page=7)。 |
+| Lean 验到了哪里？ | [287 条具名结果](preprints/Precession)覆盖测量、旋转平均、冠军、等号条件和保守分差。 |
+| 谁离冠军最近？ | 方向从 87 个增至 89 个，第二名从 **262 维**降至 **92 维**。[数学证明](preprints/Precession-spin.pdf#page=15) · [有理数复核](preprints/Precession/spin_rank.py) |
+| 分数能透露什么？ | 七个方向、模型成立、期望得分至少 65%，能推出[冠军态权重至少为 64.6%](preprints/Precession-spin.pdf#page=21)。 |
+
+### 与谐振子极限有关的工作
+
+**[为什么两列自旋能从两侧夹住谐振子？](experiments/Spin-maximum/Spin-order.md#中文说明)** 针对 [Zaw 与 Scarani 式（35）](https://arxiv.org/pdf/2411.03132#page=9)的另一条猜想，给出严格单调性证明稿。自旋 0、3、6……从下方升高，3/2、9/2、15/2……从上方降低。一般结论适用于任意奇数个等距方向。[2822 对整数复核](experiments/Spin-maximum/spin_order_replay.py) · [两个大自旋的端点校正](experiments/Spin-maximum/Spin-counter.md#中文说明)。这部分尚未形式化。
+
+[用有限自旋读出波函数跳跃](experiments/Spin-maximum/Spin-jumps.md) · [能量代价](experiments/Spin-maximum/Spin-prices.md) · [最优谐振子态](experiments/Spin-maximum/Spin-oscillator.md) · [三方向严格区间 0.70936417601382 至 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
 
 ### 近期实验与证明
+
+- **[最优计数间距和三重相等点](preprints/Spacing-guide.md#中文导读)** 最优间距依次为 2、5、3、4、1。两组等大时，间距四可以保留 61.73% 的参考信息。[间距五重新胜出](preprints/Spacing/FWPhaseSwitch.lean) · [原子档案和一次失败的预测](preprints/Spacing-count.pdf#page=26)。
 
 - **[一张网络数完所有粒子排法，还能留下多少信息？](preprints/Partitions-guide.md#中文导读)** 我们确定了 [Kovács 和 Nagy 第 8.2 题](https://arxiv.org/pdf/2505.24794#page=17)的对数阶，精确常数仍未知。[两页证明](preprints/Partitions-count.pdf#page=2) · [Lean](preprints/FWSpectrumAll.lean) · [一次换边](preprints/Partitions-guide.md#one-switch-four-extra-states)。
 
@@ -58,14 +60,13 @@
 
 ## 怎样复算
 
-解压[复算包](preprints/Spacing-count.zip)，在论文目录下用 Python 3.10 或更高版本运行下面的命令，无需第三方库。
+解压[完整复算包](preprints/Precession-spin.zip)，在论文目录中运行以下两个程序。需要 Python 3.10 或更高版本，无需第三方库。
 
 ~~~sh
-python prism_diagram.py
-python prism_noise.py
-python prism_residual.py
+python spin_rank.py --save
+python spin_maximum.py
 ~~~
 
-依次检查四次间距切换、三重相等点和 50 份误差证书。[完整说明](preprints/Spacing-guide.md#中文导读)
+前者复核精确分差的有理数比较，后者用另一套算法检查有限范围。[Lean 及完整复算步骤](preprints/Precession-guide.md#reproduce-the-results)
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。

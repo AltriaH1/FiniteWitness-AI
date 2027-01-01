@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Spin precession · FiniteWitness-AI</title>
+<style>
+:root{color-scheme:light dark;--page:#f5f6f4;--bg:#fff;--fg:#102d48;--muted:#476176;--border:#d1dce0;--accent:#00695e;--soft:#e4f4f0;--label:#244460;--labelbg:#ecf0f5;--hover:#f2f8f7;--grid:#d4dee3;--gold:#ac4317;--paper:#fff}
+@media(prefers-color-scheme:dark){
+:root{--page:#101c27;--bg:#172936;--fg:#f1f7fa;--muted:#b5c8d5;--border:#365368;--accent:#8de4d1;--soft:#1d413f;--label:#cbe6ff;--labelbg:#273e51;--hover:#223d50;--grid:#3e5563;--gold:#ffb084;--paper:#192738}}
+*{box-sizing:border-box}html{font:16px/1.58 "Segoe UI","Microsoft YaHei UI","PingFang SC",Arial,sans-serif;color:var(--fg);background:var(--page)}
+body{margin:0 auto;max-width:1164px;padding:0 30px 32px}button,input,select{font:inherit;color:inherit;accent-color:var(--accent);cursor:pointer}
+button,select{border-radius:9px;background:var(--bg);border:1px solid var(--border);padding:7px 13px;min-height:38px;line-height:1.35;font-size:14px;font-weight:600}
+button:hover,select:hover{border-color:var(--accent);background:var(--hover)}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ef9e14;outline-offset:3px}
+button[aria-pressed=true],button.active{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+header,footer,.line,.flex{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--border);padding:16px 0;color:var(--muted);font-size:13px}
+header strong{color:var(--accent);letter-spacing:.075em}header small{font-size:12px;letter-spacing:.06em}
+.lang{display:flex;gap:8px;align-items:center}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.024em;text-wrap:balance;line-height:1.24}h1{font-size:clamp(28px,3.5vw,40px);margin:27px 0 13px}
+.intro{color:var(--muted);max-width:920px;font-size:17px;line-height:1.72;text-wrap:pretty}
+h2{font-size:clamp(21px,2.3vw,27px);margin-bottom:9px}h3{font-size:16px;line-height:1.4}
+section{border:1px solid var(--border);border-radius:18px;background:var(--bg);margin-top:22px;padding:25px;box-shadow:0 5px 14px #142c3b04}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:9px}
+.note,.hint,.foot{color:var(--muted);line-height:1.65;text-wrap:pretty}
+.note{font-size:15px;max-width:860px}.foot,.hint{font-size:13.5px}
+.tabs,.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tabs{margin:17px 0 2px}.tabs button{min-height:40px;border-radius:23px;padding:8px 18px}.actions button{font-size:13.5px}
+
+main{min-width:0}.tabs{margin-top:4px}.tabs button{padding:6px 14px;min-height:36px}.actions{gap:9px}
+#toolbar{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--border);padding:0 0 15px;gap:8px 26px}
+#toolbar label,.range label{display:flex;gap:15px;align-items:center;justify-content:space-between;font-weight:650;font-size:15.5px}
+input[type=range]{width:100%;height:24px;margin:0;display:block}
+.range{min-width:0;display:grid;gap:8px}.num,output,.result{font-variant-numeric:tabular-nums}
+output{font-size:18px;font-weight:700;color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:start;gap:24px;margin-top:21px}
+.two{grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr)}
+.chart,.aside{min-width:0}.aside{padding:20px;background:var(--page);border-radius:14px;display:grid;gap:13px;align-content:start}
+.chart{display:grid;gap:8px}
+#field,#cross,#floor{display:block;width:100%;height:270px}#cross{height:231px}#floor{height:245px}
+#field,#cross{cursor:crosshair;touch-action:pan-y}svg text{font-family:inherit;fill:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:6px 17px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted);min-height:25px}.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--fg)}.dot.f{background:var(--accent)}.dot.g{background:var(--gold);border-radius:0;transform:rotate(45deg)}.dot.h{border:1.7px solid var(--fg);background:transparent}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stat{display:grid;gap:3px}
+.tag{font-weight:600;font-size:14px;color:var(--muted)}
+.val,.big{font-size:clamp(21px,2.3vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.big{font-size:clamp(28px,3.5vw,40px);color:var(--accent)}.green{color:var(--accent)}.gold{color:var(--gold)}
+.rule{padding-top:13px;border-top:1px solid var(--border)}
+#read{font-size:17px;font-weight:650;line-height:1.58;min-height:48px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:10px 8px;align-items:center}
+.kv div{display:contents}.kv strong{font-variant-numeric:tabular-nums;text-align:right;font-size:18px}
+.kv span{font-size:14px;color:var(--muted)}
+.math{background:var(--soft);color:var(--accent);border-radius:11px;padding:14px 16px;font-weight:600;font-size:15px;margin-top:10px;line-height:1.6}
+#change{font-size:17px;font-weight:600}
+p.caption{font-size:13px;color:var(--muted);text-align:center}
+label[for=score]{font-weight:600}
+input[type=number]{background:var(--bg);padding:6px 9px;border:1px solid var(--border);border-radius:9px;cursor:text;width:178px;max-width:100%;font-variant-numeric:tabular-nums}
+details{margin-top:17px;border-top:1px solid var(--border);padding:15px 0 0}summary{font-size:15px;font-weight:600;cursor:pointer;color:var(--accent)}
+details p{margin:11px 0 0}
+footer{margin-top:22px;border-top:1px solid var(--border);border-bottom:none;align-items:start}footer p{max-width:820px}
+@media(max-width:900px){body{padding:0 20px 30px}section{padding:20px}.layout{gap:16px}.aside{padding:16px}.tabs{gap:7px}.stats{gap:8px}#toolbar{gap:12px}}
+@media(max-width:755px){.layout{grid-template-columns:1fr;gap:19px}.aside{padding:18px}#toolbar{grid-template-columns:1fr}.tabs{margin:0}.tabs button{flex-grow:1}}
+@media(max-width:545px){body{padding:0 12px 24px}header{padding:11px 1px;gap:6px}header strong{font-size:12px}header button{font-size:13px;padding:6px 9px;min-height:35px}
+h1{margin:22px 0 10px}.intro{font-size:15px}section{padding:16px 13px;margin-top:16px;border-radius:14px}
+h2{font-size:21px}h3{font-size:15px}.note{font-size:14px}.hint{font-size:13px}.tabs button{font-size:13px;padding:6px 10px}#field,#floor{height:240px}.actions button{font-size:13px;padding:7px 9px}.actions{gap:7px}.aside{padding:13px}.math{font-size:14px}.kicker{font-size:11px}.legend{font-size:12.5px;gap:6px 13px}.tag,.kv span{font-size:13px}.kv strong{font-size:16px}#read{font-size:16px}.range label{font-size:14px}.stat .num{font-size:14.5px}.val.num{font-size:20px}.kv{gap:9px 5px}.kv span{overflow-wrap:anywhere}}
+@media print{body{max-width:none;padding:0;--page:white}section{break-inside:avoid}.actions,button,.tabs{display:none}.layout{grid-template-columns:1.42fr 1fr}.aside{border:1px solid var(--border)}svg{max-width:100%}}
+</style>
+</head>
+<body>
+<header><strong>FINITEWITNESS · 78</strong><div class="lang"><button id="reset" data-en="Reset">重置</button><button id="language" lang="en">English</button></div></header>
+<main>
+<h1 data-en="Which spin wins the precession test?">哪种自旋能拿最高分？</h1>
+<p class="intro" data-en="Pick a state before a direction is drawn at random from K equally spaced directions on the equator. Count positive spin as one, negative as zero and a tie as half. Try adding two directions, from 87 to 89. Watch what happens to second place.">先制备量子态，再从赤道上等间距的 K 个方向中随机挑一个测自旋。正值记一分，负值记零分，恰为零记半分。试试把方向从 87 个加到 89 个，看看第二名会怎样变。</p>
+<noscript>请在浏览器中允许本地脚本运行。 Enable JavaScript to use this offline lab.</noscript>
+<section>
+<div id="toolbar">
+<div class="range"><label for="settings"><span data-en="Number of directions">方向数</span><output id="K" for="settings">K = 7</output></label><input type="range" min="3" max="125" step="2" value="7" id="settings"></div>
+<div class="tabs" id="quick"><button data-k="3">K = 3</button><button data-k="7">K = 7</button><button data-k="87">K = 87</button><button data-k="89">K = 89</button></div>
+</div>
+<div class="layout">
+<div class="chart">
+<div class="kicker" data-en="01  /  All spins in the window">01　/　逐个维数重算</div>
+<h2 data-en="How much of the advantage survives?">能保留多少得分优势？</h2>
+<div class="legend"><span><i class="dot f"></i><b data-en="Winner">冠军</b></span><span><i class="dot g"></i><b data-en="Second">第二名</b></span><span><i class="dot h"></i><b data-en="Selected">选中维数</b></span></div>
+<svg id="field" role="img"></svg>
+<p class="caption" data-en="Dimension d = 2j + 1. Tap a point or use the slider.">横轴为维数 d = 2j + 1。点选图中位置或拖动滑块。</p>
+<p class="foot" data-en="Height measures how far the best score at each dimension rises above ½, as a fraction of the winning excess. Zero height means a score of ½.">每个点的高度表示该维数最高分超过 ½ 的部分，除以冠军超过 ½ 的部分。高度为零对应得分 ½。</p>
+</div>
+<aside class="aside">
+<div id="stats" class="stats" aria-live="polite"></div>
+<div class="range rule"><label for="dimension"><span data-en="Inspect a dimension">查看任一维数</span><output id="picked" for="dimension"></output></label><input id="dimension" type="range" min="1" value="22" max="73" step="1"></div>
+<div class="actions"><button id="first" data-en="Winner">选冠军</button><button id="second" data-en="Second">选第二名</button><button id="other" data-en="Other peak">另一个峰</button></div>
+<div id="read" class="num" aria-live="polite"></div>
+<p id="focus" class="hint"></p>
+</aside>
+</div>
+</section>
+<section>
+<div class="kicker" data-en="02  /  The change at 89">02　/　第二名在哪里换手</div>
+<h2 data-en="Two peaks exchange places">两个峰的高低反转</h2>
+<p class="note" data-en="Only two dimensions can take second place. The dimension 3K + 1 starts ahead. Its advantage shrinks faster, and K + 3 takes the lead at 89 directions. Only odd K are allowed.">只有两种维数可能排第二。3K + 1 维起初领先，随着方向增多，它的相对优势衰减更快。到 89 个方向，K + 3 维反超。这里 K 只能取奇数。</p>
+<div class="layout two"><div class="chart">
+<div class="line"><div class="legend"><span class="green"><i class="dot f"></i><b>3K + 1</b></span><span class="gold"><i class="dot g"></i><b>K + 3</b></span></div><button id="zoom" aria-pressed="true" data-en="Zoom near 89">放大 89 附近</button></div>
+<svg id="cross" role="img"></svg><p id="crossCaption" class="caption"></p></div>
+<aside class="aside"><p id="change" aria-live="polite"></p><div class="kv" id="compare"></div>
+<p class="hint" data-en="These are fractions of the winner’s excess, not scores. The plot connects allowed values to guide the eye. The switch is proved by rational inequalities in §§16–20.">表中数值是相对冠军的优势保留率。连线仅帮助查看趋势。论文第 16 至 20 节用有理数不等式证明了换手点。</p>
+<div class="actions"><button data-k="87" data-en="87 directions">看 87 个方向</button><button data-k="89" data-en="89 directions">看 89 个方向</button></div></aside></div>
+</section>
+<section>
+<div class="kicker" data-en="03  /  From scores to states">03　/　从分数反推量子态</div>
+<h2 data-en="What must the state contain?">有多少权重一定在冠军态上？</h2>
+<p class="note" data-en="Suppose q is a reliable lower bound on the expected score. A mixture of the top two states can just attain the guarantee below. The bound needs known spin observables and uniform rotations.">假设 q 是期望得分的可靠下界。将冠军和第二名的最优态按比例混合，恰好能达到下图的保证值。推断的前提是测量方式和均匀旋转都符合模型。</p>
+<div class="layout two">
+<div class="chart"><svg id="floor" role="img"></svg><p class="caption" data-en="Horizontal axis · lower bound q on the expected score">横轴为期望得分下界 q</p></div>
+<aside class="aside">
+<div class="line"><label for="score" data-en="Score bound q">得分下界 q</label><input type="number" id="score" min="0" max="1" step="any" value="0.65" inputmode="decimal"></div>
+<input type="range" id="fraction" min="0" max="1000" value="700" aria-label="q">
+<div class="actions"><button id="demo" data-en="K = 7, q = 0.65">K = 7，q = 0.65</button><button id="mid" data-en="Mid-gap">分差中点</button></div>
+<p class="hint" data-en="Changing K adjusts q to keep a positive guarantee at the same level. If the previous bound was zero or invalid, q resets to the middle of the gap.">切换 K 时，页面会调整 q，保持原有的正权重下界。原下界为零或无效时，q 取冠、亚军分数的中点。</p>
+<div class="tag rule" data-en="Minimum weight on the winning ray">冠军态的最小权重</div><div class="big num" id="weight" aria-live="polite"></div>
+<p class="hint" id="explain"></p>
+</aside></div>
+<div class="math" data-en="Take the excess of q over the second score and divide by the gap between the two scores. Replace negative results by zero. With copies of a spin, add the weights over the winning copies.">用 q 减去第二名得分，再除以冠、亚军分差，负数按零计。同种自旋有多个副本时，权重按所有冠军态的总和计算。</div>
+<details><summary data-en="How this is computed and when the guarantee applies">计算原理与适用范围</summary>
+<p class="note" data-en="In the first plot, each point comes from a fresh matrix calculation. Split the sign of Jₓ by ladder index modulo K and separate even and odd sites. The largest singular value across the resulting blocks gives twice the score minus one. The code uses binomial ratios and a Jacobi eigensolver.">第一幅图的每个点都来自独立的矩阵计算。把 Jₓ 的符号矩阵按阶梯下标除以 K 的余数分组，再分出奇偶位置。各分块中最大的奇异值等于得分的两倍减一。程序使用二项式系数比值和雅可比特征值算法。</p>
+<p class="note" data-en="The first plot stops at a finite dimension. The proof treats every finite spin. The second and third plots use the exact formulas evaluated in floating point. Lean checks the winner, equality and a weaker uniform gap. The sharp ranking uses a separate proof and rational checks.">第一幅图只画有限的维数。论文证明覆盖全部有限自旋。第二、三图用精确公式作浮点计算。Lean 验证覆盖冠军、等号条件和较保守的统一分差。精确排名另有数学证明和有理数核验。</p>
+<p class="note" data-en="A score from a finite sample needs a statistical lower bound before use as q. Model errors, unknown measurement axes and detector noise require separate treatment. All values here are theoretical predictions. This file works offline and sends no data.">有限样本的平均得分需要先换成统计下界才能用作 q。模型误差、未知的测量轴和探测噪声需要另行处理。这里的数值均为理论计算。页面可离线运行，不发送数据。</p>
+</details>
+</section>
+</main>
+<footer><p>FiniteWitness-AI · The uniform spin precession conjecture and the sharp dimension gap</p><span data-en="AI-authored preprint · 1 Jan 2027">AI 署名预印本 · 2027 年 1 月 1 日</span></footer>
+<script>
+"use strict";
+// Reduce the sign of Jx by residue and parity, then diagonalize each Gram matrix.
+const B=[1],C=[1];
+for(let r=1;r<=530;r++){B.push(B[r-1]*(1-.5/r));C.push((2*r+1)*B[r])}
+function peaks(k){
+ const s=(k-1)/2,e=C[3*s+1]/(1.5*C[s]),d=2*B[k];
+ const triple=(e-d+Math.sqrt((e-d)**2+16*e*d))/4,nearby=Math.sqrt((k+2)/(2*k+2));
+ const best=(1+B[s])/2,second=(1+B[s]*Math.max(triple,nearby))/2;
+ return {triple,nearby,best,second,firstN:k,secondN:triple>nearby?3*k:k+2};
+}
+function largest(A){
+ const n=A.length;
+ if(n===1)return A[0][0];
+ if(n===2)return .5*(A[0][0]+A[1][1]+Math.hypot(A[0][0]-A[1][1],2*A[0][1]));
+ let scale=Math.max(...A.map((a,i)=>a[i]));
+ for(let sweep=0;sweep<55;sweep++){
+  let count=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const x=A[i][j]; if(Math.abs(x)<=1e-15*scale)continue;
+    count++;
+    const v=(A[j][j]-A[i][i])/(2*x);
+    const t=(v<0?-1:1)/(Math.abs(v)+Math.hypot(1,v)),c=1/Math.hypot(1,t),s=c*t;
+    A[i][i]-=t*x;A[j][j]+=t*x;A[i][j]=A[j][i]=0;
+    for(let h=0;h<n;h++)if(h!==i&&h!==j){
+     const q=A[h][i],r=A[h][j];A[h][i]=A[i][h]=c*q-s*r;A[h][j]=A[j][h]=s*q+c*r;
+    }
+  }
+  if(count===0)return Math.max(...A.map((a,i)=>a[i]));
+ }
+ throw new Error('Gram matrix did not converge');
+}
+function signed(n,k){
+ if(n<k)return 0;
+ const m=n>>1,odd=n&1;
+ const row=i=>B[i]*(odd?C[m-i]:B[m-i]);
+ const col=j=>C[j]*(odd?B[m-j]:C[m-1-j]);
+ let best=0;
+ for(let r=0;r<k&&r+k<=n;r++){
+   const a=[],b=[];
+   for(let x=r;x<=n;x+=k)(x&1?b:a).push(x>>1);
+   const entry=(i,j)=>Math.sqrt(row(i)*col(j))/(2*j+1-2*i);
+   if(a.length===1&&b.length===1){best=Math.max(best,entry(a[0],b[0])**2);continue}
+   const M=a.length<=b.length?a.map(i=>b.map(j=>entry(i,j))):b.map(j=>a.map(i=>entry(i,j)));
+   const G=M.map(u=>M.map(v=>u.reduce((s,x,i)=>s+x*v[i],0)));
+   best=Math.max(best,largest(G));
+ }
+ return Math.sqrt(best);
+}
+const cache=new Map();
+function scan(k){
+ if(cache.has(k))return cache.get(k);
+ const top=Math.max(72,4*k);
+ const pairs=Array.from({length:top+1},(_,n)=>signed(n,k)/B[(k-1)/2]);
+ const z={top,pairs,...peaks(k)};cache.set(k,z);return z;
+}
+function certify(k,q){
+ const {best,second}=peaks(k);
+ if(q>best)return null;
+ return Math.max(0,Math.min(1,(q-second)/(best-second)));
+}
+
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+let en=false,k=7,n=21,q=.65,zoom=true;
+const T=(a,b)=>en?b:a,pc=(t,p=3)=>(100*t).toFixed(p)+'%',fmt=(x,p=6)=>x.toFixed(p);
+const ns='http://www.w3.org/2000/svg',ink='var(--fg)',green='var(--accent)',red='var(--gold)',mute='var(--muted)',grid='var(--grid)',paper='var(--bg)';
+function build(id,x0,x1,y0,y1,xt,yt,xf,yf,title,pad=46){
+ const svg=$(id),w=Math.max(210,svg.clientWidth),h=svg.clientHeight;
+ const l=pad,r=w-24,u=17,d=h-30;
+ const x=t=>l+(t-x0)*(r-l)/(x1-x0),y=t=>d-(t-y0)*(d-u)/(y1-y0);
+ svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('aria-label',title);
+ function put(tag,a,t=''){
+  const o=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))o.setAttribute(k,v);
+  if(t!=='')o.textContent=t;
+  svg.append(o);return o;
+ }
+ function label(x,y,str,c=mute,a='middle',bold=400,size=12.5){
+  put('text',{x,y,'text-anchor':a,style:'fill:'+c+';font-size:'+size+'px;font-weight:'+bold},str);
+ }
+ function line(x1,y1,x2,y2,stroke=grid,width=1,dash='none'){
+  put('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-dasharray':dash});
+ }
+ function point(v,t,fill,sz,mode='dot',stroke=paper,sw=1.1){
+  const cx=x(v),cy=y(t);
+  const attrs={fill,stroke,'stroke-width':sw};
+  if(mode==='dot')put('circle',{cx,cy,r:sz,...attrs});
+  else put('rect',{x:cx-sz,y:cy-sz,width:2*sz,height:2*sz,transform:'rotate(45 '+cx+' '+cy+')',...attrs});
+ }
+ function path(pts,stroke,sw=2.4){
+  put('polyline',{points:pts.map(([a,b])=>x(a)+','+y(b)).join(' '),stroke,'stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round',fill:'none'});
+ }
+ for(let value of yt){line(l,y(value),r,y(value));label(l-8,y(value)+4,yf(value),mute,'end',400,w<335?11.5:12.5)}
+ for(let value of xt){line(x(value),d,x(value),d+5);label(x(value),d+21,xf(value),mute,'middle',400,w<335?11.5:12.5)}
+ svg.locate=ev=>{const p=svg.getBoundingClientRect();return x0+Math.max(0,Math.min(1,((ev.clientX-p.left)*w/p.width-l)/(r-l)))*(x1-x0)};
+ return {x,y,label,line,point,put,path,w,h,l,r,u,d};
+}
+function landscape(){
+ const z=scan(k),N=z.top,N2=z.secondN;
+ const nl=$('field').clientWidth<390?4:6,xt=Array.from({length:nl+1},(_,i)=>Math.round(i*N/nl));
+ const {x,y,l,r,u,d,w,put,line,point,label}=build('field',0,N,0,1.06,xt,[0,.25,.5,.75,1],v=>v+1,v=>pc(v,0),
+ T('各维数的相对优势。冠军维数 '+(k+1)+'，第二名 '+(N2+1),'Relative excess by dimension. Winner '+(k+1)+', second '+(N2+1)),44);
+ const step=(r-l)/N;
+ line(x(n),u,x(n),d,ink,1.25,'4 4');
+ if(step>3.9)for(let i=0;i<=N;i++)if(z.pairs[i]>0)line(x(i),d,x(i),y(z.pairs[i]),grid,1.3);
+ for(let i=0;i<=N;i++)if(i!==k&&i!==N2)point(i,z.pairs[i],mute,Math.min(2.65,Math.max(1.25,.39*step)),'dot',paper,step<3?.05:.65);
+ point(k,1,green,5.8);point(N2,z.pairs[N2],red,4.9,'diamond');
+ point(n,z.pairs[n],'none',9.5,'dot',ink,1.8);
+ const b=N2===k+2;
+ label(x(k)+10,y(1)-4,'d = '+(k+1),green,'start',650,12);
+ const p=x(N2)+11+53>r?'end':'start';
+ label(x(N2)+(p==='start'?12:-12),y(z.pairs[N2])+(b?4:-4),'d = '+(N2+1),red,p,650,12);
+}
+function reversal(){
+ const w=$('cross').clientWidth;
+ const a=zoom?79:3,b=zoom?97:125;
+ const X=zoom?(w<345?[79,85,91,97]:[79,83,87,89,93,97]):(w<345?[3,43,83,125]:[3,23,43,63,83,103,125]);
+ const Y=zoom?[.706,.710,.714,.718]:[.70,.76,.82,.88,.94];
+ const {x,y,l,r,u,d,put,line,point,label,path}=build('cross',a,b,zoom?.704:.685,zoom?.72:.965,X,Y,v=>v,v=>pc(v,zoom?1:0),T('两个竞争峰随方向数的变化','The two competing peaks by direction count'),49);
+ const vals=Array.from({length:1+(b-a)/2},(_,i)=>a+2*i);
+ line(x(88),u,x(88),d,mute,1.2,'4 4');
+ for(let [key,c,m] of [['triple',green,'dot'],['nearby',red,'diamond']]){
+  const coords=vals.map(j=>[j,peaks(j)[key]]);
+  path(coords,c,2.3);
+  for(let [j,v] of coords)if(zoom||j===k)point(j,v,c,j===k?5:3.1,m);
+ }
+ if(k>=a&&k<=b){
+  const z=peaks(k);
+  point(k,Math.max(z.triple,z.nearby),'none',8.4,'dot',ink,1.7);
+ }
+ $('zoom').setAttribute('aria-pressed',String(zoom));
+ $('crossCaption').textContent=T('横轴为方向数 K。点图可切换。','Number of directions K. Tap to select.')+(k<a||k>b?T(' 当前 K 在图外。',' Current K outside plot.'):'');
+}
+function qlim(){
+ const {second,best}=peaks(k);
+ return [second-.32*(best-second),best];
+}
+function floorPlot(){
+ const {second,best}=peaks(k),[lo]=qlim(),w=$('floor').clientWidth;
+ const labels=w<415?[second,best]:[lo,second,(second+best)/2,best];
+ const {x,y,l,r,u,d,line,point,label,path}=build('floor',lo,best,0,1.04,labels,[0,.25,.50,.75,1],t=>fmt(t,4),v=>pc(v,0),
+ T('冠军态最小权重随得分下界变化','Minimum weight on the winning ray by lower score bound'),45);
+ path([[lo,0],[second,0],[best,1]],green,3);
+ point(second,0,red,4.3,'diamond');point(best,1,green,5.3);
+ label(l+2,u+11,T('权重','Weight'),mute,'start',600);
+ const v=Number.isFinite(q)&&q>=0&&q<=1?certify(k,q):null;
+ if(v!=null){
+   let p=Math.min(best,Math.max(lo,q));
+   line(l,y(v),x(p),y(v),ink,1,'4 4');line(x(p),y(v),x(p),d,ink,1,'4 4');
+   point(p,v,paper,5.4,'dot',ink,2.2);
+   label(x(p)+(v>.55?-10:10),y(v)+(v>.88?19:-12),pc(v,1),ink,v>.55?'end':'start',650,13);
+ }
+}
+
+function state(){
+ const z=scan(k),p=.5+.5*B[(k-1)/2]*z.pairs[n];
+ $('dimension').max=z.top+1;$('dimension').value=n+1;$('picked').textContent='d = '+(n+1);
+ $('read').innerHTML=T('自旋 ','Spin ')+(n%2?n+'/2':n/2)+'　'+pc(p,5)+'<br><span class="tag">'+T('优势保留率','Excess retained')+'　'+pc(z.pairs[n],4)+'</span>';
+ let a=n===k?T('唯一冠军。两个端点的概率各为一半，振幅间的相对符号为 ','Unique winner. Half the population sits at each endpoint. Their relative sign is ')+(k%4===1?'+1.':'−1.'):
+ n===z.secondN?T('全体有限自旋里排名第二。它决定了下方的权重保证有多强。','Second among all finite spins. It sets the threshold in the state bound below.'):
+ n<k?T('维数太小。均匀旋转平均消去了全部有贡献的矩阵元。','Too small. Rotation averaging cancels every contributing matrix element.'):
+ n===k+2||n===3*k?T('这是两个竞争峰中稍低的那个。','This is the lower of the two competing peaks.'):
+ T('这里显示在此维数内优化量子态所能得到的最高分。','The score is maximized over all quantum states at this dimension.');
+ $('focus').textContent=a;
+ $('first').setAttribute('aria-pressed',String(n===k));$('second').setAttribute('aria-pressed',String(n===z.secondN));
+ $('other').setAttribute('aria-pressed',String(n===4*k+2-z.secondN));landscape();
+}
+function result(){
+ const {best,second}=peaks(k),v=certify(k,q),[lo,hi]=qlim();
+ const bad=!Number.isFinite(q)||q<0||q>1;
+ $('score').setAttribute('aria-invalid',String(bad));
+ $('weight').textContent=bad?'—':v==null?T('超出模型上限','Above maximum'):pc(v,3);
+ $('explain').textContent=bad?T('请输入 0 至 1 之间的数。','Please enter a value between 0 and 1.'):
+ v==null?T('此模型中期望得分最高为 ','The expected score in this model cannot exceed ')+fmt(best,8)+T('。请检查误差和模型假设。','. Check the uncertainties and assumptions.'):
+ v===0?T('第二名已能达到该下界，因此无法保证冠军态有正权重。','The second state reaches this bound without any weight on the winner.')+(q<lo?T(' 图中圆点停在横轴左端。',' The marker sits at the left edge.'):''):
+ T('仅凭这个下界，冠军态至少占 ','This score bound guarantees a weight of ')+pc(v,3)+T('（四舍五入）。有限样本另需考虑统计误差。',' or more, rounded. Sampling uncertainty needs a separate analysis.');
+ if(!bad)$('fraction').value=Math.max(0,Math.min(1000,Math.round(1000*(q-lo)/(hi-lo))));
+ $('fraction').setAttribute('aria-valuetext',fmt(lo+$('fraction').value*(hi-lo)/1000,7));
+ floorPlot();
+}
+function writeQ(value){
+ q=value;$('score').value=String(value);result();
+}
+function update(){
+ $('K').textContent='K = '+k;$('settings').value=k;
+ all('button[data-k]').forEach(e=>e.setAttribute('aria-pressed',String(Number(e.dataset.k)===k)));
+ const {best,second,secondN,triple,nearby}=peaks(k);
+ const stat=(c,tag,d,p)=>'<div class="stat"><span class="tag">'+tag+'</span><span class="val num '+c+'">d = '+d+'</span><strong class="num">'+pc(p,5)+'</strong></div>';
+ $('stats').innerHTML=stat('green',T('冠军','Winner'),k+1,best)+stat('gold',T('第二名','Second'),secondN+1,second);
+ $('change').textContent=T(k+' 个方向时，'+(secondN+1)+' 维排第二。','At K = '+k+', dimension '+(secondN+1)+' is second.');
+ const kv=(txt,v,c)=>'<div><span>'+txt+'</span><strong class="'+c+'">'+v+'</strong></div>';
+ $('compare').innerHTML=kv('3K + 1 = '+(3*k+1),pc(triple,5),'green')+kv('K + 3 = '+(k+3),pc(nearby,5),'gold')+kv(T('相差','Difference'),fmt(100*Math.abs(triple-nearby),5)+T(' 个百分点',' pp'),'');
+ state();reversal();result();
+}
+function pick(t,keep=false){
+ const v=certify(k,q);
+ k=t;
+ const z=peaks(k);n=z.secondN;
+ if(!keep)writeQ(z.second+((v!=null&&Number.isFinite(v)&&v>0)?v:.5)*(z.best-z.second));
+ update();
+}
+function setLanguage(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ $('language').textContent=en?'中文':'English';$('language').lang=en?'zh-CN':'en';
+ all('[data-en]').forEach(e=>{if(!e.dataset.zh)e.dataset.zh=e.textContent;e.textContent=en?e.dataset.en:e.dataset.zh});
+}
+$('settings').oninput=e=>pick(+e.target.value);
+all('[data-k]').forEach(e=>e.onclick=()=>pick(+e.dataset.k));
+$('dimension').oninput=e=>{n=+e.target.value-1;state()};
+$('field').onclick=e=>{n=Math.round($('field').locate(e));state()};
+$('cross').onclick=e=>pick(2*Math.round(($('cross').locate(e)-1)/2)+1);
+$('zoom').onclick=()=>{zoom=!zoom;reversal()};
+$('first').onclick=()=>{n=k;state()};
+$('second').onclick=()=>{n=peaks(k).secondN;state()};
+$('other').onclick=()=>{n=4*k+2-peaks(k).secondN;state()};
+$('score').oninput=e=>{q=e.target.valueAsNumber;result()};
+$('fraction').oninput=e=>{const [lo,hi]=qlim();writeQ(lo+(hi-lo)*e.target.value/1000)};
+$('mid').onclick=()=>{const {best,second}=peaks(k);writeQ((best+second)/2)};
+$('demo').onclick=()=>{pick(7,true);writeQ(.65)};
+$('reset').onclick=()=>{zoom=true;pick(7,true);writeQ(.65)};
+$('language').onclick=()=>{en=!en;setLanguage();update()};
+window.addEventListener('resize',()=>{landscape();reversal();floorPlot()});
+setLanguage();update();
+</script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Which finite spin maximizes a uniform precession score?
+
+[Main theorem](preprints/Precession/FWSpinPrecession.lean) · [All 35 modules](preprints/Precession) · [Build driver](preprints/Precession/spin_lean.py) · [Statement](preprints/Precession-spin.pdf#page=3) · [Files](preprints/Precession-spin.zip)
+
+**FWSpin.uniform_precession** proves the upper bound, an equality characterization and a factor 999/1000 on the excess at other spins. It covers every odd K ≥ 3, every finite spin, all nonzero complex state vectors and a real matrix satisfying the sign rule on the eigenvectors. The development proves that such a matrix exists and is unique on the spin space. **FWSpin.precession_attains** supplies an optimizer.
+
+Use Lean 4.22.0, Mathlib v4.22.0 and the [instructions](preprints/Precession-guide.md#reproduce-the-results) to rebuild and inspect the 287 axiom reports. The exact [second-place comparison](preprints/Precession-spin.pdf#page=15), the oscillator limit and experimental interpretation remain outside this development.
+
 ## A finite quantum readout that switches twice
 
 [Visibility theorem](preprints/Spacing/FWPhaseSwitch.lean) · [Coefficients](preprints/Spacing/FWFourteen.lean) · [Recovery](preprints/Spacing/FWExactTags.lean) · [Projection](preprints/Spacing/FWScoreProjection.lean) · [Paper](preprints/Spacing-count.pdf#page=19) · [Files](preprints/Spacing-count.zip)

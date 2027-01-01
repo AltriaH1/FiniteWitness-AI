@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## The uniform spin precession conjecture and the sharp dimension gap
+
+[Read the guide](Precession-guide.md) · [中文导读](Precession-guide.md#中文导读) · [Paper](Precession-spin.pdf) · [Text](Precession-spin.md) · [Complete archive](Precession-spin.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Precession-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03053)
+
+The conjecture following Eq. (9) of [Zaw et al.](https://arxiv.org/pdf/2204.10498#page=5) asks for an optimum over all finite spins. We give a proof with a [Lean 4 formalization](Precession/FWSpinPrecession.lean). The exact second-best dimension changes at 89 equally spaced directions. [Rational comparison](Precession/spin_rank.py) · [Proof sources](Precession).
+
 ## Optimal count spacings in parity sensing and quantum interference
 
 [Read the guide](Spacing-guide.md) · [中文导读](Spacing-guide.md#中文导读) · [Paper](Spacing-count.pdf) · [Text](Spacing-count.md) · [Complete archive](Spacing-count.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Spacing-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03052)
