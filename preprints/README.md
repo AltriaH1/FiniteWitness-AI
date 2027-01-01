@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## An exact parity law for quantum environments
+
+[Read the guide](Parity-guide.md) · [中文导读](Parity-guide.md#中文导读) · [Paper](Parity-environments.pdf) · [Text](Parity-environments.md) · [Complete archive](Parity-environments.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Parity-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03054)
+
+A fresh uniform two-level environment can implement the target exactly. With three levels, the minimum failure probability is 1.75955% per call. [166 calls suffice and 165 cannot suffice](Parity-environments.pdf#page=16) at 5% error on either side. [Two integer checks](Parity) · [With channel uncertainty](Parity-environments.pdf#page=17).
+
 ## The uniform spin precession conjecture and the sharp dimension gap
 
 [Read the guide](Precession-guide.md) · [中文导读](Precession-guide.md#中文导读) · [Paper](Precession-spin.pdf) · [Text](Precession-spin.md) · [Complete archive](Precession-spin.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Precession-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03053)

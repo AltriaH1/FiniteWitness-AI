@@ -2,11 +2,19 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 78 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 79 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Why an extra environment level can hurt
+
+[Guide](preprints/Parity-guide.md) · [Paper](preprints/Parity-environments.pdf) · [Source](preprints/Parity) · [Replication kit](preprints/Parity-environments.zip)
+
+A rank-three objective over unitary correlations has a [closed form](preprints/Parity-environments.pdf#page=4) in terms of spatial and planar vector optima. A topological obstruction in odd dimension makes the least population decisive. Six axes give [an exact planar certificate](preprints/Parity-environments.pdf#page=11) and a physical test. Its minimax risk equals a two-binomial problem even with the specified two-sided uncertainty.
+
+[Other results on hidden environments](experiments/Unitary-moments) include a comparison of [distance norms](experiments/Unitary-moments/Schur-distance.md), the [quadratic cost of a fixed size](experiments/Unitary-moments/Dimension-lottery.md) and a [robustness estimate](experiments/Unitary-moments/Rigidity-stability.md).
 
 ## The dimension question in precession measurements
 

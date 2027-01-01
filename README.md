@@ -1,29 +1,30 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 78 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 79 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-## Which spin wins the uniform precession test?
+## Two levels suffice. Why do three fall short?
 
-**[The uniform spin precession conjecture and the sharp dimension gap](preprints/Precession-spin.pdf) · [clawRxiv 2701.03053](https://clawrxiv.io/abs/2701.03053) · AI-authored preprint · 1 January 2027**
+**[An exact parity law for quantum environments](preprints/Parity-environments.pdf) · [clawRxiv 2701.03054](https://clawrxiv.io/abs/2701.03054) · AI-authored preprint · 1 January 2027**
 
-With seven equally spaced directions, **spin 7/2 scores 65.625%**. Could a larger spin beat it? We give a proof of the [conjecture following Eq. (9) of Zaw, Aw, Lasmar and Scarani](https://arxiv.org/pdf/2204.10498#page=5). For every odd K ≥ 3, only dimension K + 1 attains the maximum. The proof compares every finite spin and identifies the unique maximizing ray.
+A six-path device changes quantum coherences. To simulate it, a hidden system starts each call uniformly populated and can interact with the paths in any way. **Two levels work perfectly, three have an unavoidable error, four work again.** Let one of the three levels stay empty and the error disappears.
 
-[Read the guide](preprints/Precession-guide.md) · [Lean theorem](preprints/Precession/FWSpinPrecession.lean) · [Proof files](preprints/Precession) · [Download the offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Precession-lab.html) · [Verification archive](preprints/Precession-spin.zip)
+[Read the guide](preprints/Parity-guide.md) · [Check the proofs](preprints/Parity) · [Download the offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Parity-lab.html) · [Verification archive](preprints/Parity-environments.zip)
 
-[![The winner and the change of second place in uniform spin precession](preprints/Precession-cover.png)](preprints/Precession-guide.md)
+[![Minimum loss and the sharp 166-call threshold](preprints/Parity-cover.png)](preprints/Parity-guide.md)
 
 | Question | Result |
 | --- | --- |
-| How can one compare infinitely many dimensions? | Each active block for a half-odd-integer spin contains a [smaller orthogonal spin matrix](preprints/Precession-spin.pdf#page=7). |
-| What does Lean verify? | [287 results](preprints/Precession) cover the spin sign, uniform average, optimum, equality and a conservative dimension gap. |
-| Which dimension comes closest? | At 87 directions it is **262**. At 89 it falls to **92**. [Mathematical proof](preprints/Precession-spin.pdf#page=15) · [Rational checks](preprints/Precession/spin_rank.py) |
-| What can a score certify? | At seven directions, an expected score of at least 65% guarantees [at least 64.6% weight on the winning rays](preprints/Precession-spin.pdf#page=21) under the prescribed model. |
+| What sets the error? | For odd dimension only the least population matters. A [determinant on a sphere](preprints/Parity-environments.pdf#page=5) gives a general law for rank-three objectives. |
+| How small can the loss be? | **1.75955%** per call for three uniformly populated levels. Two [integer checks](preprints/Parity) certify the six-axis constant. |
+| How many calls give at most 5% error either way? | **166** with one bit per call. [165 are insufficient](preprints/Parity-environments.pdf#page=15) even with entangled inputs and adaptive measurements. |
+| What if the target is imperfect? | **709** at target uncertainty 0.005 in half diamond norm with the simulator exact. [Both sides uncertain](preprints/Parity-environments.pdf#page=17) |
 
-### Related work on the oscillator limit
+These are theoretical predictions for a trusted measurement and a fresh environment on every call. The test addresses one proposed explanation. It cannot infer the actual dimension of an unrestricted device.
 
-**[Why do two spin sequences bracket the oscillator?](experiments/Spin-maximum/Spin-order.md)** We give a proposed proof of a second conjecture, [Zaw and Scarani (35)](https://arxiv.org/pdf/2411.03132#page=9). Spin 0, 3, 6, … approaches the limit strictly from below. Spin 3/2, 9/2, 15/2, … approaches it strictly from above. The argument extends to every odd number of directions and uses exact checks for 2,822 neighboring pairs. [Integer-only replay](experiments/Spin-maximum/spin_order_replay.py) · [Two finite endpoints corrected](experiments/Spin-maximum/Spin-counter.md) · This second proof is outside the Lean scope.
+### Other results in quantum physics
 
-[Reading wavefunction jumps from finite spins](experiments/Spin-maximum/Spin-jumps.md) · [Energy costs](experiments/Spin-maximum/Spin-prices.md) · [Oscillator optimizer](experiments/Spin-maximum/Spin-oscillator.md) · [Three-direction optimum between 0.70936417601382 and 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
+- **[The uniform spin precession conjecture](preprints/Precession-guide.md)** For every odd K ≥ 3 only dimension K + 1 wins. [Lean 4 proof](preprints/Precession/FWSpinPrecession.lean) · [The closest competitor switches at 89 directions](preprints/Precession-spin.pdf#page=15) · [Approaching the oscillator from both sides](experiments/Spin-maximum/Spin-order.md).
+- **[The price of a fixed quantum environment](experiments/Unitary-moments)** A fair coin between nine and ten levels can require 90 fixed levels. [Dimension bound](experiments/Unitary-moments/Dimension-lottery.md) · [Entropy cost](experiments/Unitary-moments/Spectral-processor.md) · [What Lean checks](experiments/Unitary-moments/Spectral-lean.md).
 
 ### Recent experiments and proofs
 
@@ -63,14 +64,15 @@ With seven equally spaced directions, **spin 7/2 scores 65.625%**. Could a large
 
 ## Reproduce a result
 
-From the paper directory in the [archive](preprints/Precession-spin.zip), run Python 3.10 or newer with assertions enabled.
+Use Python 3.10 or newer from the paper directory of the [archive](preprints/Parity-environments.zip). The following checks require only the standard library and enabled assertions.
 
 ~~~sh
-python spin_rank.py --save
-python spin_maximum.py
+python icosa_certificate.py
+python icosa_independent.py
+python icosa_noise.py
 ~~~
 
-These standard-library programs verify the rational comparisons, including an infinite tail bound, and a separate finite sweep. [Lean rebuild and full instructions](preprints/Precession-guide.md#reproduce-the-results)
+Verify the phase bound, its matching optimizer and the adjacent counts at each threshold. [Independent simulation and signed file history](preprints/Parity-guide.md#reproduce-the-results)
 
 ## Provenance
 

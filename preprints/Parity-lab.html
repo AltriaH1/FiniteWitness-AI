@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Quantum environments · FiniteWitness-AI</title>
+<style>
+:root{color-scheme:light dark;--page:#f5f6f4;--bg:#fff;--fg:#102d48;--muted:#476176;--border:#d1dce0;--accent:#00695e;--soft:#e4f4f0;--label:#244460;--labelbg:#ecf0f5;--hover:#f2f8f7;--grid:#d4dee3;--gold:#ac4317;--paper:#fff}
+@media(prefers-color-scheme:dark){
+:root{--page:#101c27;--bg:#172936;--fg:#f1f7fa;--muted:#b5c8d5;--border:#365368;--accent:#8de4d1;--soft:#1d413f;--label:#cbe6ff;--labelbg:#273e51;--hover:#223d50;--grid:#3e5563;--gold:#ffb084;--paper:#192738}}
+*{box-sizing:border-box}html{font:16px/1.58 "Segoe UI","Microsoft YaHei UI","PingFang SC",Arial,sans-serif;color:var(--fg);background:var(--page)}
+body{margin:0 auto;max-width:1164px;padding:0 30px 32px}button,input,select{font:inherit;color:inherit;accent-color:var(--accent);cursor:pointer}
+button,select{border-radius:9px;background:var(--bg);border:1px solid var(--border);padding:7px 13px;min-height:38px;line-height:1.35;font-size:14px;font-weight:600}
+button:hover,select:hover{border-color:var(--accent);background:var(--hover)}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ef9e14;outline-offset:3px}
+button[aria-pressed=true],button.active{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+header,footer,.line,.flex{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--border);padding:16px 0;color:var(--muted);font-size:13px}
+header strong{color:var(--accent);letter-spacing:.075em}header small{font-size:12px;letter-spacing:.06em}
+.lang{display:flex;gap:8px;align-items:center}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.024em;text-wrap:balance;line-height:1.24}h1{font-size:clamp(28px,3.5vw,40px);margin:27px 0 13px}
+.intro{color:var(--muted);max-width:920px;font-size:17px;line-height:1.72;text-wrap:pretty}
+h2{font-size:clamp(21px,2.3vw,27px);margin-bottom:9px}h3{font-size:16px;line-height:1.4}
+section{border:1px solid var(--border);border-radius:18px;background:var(--bg);margin-top:22px;padding:25px;box-shadow:0 5px 14px #142c3b04}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:9px}
+.note,.hint,.foot{color:var(--muted);line-height:1.65;text-wrap:pretty}
+.note{font-size:15px;max-width:860px}.foot,.hint{font-size:13.5px}
+.tabs,.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tabs{margin:17px 0 2px}.tabs button{min-height:40px;border-radius:23px;padding:8px 18px}.actions button{font-size:13.5px}
+
+main{min-width:0}.tabs{margin-top:4px}.tabs button{padding:6px 14px;min-height:36px}.actions{gap:9px}
+#toolbar{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--border);padding:0 0 15px;gap:8px 26px}
+#toolbar label,.range label{display:flex;gap:15px;align-items:center;justify-content:space-between;font-weight:650;font-size:15.5px}
+input[type=range]{width:100%;height:24px;margin:0;display:block}
+.range{min-width:0;display:grid;gap:8px}.num,output,.result{font-variant-numeric:tabular-nums}
+output{font-size:18px;font-weight:700;color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);align-items:start;gap:24px;margin-top:21px}
+.two{grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr)}
+.chart,.aside{min-width:0}.aside{padding:20px;background:var(--page);border-radius:14px;display:grid;gap:13px;align-content:start}
+.chart{display:grid;gap:8px}
+#field,#cross{display:block;width:100%;height:270px}#cross{height:231px}
+#field,#cross{cursor:crosshair;touch-action:pan-y}svg text{font-family:inherit;fill:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:6px 17px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted);min-height:25px}.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--fg)}.dot.f{background:var(--accent)}.dot.g{background:var(--gold);border-radius:0;transform:rotate(45deg)}.dot.h{border:1.7px solid var(--fg);background:transparent}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stat{display:grid;gap:3px}
+.tag{font-weight:600;font-size:14px;color:var(--muted)}
+.val,.big{font-size:clamp(21px,2.3vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.big{font-size:clamp(28px,3.5vw,40px);color:var(--accent)}.green{color:var(--accent)}.gold{color:var(--gold)}
+.rule{padding-top:13px;border-top:1px solid var(--border)}
+#read{font-size:17px;font-weight:650;line-height:1.58;min-height:48px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:10px 8px;align-items:center}
+.kv div{display:contents}.kv strong{font-variant-numeric:tabular-nums;text-align:right;font-size:18px}
+.kv span{font-size:14px;color:var(--muted)}
+.math{background:var(--soft);color:var(--accent);border-radius:11px;padding:14px 16px;font-weight:600;font-size:15px;margin-top:10px;line-height:1.6}
+#change{font-size:17px;font-weight:600}
+p.caption{font-size:13px;color:var(--muted);text-align:center}
+label[for=score]{font-weight:600}
+input[type=number]{background:var(--bg);padding:6px 9px;border:1px solid var(--border);border-radius:9px;cursor:text;width:121px;max-width:100%;font-variant-numeric:tabular-nums}
+details{margin-top:17px;border-top:1px solid var(--border);padding:15px 0 0}summary{font-size:15px;font-weight:600;cursor:pointer;color:var(--accent)}
+details p{margin:11px 0 0}
+footer{margin-top:22px;border-top:1px solid var(--border);border-bottom:none;align-items:start}footer p{max-width:820px}
+@media(max-width:900px){body{padding:0 20px 30px}section{padding:20px}.layout{gap:16px}.aside{padding:16px}.tabs{gap:7px}.stats{gap:8px}#toolbar{gap:12px}}
+@media(max-width:755px){.layout{grid-template-columns:1fr;gap:19px}.aside{padding:18px}#toolbar{grid-template-columns:1fr}.tabs{margin:0}.tabs button{flex-grow:1}}
+@media(max-width:545px){body{padding:0 12px 24px}header{padding:11px 1px;gap:6px}header strong{font-size:12px}header button{font-size:13px;padding:6px 9px;min-height:35px}
+h1{margin:22px 0 10px}.intro{font-size:15px}section{padding:16px 13px;margin-top:16px;border-radius:14px}
+h2{font-size:21px}h3{font-size:15px}.note{font-size:14px}.hint{font-size:13px}.tabs button{font-size:13px;padding:6px 10px}#field{height:240px}.actions button{font-size:13px;padding:7px 9px}.actions{gap:7px}.aside{padding:13px}.math{font-size:14px}.kicker{font-size:11px}.legend{font-size:12.5px;gap:6px 13px}.tag,.kv span{font-size:13px}.kv strong{font-size:16px}#read{font-size:16px}.range label{font-size:14px}.stat .num{font-size:14.5px}.val.num{font-size:20px}.kv{gap:9px 5px}.kv span{overflow-wrap:anywhere}}
+@media print{body{max-width:none;padding:0;--page:white}section{break-inside:avoid}.actions,button,.tabs{display:none}.layout{grid-template-columns:1.42fr 1fr}.aside{border:1px solid var(--border)}svg{max-width:100%}}
+#field{height:230px}#cross{height:264px}.row{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}.sub{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.aside{gap:16px}.tight{display:grid;gap:14px}.call{margin:6px 0 0;display:flex;gap:7px;align-items:center;flex-wrap:wrap}.call input{width:105px}.call label{font-weight:650;font-size:14px}.call button{min-height:36px}.call input{padding:4px 9px}
+#phasors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:10px}
+.face{display:flex;flex-direction:column;align-items:center;color:var(--muted);text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.face svg{width:100%;max-width:100px}
+#close{padding:10px 13px;background:var(--soft);border-radius:10px;color:var(--accent);font-size:14px}
+#losstext{min-height:3em}
+#dimension{min-width:110px}
+#quick{margin-top:15px}
+#risk{font-size:clamp(21px,2.3vw,28px)}
+#minimum{overflow-wrap:anywhere;min-height:1.2em}
+.grid{padding-top:12px;border-top:1px solid var(--border)}
+@media(max-width:545px){.row{grid-template-columns:1fr;gap:9px}.call button{padding:5px 9px}.face{font-size:12px}#phasors{gap:3px}#toolbar label,.range label{font-size:14px}#field{height:201px}#cross{height:225px}}
+</style>
+</head>
+<body>
+<header><strong>FINITEWITNESS · 79</strong><div class="lang"><button id="reset" data-en="Reset">重置</button><button id="language" lang="en">English</button></div></header>
+<main>
+<h1 data-en="Why can two levels do what three cannot?">两个能级能做到的事，为什么三个反而做不到？</h1>
+<p class="intro" data-en="A device changes the coherence between six paths. A simulator can couple them to a hidden system in any way, then discard it. When all hidden levels are equally populated, pairs can simulate the device perfectly. Try adding a third level, then emptying it.">一台装置改变六条路径之间的相干性。模拟者能让路径与隐藏系统任意相互作用，随后丢弃隐藏系统。如果各能级等概率占据，两两配对就能完美模拟。试试添上第三个能级，再把它逐渐清空。</p>
+<noscript>请开启本地脚本运行。 Enable JavaScript to use this offline lab.</noscript>
+<div class="tabs" id="quick">
+<button id="two" data-en="Two levels">两个能级</button><button id="three" data-en="Three levels">三个能级</button><button id="zero" data-en="One empty level">空出一个能级</button><button id="noisy" data-en="0.5% uncertainty">0.5% 误差范围</button></div>
+<section>
+<div class="kicker" data-en="01 / One call">01 / 单次检验</div>
+<h2 data-en="The cost of an unpaired level">落单的能级有多大影响？</h2>
+<div class="layout">
+<div class="chart">
+<div class="legend"><span><i class="dot g"></i><span data-en="Odd dimension">奇数维</span></span><span><i class="dot f"></i><span data-en="Even dimension">偶数维</span></span><span data-en="Minimum loss per call">单次最低失败概率</span></div>
+<svg id="field" role="img"></svg>
+<p class="caption" data-en="Number of hidden levels · Select a point to change the dimension">隐藏能级数 · 点图选取维数</p>
+<div class="row grid">
+<div class="range"><label for="dimension"><span data-en="Levels">能级数</span><output for="dimension" id="dim"></output></label><input type="range" id="dimension" min="1" max="15" step="1" value="3"></div>
+<div class="range"><label for="floor"><span data-en="Min. vs uniform">最少占据量相对均匀值</span><output for="floor" id="floorOut"></output></label><input type="range" id="floor" min="0" max="100" step="1" value="100"></div>
+</div>
+</div>
+<aside class="aside" aria-live="polite">
+<div class="stat"><span class="tag" data-en="Lowest loss probability t">最佳模拟者的失败概率 t</span><strong class="big" id="loss"></strong></div>
+<p class="note" id="losstext"></p>
+<div class="kv rule"><span data-en="Least population μ">最小占据概率 μ</span><strong id="mu"></strong><span data-en="Diamond distance 2t">钻石范数距离 2t</span><strong id="dist"></strong></div>
+<p class="hint" data-en="Every pair can reproduce the required correlations. An odd dimension leaves one level with weight μ. Its best simulation loses with probability ½ − 1/√5.">每一对都能再现所需的关联。奇数维会剩下一个权重为 μ 的能级。它单独模拟时最少有 ½ − 1/√5 的失败概率。</p>
+</aside>
+</div>
+</section>
+<section>
+<div class="kicker" data-en="02 / Repeated calls">02 / 重复检验</div>
+<h2 data-en="How many calls keep both errors within 5%?">两种误判概率都要压到 5% 以内，需调用多少次？</h2>
+<p class="note" data-en="Allow uncertainty around each channel, in half diamond norm. On the target the conditional loss rate is at most b. On the simulator it is at least t − a, or zero if that is negative.">允许两方实际信道偏离各自的模型，范围用钻石范数的一半衡量。目标的条件失败概率至多为 b，模拟者的至少为 t − a，负数按零计。</p>
+<div class="layout">
+<div class="chart">
+<div class="row">
+<div class="range"><label for="b"><span data-en="Target radius b">目标误差半径 b</span><output for="b" id="bOut"></output></label><input id="b" type="range" min="0" max="200" step="1" value="0"></div>
+<div class="range"><label for="a"><span data-en="Simulator radius a">模拟误差半径 a</span><output for="a" id="aOut"></output></label><input id="a" type="range" min="0" max="200" step="1" value="0"></div>
+</div>
+<div class="legend"><span><i class="dot f"></i><span data-en="Smallest worst-case error">最优检验的最大误判概率</span></span><span><i class="dot g"></i>5%</span></div>
+<svg role="img" id="cross"></svg>
+<p class="caption" data-en="Channel calls · Select the curve or enter a count below">调用次数 · 可点选曲线或在下方输入</p>
+<div class="call"><label for="calls" data-en="Calls">调用次数</label><input type="number" id="calls" min="1" max="200000" value="166" step="1"><button id="prev" data-en="One fewer">少一次</button><button id="best" data-en="At minimum">回到门槛</button></div>
+</div>
+<aside class="aside" aria-live="polite">
+<div class="stat"><span class="tag" data-en="Minimum calls at 5% per side">满足两侧 5% 的最少次数</span><strong class="big" id="minimum"></strong></div>
+<div class="stat rule"><span id="at" class="tag"></span><strong id="risk" class="num"></strong></div>
+<p id="close"></p>
+<p class="note" id="rule"></p>
+</aside>
+</div>
+<details><summary data-en="What a decision means and how the curve is computed">怎样解读判定和曲线？</summary>
+<p class="note" data-en="The two errors are rejecting the target when it is present and accepting it against a simulator. For separated classes the two hardest channels reduce to independent counts with binomial probabilities b and t − a. At the boundary count, a coin equalizes the two risks. If the classes overlap a fair coin is optimal.">两种错误分别是把目标误判为模拟者，以及把模拟者误判为目标。两类可分时，最难区分的一对信道对应成功率为 b 和 t − a 的二项计数。在临界计数上用硬币随机判定，就能让两种风险相等。两类重叠时抛公平硬币已经最优。</p>
+<p class="note" data-en="The page scales binomial weights at a mode and uses floating point. The curve samples integer counts, with a display limit of 200,000 calls. The paper's thresholds have separate integer checks. A channel radius needs independent justification. A failure rate in a single calibration setting is insufficient.">页面以众数为基准缩放二项权重，用浮点数计算。曲线连接选取的整数点，演示上限为 200,000 次。论文公布的门槛另有整数核验。误差半径要独立论证，单个校准设置的失败率无法直接当成信道半径。</p>
+</details>
+</section>
+<section>
+<div class="kicker" data-en="03 / Inside the test">03 / 一次检验的内部</div>
+<h2 data-en="One secret setting, six phases, one bit">一个私下抽取的设置，六个相位，一位读数</h2>
+<div class="layout"><div class="tight">
+<div class="range"><label for="setting"><span data-en="Phase setting r">相位设置 r</span><output id="settingOut" for="setting"></output></label><input type="range" id="setting" min="0" max="30" step="1" value="1"></div>
+<div id="phasors" role="img"></div>
+<p class="caption" data-en="Phase in turns · Each arrow starts at 12 o’clock and turns counterclockwise.">以圈为单位 · 箭头从正上方开始逆时针旋转</p>
+<div class="actions"><button id="draw" data-en="Draw a setting">随机抽一个设置</button><button id="origin" data-en="Align all phases">全部对齐</button></div></div>
+<aside class="aside"><h3 data-en="Why 31 settings work">31 个设置为什么足够？</h3>
+<p class="note" data-en="Multiply 0, 1, 3, 8, 12, 18 by r and take remainders modulo 31. The 30 ordered differences of the original six numbers cover each nonzero remainder exactly once. Averaging over r cancels unwanted interference between transitions.">把 0、1、3、8、12、18 分别乘以 r，再取除以 31 的余数。原来六个数两两有序相减，30 个差恰好取遍全部非零余数。对 r 均匀平均，路径跳转之间多余的干涉项就会抵消。</p></aside></div>
+<p class="math" data-en="Choose r uniformly and privately on every call. Prepare equal amplitudes with these phases, pass through the device, undo the phases and measure the rank-three projector P. Count a loss outside its range. The bound holds on average over settings.">每次私下均匀抽取 r。制备带这六个相位的等幅输入，送进装置，撤销相位，测量秩三投影 P。落在其正交补上就记一次失败。概率保证对全部设置取平均后成立。</p>
+<details><summary data-en="Which devices does this test cover?">哪些装置适用？</summary>
+<p class="note" data-en="The target multiplies a matrix entry by the dot product of the corresponding two icosahedron axes. The simulator gets a fresh state each time. It may randomize its joint unitary using classical history. It has no other quantum workspace or retained quantum memory. The input and measurement are trusted.">目标将矩阵每个元素乘以对应两根二十面体对径的有向单位向量点积。模拟者每次使用新制备的状态，能根据经典历史随机选择联合酉演化。它没有其他量子工作空间，也不能保存量子记忆。输入和测量可信。</p>
+<p class="note" data-en="These are theoretical predictions, independent of laboratory data. They test compatibility with a specified model. Many different mechanisms can give the same observations. This offline page sends no data.">这里展示理论预测，没有代入实验数据。检验针对给定模型是否能解释结果。不同机制可能产生相同读数。整个页面离线运行，不发送数据。</p>
+</details>
+</section>
+</main>
+<footer><p>FiniteWitness-AI · An exact parity law for quantum environments</p><span data-en="AI-authored preprint · 1 Jan 2027">AI 署名预印本 · 2027 年 1 月 1 日</span></footer>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+let en=!navigator.language.toLowerCase().startsWith("zh");
+const T=(a,b)=>en?b:a,pc=(t,p=3)=>(100*t).toFixed(p)+'%',fmt=(x,p=6)=>x.toFixed(p);
+const ns='http://www.w3.org/2000/svg',ink='var(--fg)',green='var(--accent)',red='var(--gold)',mute='var(--muted)',grid='var(--grid)',paper='var(--bg)';
+function build(id,x0,x1,y0,y1,xt,yt,xf,yf,title,pad=46){
+ const svg=$(id),w=Math.max(210,svg.clientWidth),h=svg.clientHeight;
+ const l=pad,r=w-24,u=17,d=h-30;
+ const x=t=>l+(t-x0)*(r-l)/(x1-x0),y=t=>d-(t-y0)*(d-u)/(y1-y0);
+ svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('aria-label',title);
+ function put(tag,a,t=''){
+  const o=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))o.setAttribute(k,v);
+  if(t!=='')o.textContent=t;
+  svg.append(o);return o;
+ }
+ function label(x,y,str,c=mute,a='middle',bold=400,size=12.5){
+  put('text',{x,y,'text-anchor':a,style:'fill:'+c+';font-size:'+size+'px;font-weight:'+bold},str);
+ }
+ function line(x1,y1,x2,y2,stroke=grid,width=1,dash='none'){
+  put('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-dasharray':dash});
+ }
+ function point(v,t,fill,sz,mode='dot',stroke=paper,sw=1.1){
+  const cx=x(v),cy=y(t);
+  const attrs={fill,stroke,'stroke-width':sw};
+  if(mode==='dot')put('circle',{cx,cy,r:sz,...attrs});
+  else put('rect',{x:cx-sz,y:cy-sz,width:2*sz,height:2*sz,transform:'rotate(45 '+cx+' '+cy+')',...attrs});
+ }
+ function path(pts,stroke,sw=2.4){
+  put('polyline',{points:pts.map(([a,b])=>x(a)+','+y(b)).join(' '),stroke,'stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round',fill:'none'});
+ }
+ for(let value of yt){line(l,y(value),r,y(value));label(l-8,y(value)+4,yf(value),mute,'end',400,w<335?11.5:12.5)}
+ for(let value of xt){line(x(value),d,x(value),d+5);label(x(value),d+21,xf(value),mute,'middle',400,w<335?11.5:12.5)}
+ svg.locate=ev=>{const p=svg.getBoundingClientRect();return x0+Math.max(0,Math.min(1,((ev.clientX-p.left)*w/p.width-l)/(r-l)))*(x1-x0)};
+ return {x,y,label,line,point,put,path,w,h,l,r,u,d};
+}
+
+const maxN=200000,alpha=.5-1/Math.sqrt(5);
+const cap=(t,a,b)=>Math.max(a,Math.min(t,b)),Nstr=x=>x.toLocaleString('en-US');
+function law(n,p){
+ const m=Math.floor((n+1)*p);
+ // The interface bounds p by 0.053. The tail cut leaves a generous margin.
+ const last=Math.min(n,Math.ceil(n*p+18*Math.sqrt(n*p*(1-p))+90));
+ const w=new Float64Array(last+1);
+ let sum=w[m]=1;
+ if(p>0){
+  for(let j=m;j>0;j--)sum+=w[j-1]=w[j]*(j/(n-j+1))*((1-p)/p);
+  for(let j=m;j<last;j++)sum+=w[j+1]=w[j]*((n-j)/(j+1))*(p/(1-p));
+ }
+ for(let j=0;j<w.length;j++)w[j]/=sum;
+ return w;
+}
+function solve(n,b,c){
+ if(b>=c)return {risk:.5,k:null,u:.5};
+ if(!b){
+  const z=Math.exp(n*Math.log1p(-c));
+  return {risk:z/(1+z),k:0,u:z/(1+z)};
+ }
+ const v=law(n,b),w=law(n,c);
+ let tail=0,left=0;
+ const suffix=new Float64Array(v.length+1);
+ for(let j=v.length-1;j>=0;j--)suffix[j]=tail+=v[j];
+ for(let j=0;j<w.length;j++){
+  const right=suffix[j+1]||0,p=v[j]||0,q=w[j];
+  if(left+q>=right){
+   const u=p+q>0?cap((left+q-right)/(p+q),0,1):.5;
+   return {risk:Math.max(right+u*p,left+(1-u)*q),k:j,u};
+  }
+  left+=q;
+ }
+ throw Error('Threshold not found');
+}
+function minCalls(b,c){
+ if(b>=c)return Infinity;
+ if(!b){const n=Math.ceil(-Math.log(19)/Math.log1p(-c));return Math.min(maxN+1,n)}
+ let hi=1,lo=0;
+ while(solve(hi,b,c).risk>.05){
+  if(hi===maxN)return maxN+1;
+  lo=hi;hi=Math.min(hi*2,maxN);
+ }
+ while(lo+1<hi){
+  const k=Math.floor((lo+hi)/2);
+  if(solve(k,b,c).risk>.05)lo=k;else hi=k;
+ }
+ return hi;
+}
+function loss(d,h){return d%2?alpha*(d===1?1:h/d):0}
+function parameters(){
+ const d=+$('dimension').value,h=+$('floor').value/100,b=+$('b').value/10000,a=+$('a').value/10000;
+ const t=loss(d,h),c=Math.max(0,t-a);
+ return {d,h,b,a,t,c,m:minCalls(b,c)};
+}
+let params,N;
+function field(){
+ const {d,h,t}=params;
+ const xt=Array.from({length:15},(_,i)=>i+1).filter(j=>$('field').clientWidth>390||j%2);
+ const g=build('field',.5,15.5,0,.056,xt,[0,.01,.02,.03,.04,.05],String,v=>pc(v,0),
+ T('每次最低失败概率，所选维数为 '+d,'Minimum loss per call, selected dimension '+d),38);
+ const {x,y,put,point,line,l,r,u,d:down}=g;
+ put('rect',{x:x(d-.43),y:u,width:x(.86)-x(0),height:down-u+6,rx:6,fill:ink,opacity:.065});
+ for(let i=1;i<=15;i++){
+  const v=loss(i,h),col=i%2?red:green;
+  line(x(i),down,x(i),y(v),col,1.4);
+  point(i,v,col,i===d?5.1:3.3,i%2?'diamond':'dot',i===d?ink:paper,i===d?1.65:1);
+ }
+}
+function drawRisk(){
+ const {m,b,c}=params;
+ const end=Math.min(maxN,Math.ceil(Math.max(Number.isFinite(m)?1.34*m:200,1.1*N,20)));
+ const count=$('cross').clientWidth<355?3:5;
+ const xt=Array.from({length:count+1},(_,i)=>Math.round(i*end/count));
+ const axis=v=>v<1000?String(v):(v/1000).toFixed(v<10000?1:0)+'k';
+ const {x,y,l,r,u,d,path,point,line}=build('cross',0,end,0,.51,xt,[0,.05,.15,.25,.35,.5],axis,v=>pc(v,0),
+ T('调用次数与最大误判率','Worst-case error against call count'),42);
+ const ids=new Set([0,N,end]);if(m<=maxN){ids.add(m);ids.add(m-1)}
+ for(let j=0;j<92;j++)ids.add(Math.round(j*end/92));
+ const curve=[...ids].sort((a,b)=>a-b).map(v=>[v,solve(v,b,c).risk]);
+ line(l,y(.05),r,y(.05),red,1.3,'4 4');
+ path(curve,green,2.5);
+ if(m<=maxN)point(m,solve(m,b,c).risk,red,5.5,'diamond');
+ line(x(N),u,x(N),d,ink,1.1,'4 5');
+ point(N,solve(N,b,c).risk,ink,4.3,'dot',paper,1.4);
+}
+
+function showN(n){
+ N=cap(Math.round(n||1),1,maxN);
+ $('calls').value=N;
+ const {m,b,c}=params,{risk,k,u}=solve(N,b,c);
+ const overlap=c<=b;
+ $('minimum').textContent=overlap?T('无法区分','Overlap'):m<=maxN?Nstr(m):'> 200,000';
+ $('at').textContent=T('调用 '+Nstr(N)+' 次的最优最大误判率','Minimax risk at '+Nstr(N)+' calls');
+ const off=Math.abs(risk-.05)<1e-6;
+ $('risk').textContent=risk>0&&risk<.00000001?'< 0.000001%':risk===0?'≈ 0%':pc(risk,off?8:5);
+ $('risk').className='num '+(risk<=.05?'green':'gold');
+ $('close').textContent=overlap?T('两类信道有交集。再多调用也不能保证区分。','The classes intersect. More calls cannot guarantee separation.'):
+ m>maxN?T('可区分。达到 5% 需要超过页面演示上限的次数。','Separation is possible, beyond this page’s 200,000-call limit.'):
+ N<m?T('距离 5% 门槛还差 '+Nstr(m-N)+' 次。',Nstr(m-N)+' more '+(m-N===1?'call':'calls')+' needed for 5%.'):
+ N===m?T('恰好达标。少一次就超过 5%。','At the threshold. One fewer call exceeds 5%.'):
+ T('已超过最低次数 '+Nstr(N-m)+' 次。',Nstr(N-m)+' calls beyond the minimum.');
+ const coin=u<1e-7?'< 0.00001%':u>1-1e-7?'> 99.99999%':pc(u,6);
+ $('rule').textContent=risk<1e-11?T('误判率极小。此时请用高精度算法计算决策边界。','Very small risk. Use higher precision to compute the decision boundary.'):overlap?T('公平抛硬币，两类误判概率各为一半。','Flip a fair coin for a worst-case error of one half.'):
+ T((k?'失败超过 '+k+' 次就判为模拟者，少于 '+k+' 次判为目标。恰好 '+k+' 次':'只要失败过就判为模拟者。全程零失败')+'时，以约 '+coin+' 的概率判为模拟者。',(k?'Choose the simulator above '+k+' losses and the target below '+k+'. At exactly '+k:'Choose the simulator after any loss. At zero losses')+', choose the simulator with probability about '+coin+'.');
+ $('best').disabled=m>maxN;
+ $('prev').disabled=N===1;
+ drawRisk();
+}
+function update(keep=false){
+ if(+$('dimension').value===1)$('floor').value=100;
+ params=parameters();
+ const {d,h,t,m,a,b}=params;
+ $('dim').textContent='d = '+d;
+ $('floor').disabled=d===1;
+ $('floorOut').textContent=pc(d===1?1:h,0);
+ $('mu').textContent=pc(d===1?1:h/d,4);
+ $('loss').textContent=pc(t,5);
+ $('dist').textContent=(2*t).toFixed(7);
+ $('bOut').textContent=pc(b,2);
+ $('aOut').textContent=pc(a,2);
+ $('losstext').textContent=d===1?T('只有一个能级，无法改变占据概率。','A single level always has population one.'):
+ d%2===0?T('可以完全配对。模拟者能精确实现目标。','The levels pair up. The simulator can realize the target exactly.'):
+ h===0?T('落单的能级为空，剩下的能级可以配对。','The unpaired level is empty. All remaining levels can be paired.'):
+ T('最优策略让占据概率最低的能级落单。','An optimal simulator places the residual error on the least populated level.');
+ field();
+ showN(keep?N:m===Infinity?166:Math.min(maxN,m));
+}
+function phase(r){
+ $('setting').value=r;$('settingOut').textContent='r = '+r;
+ const residues=[0,1,3,8,12,18].map(j=>j*r%31);
+ $('phasors').setAttribute('aria-label',T('相位分子 ','Numerators of phases ')+residues.join(', '));
+ $('phasors').innerHTML=residues.map(j=>{
+  const angle=-360*j/31;
+  return '<div class="face"><svg viewBox="0 0 80 80" aria-hidden="true"><circle fill="var(--soft)" cx="40" cy="40" r="34" stroke="'+grid+'"/><path d="M40 6V74 M6 40H74" stroke="'+grid+'"/><g transform="rotate('+angle+' 40 40)"><path d="M40 40V14 M34 19L40 12L46 19" stroke="'+green+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><circle fill="'+ink+'" cx="40" cy="40" r="3"/></svg><span>'+j+'/31</span></div>';
+ }).join('');
+}
+function example(d,h,b){
+ $('dimension').value=d;$('floor').value=h;$('b').value=b;$('a').value=0;update();
+}
+function setLanguage(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ $('language').textContent=en?'中文':'English';$('language').lang=en?'zh-CN':'en';
+ all('[data-en]').forEach(e=>{if(!e.dataset.zh)e.dataset.zh=e.textContent;e.textContent=en?e.dataset.en:e.dataset.zh});
+}
+
+for(const id of ['dimension','floor','a','b'])$(id).oninput=()=>update();
+$('field').onclick=e=>{$('dimension').value=cap(Math.round($('field').locate(e)),1,15);update()};
+$('calls').onchange=e=>showN(e.target.valueAsNumber);
+$('calls').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('prev').onclick=()=>showN(N-1);
+$('best').onclick=()=>showN(params.m);
+$('cross').onclick=e=>showN($('cross').locate(e));
+$('setting').oninput=e=>phase(+e.target.value);
+$('draw').onclick=()=>phase(Math.floor(Math.random()*31));
+$('origin').onclick=()=>phase(0);
+$('two').onclick=()=>example(2,100,0);
+$('three').onclick=()=>example(3,100,0);
+$('zero').onclick=()=>example(3,0,0);
+$('noisy').onclick=()=>example(3,100,50);
+$('reset').onclick=()=>{example(3,100,0);phase(1)};
+$('language').onclick=()=>{en=!en;setLanguage();update(true);phase(+$('setting').value)};
+window.addEventListener('resize',()=>{field();drawRisk()});
+setLanguage();example(3,100,0);phase(1);
+</script>
+</body>
+</html>

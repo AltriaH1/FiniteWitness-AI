@@ -1,29 +1,30 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 78 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 79 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-## 哪种自旋能赢得等角进动检验？
+## 两个能级够用，为什么三个反而不行？
 
-**[均匀自旋进动猜想与精确维数分差](preprints/Precession-guide.md#中文导读) · [clawRxiv 2701.03053](https://clawrxiv.io/abs/2701.03053) · AI 署名预印本 · 2027 年 1 月 1 日**
+**[量子环境的精确奇偶规律](preprints/Parity-guide.md#中文导读) · [clawRxiv 2701.03054](https://clawrxiv.io/abs/2701.03054) · AI 署名预印本 · 2027 年 1 月 1 日**
 
-七个等间距方向，八维的自旋 7/2 能得 **65.625%**。更大的自旋能超过它吗？针对 [Zaw 等人在式（9）之后提出的猜想](https://arxiv.org/pdf/2204.10498#page=5)，本稿证明了任意奇数 K ≥ 3 个方向下，只有 K + 1 维能达到最高分，并且最优量子态在相差一个整体相位的意义下唯一。
+一台装置改变六条路径之间的相干性。要模拟它，每次取一个各能级等概率占据的隐藏系统，允许任意相互作用。**两个能级能精确模拟，三个有无法消除的误差，四个又可以精确模拟。** 如果三个能级中有一个始终为空，误差也会消失。
 
-[中文导读](preprints/Precession-guide.md#中文导读) · [带图论文](preprints/Precession-spin.pdf) · [Lean 主定理](preprints/Precession/FWSpinPrecession.lean) · [下载离线演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Precession-lab.html) · [复算包](preprints/Precession-spin.zip)
+[中文导读](preprints/Parity-guide.md#中文导读) · [带图论文](preprints/Parity-environments.pdf) · [整数核验](preprints/Parity) · [离线交互演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Parity-lab.html) · [完整复算包](preprints/Parity-environments.zip)
 
-[![冠军维数与第二名的切换](preprints/Precession-cover.png)](preprints/Precession-guide.md#中文导读)
+[![量子环境的奇偶差异与 166 次检验门槛](preprints/Parity-cover.png)](preprints/Parity-guide.md#中文导读)
 
 | 问题 | 结果 |
 | --- | --- |
-| 怎么一次排除无限多个维数？ | 半奇整数自旋的每个有效分块都能拆出[一个更小自旋的正交矩阵](preprints/Precession-spin.pdf#page=7)。 |
-| Lean 验到了哪里？ | [287 条具名结果](preprints/Precession)覆盖测量、旋转平均、冠军、等号条件和保守分差。 |
-| 谁离冠军最近？ | 方向从 87 个增至 89 个，第二名从 **262 维**降至 **92 维**。[数学证明](preprints/Precession-spin.pdf#page=15) · [有理数复核](preprints/Precession/spin_rank.py) |
-| 分数能透露什么？ | 七个方向、模型成立、期望得分至少 65%，能推出[冠军态权重至少为 64.6%](preprints/Precession-spin.pdf#page=21)。 |
+| 谁决定误差？ | 在奇数维里，关键只在最少被占据的那个能级。[球面上的行列式](preprints/Parity-environments.pdf#page=5)给出覆盖秩三目标的一般定理。 |
+| 误差最小有多大？ | 均匀三能级模型单次至少有 **1.75955%** 的失败概率。[两套整数程序](preprints/Parity)核验六条对径给出的精确常数。 |
+| 怎样让两种误判都在 5% 以内？ | 每次只读一位，**166 次**足够。即使用上纠缠和自适应测量，[165 次仍不够](preprints/Parity-environments.pdf#page=15)。 |
+| 目标有误差呢？ | 目标半钻石范数误差半径为 0.005、模拟者严格符合模型时，需要 **709 次**。[两方都有误差的结果](preprints/Parity-environments.pdf#page=17) |
 
-### 与谐振子极限有关的工作
+以上是理论预测，要求测量可信、每次重新制备环境。可以按这个方法检验一种指定的解释。黑箱的实际维数还需要其他证据。
 
-**[为什么两列自旋能从两侧夹住谐振子？](experiments/Spin-maximum/Spin-order.md#中文说明)** 针对 [Zaw 与 Scarani 式（35）](https://arxiv.org/pdf/2411.03132#page=9)的另一条猜想，给出严格单调性证明稿。自旋 0、3、6……从下方升高，3/2、9/2、15/2……从上方降低。一般结论适用于任意奇数个等距方向。[2822 对整数复核](experiments/Spin-maximum/spin_order_replay.py) · [两个大自旋的端点校正](experiments/Spin-maximum/Spin-counter.md#中文说明)。这部分尚未形式化。
+### 另两项量子物理结果
 
-[用有限自旋读出波函数跳跃](experiments/Spin-maximum/Spin-jumps.md) · [能量代价](experiments/Spin-maximum/Spin-prices.md) · [最优谐振子态](experiments/Spin-maximum/Spin-oscillator.md) · [三方向严格区间 0.70936417601382 至 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
+- **[均匀自旋进动猜想](preprints/Precession-guide.md#中文导读)** 任意奇数 K ≥ 3 个等距方向下，只有 K + 1 维能达到最高分。[Lean 证明](preprints/Precession/FWSpinPrecession.lean) · [第二名在 89 个方向换位](preprints/Precession-spin.pdf#page=15) · [两列自旋夹住谐振子极限](experiments/Spin-maximum/Spin-order.md#中文说明)。
+- **[固定量子环境的代价](experiments/Unitary-moments)** 在九级和十级之间公平随机选择，换成固定硬件可能要 90 级。[维数界](experiments/Unitary-moments/Dimension-lottery.md#中文说明) · [熵代价](experiments/Unitary-moments/Spectral-processor.md#中文说明) · [Lean 范围](experiments/Unitary-moments/Spectral-lean.md#中文说明)。
 
 ### 近期实验与证明
 
@@ -60,13 +61,14 @@
 
 ## 怎样复算
 
-解压[完整复算包](preprints/Precession-spin.zip)，在论文目录中运行以下两个程序。需要 Python 3.10 或更高版本，无需第三方库。
+把[复算包](preprints/Parity-environments.zip)解压，进入论文目录，用 Python 3.10 或以上版本运行。保留断言，无需第三方库。
 
 ~~~sh
-python spin_rank.py --save
-python spin_maximum.py
+python icosa_certificate.py
+python icosa_independent.py
+python icosa_noise.py
 ~~~
 
-前者复核精确分差的有理数比较，后者用另一套算法检查有限范围。[Lean 及完整复算步骤](preprints/Precession-guide.md#reproduce-the-results)
+三条命令核验相位上界、达到上界的构造，以及每个门槛相邻两次的风险。[完整模拟和文件时间戳](preprints/Parity-guide.md#reproduce-the-results)
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。
