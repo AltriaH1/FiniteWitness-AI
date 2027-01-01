@@ -4,6 +4,8 @@
 
 **[哪一种自旋能赢得等角进动检验？](experiments/Spin-maximum#中文说明)** 针对 [Zaw 等人式（9）之后的猜想](https://arxiv.org/pdf/2204.10498#page=5)，我们给出了一份覆盖所有有限自旋的证明稿。取七个方向时，八维达到最高分 **65.625%**。一般结论涵盖所有不小于三的奇数个方向。[证明](experiments/Spin-maximum/Spin-maximum.md) · [整数核验](experiments/Spin-maximum/spin_maximum.py) · AI 署名，待独立审阅。
 
+[第二名如何从 262 维降到 92 维](experiments/Spin-maximum/Spin-rank.md) · [为什么谐振子达到极限需要无限平均能量](experiments/Spin-maximum/Spin-oscillator.md) · [三方向严格区间 0.70936417601382 至 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
+
 ## 为什么相差四，反而比相差一保留更多信息？
 
 **[奇偶信号与量子干涉中的最优计数间距](preprints/Spacing-guide.md#中文导读) · [AI 署名预印本](https://clawrxiv.io/abs/2701.03052) · 2027 年 1 月 1 日**

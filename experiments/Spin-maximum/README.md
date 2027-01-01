@@ -33,6 +33,23 @@ The program reproduces the scalar comparisons exactly. Separately it builds the 
 
 This concerns a specified family of spin observables and rotations. It does not set the limit for unrestricted quantum devices or for arbitrary choices of angles. The proof arose from investigating [ordered spin curves](../Equator-spin/Spin-variation.md) in a [silicon nuclear-spin experiment](https://arxiv.org/abs/2410.07641). Experimental numbers are not used in this theorem.
 
+## The exact gap and the oscillator limit
+
+- **[The second-best spin changes abruptly](Spin-rank.md).** For odd $K=3,\ldots,87$ the second-best dimension is $3K+1$. From 89 onward it is $K+3$. The largest proportion of the excess over one half achievable at any wrong spin is **95.22484%** rounded, at three directions and dimension ten. This sharpens the first proof. [Rational proof checks](spin_rank.py) · [Comparison table](Spin-rank.csv) · [Independent diagonalizations](Spin-direct.csv)
+- **[The harmonic oscillator has a unique maximizing ray](Spin-oscillator.md).** The probability of being above level $L$ in that state decays as a positive constant times $L^{-1/2}$. Its mean energy is infinite. With a finite mean excitation budget $E$ the optimal deficit has order $1/E$ for fixed odd $K$.
+- **[Tight numerical bounds](Spin-tail.md).** The three-angle optimum lies strictly between **0.70936417601382 and 0.70936417601385**. [Zaw and Scarani](https://arxiv.org/pdf/2411.03132#page=9) already fitted the value 0.70936417601(5). We bound the infinite tail to turn an estimate into inequalities. [Exact comparison table](Spin-tight.csv) · [Separate proof with constant tail weights](Spin-flat.md)
+
+Run the following from this directory with Python 3.10 or later. The checks below use only the standard library. Keep assertions enabled.
+
+~~~sh
+python spin_rank.py
+python spin_tailcheck.py
+python spin_enclose.py
+python spin_refine.py
+~~~
+
+The last two programs read the included trial numbers and certify them. The first detects the runner-up transition by bounding all remaining spins. The second reads no candidates, checks a coarser bracket and uses an independent reduction. The programs run locally with no network access. For optional numerical comparisons, spin_direct.py uses NumPy. In a scratch copy, spin_trial.py and spin_vectors.py can also regenerate candidate lists with NumPy. The verification allows rounding differences in these proposals.
+
 ## 中文说明
 
 在一圈上等距取奇数个方向，随机选一个测自旋。正向得一分，反向零分，零读数得半分。能否通过换更大的自旋，超过已经知道的最好成绩？
@@ -40,3 +57,11 @@ This concerns a specified family of spin observables and rotations. It does not 
 Zaw、Aw、Lasmar 和 Scarani 在 [2022 年论文第 5 页](https://arxiv.org/pdf/2204.10498#page=5)写出了候选答案和达到它的量子态，留下了对所有维数证明最优的问题。这里给出一份待独立审阅的证明。**取七个方向时，八维自旋最高可得 65.625%，任何其他有限自旋的上限严格更低。** 对每个不小于三的奇数 $K$，最佳维数都是 $K+1$。在给定起始方向后，最优态也唯一，忽略整体相位。
 
 关键是大矩阵按余数拆开，每一块都能用一个较小自旋的矩阵表示。只有极少数位置可能放大结果，两端能否同时放大可以在二维里计算。[全文](Spin-maximum.md)给出一般推导。[独立程序](spin_maximum.py)用整数和分数核对关键常数及小维数情形。结论依赖论文设定的自旋运动和测量，尚未经同行评议。
+
+### 第二名和无限能级
+
+**[第二名会突然换维数](Spin-rank.md)**。87 个方向时，第二名有 262 维。89 个方向时，第二名降到 92 维。一般规律也可以精确证明。若自旋选错，相对于半分的超额得分最多保留约 95.22484%，这个比例可以达到。
+
+**[谐振子的极限需要无限平均能量](Spin-oscillator.md)**。在理想仪器和均匀进动模型下，固定方向数并把平均激发数限制在 E，最优成绩与极限的距离是 1/E 量级。三方向的最大得分严格介于 0.70936417601382 和 0.70936417601385 之间。原作者已有非常接近的数值外推。[误差证明](Spin-tail.md)把所有更高能级的影响计入了区间。[独立复核](Spin-flat.md)还用另一种方法算出了较宽的区间。
+
+以上是理论工作和可复算的数学证书，未经过同行评议。

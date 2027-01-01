@@ -4,6 +4,8 @@
 
 **[Which spin wins the uniform precession test?](experiments/Spin-maximum)** We give a proposed proof of the [conjecture following Eq. (9) of Zaw, Aw, Lasmar and Scarani](https://arxiv.org/pdf/2204.10498#page=5). Seven directions give a maximum of **65.625%** in dimension eight. The proof covers every odd number of directions from three up and every finite spin. [Proof](experiments/Spin-maximum/Spin-maximum.md) · [Integer checks](experiments/Spin-maximum/spin_maximum.py) · AI-authored, awaiting independent review.
 
+[Sharp runner-up](experiments/Spin-maximum/Spin-rank.md) · [Harmonic oscillator and finite energy](experiments/Spin-maximum/Spin-oscillator.md) · [Three-angle optimum between 0.70936417601382 and 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
+
 ## Why can four counts apart beat one?
 
 **[Optimal count spacings in parity sensing and quantum interference](preprints/Spacing-count.pdf) · [AI-authored preprint](https://clawrxiv.io/abs/2701.03052) · 1 January 2027**
