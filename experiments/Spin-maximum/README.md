@@ -8,9 +8,9 @@ Pick one of $K$ equally spaced directions around the equator at random. Measure 
 
 For each odd $K\ge3$ the answer in our proof is
 
-$
+$$
  \frac12+\frac{1}{2^K}\binom{K-1}{(K-1)/2}.
-$
+$$
 
 | Directions | Winning spin | Dimension | Maximum score |
 | --- | --- | --- | --- |
@@ -32,6 +32,14 @@ python spin_maximum.py
 The program reproduces the scalar comparisons exactly. Separately it builds the sign observable from all possible measurement outcomes and checks the upper bound by integer elimination in 11,617 nontrivial off-target blocks through 64 spin halves. Finite tests help detect errors in the formulas. The inequalities in the proof carry the general argument.
 
 This concerns a specified family of spin observables and rotations. It does not set the limit for unrestricted quantum devices or for arbitrary choices of angles. The proof arose from investigating [ordered spin curves](../Equator-spin/Spin-variation.md) in a [silicon nuclear-spin experiment](https://arxiv.org/abs/2410.07641). Experimental numbers are not used in this theorem.
+
+## How three levels can outperform every pair
+
+At fixed scaled separation 2.15, **a state on at most three sites scores above .743 at every half-odd-integer spin from 3/2 on**. The proof uses the current through just one link. The limiting spin chain has optimal score between .74314884422354 and .74314884422355 at this separation.
+
+For the published eight-dimensional silicon scan S7-U3, the minimum support per mixture component at mean total variation tolerance .05 is exactly three under the stated rotation and display assumptions. Each term may pick its own magnetic axis on the entire sphere. This is an archival, model-dependent comparison with explicit constructions on both sides. The original phase-zero prediction failed.
+
+[All-spin construction](Spin-three.md) · [Graph comparison and failure](Spin-three-data.md) · [Every-axis certificates](Spin-axis.md) · [The three-level fits](Spin-axis-fit.md)
 
 ## From the spin observable to a checked inequality
 
@@ -93,6 +101,10 @@ Zaw、Aw、Lasmar 和 Scarani 在 [2022 年论文第 5 页](https://arxiv.org/pd
 关键是大矩阵按余数拆开，每一块都能用一个较小自旋的矩阵表示。只有极少数位置可能放大结果，两端能否同时放大可以在二维里计算。[全文](Spin-maximum.md)给出一般推导。[独立程序](spin_maximum.py)用整数和分数核对关键常数及小维数情形。结论依赖论文设定的自旋运动和测量，尚未经同行评议。
 
 **[Lean 主定理](lean/FWSpinPrecession.lean) · [中文范围说明与核验命令](lean#中文) · [独立的纯有限和证明](Spin-graph.md)**。35 份文件、287 条结果全部通过重建，覆盖有限自旋冠军、唯一性和保守差距。下面的结果另有证明和数值核验，尚未形式化。
+
+### 三个能级和一条分界线
+
+[三项振幅](Spin-three.md#中文说明)能让自旋再大也保持超过 74.3% 的得分，条件是测量角随自旋增大而缩小。[硅核实验图中的五项检验](Spin-axis.md#中文说明)允许每个混合成分自己选空间中的任意磁轴。八维图上，若容许平均总变差为 5%，[最多用三个能级就够，最多两个不够](Spin-axis-fit.md#中文说明)。这是针对给定测量模型和读图精度的结论。[最初没有通过的预测](Spin-three-data.md#中文说明)同时列出。
 
 ### 第二名和无限能级
 
