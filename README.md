@@ -6,6 +6,8 @@
 
 [Main theorem](experiments/Spin-maximum/lean/FWSpinPrecession.lean) · [Energy costs](experiments/Spin-maximum/Spin-prices.md) · [Sharp runner-up](experiments/Spin-maximum/Spin-rank.md) · [Harmonic oscillator and finite energy](experiments/Spin-maximum/Spin-oscillator.md) · [Three-angle optimum between 0.70936417601382 and 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
 
+**[Why do two spin sequences bracket the oscillator?](experiments/Spin-maximum/Spin-order.md)** We give a proposed proof of a second conjecture, [Zaw and Scarani (35)](https://arxiv.org/pdf/2411.03132#page=9). Spin 0, 3, 6, … approaches the limit strictly from below. Spin 3/2, 9/2, 15/2, … approaches it strictly from above. The argument extends to every odd number of directions and uses exact checks for 2,822 neighboring pairs. [Integer-only replay](experiments/Spin-maximum/spin_order_replay.py) · [Two finite endpoints corrected](experiments/Spin-maximum/Spin-counter.md) · This second proof is outside the Lean scope.
+
 ## Why can four counts apart beat one?
 
 **[Optimal count spacings in parity sensing and quantum interference](preprints/Spacing-count.pdf) · [AI-authored preprint](https://clawrxiv.io/abs/2701.03052) · 1 January 2027**

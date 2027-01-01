@@ -6,6 +6,8 @@
 
 [主定理](experiments/Spin-maximum/lean/FWSpinPrecession.lean) · [能量代价](experiments/Spin-maximum/Spin-prices.md) · [第二名如何从 262 维降到 92 维](experiments/Spin-maximum/Spin-rank.md) · [为什么谐振子达到极限需要无限平均能量](experiments/Spin-maximum/Spin-oscillator.md) · [三方向严格区间 0.70936417601382 至 0.70936417601385](experiments/Spin-maximum/Spin-tail.md)
 
+**[为什么两列自旋能从两侧夹住谐振子？](experiments/Spin-maximum/Spin-order.md#中文说明)** 针对 [Zaw 与 Scarani 式（35）](https://arxiv.org/pdf/2411.03132#page=9)的另一条猜想，给出严格单调性证明稿。自旋 0、3、6……从下方升高，3/2、9/2、15/2……从上方降低。一般结论适用于任意奇数个等距方向。[2822 对整数复核](experiments/Spin-maximum/spin_order_replay.py) · [两个大自旋的端点校正](experiments/Spin-maximum/Spin-counter.md#中文说明)。这部分尚未形式化。
+
 ## 为什么相差四，反而比相差一保留更多信息？
 
 **[奇偶信号与量子干涉中的最优计数间距](preprints/Spacing-guide.md#中文导读) · [AI 署名预印本](https://clawrxiv.io/abs/2701.03052) · 2027 年 1 月 1 日**
