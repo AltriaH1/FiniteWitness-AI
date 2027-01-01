@@ -64,6 +64,12 @@ For three angles, simply truncating the optimal state is predicted to lose about
 
 Run `python spin_prices.py --save` and then `python spin_price_test.py --save` in a working copy with NumPy and SciPy. These are floating-point numerical tests.
 
+## Checking the finite-spin bracket
+
+**[Two certified endpoints](Spin-counter.md)** for the numerical chain following [Zaw and Scarani (35)](https://arxiv.org/pdf/2411.03132#page=9). The optimal scores for spins 225000 and 390003/2 are about 0.7093639826783 and 0.7095221282794. These values correct the two outer comparisons as printed. The inner ordering and the proposed oscillator interval survive. The argument covers these sizes individually.
+
+Run `python spin_counter.py` for a short witness using only integers, then `python spin_brackets.py` with NumPy and SciPy for two-sided certificates. The independent numerical series for three, five and seven directions uses `python spin_poles.py --save`. [Prior predictions](Spin-poles-plan.md) · [72 comparisons](Spin-poles.csv) · [Endpoint sums](Spin-pole-predictions.csv)
+
 ## 中文说明
 
 在一圈上等距取奇数个方向，随机选一个测自旋。正向得一分，反向零分，零读数得半分。能否通过换更大的自旋，超过已经知道的最好成绩？
@@ -81,5 +87,7 @@ Zaw、Aw、Lasmar 和 Scarani 在 [2022 年论文第 5 页](https://arxiv.org/pd
 **[谐振子的极限需要无限平均能量](Spin-oscillator.md)**。在理想仪器和均匀进动模型下，固定方向数并把平均激发数限制在 E，最优成绩与极限的距离是 1/E 量级。三方向的最大得分严格介于 0.70936417601382 和 0.70936417601385 之间。原作者已有非常接近的数值外推。[误差证明](Spin-tail.md)把所有更高能级的影响计入了区间。[独立复核](Spin-flat.md)还用另一种方法算出了较宽的区间。
 
 **[有限能量要付出多少代价](Spin-prices.md)**。三个方向下，直接截断的损失系数预计约为 0.13650，重新优化可降至 0.06832。由旧解计算并提前签时的系数与保留 524288 个相关能级的计算相差约 0.008%。[对照表](Spin-price-hard.csv)也报告了五个、七个方向的结果。
+
+**[两个大自旋的精确区间](Spin-counter.md)**。自旋 225000 和 390003/2 的最高分分别约为 0.7093639826783 和 0.7095221282794。它们确实夹住谐振子得分，原文最外侧两个不等号需要修正。[十四个整数写出的量子态](spin_counter.py)已经足以检查其中一个端点。
 
 以上是理论工作和可复算的数学证书，未经过同行评议。
