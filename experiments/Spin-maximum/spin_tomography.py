@@ -212,9 +212,10 @@ def fidelity(R,t,theta):
 
 
 def curves(x):
-    a=x.get_data().decode('latin1')
+    # Whitespace includes a line break in the row-eight dash setting.
+    a=' '.join(x.get_data().decode('latin1').split())
     pattern=(r'(\S+) (\S+) (\S+) (\S+) re\s*W n\s*0.122 0.467 0.706 RG'
-             r'\s*1.5 w 2 J\s*q 1 0 0 1 (\S+) (\S+) cm\s*0 0 m(.*?)\s*S\s*Q'
+             r'\s*1.5 w 2 J\s*q 1 0 0 1 (\S+) (\S+) cm\s*0 0 m([^S]*)\s*S\s*Q'
              r'\s*0 J \[5.55 2.4\]0 d\s*q 1 0 0 1 (\S+) (\S+) cm')
     for m in re.finditer(pattern,a,re.S):
         x0,y0,w,h,px,py=map(float,m.groups()[:6])

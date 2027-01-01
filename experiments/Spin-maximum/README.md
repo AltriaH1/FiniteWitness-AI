@@ -33,6 +33,14 @@ The program reproduces the scalar comparisons exactly. Separately it builds the 
 
 This concerns a specified family of spin observables and rotations. It does not set the limit for unrestricted quantum devices or for arbitrary choices of angles. The proof arose from investigating [ordered spin curves](../Equator-spin/Spin-variation.md) in a [silicon nuclear-spin experiment](https://arxiv.org/abs/2410.07641). Experimental numbers are not used in this theorem.
 
+## What survives when spin tomography is printed as a drawing?
+
+[**A five-level inconsistency**](Spin-phase.md) · [Integer checks](spin_phase_certificate.py) · [**Decoding the bars**](Spin-tomography.md) · [Code](spin_tomography.py)
+
+In a selected five-level restriction of the last reconstructed state in Figure S5 of Vaartjes et al., each four-level subset admits a fixed-population random-phase explanation. The five together violate a necessary inequality. This is conditional on the graphical reading. Two weakly populated levels lie outside the active four-level subspace. That subspace alone passes the four-label test.
+
+The original quadratic-form predictions failed on all eight remaining fidelity traces. A separate square-root convention specified after the calibration row passed on all eight. Only two of nine decoded states gave a closer full rotation scan than the literal Table I design. [All outcomes](Spin-tomography.md#5-a-less-successful-transfer) are included.
+
 ## How three levels can outperform every pair
 
 At fixed scaled separation 2.15, **a state on at most three sites scores above .743 at every half-odd-integer spin from 3/2 on**. The proof uses the current through just one link. The limiting spin chain has optimal score between .74314884422354 and .74314884422355 at this separation.
@@ -93,6 +101,8 @@ Run `python spin_counter.py` for a short witness using only integers, then `pyth
 [Spin-only predictions](Spin-infer-plan.md) · [Independent oscillator intervals](Spin-new-intervals.csv) · [Jump checks](Spin-infer-contacts.csv) · [Energy checks](Spin-infer-prices.csv) · [Adjacent gaps](Spin-infer-gaps.csv)
 
 ## 中文说明
+
+**[从柱状图读回相位](Spin-tomography.md#中文说明)**。按第一行校准的保真度约定，余下八条曲线都通过了预测检验。图中有一组[五个能级不能共用一个随机相位模型](Spin-phase.md#中文说明)，但任意四个都可以。这个结果涉及两个低占据的额外读出，只针对图上的重建估计。
 
 在一圈上等距取奇数个方向，随机选一个测自旋。正向得一分，反向零分，零读数得半分。能否通过换更大的自旋，超过已经知道的最好成绩？
 
