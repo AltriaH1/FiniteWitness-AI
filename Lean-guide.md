@@ -1,5 +1,13 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## A finite quantum readout that switches twice
+
+[Visibility theorem](preprints/Spacing/FWPhaseSwitch.lean) · [Coefficients](preprints/Spacing/FWFourteen.lean) · [Recovery](preprints/Spacing/FWExactTags.lean) · [Projection](preprints/Spacing/FWScoreProjection.lean) · [Paper](preprints/Spacing-count.pdf#page=19) · [Files](preprints/Spacing-count.zip)
+
+For n = 5 and g = 9 the five polynomials for a fixed coherent readout have a unique maximizer except at two crossings. **Prism.switch14** certifies the full finite comparison in visibility coordinates. With increasing Gaussian phase spread the order is 5, 1, 5. Translating visibility to degrees and interpreting the coefficients physically are separate mathematical steps.
+
+Run [prism_lean.py](preprints/Spacing/prism_lean.py) and [phase_lean.py](preprints/Spacing/phase_lean.py) under Lean 4.22.0 with Mathlib v4.22.0. The drivers audit 49 and 18 named results respectively. Neither the limiting five-gap law nor the rate bounds are formalized. [Verification scope](preprints/Spacing-count.pdf#page=49)
+
 ## A quadratic number of bits in independence polynomials
 
 [Main statement](preprints/FWSpectrumAll.lean) · [Coefficient separation](preprints/FWSpectrumDistinct.lean) · [Boundary difference](preprints/FWSpectrumRails.lean) · [Packing](preprints/FWSpectrumPacking.lean) · [Driver](preprints/part_lean.py) · [Files](preprints/Partitions-count.zip)

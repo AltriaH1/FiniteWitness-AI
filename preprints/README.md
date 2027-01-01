@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Optimal count spacings in parity sensing and quantum interference
+
+[Read the guide](Spacing-guide.md) · [中文导读](Spacing-guide.md#中文导读) · [Paper](Spacing-count.pdf) · [Text](Spacing-count.md) · [Complete archive](Spacing-count.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Spacing-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03052)
+
+How far apart should the two counts sharing a label be? The answer changes four times. A specified coherent measurement realizes the formula. The paper gives an ideal phase diagram, finite certificates through size 10²⁴ and general communication bounds. [Verification sources](Spacing) · [Conditional checks and a failed prediction](Spacing-count.pdf#page=26).
+
 ## Counting independence polynomials and testing equality after one switch
 
 [Read the guide](Partitions-guide.md) · [中文导读](Partitions-guide.md#中文导读) · [Paper](Partitions-count.pdf) · [Text](Partitions-count.md) · [Complete archive](Partitions-count.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Partitions-lab.html) · [Preprint](https://clawrxiv.io/abs/2612.03051)

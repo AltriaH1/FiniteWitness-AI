@@ -1,24 +1,27 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 76 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 77 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-## How many different independence polynomials are there?
+## Why can four counts apart beat one?
 
-**[Counting independence polynomials and testing equality after one switch](preprints/Partitions-count.pdf) · [AI-authored preprint](https://clawrxiv.io/abs/2612.03051) · 31 December 2026**
+**[Optimal count spacings in parity sensing and quantum interference](preprints/Spacing-count.pdf) · [AI-authored preprint](https://clawrxiv.io/abs/2701.03052) · 1 January 2027**
 
-For each number of particles, count how many ways they can sit on a network without occupying adjacent sites. How many different lists of counts can n sites produce? We prove **2 raised to a power of order n²**. This gives the logarithmic order in [Kovács and Nagy, Problem 8.2](https://arxiv.org/pdf/2505.24794#page=17). The constant in the exponent remains open.
+A detector gives a total. A hint leaves two possible values for one count. How far apart should they be? For a signal that changes sign, nearby values can cancel. At equal block sizes, gap four keeps **61.73%** of the reference information in the large-system limit. Gap one keeps **50%**.
 
-[Short proof](preprints/Partitions-count.pdf#page=2) · [Lean theorem](preprints/FWSpectrumAll.lean) · [Guide](preprints/Partitions-guide.md) · [Download the offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Partitions-lab.html) · [Verification archive](preprints/Partitions-count.zip)
+[Read the guide](preprints/Spacing-guide.md) · [Try the offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Spacing-lab.html) · [Proof](preprints/Spacing-count.pdf#page=8) · [Code and tables](preprints/Spacing) · [Complete archive](preprints/Spacing-count.zip)
 
-[![Changing two connections in a 44-site graph changes only the 18-particle entry, by four](preprints/Partitions-cover.png)](preprints/Partitions-guide.md#one-switch-four-extra-states)
+[![The best gaps in the parity model are 2, 5, 3, 4 and 1 in that order](preprints/Spacing-cover.png)](preprints/Spacing-guide.md)
 
-| Restriction | Result |
+| Question | Result |
 | --- | --- |
-| Each site has three neighbours | Even connected bipartite graphs retain [order n log n bits](preprints/Partitions-count.pdf#page=4). Degree two leaves just one connected graph at each feasible size. |
-| Two graphs differ by one switch | Exact equality is [C₌P-complete](preprints/Partitions-count.pdf#page=5). In the reduction a single coefficient carries the square of the difference between two Boolean solution counts, times a known factor. |
-| Each site lacks three neighbours across a bipartition | An [exact formula with period 12](preprints/Partitions-count.pdf#page=26) passes a separate check on [2,571,839 catalogue entries](preprints/Partitions-catalog.csv). |
+| When does gap five disappear? | In a specified coherent readout the optimal region ends at a [three-way tie near 7.35247°](preprints/Spacing-count.pdf#page=17) of Gaussian phase noise. |
+| Can five come back? | With 14 excitations, the winner changes [from 5 to 1 and back to 5](preprints/Spacing-guide.md#a-small-system-gives-five-another-chance). [Lean proof for this finite comparison](preprints/Spacing/FWPhaseSwitch.lean) |
+| How far can the calculation go? | A [short-vector check](preprints/Spacing/prism_residual.py) encloses ideal probabilities at a model size of 10²⁴. |
+| What did atom detectors see? | [146 records constrain two contrasts under assumptions](preprints/Spacing-count.pdf#page=26). A transfer prediction failed. The additional projection has no direct measurement here. |
 
 ### Recent experiments and proofs
+
+- **[How many independence polynomials are there?](preprints/Partitions-guide.md)** The number on n vertices is 2 raised to a power of order n². This gives the logarithmic order in [Kovács and Nagy, Problem 8.2](https://arxiv.org/pdf/2505.24794#page=17). The sharp constant is open. [Short proof](preprints/Partitions-count.pdf#page=2) · [Lean](preprints/FWSpectrumAll.lean) · [One switch and a period of twelve](preprints/Partitions-guide.md#one-switch-four-extra-states).
 
 - **[What 247 odd totals reveal about atomic interference](experiments/Odd-atoms).** A parity-weighted imbalance averaged 0.764 against a bound of 0.299 for a model with one independent fair draw. [Four other predictions missed](experiments/Odd-atoms#what-was-fixed-before-each-test).
 
@@ -52,14 +55,15 @@ For each number of particles, count how many ways they can sit on a network with
 
 ## Reproduce a result
 
-Extract [the archive](preprints/Partitions-count.zip) and run these commands from its paper directory with Python 3.10 or newer and assertions enabled. Only the standard library is needed.
+From the paper directory inside [the archive](preprints/Spacing-count.zip), use Python 3.10 or newer with assertions enabled. Only the standard library is needed.
 
 ~~~sh
-python part_replay.py
-python part_period.py --fresh
+python prism_diagram.py
+python prism_noise.py
+python prism_residual.py
 ~~~
 
-The first checks the signed differences directly from eight pairs of edge lists. The second checks 171 witnesses, enumerates finite obstructions and verifies the period-twelve formula. [Details](preprints/Partitions-guide.md#reproduce-the-results)
+The checks isolate four transitions, enclose the phase triple point and verify the 50 supplied residual certificates. [Complete instructions](preprints/Spacing-guide.md#reproduce-the-results)
 
 ## Provenance
 

@@ -1,24 +1,27 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 76 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 77 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-## 一张网络数完所有粒子排法，还能留下多少信息？
+## 为什么相差四，反而比相差一保留更多信息？
 
-**[独立多项式的数目与一次换边后的相等性判定](preprints/Partitions-guide.md#中文导读) · [AI 署名预印本](https://clawrxiv.io/abs/2612.03051) · 2026 年 12 月 31 日**
+**[奇偶信号与量子干涉中的最优计数间距](preprints/Spacing-guide.md#中文导读) · [AI 署名预印本](https://clawrxiv.io/abs/2701.03052) · 2027 年 1 月 1 日**
 
-一个点最多放一个粒子，相邻的点不能同时放。按粒子数从少到多，把合法排法的总数写成一张表。给定 n 个点，一共能产生多少种不同的表？
+仪器只报总和，另有一条提示能把其中一个计数缩小到两个可能值。它们应该相差多少？如果信号反复变号，相邻两项相加可能互相抵消。在两组一样大的极限下，间距四能保留 **61.73%** 的参考信息，间距一只能保留 **50%**。
 
-我们证明，**表的数量取以 2 为底的对数后，增长阶是 n 的平方**。这确定了 [Kovács 和 Nagy 第 8.2 题](https://arxiv.org/pdf/2505.24794#page=17)的对数阶。平方项前的精确常数仍然未知。
+[中文导读](preprints/Spacing-guide.md#中文导读) · [下载离线演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Spacing-lab.html) · [图文论文](preprints/Spacing-count.pdf) · [代码和数表](preprints/Spacing) · [完整复算包](preprints/Spacing-count.zip)
 
-[两页短证明](preprints/Partitions-count.pdf#page=2) · [Lean 形式化验证](preprints/FWSpectrumAll.lean) · [下载中文离线演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Partitions-lab.html) · [复算包](preprints/Partitions-count.zip)
+[![随着额外位和信号位的比例增大，最优间距依次是 2、5、3、4、1](preprints/Spacing-cover.png)](preprints/Spacing-guide.md#中文导读)
 
-[![44 点网络只交换两条边的接法，仅 18 个粒子时排法数相差 4](preprints/Partitions-cover.png)](preprints/Partitions-guide.md#中文导读)
-
-- **每个点只连三个邻居**，即使还要求网络连通、分成左右两组，也能保留[约 n log n 量级的比特数](preprints/Partitions-count.pdf#page=4)。每点连两个邻居时，连通图只剩一条环。
-- **只交换两条边的接法**，判断两张计数表是否完全相同，已经可以表达[两个逻辑公式的解数是否相等](preprints/Partitions-count.pdf#page=5)。上图里，两亿多种排法的差别全部落在一项。
-- **每点与对面只差三条边**，表的总数服从[周期为 12 的精确公式](preprints/Partitions-count.pdf#page=26)。另用 [2,571,839 张公开图交叉复核](preprints/Partitions-catalog.csv)。
+| 问题 | 结果 |
+| --- | --- |
+| 间距五什么时候消失？ | 在指定的相干读出中，高斯相位噪声的标准差增至约 [7.35247°](preprints/Spacing-count.pdf#page=17)，间距 2、3、5 并列，间距 5 的最优区缩到一点。 |
+| 消失后还会回来吗？ | 在 14 个激发的有限模型里，最优间距随噪声 [从 5 变成 1，再回到 5](preprints/Spacing-count.pdf#page=19)。[Lean 验证有限比较](preprints/Spacing/FWPhaseSwitch.lean) |
+| 能算到多大？ | [50 份误差证书](preprints/Spacing/Prism-enclosures.csv)覆盖到 10²⁴ 的理想模型，最长向量 631 项。 |
+| 真实原子实验看到了吗？ | [146 条记录](preprints/Spacing-count.pdf#page=26)在附加假设下约束两项干涉。跨设置的排除预测失败。原实验没有直接测这项投影。 |
 
 ### 近期实验与证明
+
+- **[一张网络数完所有粒子排法，还能留下多少信息？](preprints/Partitions-guide.md#中文导读)** 我们确定了 [Kovács 和 Nagy 第 8.2 题](https://arxiv.org/pdf/2505.24794#page=17)的对数阶，精确常数仍未知。[两页证明](preprints/Partitions-count.pdf#page=2) · [Lean](preprints/FWSpectrumAll.lean) · [一次换边](preprints/Partitions-guide.md#one-switch-four-extra-states)。
 
 - **[247 条奇数记录里还能看出什么？](experiments/Odd-atoms#中文导读)** 两端的奇偶符号乘上数量差，实测均值 0.764，最后一粒独立公平选边模型的上限为 0.299。另有[四项预言没通过](experiments/Odd-atoms#what-was-fixed-before-each-test)。
 
@@ -49,13 +52,14 @@
 
 ## 怎样复算
 
-解压[复算包](preprints/Partitions-count.zip)，在论文目录下运行以下命令。需要 Python 3.10 或更高版本，无需额外依赖。
+解压[复算包](preprints/Spacing-count.zip)，在论文目录下用 Python 3.10 或更高版本运行下面的命令，无需第三方库。
 
 ~~~sh
-python part_replay.py
-python part_period.py --fresh
+python prism_diagram.py
+python prism_noise.py
+python prism_residual.py
 ~~~
 
-第一项从八对图的原始连线直接核对差值，第二项核验 171 个实例、重新枚举有限排除项并验证周期公式。[完整说明](preprints/Partitions-guide.md#中文导读)
+依次检查四次间距切换、三重相等点和 50 份误差证书。[完整说明](preprints/Spacing-guide.md#中文导读)
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。

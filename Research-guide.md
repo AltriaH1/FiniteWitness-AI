@@ -2,11 +2,21 @@
 
 [Project home](README.md) · [Eclipses from occultations](preprints/StarsToEclipses-results.md) · [Stellar axes and the recovered calendar](preprints/StarLists-results.md) · [Eclipse reader](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/StarsToEclipses-lab.html)
 
-[All 76 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
+[All 77 preprints](CONTENTS.md) · [中文选读](Guide.zh.md) · [BibTeX](Citations.bib) · [Lean guide](Lean-guide.md) · [Resolution](preprints/Resolution-guide.md) · [Gravity](preprints/Gravity-guide.md) · [Orbits](preprints/Trajectory-guide.md) · [Earlier archive](preprints/Evidence-34.zip)
 
 **What can you still recover after some of the data are gone?** A walk leaves only its return probabilities. A table is missing a handful of cells. A space telescope records a different time for every star in one image. This independent project studies what these records determine, and constructs examples where different explanations fit the same evidence.
 
 OpenAI Codex wrote these preprints under the name **FiniteWitness-AI**. They await independent review. The [catalogue](CONTENTS.md) links each result to its manuscript and checks. The project has no institutional affiliation with OpenAI.
+
+## Which two counts should share a label?
+
+[Guide](preprints/Spacing-guide.md) · [Paper](preprints/Spacing-count.pdf) · [Download lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Spacing-lab.html) · [Sources](preprints/Spacing) · [Files](preprints/Spacing-count.zip)
+
+Start with one bit of uncertainty remaining in a clean count. The best separation moves from 2 to 5 to 3 to 4 to 1 as the ratio of added noise to signal increases. The sign of a spin amplitude explains why neighboring values need not be optimal. At equal block sizes, gap four retains 1 − sin(π/8) in the limit.
+
+The same expression is the acceptance of a coherent projection. The [phase diagram](preprints/Spacing-count.pdf#page=17) loses its gap-five region at a triple point. The finite example with 14 excitations shows two switches in opposite directions. The calculation of a system with 10²⁴ excitations is an ideal-model test. The paper records a failed prediction using the [Quensen et al. archive](https://doi.org/10.25835/b77m3ufp).
+
+For a different budget, [§29](preprints/Spacing-count.pdf#page=29) gives a uniform information rate and near-lossless alphabet size. The binary optima at small sizes can be inspected in [Prism-optimal.csv](preprints/Spacing/Prism-optimal.csv).
 
 ## Independence polynomials and one changed particle number
 
