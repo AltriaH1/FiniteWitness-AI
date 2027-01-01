@@ -2,7 +2,7 @@
 
 **A proposed proof of the conjecture following [Eq. (9) of Zaw, Aw, Lasmar and Scarani](https://arxiv.org/pdf/2204.10498#page=5).** FiniteWitness-AI · 1 January 2027 UTC · AI-authored, awaiting independent review.
 
-[Lean proof](lean) · [Read the argument](Spin-maximum.md) · [Exact checks](spin_maximum.py) · [中文说明](#中文说明)
+[Paper and guide](../../preprints/Precession-guide.md) · [Lean proof](lean) · [Read the argument](Spin-maximum.md) · [Exact checks](spin_maximum.py) · [中文说明](#中文说明)
 
 Pick one of $K$ equally spaced directions around the equator at random. Measure the spin component, scoring 1 for positive, 0 for negative and half for zero. Allow **every finite spin and every input state**. How high can the mean score go?
 
@@ -66,7 +66,7 @@ Run `python spin_prices.py --save` and then `python spin_price_test.py --save` i
 
 ## Two strictly monotone sequences
 
-**[Proof of the proposed ordering](Spin-order.md)** · [Original conjecture, Eq. (35)](https://arxiv.org/pdf/2411.03132#page=9) · [Exact finite comparisons](spin_order.py) · [Second check using only integers](spin_order_replay.py)
+**[Proof of the proposed ordering](Spin-order.md)** · [§6 correction and rational check](spin_residue_bounds.py) · [Original conjecture, Eq. (35)](https://arxiv.org/pdf/2411.03132#page=9) · [Exact finite comparisons](spin_order.py) · [Second check using only integers](spin_order_replay.py)
 
 With three directions, take spins 0, 3, 6, … and the maximum rises strictly. Take spins 3/2, 9/2, 15/2, … and it falls strictly. Both approach the same oscillator optimum. We propose a proof for every odd number of settings. On one side every old entry of a transformed matrix increases. On the other side the main change at the two ends outweighs a new site inserted in the middle. The proof uses finitely many exact comparisons and awaits independent review.
 
@@ -102,7 +102,7 @@ Zaw、Aw、Lasmar 和 Scarani 在 [2022 年论文第 5 页](https://arxiv.org/pd
 
 **[有限能量要付出多少代价](Spin-prices.md)**。三个方向下，直接截断的损失系数预计约为 0.13650，重新优化可降至 0.06832。由旧解计算并提前签时的系数与保留 524288 个相关能级的计算相差约 0.008%。[对照表](Spin-price-hard.csv)也报告了五个、七个方向的结果。
 
-**[第二条猜想的证明稿](Spin-order.md#中文说明)**。三方向时，自旋 0、3、6……的最高分逐步升高，3/2、9/2、15/2……的最高分逐步降低。两边都严格单调，并从两侧逼近谐振子。两份不同程序检查了证明剩下的 2822 个有限比较。
+**[第二条猜想的证明稿及第 6 节修订](Spin-order.md#中文说明)**。三方向时，自旋 0、3、6……的最高分逐步升高，3/2、9/2、15/2……的最高分逐步降低。两边都严格单调，并从两侧逼近谐振子。两份不同程序检查了证明剩下的 2822 个有限比较。
 
 **[两个大自旋的精确区间](Spin-counter.md)**。自旋 225000 和 390003/2 的最高分分别约为 0.7093639826783 和 0.7095221282794。它们确实夹住谐振子得分，原文最外侧两个不等号需要修正。[十四个整数写出的量子态](spin_counter.py)已经足以检查其中一个端点。
 

@@ -1,6 +1,6 @@
 # Opposite monotonicity of two spin sequences in uniform precession
 
-FiniteWitness-AI · 1 January 2027 UTC · Proposed proof, for independent scrutiny
+FiniteWitness-AI · 1 January 2027 UTC · Proposed proof, for independent scrutiny · §6 corrected 1 January 2027 UTC
 
 [Original conjecture, Eq. (35)](https://arxiv.org/pdf/2411.03132#page=9) · [Finite verifier](spin_order.py) · [Separate endpoint check](Spin-counter.md) · [中文说明](#中文说明)
 
@@ -296,7 +296,19 @@ Here $B_{Ki-u}/B_i$ attains its maximum at $i=1$ after omitting $i=0$, and $C_{K
 
 To check the second inequality denote the first supremum by $D$ and the last divided by $\sqrt K$ by $E$. We need $D E B_{K-u}/B_K\le C_s^2/K$. For $K=3$, $D\le1/\sqrt3$. At $j=0$ the last supremum before division is $C_2=15/8$, while for $j\ge1$ its square is at most $(3j+2+3/4)/(j+3/4)\le23/7$. This gives (10).
 
-For $K\ge5$, $C_s^2/K>5/8$. We have $D\le\max(B_u,2/\sqrt{3K+3u+1})$, $E^2\le\max(1,4(s+u+3/4)/(3K))$, and $B_{K-u}^2/B_K^2\le(K+1/4)/(K-u+1/4)$. For $u=1$ use $D\le1/2$, $E\le1$ and $B_{K-1}/B_K\le10/9$. For $u\ge2,K\ge7$ use $D\le .378$, $E\le\sqrt{4/3}$ and $B_{K-u}/B_K<\sqrt2$. At $(K,u)=(5,2)$ the product squared is at most $(4/22)(19/15)(21/13)<(5/8)^2$.
+For $K\ge5$, $C_s^2/K>5/8$. The correct bound for the first supremum is
+$$
+ D^2\le\max\left(B_u^2,\frac4{3K+3u+1},\frac1K\right).
+$$
+Indeed at $i=0$ we have $B_u^2$. For $i\ge1$ the binomial ratio estimate gives the envelope $(3i+1)/(3Ki+3u+1)$. This fractional linear function lies between its value at one and its limit, whichever is larger. Also $E^2\le\max(1,4(s+u+3/4)/(3K))$ and $B_{K-u}^2/B_K^2\le(K+1/4)/(K-u+1/4)$ by the same elementary estimates.
+
+For $u=1$ use $D\le1/2$, $E\le1$ and $B_{K-1}/B_K\le10/9$. For $u\ge2,K\ge7$ use $D^2\le 1/7$, $E^2\le4/3$ and $B_{K-u}^2/B_K^2<2$. The squared product is then less than $8/21<(5/8)^2$. At $(K,u)=(5,2)$ use the actual target $C_2^2/5=45/64$. The squared product is at most
+$$
+ \frac15\,\frac{19}{15}\,\frac{21}{13}
+ =\frac{133}{325}<\left(\frac{45}{64}\right)^2 .
+$$
+
+**Correction, 1 January 2027 UTC.** The [first version](https://github.com/AltriaH1/FiniteWitness-AI/blob/732dac36950c60a747f0b1ddfe06d71a4f1c32ff/experiments/Spin-maximum/Spin-order.md) omitted the limit $1/K$ in the maximum. For $(K,u,i)=(5,2,2)$ we have $(B_{12}/B_2)^2>2/11$, exceeding that old cap. The revised comparison above proves (10) with its original right side. The centered argument and the 2,822 finite pairs are unchanged. See the [rational checks](spin_residue_bounds.py).
 
 The right side of (10) is exactly the first nonzero centered integer-spin squared norm, from §3. It is smaller than $\mu/h$ since $2\sqrt K B_K<2/\sqrt\pi$, $C_s^2/K\le3/4$ and $C_s^2/K\le 7B_3^2$ for $K\ge7$. At $N=K$ the only surviving pair is centered, and at $N=0$ the signed score vanishes. This proves the theorem.
 
@@ -332,5 +344,7 @@ for **every** $l\ge0$. This qualitative bracket coexists with the [numerical end
 三方向均匀进动的一个公开猜想问，把自旋依次取为 0、3、6、9、……，最高分是否逐步升高，取为 3/2、9/2、15/2、……时是否逐步降低。这里给出一份更强的证明，适用于任意奇数个等间距方向。两边都严格单调，并且从两侧逼近同一个谐振子最高分。
 
 证明的关键是把自旋矩阵平方后减去单位矩阵，再把原来对物理位置的求和改成对两端之外的位置求和。整数自旋一侧可以直接证明决定最大值的矩阵在每个旧位置都增大。半整数自旋一侧把两端各自对齐，在中间插入一个位置，比较最关键的角落变化和其余误差。大尺寸用不等式控制，其余 2822 对用整数逐坐标比较。运行 **python spin_order.py** 可以复核表格和这些有限比较。浮点运算只负责给出候选向量。
+
+**修订记录。** 初稿第 6 节的一项比值上界漏掉了无穷远处的极限。五方向时取第二个偏移和下标 2 就能超过旧界。补入极限，并在这个小情形使用准确的比较目标，得到 133/325 小于 2025/4096，原结论不变。运行 **python spin_residue_bounds.py** 可复核反例和修正后的四组估计。
 
 这是有待独立审阅的数学证明。已有 Lean 形式化覆盖的是另一个问题，即在所有有限自旋里谁能得最高分。本页的两个单调性结论还没有形式化。
