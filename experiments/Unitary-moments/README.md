@@ -2,8 +2,7 @@
 
 A fair coin between **9 and 10 levels can require 90 fixed levels**. For a size limit $D\ge 2$ the exact worst case is $D(D-1)$, reached by dephasing on ten system levels. The upper bound applies to all channels in the model. Both sides have unlimited classical randomness over interactions. If a single device must be chosen before the target is known, the answer changes to the least common multiple.
 
-[**Theorem, construction and proof**](Dimension-lottery.md) · [中文说明](Dimension-lottery.md#中文说明) · [Exact packing code](dimension_lottery.py) · [Matrix replay](dimension_replay.py)
-
+[**Theorem, construction and proof**](Dimension-lottery.md) · [中文说明](Dimension-lottery.md#中文说明) · [Exact packing code](dimension_lottery.py) · [Matrix replay](dimension_replay.py) · [**49 results checked in Lean 4**](Dimension-lottery-lean.md)
 
 [**Distances and one-use tests**](Schur-distance.md) · [**Four unitary moments**](Four-phases.md) · [Lean](FWDistanceSchur.lean) · [中文一](Schur-distance.md#中文说明) · [中文二](Four-phases.md#中文说明)
 
