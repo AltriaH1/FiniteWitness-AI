@@ -1,0 +1,19 @@
+# Every proper set of phases can agree while the full set fails
+
+[**Read the proof**](Phase-consistency.md) · [**Noise threshold**](Phase-noise.md) · [**Lean verification**](FWPhaseEvery.lean) · [Numerical checks](spin_phase_family.py) · [中文](#中文说明)
+
+**Proposed theorem.** For every dimension $n\ge5$ there is a positive definite correlation matrix whose restriction after deleting *any* one label admits a joint random-phase distribution. The full matrix admits none. Each smaller test passes in the interior of its allowed set.
+
+The distinction matters for dephasing. On every proper coordinate subspace the corresponding quantum channel is a random diagonal unitary. On the full space it cannot be any mixture of unitaries. Each subspace may use a different distribution.
+
+## Three ways to check the result
+
+1. [A five-label example](Phase-consistency.md#2-the-matrix) needs only two orthogonal phases, an auxiliary phase and two more labels. [The exact boundary](Phase-consistency.md#3-exchangeable-phases-and-the-exact-boundary) follows by conditioning on one fair sign.
+2. [A formal separation](FWPhaseEvery.lean) starts with the scalar correlations needed from an arbitrary finite law. Run [the verifier](phase_law_lean.py) in a Lean 4.22.0 Mathlib environment. It checks 36 named results in six files. The local probability constructions have a paper proof and [404 numerical checks](Phase-family.csv).
+3. [A sharp asymptotic](Phase-noise.md) brackets the least fraction of white noise permitting a global distribution. With $m=n-4$ the scaled minimum tends to $81/6400$ in the constructed family. [The table](Phase-noise.csv) gives both bounds separately.
+
+The question arose from [a reanalysis of a nuclear-spin drawing](../Spin-maximum/Spin-phase.md). The theorem does not depend on the drawing, its calibration, or experimental data. We use the recent [four-label result by McBee](https://hexagonmath.org/2612.01724v1) in the graphical application only. The all-size example is elementary.
+
+## 中文说明
+
+一张相关表有五个或更多的能级。每次删去任意一个，剩余部分都能找到一套共同的随机相位解释。所有能级放在一起，却不允许任何这样的分布。我们给出每个维数的[矩阵和概率模型](Phase-consistency.md#中文说明)、[整体不可能的 Lean 验证](FWPhaseEvery.lean)和[白噪声临界比例的极限](Phase-noise.md#中文说明)。这是待独立复核的数学结果。[旧实验图上的例子](../Spin-maximum/Spin-phase.md#中文说明)受读图和层析误差限制。
