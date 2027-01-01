@@ -78,6 +78,12 @@ Run `python spin_order.py` with NumPy. A slower independent finite check, `pytho
 
 Run `python spin_counter.py` for a short witness using only integers, then `python spin_brackets.py` with NumPy and SciPy for two-sided certificates. The independent numerical series for three, five and seven directions uses `python spin_poles.py --save`. [Prior predictions](Spin-poles-plan.md) · [72 comparisons](Spin-poles.csv) · [Endpoint sums](Spin-pole-predictions.csv)
 
+## Two local properties from four scores
+
+**[The jump of a wavefunction and the jump of its derivative](Spin-jumps.md)** enter different finite-spin sequences. The slower sequence also fixes both leading oscillator energy costs. Using just four model spin scores at each of nine, eleven and thirty-one settings, we predicted the oscillator maximum to within $1.46\times10^{-11}$ in all three numerical tests. This is a comparison of ideal operators. The article specifies the rephasing and level reduction.
+
+[Spin-only predictions](Spin-infer-plan.md) · [Independent oscillator intervals](Spin-new-intervals.csv) · [Jump checks](Spin-infer-contacts.csv) · [Energy checks](Spin-infer-prices.csv) · [Adjacent gaps](Spin-infer-gaps.csv)
+
 ## 中文说明
 
 在一圈上等距取奇数个方向，随机选一个测自旋。正向得一分，反向零分，零读数得半分。能否通过换更大的自旋，超过已经知道的最好成绩？
@@ -99,5 +105,7 @@ Zaw、Aw、Lasmar 和 Scarani 在 [2022 年论文第 5 页](https://arxiv.org/pd
 **[第二条猜想的证明稿](Spin-order.md#中文说明)**。三方向时，自旋 0、3、6……的最高分逐步升高，3/2、9/2、15/2……的最高分逐步降低。两边都严格单调，并从两侧逼近谐振子。两份不同程序检查了证明剩下的 2822 个有限比较。
 
 **[两个大自旋的精确区间](Spin-counter.md)**。自旋 225000 和 390003/2 的最高分分别约为 0.7093639826783 和 0.7095221282794。它们确实夹住谐振子得分，原文最外侧两个不等号需要修正。[十四个整数写出的量子态](spin_counter.py)已经足以检查其中一个端点。
+
+**[用两列自旋成绩读取波函数的细节](Spin-jumps.md#中文说明)**。在九、十一、三十一个方向下，每组用四个理论自旋成绩预测谐振子的最高分、波函数和斜率跳跃、两种能量代价。最高分最大绝对误差低于 1.46×10⁻¹¹，另四项有独立的有限规模数值对照。详见[事前公开的比较标准](Spin-infer-plan.md)。
 
 以上是理论工作和可复算的数学证书，未经过同行评议。
