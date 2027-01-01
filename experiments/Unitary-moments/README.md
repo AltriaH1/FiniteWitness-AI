@@ -4,6 +4,18 @@ A fair coin between **9 and 10 levels can require 90 fixed levels**. For a size 
 
 [**Theorem, construction and proof**](Dimension-lottery.md) · [中文说明](Dimension-lottery.md#中文说明) · [Exact packing code](dimension_lottery.py) · [Matrix replay](dimension_replay.py) · [**49 results checked in Lean 4**](Dimension-lottery-lean.md)
 
+## Can a hidden fixed size be detected?
+
+For a fair coin on $p$ and $p+1$ levels, a simulator may secretly select any fixed size below $p(p+1)$. The optimal worst-case number of calls at constant error grows as **$p^2$**. A single score cannot beat both constituent channels. Four running products of the same measurements suffice over repeated calls, even when the interactions respond to past outcomes.
+
+[**Statistics and proof**](Hidden-size.md) · [中文说明](Hidden-size.md#中文说明) · [Four products](survival_products.py) · [896 optima](Survival.csv)
+
+The one-use error for arbitrary finite size lists is controlled within constant factors by an integer packing problem. A specified game has an **exact gap of $1/95760$** at size 76 against the equal 9-or-10 lottery. The game uses 9,226 labels. This is a theoretical prediction with numerical checks.
+
+[**Error bounds and probes**](Robust-lottery.md) · [中文说明](Robust-lottery.md#中文说明) · [152 certificates](Mismatch-certificates.json) · [Independent checks](mismatch_replay.py) · [Matrix tests](three_probes.py)
+
+## Related results
+
 [**Distances and one-use tests**](Schur-distance.md) · [**Four unitary moments**](Four-phases.md) · [Lean](FWDistanceSchur.lean) · [中文一](Schur-distance.md#中文说明) · [中文二](Four-phases.md#中文说明)
 
 ## A qubit or a qutrit can beat either fixed choice
