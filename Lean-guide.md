@@ -1,5 +1,11 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Can a classical reply improve an optical measurement?
+
+[Paper](preprints/Timebins-intensity.pdf) · [Proof map](preprints/Timebins/Timebins-formal.md) · [Rebuild nine modules](preprints/Timebins/timebins_full_lean.py)
+
+The stellar intensity paper includes **75 named Lean results**. Begin with [FWIReply](preprints/Timebins/FWIReply.lean) for the determinant interpolation between two latitudes and the reply threshold. [FWIBench](preprints/Timebins/FWIBench.lean) proves the weighted square-root majorant for the conditional binary decision. [FWIRows](preprints/Timebins/FWIRows.lean) and [FWIBlocks](preprints/Timebins/FWIBlocks.lean) check how angular and moment constraints recover groups of orthogonal rays. These are partial results with explicit inputs. The thermal state, physical measurements, infinite sectors and external six-dimensional exclusions are outside the formalization.
+
 ## Why is four thirds a sharp ceiling for three transitions?
 
 [Illustrated paper](preprints/Fringe-witness.pdf) · [Reader’s guide](preprints/Fringe-guide.md) · [Initial proof map](preprints/Fringe/Fringe-formal.md) · [Extension](preprints/Fringe/Fringe-order.md) · [Rebuild all nine files](preprints/Fringe/fringe_full_lean.py)

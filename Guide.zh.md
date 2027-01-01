@@ -1,28 +1,27 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 81 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 82 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-## 没认出原子的能级，还能看出纠缠吗？
+## 第三颗光子，还能告诉我们什么？
 
-**[每个原子只读一个亮暗标记，怎样检验三维纠缠](preprints/Fringe-guide.md#中文导读)**
+**[两台望远镜各自保存星光，什么时候能看得更清楚？](preprints/Timebins-guide.md#中文导读)**
 
-[英文论文](preprints/Fringe-witness.pdf) · [clawRxiv 2701.03056](https://clawrxiv.io/abs/2701.03056) · [下载中文互动实验](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Fringe-lab.html) · [代码和数据](preprints/Fringe) · [完整复算包](preprints/Fringe-witness.zip)
+[47 页论文](preprints/Timebins-intensity.pdf) · [预印本 2701.03057](https://clawrxiv.io/abs/2701.03057) · [中文互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Timebins-lab.html) · [代码与证明](preprints/Timebins) · [完整下载](preprints/Timebins-intensity.zip)
 
-在[锶原子光钟实验](https://arxiv.org/abs/2608.05426v1)的 14,856 次装入成功的原子对记录中，2,836 次没能唯一辨认出双方的能级。**最后一张图仍然告诉我们，两边是同亮同暗，还是一亮一暗。** 把这些记录按同一规则计分，保持分母不变，三条干涉振幅之和从 **1.305 升到 1.518**。在论文的仪器与制备条件下，只用二维纠缠混合出来的信号，最多达到 **4/3**。
+甲站收到两颗光子，乙站收到一颗。甲站把不同时段的光混到四个输出端，只把端口编号告诉乙站，乙站就能选出更合适的测量方向。**在这类入选记录里，每条提供的信息比普通计数多约 19% 至 25%。** 这类记录极少。以每台每个模式平均收到 0.0005 个光子、可见度为零为例，所有曝光合计的信息增益约为 0.025%。这些都是理想热光模型下的预测。
 
-[![让有歧义的记录重新计分，结果会变多少](preprints/Fringe-cover.png)](preprints/Fringe-guide.md#中文导读)
+[![两个时间模式与四个方向](preprints/Timebins-cover.png)](preprints/Timebins-guide.md#中文导读)
 
-| 问题 | 结论和核验入口 |
-| --- | --- |
-| 换一种规则能多读出多少？ | 在这批数据里，[16,384 种组合都没超过最后一位](preprints/Fringe-witness.pdf#page=5)。换掉装入规则，冠军也会变。 |
-| 新实验可以省掉哪些跃迁？ | 只把准备省略的跃迁连起来。[每个连通块都不超过全部能级的一半](preprints/Fringe-witness.pdf#page=22)，恰好是保留最优可见度容忍能力的充要条件。 |
-| 有什么会改变结论？ | [同排关联和事后挑选](preprints/Fringe-witness.pdf#page=10) · [脉冲和制备误差](preprints/Fringe-witness.pdf#page=11) · [一项预测，三次检验通过两次](preprints/Fringe-witness.pdf#page=14) |
-| 如何复算？ | [从亮暗记录独立计数](preprints/Fringe/fringe_quick.py) · [44 项 Lean 证明及范围](preprints/Fringe/Fringe-order.md#中文说明) · [原始档案及署名](preprints/Fringe/Fringe-data.md) |
-
-实验团队已经用分辨能级的分析报告过三维纠缠。我们的回顾性研究考察压缩记录后还留下多少信息。要对仪器做确证，还需[新的校准与对照](preprints/Fringe-witness.pdf#page=29)。预印本仍待独立审查。
+| 问题 | 结果和证据 |
+|---|---|
+| 逐个测量再交换消息，能追上吗？ | 在给定的弱光范围里，[一条覆盖所有全可分测量的上界](preprints/Timebins-intensity.pdf#page=3)证明追不上。 |
+| 相位不稳怎么办？ | [有一段噪声区间](preprints/Timebins-intensity.pdf#page=4)，甲站等乙站回话再测完，就能保住单向方案已经失去的增益。 |
+| 跟六维数学有什么关系？ | 指定可见度下取等号需要[七组互相无偏基](preprints/Timebins-intensity.pdf#page=21)。具体的 36 路装置能达到额外信息系数上界的 99.95% 以上。 |
+| 能做盲测吗？ | [先锁定猜测再揭盲](preprints/Timebins/Timebins-bench.md#中文说明)，用[判分程序](preprints/Timebins/timebins_score.py)比较两种装置。实验尚未实施。 |
 
 ### 其他量子物理结果
 
+- **[没有认出原子的能级，还能看出纠缠吗？](preprints/Fringe-guide.md#中文导读)** 锶原子钟实验中，恢复未完整读出的记录使三项振幅之和从 1.305 升至 1.518。[论文](preprints/Fringe-witness.pdf) · [44 条 Lean 命题](preprints/Fringe/Fringe-order.md) · [复算包](preprints/Fringe-witness.zip)
 - **[两台设备任选 947 位都分不出，精确模拟的代价能差多远？](preprints/Batch-guide.md#中文导读)** 维数相差超过 4.65 × 10²² 倍，反过来约束完整记录的距离。[102 项 Lean 核验](preprints/Batch/Batch-formal.md#中文说明) · [连续 24 次减半取整](preprints/Batch-environments.pdf#page=35) · [互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html)。
 - **[两个能级够用，为什么三个反而不行？](preprints/Parity-guide.md#中文导读)** 六路径退相干通道的奇偶规律和 [166 次判别门槛](preprints/Parity-environments.pdf#page=16)。[实输入最少 16 种](experiments/Unitary-moments/Probe-designs.md#中文说明)。
 - **[均匀自旋进动猜想](preprints/Precession-guide.md#中文导读)** 任意奇数 K ≥ 3 个等距方向下，只有 K + 1 维能达到最高分。[Lean 证明](preprints/Precession/FWSpinPrecession.lean) · [第二名在 89 个方向换位](preprints/Precession-spin.pdf#page=15) · [两列自旋夹住谐振子极限](experiments/Spin-maximum/Spin-order.md#中文说明)。
@@ -63,12 +62,13 @@
 
 ## 怎样复算
 
-把[完整复算包](preprints/Fringe-witness.zip)解压，在论文目录下用 Python 3.10 或以上版本运行，保留断言。
+解压[星光干涉复算包](preprints/Timebins-intensity.zip)，用 Python 3.10 或更新版本在解压目录内运行，保留断言。
 
 ~~~sh
-python fringe_quick.py
+python timebins_constants.py
+python timebins_six.py
 ~~~
 
-这条命令只需标准库。应读到 14,856 对装入成功，12,020 对能唯一确定能级，2,836 对有歧义。核对 1.517881 和 1.305133 两个数。更多细节见[中文导读](preprints/Fringe-guide.md#中文导读)。
+前两项只需要 Python 标准库。第一项会核对误差上界，第二项检查 1,296 对重叠并给出 36 路方案的实际系数。详见[中文导读](preprints/Timebins-guide.md#中文导读)和 [75 条 Lean 命题的范围](preprints/Timebins/Timebins-formal.md)。
 
 项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。

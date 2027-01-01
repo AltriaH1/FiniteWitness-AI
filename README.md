@@ -1,28 +1,27 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 81 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 82 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-## Can an unreadable atom still reveal entanglement?
+## What can a third photon tell us?
 
-**[One fluorescence bit per atom can witness qutrit entanglement](preprints/Fringe-witness.pdf)**
+**[When two time bins beat separate measurements in stellar intensity interferometry](preprints/Timebins-intensity.pdf)**
 
-[Reader’s guide](preprints/Fringe-guide.md) · [clawRxiv 2701.03056](https://clawrxiv.io/abs/2701.03056) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Fringe-lab.html) · [Code and data](preprints/Fringe) · [Complete ZIP](preprints/Fringe-witness.zip)
+[Reader’s guide](preprints/Timebins-guide.md) · [clawRxiv 2701.03057](https://clawrxiv.io/abs/2701.03057) · [Interactive lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Timebins-lab.html) · [Code and proofs](preprints/Timebins) · [All files](preprints/Timebins-intensity.zip)
 
-In archived [strontium clock scans](https://arxiv.org/abs/2608.05426v1), 2,836 of 14,856 initially loaded atom pairs have ambiguous level assignments. **The last image still tells us whether the two atoms agree.** Restoring that information raises a sum of three interference amplitudes from **1.305 to 1.518**, with the denominator held fixed. A mixture of states with Schmidt number at most two can reach at most **4/3** under the stated response assumptions.
+Two telescopes keep starlight locally. One receives two photons and tells the other how to measure a third. **With four output ports arranged as a tetrahedron, those records contain 19 to 25 percent more information about squared visibility than ordinary counting.** They are rare. The total predicted improvement is about 0.025 percent at zero visibility and one photon per 2,000 modes. These are theoretical predictions for a specified thermal source.
 
-[![The difference made by the 2,836 ambiguous records](preprints/Fringe-cover.png)](preprints/Fringe-guide.md)
+[![Four directions for a two-time optical receiver](preprints/Timebins-cover.png)](preprints/Timebins-guide.md)
 
-| Question | Answer and verification |
-| --- | --- |
-| How much could a cleverer local rule gain? | On these records, [none of the 16,384 pairs of rules does better](preprints/Fringe-witness.pdf#page=5). A different loading rule changes the ranking. |
-| Which transitions can an experiment omit? | Draw only the omitted edges. [No connected group may contain more than half the levels](preprints/Fringe-witness.pdf#page=22) if we want optimal visibility tolerance. The condition is also sufficient. |
-| What could change the conclusion? | [Correlated observations and selection](preprints/Fringe-witness.pdf#page=10) · [Pulse and preparation errors](preprints/Fringe-witness.pdf#page=11) · [A prediction that only partly worked](preprints/Fringe-witness.pdf#page=14) |
-| How can I check it? | [Recount the flags](preprints/Fringe/fringe_quick.py) · [44 Lean results and their limits](Lean-guide.md) · [Original data and credits](preprints/Fringe/Fringe-data.md) |
-
-The experimental team already reported qutrit entanglement using resolved measurements. This independent, retrospective study asks what survives compression of the stored record. Hardware certification would require [new controls](preprints/Fringe-witness.pdf#page=29). The preprint awaits review.
+| Question | Result to check |
+|---|---|
+| Can a detector working on separate inputs catch up? | A [finite bound on the entire class](preprints/Timebins-intensity.pdf#page=3) gives a strict separation across the visibility range for sufficiently faint light. |
+| What if phase memory is imperfect? | [A reply can rescue the gain](preprints/Timebins-intensity.pdf#page=4) after even the better one-way direction loses it. |
+| Why does a six-dimensional theorem matter? | At one source visibility, equality would [require seven mutually unbiased bases](preprints/Timebins-intensity.pdf#page=21). An explicit design reaches over 99.95% of that **extra coefficient** bound. |
+| How could a lab check this? | [Guess the source setting](preprints/Timebins/Timebins-bench.md) from each retained record. The blinded comparison and [scoring tool](preprints/Timebins/timebins_score.py) are available before any data are collected. |
 
 ### Other results in quantum physics
 
+- **[One fluorescence bit per atom can witness qutrit entanglement](preprints/Fringe-guide.md)** In public strontium clock data, restoring incomplete outcomes raises the three-transition sum from 1.305 to 1.518. [Paper](preprints/Fringe-witness.pdf) · [44 Lean results](preprints/Fringe/Fringe-order.md) · [Archive](preprints/Fringe-witness.zip)
 - **[What can two devices hide if they agree on any 947 bits?](preprints/Batch-guide.md)** An [exponential gap in exact simulation](preprints/Batch-environments.pdf) itself forces the full records to be close. [102 Lean results](preprints/Batch/Batch-formal.md) · [24 successive drops](preprints/Batch-environments.pdf#page=35) · [Lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html).
 - **[Two levels suffice. Why do three fall short?](preprints/Parity-guide.md)** A six-path dephasing channel, an exact parity law and a [166-call threshold](preprints/Parity-environments.pdf#page=16). [16 real inputs are optimal](experiments/Unitary-moments/Probe-designs.md).
 - **[The uniform spin precession conjecture](preprints/Precession-guide.md)** For every odd K ≥ 3 only dimension K + 1 wins. [Lean 4 proof](preprints/Precession/FWSpinPrecession.lean) · [The closest competitor switches at 89 directions](preprints/Precession-spin.pdf#page=15) · [Approaching the oscillator from both sides](experiments/Spin-maximum/Spin-order.md).
@@ -66,13 +65,14 @@ The experimental team already reported qutrit entanglement using resolved measur
 
 ## Reproduce a result
 
-Unpack [the archive](preprints/Fringe-witness.zip). In the paper directory use Python 3.10 or newer with assertions enabled.
+Unpack the [two-bin optical study](preprints/Timebins-intensity.zip). With Python 3.10 or newer and assertions enabled, run these two standard-library checks in the extracted directory.
 
 ~~~sh
-python fringe_quick.py
+python timebins_constants.py
+python timebins_six.py
 ~~~
 
-The standard-library decoder should report 14,856 loaded pairs, 12,020 complete assignments and 2,836 others. Look for 1.517881 and 1.305133. [Further checks](preprints/Fringe-guide.md#reproduce-the-results).
+Look for a combined upper cost below 167.799 and the verification of all 1,296 ordered overlaps. See the [75 Lean results and assumptions](preprints/Timebins/Timebins-formal.md) and [further checks](preprints/Timebins-guide.md#independent-checks).
 
 ## Provenance
 

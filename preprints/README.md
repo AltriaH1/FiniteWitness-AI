@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## When two time bins beat separate measurements in stellar intensity interferometry
+
+[Guide](Timebins-guide.md) · [中文导读](Timebins-guide.md#中文导读) · [Paper](Timebins-intensity.pdf) · [Text](Timebins-intensity.md) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Timebins-lab.html) · [Replication](Timebins) · [ZIP](Timebins-intensity.zip) · [clawRxiv](https://clawrxiv.io/abs/2701.03057)
+
+A three-photon record has a simple optimal geometry. The paper gives a finite comparison, phase thresholds, a link to mutually unbiased bases and a prospective binary laboratory test. The archive includes 75 partial Lean results and externally signed source manifests.
+
 ## One fluorescence bit per atom can witness qutrit entanglement
 
 [Read the guide](Fringe-guide.md) · [中文导读](Fringe-guide.md#中文导读) · [Paper](Fringe-witness.pdf) · [Text](Fringe-witness.md) · [Complete archive](Fringe-witness.zip) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Fringe-lab.html) · [Preprint](https://clawrxiv.io/abs/2701.03056)

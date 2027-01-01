@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"><meta name="color-scheme" content="light">
+<title>Three photons · FiniteWitness-AI</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#112e41;--teal:#006f64;--sky:#c2f1e3;--blue:#295ca6;--rust:#aa4319;--lite:#edf4f4;--hair:#d7e1e3;--muted:#4a6371;--ivory:#f6f8f7}
+body{margin:0;background:var(--ivory);font:16px/1.55 system-ui,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);letter-spacing:-.008em}button,input,select{font:inherit}button{cursor:pointer;color:inherit;background:#fff;border:1px solid #b8cdce;border-radius:9px;line-height:1.25;padding:11px 14px;font-weight:600;font-size:.9rem}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffad49;outline-offset:3px}button:disabled{opacity:.56;cursor:default}button:not(:disabled):hover{border-color:var(--teal);background:#eef9f6}button.primary,button.primary:hover,button.on{background:var(--teal);border-color:var(--teal);color:white}button.primary:hover{background:#07584e}
+.wrap{width:min(1120px,92%);margin:auto}header{background:#0e293b;color:white;position:relative;overflow:hidden;padding:21px 0 0}.bar,.hero,.row,.strip{display:flex;align-items:center;justify-content:space-between;gap:16px}.bar{position:relative;z-index:2}.brand,.tag,.pill{font-size:.78rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.brand{color:#ade4d6}.tag{color:var(--teal);margin-bottom:6px}.pill{background:#def3ed;color:#116458;border-radius:6px;padding:4px 9px;letter-spacing:.03em;display:inline-block}.lang{color:#fff;border-color:#72909c;background:none;padding:7px 13px}.lang:not(:disabled):hover{color:#12344a;background:var(--sky)}
+.hero{min-height:180px;align-items:center}.intro{max-width:740px;padding:23px 0 25px}.hero p{margin:0;color:#cce0e7;max-width:745px}.decor{width:230px;flex:none;align-self:center}.decor svg{display:block;width:100%;height:auto}.bar .note{font-size:.86rem;color:#c5d9e2;margin-left:auto}
+h1{font-size:clamp(1.92rem,3.8vw,2.92rem);line-height:1.13;font-weight:720;letter-spacing:-.043em;margin:0 0 13px}h2,h3{line-height:1.3;letter-spacing:-.022em;margin:0 0 10px}h2{font-size:1.55rem}h3{font-size:1.1rem}p{margin:0 0 12px}p:last-child{margin-bottom:0}html[lang=zh] body{line-height:1.67;letter-spacing:0}html[lang=zh] h1,html[lang=zh] h2{letter-spacing:.01em}main{padding-top:25px}
+nav{display:flex;gap:6px;align-items:stretch}nav button{border:0;background:transparent;flex:1 1 auto;color:#d1e2e9;border-radius:10px 10px 0 0;line-height:1.4;padding:13px 8px 15px;font-size:.99rem;text-align:center}nav button:not(:disabled):hover{color:white;background:#1e4356}nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{color:#00675d;background:var(--ivory)}nav b{opacity:.63;font-variant-numeric:tabular-nums;margin-right:.4rem}
+.grid{display:grid;gap:19px;grid-template-columns:minmax(265px,32%) minmax(0,1fr);align-items:start}.panel{border:1px solid var(--hair);background:#fff;border-radius:17px;padding:23px 24px;box-shadow:0 3px 7px #143b4a05;min-width:0}.stack{display:grid;gap:19px;min-width:0}.thin{font-size:.92rem;color:var(--muted)}.small{font-size:.84rem;color:var(--muted)}.row{align-items:baseline;gap:8px;flex-wrap:wrap}.line{border-top:1px solid var(--hair);margin:19px 0}.control{display:block;margin:18px 0}.control .label{font-weight:650;font-size:.92rem;max-width:80%}.control output{color:var(--teal);font-weight:750;font-variant-numeric:tabular-nums}.ticks{display:flex;justify-content:space-between;gap:8px;color:#5b707b;font-size:.78rem}.controls,.chips{display:flex;flex-wrap:wrap;gap:8px}.controls>button{flex:1}.chips button{padding:9px 10px;font-size:.85rem}.controls{margin:16px 0}.graph{display:block;width:100%;margin-top:9px}.graph svg{display:block;width:100%;height:auto;overflow:visible}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}.metric{background:#edf4f8;padding:14px 17px;border-radius:11px;min-width:0}.metric:nth-child(1){background:#e3f5ef}.metric .value{color:var(--blue);font-weight:750;letter-spacing:-.035em;font-size:clamp(1.4rem,3vw,2.05rem);line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric:nth-child(1) .value{color:var(--teal)}.metric .desc{font-weight:620;font-size:.92rem}.metric .sub{color:var(--muted);font-size:.82rem}.call{padding:13px 16px;background:#fdf2e7;border-left:4px solid #dc8645;border-radius:0 10px 10px 0;font-size:.94rem}.subhead{font-size:.92rem;font-weight:650;margin:15px 0 7px}.math{font:1rem/1.5 Georgia,serif;overflow-wrap:anywhere}input[type=range]{width:100%;height:25px;display:block;margin:8px 0 0;accent-color:var(--teal)}details summary{cursor:pointer;color:#086c62;font-weight:650;font-size:.95rem}details[open] summary{margin-bottom:12px}.axis{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 0}.tile{display:grid;place-items:center;width:84px;min-height:84px;position:relative;background:#e8f2f6;color:#124363;font-size:2rem;font-weight:740;border-radius:14px}.tile.green{background:#dff3ed;color:var(--teal)}.tally{display:flex;gap:12px;margin:19px 0;flex-wrap:wrap}.tally>span{flex:1;min-width:104px;padding:10px 12px;background:#f1f6f6;border-radius:9px;font-size:.88rem}.tally b{display:block;font-weight:770;font-size:1.4rem}.answer{min-height:69px;padding:13px 15px;background:#eff8f4;border-radius:10px}.answer b{color:var(--teal)}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.buttons button{flex:1;min-width:118px}.center{text-align:center}.detail{margin-top:18px}footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid #cbd9da;margin-top:29px;padding:18px 0 30px;color:var(--muted);font-size:.82rem}footer b{white-space:nowrap}.key{display:flex;flex-wrap:wrap;font-size:.83rem;gap:6px 19px;color:var(--muted);margin:10px 0}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.quote{font-size:.93rem;padding-top:13px;color:var(--muted)}.scroll{overflow-x:auto}.tones{display:grid;grid-template-columns:1fr 1fr;gap:8px}.matrix{padding:5px 8px;min-width:0}.matrix span{font-size:.81rem;font-weight:650}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.decor{width:135px}.hero{min-height:150px}.panel{padding:18px}.stack,.grid{gap:14px}.control{margin:12px 0}.bar .note{display:none}main{padding-top:16px}.wrap{width:min(94%,720px)}.hero p{font-size:.95rem}nav b{display:block;font-size:.78rem}nav button{font-size:.9rem}.metric{padding:12px}.hero .intro{padding:22px 0}}
+@media(max-width:560px){.decor{display:none}.bar{gap:5px}.brand{font-size:.74rem}.wrap{width:93%}header{padding-top:14px}.panel{padding:16px}nav{gap:0}nav button{padding:9px 3px;font-size:.82rem;min-width:0;flex:1}.twocol{gap:8px}.metric .desc{font-size:.83rem}.metric .sub{font-size:.77rem}.metric .value{font-size:1.37rem}.graph svg{width:100%}.strip{flex-wrap:wrap}.tile{min-height:67px;width:70px}.key{font-size:.78rem}h2{font-size:1.28rem}.control .label{max-width:72%}.tally{gap:5px}.tally>span{min-width:75px}.buttons button{min-width:88px}}
+</style></head>
+<body><header><div class="wrap"><div class="bar"><span class="brand">FiniteWitness-AI &nbsp; / &nbsp; 82</span><span id="note" class="note"></span><button id="language" class="lang" type="button">中文</button></div>
+<div class="hero"><div class="intro"><h1 id="title"></h1><p id="intro"></p></div>
+<div class="decor" aria-hidden="true"><svg viewBox="0 0 220 168"><circle cx="116" cy="83" r="70" fill="#163a50" stroke="#39667e"/><ellipse cx="116" cy="83" rx="70" ry="22" fill="none" stroke="#39667e" transform="rotate(-22 116 83)"/><ellipse cx="116" cy="83" rx="70" ry="22" fill="none" stroke="#39667e" transform="rotate(39 116 83)"/><path d="M62 42L92 147 178 75 62 42" fill="none" stroke="#7cb6c7" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M62 42L134 50 178 75M134 50L92 147" fill="none" stroke="#adefdb" stroke-width="2.7"/><g fill="#ffc47c"><circle cx="62" cy="42" r="4.8"/><circle cx="134" cy="50" r="5.1"/><circle cx="178" cy="75" r="4.8"/><circle cx="92" cy="147" r="4.8"/></g></svg></div></div><nav id="nav" aria-label="Sections"></nav></div></header>
+<div class="wrap"><main id="body"></main><footer><b>FiniteWitness-AI &nbsp;·&nbsp; OpenAI Codex</b><span id="end"></span></footer></div>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+let zh=location.hash==="#zh"||(location.hash!=="#en"&&navigator.language.toLowerCase().startsWith("zh"));
+let tab=0;
+const say=(en,cn)=>zh?cn:en;
+const C={ink:"#112e41",blue:"#295ca6",green:"#006f64",rust:"#ad461b",muted:"#526777",grid:"#d6e2e6"};
+const state={u:.5,d:Math.log10(.5),noiseU:.96,t:16/49,m:3,angle:.9593771677546646,method:"tet"};
+const fmt=(x,n=3)=>x.toFixed(n), pct=(x,n=2)=>fmt(x*100,n)+"%";
+function human(x,precision=3){
+ if(x===0)return "0";
+ if(Math.abs(x)>=.001&&Math.abs(x)<10000)return String(Number(x.toPrecision(precision)));
+ const parts=x.toExponential(precision-1).split("e");
+ return parts[0]+" × 10"+parts[1].split("").map(k=>({"+":"","-":"⁻"}[k]??"⁰¹²³⁴⁵⁶⁷⁸⁹"[+k])).join("");
+}
+const two=(a,b,c,d,e,f)=>'<div class="twocol">'+[[a,b,c],[d,e,f]].map(([v,t,s])=>'<div class="metric"><div class="desc">'+t+'</div><div class="value">'+v+'</div><div class="sub">'+s+'</div></div>').join("")+'</div>';
+const tags=(...labels)=>'<div class="key">'+labels.map(([c,x])=>'<span><i style="background:'+c+'"></i>'+x+'</span>').join("")+'</div>';
+function slider(key,label,min,max,step,minLabel,maxLabel){
+ return '<label class="control"><span class="row"><span class="label">'+label+'</span><output id="out_'+key+'" for="'+key+'"></output></span><input type="range" id="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[key]+'"><span class="ticks"><span>'+minLabel+'</span><span>'+maxLabel+'</span></span></label>'
+}
+function controls(ids,redraw){
+ for(const s of ids)el(s).oninput=()=>{state[s]=Number(el(s).value);redraw()};
+ const sets=[...document.querySelectorAll('[data-preset]')];
+ for(let button of sets)button.onclick=()=>{for(let [key,value] of Object.entries(JSON.parse(button.dataset.preset))){state[key]=value;if(el(key))el(key).value=value}redraw()};
+ redraw();
+}
+function preset(title,values){return "<button data-preset='"+JSON.stringify(values)+"'>"+title+"</button>"}
+function shell(side,right,extra=""){
+ el("body").innerHTML='<div class="grid"><div class="panel">'+side+'</div><div class="stack"><div class="panel">'+right+'</div>'+extra+'</div></div>';
+}
+function more(title,content){return '<details class="panel"><summary>'+title+'</summary>'+content+'</details>'}
+function grid(title,xlabel,bottom,top,step,curves,pos,marker,regions=[]){
+ const narrow=window.innerWidth<590;
+ const W=narrow?410:675,H=narrow?247:251,L=59,R=W-18,T=18,B=H-52,F=narrow?14:14;
+ const X=x=>L+(R-L)*x,Y=y=>B-(B-T)*(y-bottom)/(top-bottom);
+ const text=(x,y,s,color=C.muted,anchor="middle",weight=500)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-size="'+F+'" font-weight="'+weight+'">'+s+'</text>';
+ const line=(x1,y1,x2,y2,c,props="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" '+props+'/>';
+ const points=fn=>Array.from({length:201},(_,i)=>X(i/200)+","+Y(fn(i/200)));
+ let svg='<svg role="img" aria-label="'+title+'" viewBox="0 0 '+W+' '+H+'"><title>'+title+'</title>';
+ for(let [f,g,c] of regions)svg+='<polygon points="'+points(f).concat(points(g).reverse()).join(' ')+'" fill="'+c+'"/>';
+ for(let y=bottom;y<top+step*.01;y+=step){
+ svg+=line(L,Y(y),R,Y(y),C.grid)+text(L-8,Y(y)+5,Number(y.toFixed(5)),C.muted,"end");}
+ for(let x=0;x<1.01;x+=.25)svg+=text(X(x),B+21,x);
+ svg+=text((L+R)/2,H-5,xlabel,C.ink,"middle",600);
+ for(let [f,c,dash] of curves)svg+='<polyline fill="none" stroke="'+c+'" stroke-width="2.9" stroke-linejoin="round" '+(dash?'stroke-dasharray="6 4"':'')+' points="'+points(f).join(" ")+'"/>';
+ svg+=line(X(pos),T,X(pos),B,C.muted,'stroke-dasharray="4 4"');
+ for(let [val,c] of marker)if(val>=bottom&&val<=top)svg+='<circle cx="'+X(pos)+'" cy="'+Y(val)+'" r="5.7" fill="'+c+'" stroke="#fff" stroke-width="1.6"/>';
+ return svg+'</svg>';
+}
+const countLabel=()=>say("Squared visibility  u","干涉可见度的平方 u");
+const gain=(u,d)=>{
+ const p=d/(1+d),z=p*(1-p*u)/(1-p*p*u),h=u/(1+d*(1-u))**2;
+ const v=h/(1+h),prob=6*(1+h)*(1-p)**4*z**3/(1-p*p*u)**2;
+ return {v,h,prob,rel:(1+2*h-h*h/2)/(4*(1+2*h+h*h/4))};
+};
+const tetra=u=>(1+2*u-u*u/2)/((1+u)*(1+2*u)*(1+2*u+u*u/4));
+
+function flux(){
+ const u=countLabel();
+ shell(
+ '<div class="tag">'+say("01 / Thermal light","01 / 热光")+'</div><h2>'+say("Choose the source","调节光源")+'</h2><p class="thin">'+say("Two optical times at each telescope. One random phase is common to the pair of times.","两台望远镜各收两个时间模式。两个时段共用一个随机相位差。")+'</p>'+
+ slider("u",u,0,.9999,.0001,"0","0.9999")+
+ slider("d",say("Photons per mode  δ","每个模式的平均光子数 δ"),-5,Math.log10(2),"any","0.00001","2")+
+ '<div class="chips">'+preset(say("Bench","实验室"),{d:Math.log10(.5),u:.5})+
+ preset(say("Faint","弱光"),{d:Math.log10(.0005),u:0})+
+ preset(say("Very faint","极弱光"),{d:-5,u:.8})+'</div><div class="line"></div>'+
+ '<p class="small">'+say("Flux uses a logarithmic slider. The two stations have equal calibrated mean occupation. Use ideal detectors and a stable phase across the two times.","亮度滑块按对数变化。两站接收的平均亮度相等且已知，探测器理想，两个时段之间没有额外相位漂移。")+'</p>',
+ '<span class="pill">'+say("Two photons at A, one at B","甲站两颗，乙站一颗")+'</span><div id="metrics"></div>'+
+ '<p class="thin">'+say("The first telescope mixes two times into four output ports. The second aligns to the first record. We compare against photon counting with the times kept separate.","甲站把两个时段的光混到四个输出端。乙站根据甲站的读数调整测量方向。对照组逐时段数光子。")+'</p>'+
+ '<h3 class="subhead">'+say("Extra Fisher information per eligible record (%)","每条合格记录额外提供的 Fisher 信息（%）")+'</h3><div id="plot" class="graph"></div>'+
+ '<div id="scale" class="call" aria-live="polite"></div>',
+ more(say("Where did the other photons go?  §§3, 60–62","其他记录去了哪里？  论文第 3、60 至 62 节"),
+ '<p>'+say("Fisher information measures how sensitively an outcome distribution changes with the parameter. An improvement of 25% in information does not give a 25% reduction in the measurement error.","Fisher 信息衡量参数变化时，读数的概率分布对这种变化有多敏感。信息多 25%，不代表误差小 25%。")+'</p><p>'+say("The conditional comparison retains every A = 2, B = 1 event when B can change its setting on demand. A stationary 14-output receiver can test the same law by keeping one in seven of those events. That extra cost matters per exposure.","能及时调整乙站设置时，甲二乙一的记录全部保留。换用固定的十四路装置来检验同一个分布，只能留下其中七分之一。计算整轮曝光的收益必须计入这份代价。")+'</p><p class="math">h = u / [1 + δ(1 − u)]²<br>Gain = (1 + 2h − h²/2) / (4 + 8h + h²)</p>'));
+ controls(["u","d"],()=>{
+ const d=10**state.d,x=state.u,res=gain(x,d);
+ el("out_u").textContent=fmt(x,4);el("out_d").textContent=human(d,4);
+ el('metrics').innerHTML=two("+"+pct(res.rel),say("Conditional gain","单条合格记录的信息增益"),say("Tetrahedron vs counting","四面体方案相对逐时段计数"),res.prob*1e6>=1000?Math.round(res.prob*1e6).toLocaleString('en-US'):human(res.prob*1e6,4),say("Eligible in a million blocks","每百万次曝光的预计合格条数"),say("Expected before axis matching","尚未筛选乙站的测量方向"));
+ el('plot').innerHTML=grid(say('Gain within the selected sector','合格记录中的信息增益'),u,19,25,1,[[x=>100*gain(x,d).rel,C.green]],x,[[100*res.rel,C.green]]);
+ const y=d*(1+x)*tetra(x)/2;
+ el('scale').innerHTML=(d<=.0005*(1+1e-12)?
+ say('For the full block the leading relative gain is about ','所有曝光合在一起，相对信息增益的首项约为 ')+'<b>'+human(y*1e6,4)+say(' parts per million',' ppm')+'</b>'+say('. Higher orders are omitted.','。这里忽略了高阶项。'):
+ say('At this brightness the full weak-light guarantee does not apply. The conditional comparison above remains exact in the model.','当前亮度超出整次曝光的弱光保证范围。上面的单条合格记录增益仍是模型里的精确结果。'))+
+ '<br>'+say("With offline matching, expect ","改用事后匹配时，每百万次曝光预计留下 ")+'<b>'+(res.prob*1e6/7>=1000?Math.round(res.prob*1e6/7).toLocaleString('en-US'):human(res.prob*1e6/7,4))+'</b>'+say(" retained per million blocks."," 条。");
+ });
+}
+const lo=u=>1/(4-3*(u/(1+u))**2),hi=u=>1/(4-4*(u/(1+u))**2);
+function drift(u,t){
+ const v=u/(1+u),a=1/(1-v*v),g=t/(1-v*v*t),reply=4*Math.max(0,2*Math.sqrt(g)-Math.sqrt(a))**2/(1+u)**3;
+ const D=2-4*v*v,den=D+2;
+ const z=Math.min(.25,Math.max(0,(Math.sqrt(Math.max(0,den*den+2*den*(4-D*D-D)))-den)/2));
+ const R=(D+1)*(den+2*z)/(2*(den+(D*D+D-2)*z+z*z));
+ return {reply,k:4*(1+u)*R/((1+2*u)*(2+u))};
+}
+function noise(){
+ const U=countLabel();
+ shell('<div class="tag">'+say('02 / Two times','02 / 两个时段')+'</div><h2>'+say("When does a reply help?","什么时候需要回话？")+'</h2><p class="thin">'+say("A small region separates two ways to use a local quantum memory. The controls zoom in on that region.","两种使用本地量子存储的方法之间，只有很窄的区域能把它们区分开。这里把那片区域放大了。")+'</p>'+
+ slider("noiseU",U,0,.9999,.0001,"0","0.9999")+
+ slider("t",say("Phase memory  t = η²","相位记忆 t = η²"),.24,.34,"any","0.24","0.34")+
+ '<div class="chips">'+preset(say("Reply window","回话才有用"),{noiseU:.96,t:16/49})+preset(say("Both gain","两者都有用"),{t:.33,noiseU:.5})+preset(say("Neither","两者都无增益"),{t:.26,noiseU:.8})+
+ '</div><div class="line"></div><p class="small">'+say("t is the squared magnitude of the mean phase factor of the extra drift. A perfectly stable pair would have t = 1, beyond this zoom. The threshold formulas use v = u/(1 + u).","t 是额外相位漂移对应的相位因子平均值的模平方。时段间完全稳定时 t = 1，在这张局部放大图的范围以外。门槛公式里 v = u/(1 + u)。")+'</p>',
+ '<h2 id="decision" aria-live="polite"></h2><div id="explain" class="thin"></div><div id="metrics"></div><h3 class="subhead">'+say('Drift thresholds in weak light  ·  t','弱光条件下的相位门槛  ·  t')+'</h3><div id="plot" class="graph"></div>'+
+ tags([C.green,say("Both","两者都有增益")],["#d78631",say("Reply only","仅回话有增益")],["#9aabb6",say("Neither","两者均无增益")])+
+ '<div class="call" id="replyNum"></div>',
+ more(say("How the fixed four-port sorter differs  §§39–53","固定四端口方案有何不同？  论文第 39 至 53 节"),'<p>'+say("Each curve is a strict threshold. Both receivers can select the sender using the local totals. In the reply scheme the pair is measured only partly. The other station sends a sign back before the measurement finishes. Neither a physical link carrying light nor a shared reference laser is used.","临界线上不计为有增益。两种接收器都可以按光子总数选择谁先发消息。允许回话的方案把两颗光子的测量分两步做，等对方回传正负号后才测完。此处两地之间不传光，也不共用参考激光。")+'</p><p id="passive"></p>'));
+ controls(["noiseU","t"],()=>{
+ const u=state.noiseU,t=state.t,A=lo(u),B=hi(u),res=drift(u,t);
+ el('out_noiseU').textContent=fmt(u,4);el('out_t').textContent=fmt(t,5);
+ el('decision').textContent=t>B?say('Both strategies gain','两种方案都有增益'):t>A?say('Only the reply gains','只有回话方案保住增益'):say('Neither gains at cubic order','两种方案的三次项增益都为零');
+ el('explain').textContent=say('The dot marks the selected state. Increasing phase memory moves it upward. The gain is relative to individual counting, at the first order where storage can help.','圆点代表你选择的状态。保留更多相位信息，圆点就会上移。这里比较的是相对逐模式计数的三次项增益。');
+ el('metrics').innerHTML=two(fmt(A,6),say("Threshold with a reply","允许回话的门槛"),"t > 1 / (4 − 3v²)",fmt(B,6),say("One direction per sector","每种光子总数只选一个方向"),"t > 1 / (4 − 4v²)");
+ el('plot').innerHTML=grid(say('Return advantage','回话优势'),U,.24,.34,.02,[[lo,C.rust],[hi,C.green]],u,[[t,C.ink]],[[()=>.24,lo,"#edf1f4"],[lo,hi,"#ffdaab"],[hi,()=>.34,"#d4f3e9"]]);
+ el('replyNum').innerHTML=say("Best two-way excess per block to leading order","双向方案每次曝光最佳额外信息量的首项")+'<br><b>'+human(t>A?res.reply:0,6)+' × δ³</b>'+say(", for sufficiently faint light. Higher orders can matter.","，适用于足够弱的光。更高阶的项仍有可能影响结果。");
+ el('passive').textContent=say("At any fixed loss of phase memory a fixed passive first network loses its positive cubic advantage. If 1 − t instead shrinks like κδ, a positive cubic gain requires κ below ","固定无源光路只要相位损失固定为正，在弱光极限就保不住三次项优势。如果 1 − t 随亮度一起减小到 κδ 的量级，三次项严格为正要求 κ 小于 ")+fmt(res.k,6)+say(" at this visibility.","，这是当前可见度下的门槛。");
+ });
+}
+
+function coeff(m,isSIC,u){
+ const v=u/(1+u),D=2-4*v*v,f=x=>x*(1+x)/(1+D*x+x*x);
+ const e=isSIC?(f(1)+(m*m-1)*f(1/(m+1)))/(m*m):(f(1)+m*m*f(1/m))/(m*(m+1));
+ return (4*m*m*e-2*m/(1-v*v))/(1+u)**3;
+}
+function point(m){const a=Math.sqrt(2-(Math.sqrt(2*m*m-1)-1)/m)/2;return a/(1-a)}
+function matrix(sic){
+ const n=sic?9:12,parts=['<svg role="img" aria-label="'+(sic?"SIC":"MUB")+'" viewBox="0 0 '+n*10+' '+n*10+'">'];
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)parts.push('<rect width="9.65" height="9.65" x="'+10*i+'" y="'+10*j+'" fill="'+(i===j?C.ink:sic?"#91d4c6":Math.floor(i/3)===Math.floor(j/3)?"#f0f3f5":"#58b6ab")+'"/>');
+ return parts.join("")+'</svg>';
+}
+function geometry(){
+ let mode=state.m;
+ let intro='<div class="tag">'+say('03 / Optical design','03 / 光路设计')+'</div><h2>'+say("How many time modes?","有几个时间模式？")+'</h2><div class="controls">'+[3,6].map(i=>'<button data-mode="'+i+'" aria-pressed="'+(mode===i)+'" class="'+(mode===i?"on":"")+'">'+i+say(" modes"," 个")+'</button>').join("")+'</div>';
+ const body=mode===3?slider("angle",countLabel(),0,.9999,.0001,"0","0.9999")+'<div class="chips">'+preset(say("SIC setting","九路最优点"),{angle:0})+preset(say("MUB setting","十二路最优点"),{angle:point(3)})+'</div><div class="line"></div><div class="tones"><div class="matrix">'+matrix(true)+'<span>9 · SIC</span></div><div class="matrix">'+matrix(false)+'<span>12 · MUB</span></div></div><p class="small">'+say("Each square is a squared overlap. Dark entries are self-overlaps. Pale blocks indicate orthogonal directions.","小方格表示两个输出方向的重叠模平方。深色对角线是自身，浅灰色格子代表正交。")+'</p>':
+ '<p class="thin">'+say("At this one squared visibility, attaining the analytic bound is equivalent to having seven mutually unbiased bases in six dimensions.","在这个特定的可见度下，想达到解析上界，就必须在六维中找到七组互相无偏的正交基。反过来也成立。")+'</p><div class="line"></div><p class="tag">u* = '+fmt(point(6),9)+'</p><p class="thin">'+say("The candidate uses 36 output ports. Equality would need a different design with 42 directions.","候选装置有 36 路输出。等号要求另一类排列，一共 42 个方向。")+'</p>';
+ const explanation=more(say("What is optimized?  §§25–32","比较的具体是什么？  论文第 25 至 32 节"),
+ '<p>'+say("The first telescope uses a fixed passive interferometer with vacuum inputs in unused ports. Its outputs are counted. The second telescope can respond to that message. We optimize the coefficient of δ³ in information beyond individual counting for common-phase blocks.","第一台望远镜使用固定的无源干涉装置，空置端口输入真空，并记录每个输出的光子数。第二台可以按照收到的消息调整测量。优化对象是相对逐个计数多出的信息中 δ³ 项的系数，要求各时段共用一个相位差。")+'</p><p>'+
+ say("A SIC has the same squared overlap for every distinct pair of directions. In complete MUBs each group is an orthonormal basis, and cross-group squared overlaps all equal the reciprocal of the dimension.","SIC 中任意两个不同方向的重叠模平方都相同。完整的互相无偏基包含多组正交基，跨组的重叠模平方都等于维数的倒数。")+'</p>');
+ shell(intro+body,'<div id="compare"></div>',explanation);
+ for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{state.m=Number(b.dataset.mode);geometry()};
+ if(mode===6){
+ const a=1.205180068212593,b=1.205751000537306,x=point(6);const ratio=a/b;
+ el('compare').innerHTML='<h2>'+say("A strict gap can still be small","严格差距也可以很小")+'</h2>'+two(fmt(a,9),say("Explicit design","具体构造"),say("36 ports · integer overlaps checked","36 路，已用整数核验重叠关系"),fmt(b,9),say("Analytic upper bound","解析上界"),say("Equality requires 7 MUBs","取等号需要七组互相无偏基"))+
+ '<div class="graph"><svg viewBox="0 0 620 127" role="img" aria-label="Coefficient interval"><line x1="35" x2="585" y1="70" y2="70" stroke="#6bc1af" stroke-width="6"/><circle cx="35" cy="70" r="8" fill="#006f64"/><circle cx="585" cy="70" r="7.5" stroke="#ae431b" stroke-width="3" fill="white"/><g fill="#112e41" font-size="19" text-anchor="middle" font-weight="650"><text x="310" y="32">Δ &lt; '+fmt(b-a+.000000001,9)+'</text><text x="310" y="111">'+say("Magnified coefficient interval","放大的系数区间")+'</text></g></svg></div><p class="call"><b>'+pct(ratio,5)+'</b> '+say("of the bound on the extra cubic coefficient. This percentage does not measure a gain in total sensitivity.","是构造达到额外信息三次项上界的比例。它不表示仪器的总灵敏度提高了这么多。")+'</p>'+
+ '<p class="quote">'+say("Two external preprints report that dimension six permits at most three mutually unbiased bases. If either proof holds, the upper endpoint is excluded. The lower bound does not rely on them. See the paper for links and verification limits.","两篇外部预印本报告，六维最多有三组互相无偏基。接受其中任一证明，右端点便无法达到。左端点的可行性独立于它们。来源和核验范围见论文。")+'</p>';return;
+ }
+ controls(["angle"],()=>{
+ const u=state.angle,a=coeff(3,true,u),b=coeff(3,false,u),diff=x=>100*(coeff(3,true,x)/coeff(3,false,x)-1);
+ const winner=Math.abs(a-b)<1e-12?say("SIC and MUB tie","两种方案打平"):a>b?say("Nine ports give more information","九路装置提供更多信息"):say("Twelve ports give more information","十二路装置提供更多信息");
+ el("out_angle").textContent=fmt(u,6);
+ el("compare").innerHTML='<h2>'+winner+'</h2>'+two(fmt(a,7),"SIC · 9",say("Equiangular rays","等角排列"),fmt(b,7),"MUB · 12",say("Four orthonormal bases","四组互相无偏基"))+
+ '<p>'+say("Only the source visibility changes. The colored squares show the two fixed instruments.","这里只改变光源的可见度，两台装置的结构都保持不变。色块表示它们的几何排列。")+'</p><div class="subhead">'+say("SIC coefficient relative to MUB (%)","九路系数相对十二路的差值（%）")+'</div><div class="graph">'+grid(winner,countLabel(),-1,7,2,[[diff,C.green],[x=>0,C.muted,true]],u,[[diff(u),C.ink]])+
+ '</div><div class="call">'+(u===0||Math.abs(u-point(3))<1e-10?say("The winning design is provably optimal over all passive first networks at this setting.","在这个设置下，可以证明获胜的方案在所有固定无源首站装置中最优。"):say("This plot compares two fixed geometries. It does not decide the global optimum at every intermediate visibility.","图中只比较两种排列，尚未确定所有中间可见度下的全局最优方案。"))+'</div>';
+ });
+}
+let record=null, num=0,ok=0;
+function pick(){
+ let plus=Math.random()<.5,v=plus ? .4:0,z=Math.random(),q;
+ let qs=state.method==="tet"?[-1,-Math.sqrt(3)/2,Math.sqrt(3)/2,1]:[-1,0,1];
+ let w=state.method==="tet"?[1/6,1/3,1/3,1/6]:[1/3,1/3,1/3];
+ for(let i=0;i<qs.length;i++){q=qs[i];z-=w[i]*(1+v*q);if(z<0)break}
+ return {plus,q,answer:null};
+}
+function game(){
+ const tet=state.method==="tet";
+ shell('<div class="tag">'+say("04 / Conditional trial","04 / 只看入选记录")+'</div><h2>'+say("Guess the source","猜猜光源设置")+'</h2><div class="controls">'+["tet","count"].map(k=>'<button data-method="'+k+'" class="'+(state.method===k?"on":"")+'" aria-pressed="'+(state.method===k)+'">'+(k==="tet"?say("Tetrahedron","四面体"):say("Counting","逐个计数"))+'</button>').join("")+'</div><p class="thin">'+say("Each simulated record comes from an equally likely low or high setting, conditioned on two photons at A and one at B. No telescope data are used.","每条模拟记录来自高低两种设置之一，先验概率各一半，已经筛选为甲站两颗、乙站一颗。未使用望远镜实测数据。")+'</p><div class="line"></div>'+
+ '<h3>'+say("The sign rule","怎样猜")+'</h3><p>'+say("Guess high when q is positive and low when q is negative. At zero either guess is as good as a fair coin.","看到 q 是正数就猜高，是负数就猜低。遇到零，两种猜法都和抛硬币一样。")+'</p><p class="small">'+say("Changing the receiver clears your score. This demo uses random labels, not the fixed sample quotas in the proposed experiment.","切换接收器会重置分数。演示按等概率随机出题，正式实验方案则固定每类的样本数。")+'</p>',
+ '<span class="pill">'+say("Simulated record","模拟读数")+'</span><div id="play"></div>',
+ more(say("A prospective test  §§60–64","真实实验应如何判定？  论文第 60 至 64 节"),
+ '<p>'+say("Use mean occupation 0.5 and squared visibilities 0 and 6 − 3√3. Eligible records have q distributed as w(q)(1 + vq) with v equal to 0 or 0.4. Ideal accuracies are 56.67% for counting and 59.11% for the tetrahedron.","每个模式的平均光子数取 0.5，光源可见度平方取 0 或 6 − 3√3。合格读数 q 的概率为 w(q)(1 + vq)，其中 v 等于 0 或 0.4。理想命中率分别是逐个计数 56.67%，四面体方案 59.11%。")+'</p><p>'+
+ say("The lab proposal calls for 24,000 accepted records per receiver with balanced source labels. The tetrahedral rule must score at least 270 more correct decisions. Independent blocks, blinding, calibrated detectors and specified exposure caps are essential to that test. Playing here is not evidence for it.","实验提案要求每种接收器保留 24,000 条记录，两种光源设置各占一半。四面体方案至少多猜对 270 条才算过关。还要求独立曝光、盲法、探测器校准和事先规定的曝光上限。这里的模拟不构成实验证据。")+'</p>'));
+ for(let b of document.querySelectorAll('[data-method]'))b.onclick=()=>{state.method=b.dataset.method;num=ok=0;record=null;game()};
+ if(!record)record=pick();
+ function show(){
+ const {q,answer,plus}=record;
+ const done=answer!==null,mc=tet ? .5+(1+Math.sqrt(3))/30:.5+1/15;
+ const high=say("High","高"),low=say("Low","低");
+ let txt=q===0?"0":(q>0?"+":"−")+(Math.abs(q)===1?"1":"√3/2");
+ el("play").innerHTML='<div class="tally"><span>'+say("Answered","已答")+'<b>'+num+'</b></span><span>'+say("Correct","答对")+'<b>'+ok+'</b></span><span>'+say("Accuracy","命中率")+'<b>'+(num?pct(ok/num,1):"—")+'</b></span><span>'+say("Model optimum","理论最优")+'<b>'+pct(mc)+'</b></span></div><div class="axis"><div class="tile">q</div><b>=</b><div class="tile green" style="width:145px">'+txt+'</div></div>'+
+ '<div class="buttons"><button id="low" '+(done?"disabled":"")+'>'+low+'</button><button id="high" '+(done?"disabled":"")+'>'+high+'</button><button id="next" class="primary" '+(!done?"disabled":"")+'>'+say("Next record","下一条")+'</button></div>'+
+ '<div class="answer" aria-live="polite">'+(done?"<b>"+(answer===plus?say("Correct.","答对了。"):say("Missed.","这次没猜中。"))+"</b> "+say("The actual setting was ","实际设置为")+(plus?high:low)+say(". Even an optimal guess can fail.", "。最优猜法也有可能出错。"):say("Pick a setting to reveal the hidden label.","选一个设置，看看隐藏的答案。"))+'</div>'+
+ '<div class="row detail"><span class="small">'+say("Chance of high given this record","当前读数来自高设置的概率")+' &nbsp; <b>'+pct((1+.4*q)/(2+.4*q))+'</b></span><button id="clear">'+say("Reset","重置")+'</button></div>';
+ const answerFn=x=>{if(record.answer!==null)return;record.answer=x;num++;ok+=Number(record.plus===x);show()};
+ el('high').onclick=()=>answerFn(true);el('low').onclick=()=>answerFn(false);
+ el('next').onclick=()=>{record=pick();show()};el('clear').onclick=()=>{num=ok=0;record=pick();show()};
+ }
+ show();
+}
+function render(){
+ document.documentElement.lang=zh?"zh":"en";
+ el("language").textContent=zh?"English":"中文";
+ el("note").textContent=say("Optics notebook    /    theory","光学研究笔记    /    理论推导");
+ el("title").textContent=say("What can a third photon tell us?","第三颗光子，还能告诉我们什么？");
+ el("intro").textContent=say("Two telescopes store light locally and send only classical messages. Explore when that helps, what it costs and how to test it.","两台望远镜各自保存星光，彼此只交换读数。试试什么时候有用、要付出多少代价，以及如何检验。");
+ el("end").textContent=say("Offline companion · Model predictions · Independent AI-authored preprint","离线演示 · 模型预测 · AI 独立研究预印本");
+ el("nav").setAttribute("aria-label",say("Sections","演示章节"));
+ el("nav").innerHTML=(zh?["光子收益","相位漂移","几何排列","猜光源"]:["Photon gain","Phase drift","Geometry","Guess the source"]).map((v,i)=>'<button id="page'+i+'" aria-pressed="'+(tab===i)+'"><b>0'+(i+1)+'</b>'+v+'</button>').join("");
+ for(let i=0;i<4;i++)el("page"+i).onclick=()=>{tab=i;render()};
+ [flux,noise,geometry,game][tab]();
+}
+el("language").onclick=()=>{zh=!zh;render()};
+let lastSmall=window.innerWidth<590;
+window.addEventListener("resize",()=>{let small=window.innerWidth<590;if(lastSmall!==small){lastSmall=small;render()}});
+render();
+</script></body></html>
