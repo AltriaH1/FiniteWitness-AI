@@ -4,6 +4,12 @@ A fair coin between **9 and 10 levels can require 90 fixed levels**. For a size 
 
 [**Theorem, construction and proof**](Dimension-lottery.md) · [中文说明](Dimension-lottery.md#中文说明) · [Exact packing code](dimension_lottery.py) · [Matrix replay](dimension_replay.py) · [**49 results checked in Lean 4**](Dimension-lottery-lean.md)
 
+## Can a tiny population bias replace most of those levels?
+
+**19 biased levels suffice in place of 90 uniform ones.** The entropy deficit is just 0.001387 nats. No smaller deficit works universally at any fixed size below 90, even with randomized initial states and empty levels. One explicit processor tests the full spectrum condition, including coherences in the source states.
+
+[**Theorem and proof**](Spectral-processor.md) · [中文说明](Spectral-processor.md#中文说明) · [Matrix construction](face_processor.py) · [132 isometries](spectral_replay.py) · [22,919 exact entropy optimizations](Entropy-pairs.csv)
+
 ## Can a hidden fixed size be detected?
 
 For a fair coin on $p$ and $p+1$ levels, a simulator may secretly select any fixed size below $p(p+1)$. The optimal worst-case number of calls at constant error grows as **$p^2$**. A single score cannot beat both constituent channels. Four running products of the same measurements suffice over repeated calls, even when the interactions respond to past outcomes.
