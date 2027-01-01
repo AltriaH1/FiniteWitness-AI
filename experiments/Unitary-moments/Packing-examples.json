@@ -1,0 +1,263 @@
+[
+  {
+    "request": {
+      "2": "1/2",
+      "3": "1/2"
+    },
+    "fixed_size": 6,
+    "lottery": [
+      {
+        "probability": "1/2",
+        "block_counts": {
+          "2": 3
+        }
+      },
+      {
+        "probability": "1/2",
+        "block_counts": {
+          "3": 2
+        }
+      }
+    ]
+  },
+  {
+    "request": {
+      "3": "1/2",
+      "4": "1/2"
+    },
+    "fixed_size": 12,
+    "lottery": [
+      {
+        "probability": "1/2",
+        "block_counts": {
+          "3": 4
+        }
+      },
+      {
+        "probability": "1/2",
+        "block_counts": {
+          "4": 3
+        }
+      }
+    ]
+  },
+  {
+    "request": {
+      "2": "4/11",
+      "3": "3/11",
+      "4": "1/11",
+      "5": "3/11"
+    },
+    "fixed_size": 20,
+    "lottery": [
+      {
+        "probability": "5/11",
+        "block_counts": {
+          "4": 5
+        }
+      },
+      {
+        "probability": "4/11",
+        "block_counts": {
+          "3": 5,
+          "5": 1
+        }
+      },
+      {
+        "probability": "2/11",
+        "block_counts": {
+          "5": 4
+        }
+      }
+    ]
+  },
+  {
+    "request": {
+      "7": "1/22",
+      "8": "5/22",
+      "9": "7/22",
+      "10": "5/22",
+      "11": "1/22",
+      "12": "3/22"
+    },
+    "fixed_size": 126,
+    "lottery": [
+      {
+        "probability": "559/1936",
+        "block_counts": {
+          "9": 14
+        }
+      },
+      {
+        "probability": "105/352",
+        "block_counts": {
+          "8": 12,
+          "10": 3
+        }
+      },
+      {
+        "probability": "21/352",
+        "block_counts": {
+          "9": 4,
+          "10": 9
+        }
+      },
+      {
+        "probability": "7/44",
+        "block_counts": {
+          "10": 9,
+          "12": 3
+        }
+      },
+      {
+        "probability": "3/22",
+        "block_counts": {
+          "12": 7,
+          "7": 6
+        }
+      },
+      {
+        "probability": "7/121",
+        "block_counts": {
+          "9": 3,
+          "11": 9
+        }
+      }
+    ]
+  },
+  {
+    "request": {
+      "1": "1/41",
+      "2": "5/82",
+      "3": "5/41",
+      "4": "3/41",
+      "5": "2/41",
+      "6": "2/41",
+      "7": "3/41",
+      "8": "5/41",
+      "9": "5/82",
+      "10": "1/41",
+      "11": "1/82",
+      "12": "1/41",
+      "13": "5/82",
+      "14": "5/41",
+      "15": "3/41",
+      "16": "2/41"
+    },
+    "fixed_size": 240,
+    "lottery": [
+      {
+        "probability": "32504/100737",
+        "block_counts": {
+          "16": 15
+        }
+      },
+      {
+        "probability": "10/41",
+        "block_counts": {
+          "15": 16
+        }
+      },
+      {
+        "probability": "15/574",
+        "block_counts": {
+          "16": 1,
+          "14": 16
+        }
+      },
+      {
+        "probability": "10/41",
+        "block_counts": {
+          "14": 12,
+          "12": 6
+        }
+      },
+      {
+        "probability": "100/1107",
+        "block_counts": {
+          "9": 18,
+          "13": 6
+        }
+      },
+      {
+        "probability": "170/52767",
+        "block_counts": {
+          "16": 2,
+          "13": 16
+        }
+      },
+      {
+        "probability": "24/451",
+        "block_counts": {
+          "13": 10,
+          "10": 11
+        }
+      },
+      {
+        "probability": "15/902",
+        "block_counts": {
+          "16": 4,
+          "11": 16
+        }
+      }
+    ]
+  },
+  {
+    "request": {
+      "87": "17/100",
+      "88": "3/25",
+      "89": "31/100",
+      "90": "2/5"
+    },
+    "fixed_size": 8010,
+    "lottery": [
+      {
+        "probability": "1093993/2743400",
+        "block_counts": {
+          "90": 89
+        }
+      },
+      {
+        "probability": "31/100",
+        "block_counts": {
+          "89": 90
+        }
+      },
+      {
+        "probability": "4539/24940",
+        "block_counts": {
+          "87": 86,
+          "88": 6
+        }
+      },
+      {
+        "probability": "299663/2743400",
+        "block_counts": {
+          "90": 1,
+          "88": 90
+        }
+      }
+    ]
+  },
+  {
+    "request": {
+      "1009": "1/2",
+      "1010": "1/2"
+    },
+    "fixed_size": 1019090,
+    "lottery": [
+      {
+        "probability": "1/2",
+        "block_counts": {
+          "1009": 1010
+        }
+      },
+      {
+        "probability": "1/2",
+        "block_counts": {
+          "1010": 1009
+        }
+      }
+    ]
+  }
+]
