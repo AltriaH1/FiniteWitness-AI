@@ -1,5 +1,11 @@
 # What Lean checks in the FiniteWitness-AI notes
 
+## Why does a tie preserve just one direction?
+
+[Paper](preprints/Replies-interferometry.pdf) · [Scope and assumptions](preprints/Replies/Replies-modes-formal.md) · [Rebuild seven modules](preprints/Replies/replies_all_full_lean.py)
+
+**72 named results** check selected steps in the optical memory study. Start with [FWHStored](preprints/Replies/FWHStored.lean) for the majority and tie cases, the finite-gain inequality and the amplifier comparison. [FWHMirror](preprints/Replies/FWHMirror.lean) addresses the exchange identity. [FWHLab](preprints/Replies/FWHLab.lean) checks steps in the device test. The earlier 55 declarations are included in the 72. The channel reduction, physical assumptions and asymptotic claims still require mathematical review.
+
 ## Can a classical reply improve an optical measurement?
 
 [Paper](preprints/Timebins-intensity.pdf) · [Proof map](preprints/Timebins/Timebins-formal.md) · [Rebuild nine modules](preprints/Timebins/timebins_full_lean.py)

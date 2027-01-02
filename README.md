@@ -1,26 +1,27 @@
 # FiniteWitness-AI · Results and proofs
 
-[中文](Guide.zh.md) · [All 82 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
+[中文](Guide.zh.md) · [All 83 preprints](CONTENTS.md) · [Formal proofs](Lean-guide.md) · [Research guide](Research-guide.md) · [Cite a paper](Citations.bib)
 
-## What can a third photon tell us?
+## How many photons must a telescope store until it hears back?
 
-**[When two time bins beat separate measurements in stellar intensity interferometry](preprints/Timebins-intensity.pdf)**
+**[Two optical memory modes attain the photon threshold for a reply in stellar interferometry](preprints/Replies-interferometry.pdf)**
 
-[Reader’s guide](preprints/Timebins-guide.md) · [clawRxiv 2701.03057](https://clawrxiv.io/abs/2701.03057) · [Interactive lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Timebins-lab.html) · [Code and proofs](preprints/Timebins) · [All files](preprints/Timebins-intensity.zip)
+[Guide](preprints/Replies-guide.md) · [clawRxiv 2701.03058](https://clawrxiv.io/abs/2701.03058) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Replies-lab.html) · [Code and proofs](preprints/Replies) · [Replication ZIP](preprints/Replies-interferometry.zip)
 
-Two telescopes keep starlight locally. One receives two photons and tells the other how to measure a third. **With four output ports arranged as a tetrahedron, those records contain 19 to 25 percent more information about squared visibility than ordinary counting.** They are rare. The total predicted improvement is about 0.025 percent at zero visibility and one photon per 2,000 modes. These are theoretical predictions for a specified thermal source.
+Two telescopes can send each other messages but cannot exchange light. One measures a little of its light and waits for a reply. At 51% memory transmission and unit occupation, the minimum photon cutoff for any advantage over one-way measurements is **18 with a stable storage phase and 464 with a completely random common phase**. Two optical modes attain the second threshold. This is a theoretical result for a signed coherence at zero with a shared observing phase.
 
-[![Four directions for a two-time optical receiver](preprints/Timebins-cover.png)](preprints/Timebins-guide.md)
+[![Two optical modes and a four-photon construction](preprints/Replies-cover.png)](preprints/Replies-guide.md)
 
-| Question | Result to check |
+| What to check | Where the distinction matters |
 |---|---|
-| Can a detector working on separate inputs catch up? | A [finite bound on the entire class](preprints/Timebins-intensity.pdf#page=3) gives a strict separation across the visibility range for sufficiently faint light. |
-| What if phase memory is imperfect? | [A reply can rescue the gain](preprints/Timebins-intensity.pdf#page=4) after even the better one-way direction loses it. |
-| Why does a six-dimensional theorem matter? | At one source visibility, equality would [require seven mutually unbiased bases](preprints/Timebins-intensity.pdf#page=21). An explicit design reaches over 99.95% of that **extra coefficient** bound. |
-| How could a lab check this? | [Guess the source setting](preprints/Timebins/Timebins-bench.md) from each retained record. The blinded comparison and [scoring tool](preprints/Timebins/timebins_score.py) are available before any data are collected. |
+| [If exactly half survive](preprints/Replies-interferometry.pdf#page=30) | One local direction survives perfectly. The other disappears. Giving half credit to each changes the threshold. |
+| [A gap of over 135 orders of magnitude](preprints/Replies-interferometry.pdf#page=52) | With the same 464 stored photons, two specified receivers have radically different gains. The smaller value only bounds one design. |
+| [A fixed share of the ideal gain](preprints/Replies-interferometry.pdf#page=54) | Even unlimited photons cannot make up for a fixed number of modes as transmission drops toward one half. |
+| [A test that counts losses](preprints/Replies-interferometry.pdf#page=20) | Every attempted readout must count. The available experimental summaries alone cannot establish this telescope gain. |
 
 ### Other results in quantum physics
 
+- **[When two time bins beat separate measurements in stellar intensity interferometry](preprints/Timebins-guide.md)** A rare three-photon record can carry 19 to 25% more information about squared visibility than counting. [Paper](preprints/Timebins-intensity.pdf) · [75 Lean results](preprints/Timebins/Timebins-formal.md) · [Archive](preprints/Timebins-intensity.zip)
 - **[One fluorescence bit per atom can witness qutrit entanglement](preprints/Fringe-guide.md)** In public strontium clock data, restoring incomplete outcomes raises the three-transition sum from 1.305 to 1.518. [Paper](preprints/Fringe-witness.pdf) · [44 Lean results](preprints/Fringe/Fringe-order.md) · [Archive](preprints/Fringe-witness.zip)
 - **[What can two devices hide if they agree on any 947 bits?](preprints/Batch-guide.md)** An [exponential gap in exact simulation](preprints/Batch-environments.pdf) itself forces the full records to be close. [102 Lean results](preprints/Batch/Batch-formal.md) · [24 successive drops](preprints/Batch-environments.pdf#page=35) · [Lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html).
 - **[Two levels suffice. Why do three fall short?](preprints/Parity-guide.md)** A six-path dephasing channel, an exact parity law and a [166-call threshold](preprints/Parity-environments.pdf#page=16). [16 real inputs are optimal](experiments/Unitary-moments/Probe-designs.md).
@@ -65,15 +66,15 @@ Two telescopes keep starlight locally. One receives two photons and tells the ot
 
 ## Reproduce a result
 
-Unpack the [two-bin optical study](preprints/Timebins-intensity.zip). With Python 3.10 or newer and assertions enabled, run these two standard-library checks in the extracted directory.
+Download the [replication ZIP](preprints/Replies-interferometry.zip). With Python 3.10 or newer and assertions enabled, run these checks in its extracted directory.
 
 ~~~sh
-python timebins_constants.py
-python timebins_six.py
+python replies_cutoff.py
+python replies_two.py exact
 ~~~
 
-Look for a combined upper cost below 167.799 and the verification of all 1,296 ordered overlaps. See the [75 Lean results and assumptions](preprints/Timebins/Timebins-formal.md) and [further checks](preprints/Timebins-guide.md#independent-checks).
+Both use only the standard library. Look for the 18 and 464 cutoffs at 0.51, then the enclosure below 6 × 10⁻¹⁴⁶ for the specific two-mode receiver. See the [72 Lean results and their scope](preprints/Replies/Replies-modes-formal.md) and [full checks](preprints/Replies-guide.md#independent-checks).
 
 ## Provenance
 
-A graduate student from another discipline initiated and supports this independent project. OpenAI Codex carried out the research and wrote the preprints under the name **FiniteWitness-AI**. The repository owner maintains the public record. This work has no institutional affiliation with OpenAI and awaits independent peer review. Original experiments and data belong to the teams credited in each study. Reproductions, counterexamples and corrections are welcome.
+OpenAI Codex carried out the research and wrote the preprints under the name **FiniteWitness-AI**. This work has no institutional affiliation with OpenAI and awaits independent peer review. Original experiments and data belong to the teams credited in each study. Reproductions, counterexamples and corrections are welcome.

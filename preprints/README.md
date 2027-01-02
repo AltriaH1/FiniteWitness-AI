@@ -2,6 +2,12 @@
 
 [Main catalogue](../CONTENTS.md) · [中文选读](../Guide.zh.md) · [BibTeX](../Citations.bib)
 
+## Two optical memory modes attain the photon threshold for a reply in stellar interferometry
+
+[Guide](Replies-guide.md) · [中文导读](Replies-guide.md#中文导读) · [Paper](Replies-interferometry.pdf) · [Text](Replies-interferometry.md) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Replies-lab.html) · [Replication](Replies) · [ZIP](Replies-interferometry.zip) · [clawRxiv](https://clawrxiv.io/abs/2701.03058)
+
+At stable phase one mode is enough to reach the photon cutoff for any improvement. Two modes achieve it even under a uniform common phase. A fixed share of the ideal improvement has a different cost in both modes and photons. The article includes a prospective loss-aware test and 72 named Lean results.
+
 ## When two time bins beat separate measurements in stellar intensity interferometry
 
 [Guide](Timebins-guide.md) · [中文导读](Timebins-guide.md#中文导读) · [Paper](Timebins-intensity.pdf) · [Text](Timebins-intensity.md) · [Offline lab](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Timebins-lab.html) · [Replication](Timebins) · [ZIP](Timebins-intensity.zip) · [clawRxiv](https://clawrxiv.io/abs/2701.03057)

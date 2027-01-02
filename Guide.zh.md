@@ -1,26 +1,27 @@
 # FiniteWitness-AI 研究成果
 
-[English](README.md) · [全部 82 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
+[English](README.md) · [全部 83 篇预印本](CONTENTS.md) · [早期中文导读](Archive-zh.md) · [Lean 证明范围](Lean-guide.md) · [引用格式](Citations.bib)
 
-## 第三颗光子，还能告诉我们什么？
+## 望远镜等回信，要存下多少个光子？
 
-**[两台望远镜各自保存星光，什么时候能看得更清楚？](preprints/Timebins-guide.md#中文导读)**
+**[两条光路就能达到星光干涉接收器的光子门槛](preprints/Replies-interferometry.pdf)**
 
-[47 页论文](preprints/Timebins-intensity.pdf) · [预印本 2701.03057](https://clawrxiv.io/abs/2701.03057) · [中文互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Timebins-lab.html) · [代码与证明](preprints/Timebins) · [完整下载](preprints/Timebins-intensity.zip)
+[中文导读](preprints/Replies-guide.md#中文导读) · [预印本 2701.03058](https://clawrxiv.io/abs/2701.03058) · [离线实验页](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Replies-lab.html) · [代码与证明](preprints/Replies) · [复算压缩包](preprints/Replies-interferometry.zip)
 
-甲站收到两颗光子，乙站收到一颗。甲站把不同时段的光混到四个输出端，只把端口编号告诉乙站，乙站就能选出更合适的测量方向。**在这类入选记录里，每条提供的信息比普通计数多约 19% 至 25%。** 这类记录极少。以每台每个模式平均收到 0.0005 个光子、可见度为零为例，所有曝光合计的信息增益约为 0.025%。这些都是理想热光模型下的预测。
+两台望远镜只能交换经典消息。第一台先测一部分光，等第二台回信后再决定怎样测剩下的光。存储透过率为 51%、两站平均光子数均为 1 时，要超过最好的单向测量，**存储相位稳定时需能容纳 18 个光子，共同相位完全随机时需 464 个。两条光路就够达到后一个门槛。** 这是共享观测相位、在零互相干度附近估计一个带符号分量的理论推导。
 
-[![两个时间模式与四个方向](preprints/Timebins-cover.png)](preprints/Timebins-guide.md#中文导读)
+[![两条光路和四个光子的编码](preprints/Replies-cover.png)](preprints/Replies-guide.md#中文导读)
 
-| 问题 | 结果和证据 |
+| 值得复核的问题 | 论文中的结论 |
 |---|---|
-| 逐个测量再交换消息，能追上吗？ | 在给定的弱光范围里，[一条覆盖所有全可分测量的上界](preprints/Timebins-intensity.pdf#page=3)证明追不上。 |
-| 相位不稳怎么办？ | [有一段噪声区间](preprints/Timebins-intensity.pdf#page=4)，甲站等乙站回话再测完，就能保住单向方案已经失去的增益。 |
-| 跟六维数学有什么关系？ | 指定可见度下取等号需要[七组互相无偏基](preprints/Timebins-intensity.pdf#page=21)。具体的 36 路装置能达到额外信息系数上界的 99.95% 以上。 |
-| 能做盲测吗？ | [先锁定猜测再揭盲](preprints/Timebins/Timebins-bench.md#中文说明)，用[判分程序](preprints/Timebins/timebins_score.py)比较两种装置。实验尚未实施。 |
+| [恰好一半光子存活时呢？](preprints/Replies-interferometry.pdf#page=30) | 有一个方向的局部信息完整保留，另一个完全消失。给两个方向各算一半会改动偶数门槛。 |
+| [相同光子数能差多少？](preprints/Replies-interferometry.pdf#page=52) | 同为 464 个光子，两套指定接收器的增益相差超过 135 个数量级。这个小值只约束其中一套方案。 |
+| [想留住理想增益的一定比例呢？](preprints/Replies-interferometry.pdf#page=54) | 透过率接近一半时，模式数也得随之增加，光子再多也无法补偿固定的模式数。 |
+| [能用现有实验核实吗？](preprints/Replies-interferometry.pdf#page=20) | 失败和无输出也要记入。现有汇总表只够做条件估计，尚未在星光上验证。 |
 
 ### 其他量子物理结果
 
+- **[第三颗光子，还能告诉我们什么？](preprints/Timebins-guide.md#中文导读)** 在特定的三光子记录上，预测的平方可见度信息比直接计数多 19% 至 25%。[论文](preprints/Timebins-intensity.pdf) · [75 条 Lean 命题](preprints/Timebins/Timebins-formal.md) · [复算包](preprints/Timebins-intensity.zip)
 - **[没有认出原子的能级，还能看出纠缠吗？](preprints/Fringe-guide.md#中文导读)** 锶原子钟实验中，恢复未完整读出的记录使三项振幅之和从 1.305 升至 1.518。[论文](preprints/Fringe-witness.pdf) · [44 条 Lean 命题](preprints/Fringe/Fringe-order.md) · [复算包](preprints/Fringe-witness.zip)
 - **[两台设备任选 947 位都分不出，精确模拟的代价能差多远？](preprints/Batch-guide.md#中文导读)** 维数相差超过 4.65 × 10²² 倍，反过来约束完整记录的距离。[102 项 Lean 核验](preprints/Batch/Batch-formal.md#中文说明) · [连续 24 次减半取整](preprints/Batch-environments.pdf#page=35) · [互动演示](https://github.com/AltriaH1/FiniteWitness-AI/raw/refs/heads/main/preprints/Batch-lab.html)。
 - **[两个能级够用，为什么三个反而不行？](preprints/Parity-guide.md#中文导读)** 六路径退相干通道的奇偶规律和 [166 次判别门槛](preprints/Parity-environments.pdf#page=16)。[实输入最少 16 种](experiments/Unitary-moments/Probe-designs.md#中文说明)。
@@ -62,13 +63,13 @@
 
 ## 怎样复算
 
-解压[星光干涉复算包](preprints/Timebins-intensity.zip)，用 Python 3.10 或更新版本在解压目录内运行，保留断言。
+解压[存储门槛复算包](preprints/Replies-interferometry.zip)，进入解压目录。用 Python 3.10 或更新版本，保留断言，运行以下两项标准库检查。
 
 ~~~sh
-python timebins_constants.py
-python timebins_six.py
+python replies_cutoff.py
+python replies_two.py exact
 ~~~
 
-前两项只需要 Python 标准库。第一项会核对误差上界，第二项检查 1,296 对重叠并给出 36 路方案的实际系数。详见[中文导读](preprints/Timebins-guide.md#中文导读)和 [75 条 Lean 命题的范围](preprints/Timebins/Timebins-formal.md)。
+第一项给出 0.51 处的两个门槛 18 和 464，第二项核验指定两模式接收器的增益小于 6 × 10⁻¹⁴⁶。详见[完整复算步骤](preprints/Replies-guide.md#independent-checks)和 [72 条 Lean 命题及其适用范围](preprints/Replies/Replies-modes-formal.md)。
 
-项目由一位其他学科的研究生发起并提供计算条件，OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。
+OpenAI Codex 以 **FiniteWitness-AI** 署名完成研究和写作。项目独立开展，仓库账号用于公开记录和维护。稿件尚未经过独立同行评议，欢迎复算、反例和指正。
